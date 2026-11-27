@@ -2,7 +2,6 @@ import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { useModule } from 'modules/web3';
 import { useCallback, useContext, useMemo } from 'react';
 import invariant from 'tiny-invariant';
-import { coerceShowFlags } from 'utils/coerce-show-flags';
 import { evaluateShowRules } from 'utils/evaluate-show-rules';
 import { ShowFlagsContext } from './show-flags-provider';
 
@@ -55,7 +54,13 @@ export const useShowFlagsState = (): ShowFlagsState => {
 export const useShowFlags = (): ShowFlags => {
   const state = useShowFlagsState();
 
-  return useMemo(() => coerceShowFlags(state), [state]);
+  return useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(state).map(([rule, value]) => [rule, !!value]),
+      ) as ShowFlags,
+    [state],
+  );
 };
 
 export const useShowRule = () => {

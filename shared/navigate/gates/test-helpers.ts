@@ -1,6 +1,12 @@
+import type { NodeOperatorShortInfo } from '@lidofinance/lido-csm-sdk';
 import { PATH } from 'consts/urls';
 import type { ShowFlags, ShowFlagsState, ShowRule } from 'shared/hooks';
-import { evalPageGate } from './gate-verdict';
+import {
+  deriveShowFlagsState,
+  type ShowFlagsInputs,
+} from 'shared/hooks/show-flags';
+import type { Address } from 'viem';
+import { evalRoute } from './gate-verdict';
 import { HOP_CAP, resolveTerminal } from './route-terminal';
 
 export const makeFlags = (overrides: Partial<ShowFlags> = {}): ShowFlags => ({
@@ -40,10 +46,10 @@ export const makeFlags = (overrides: Partial<ShowFlags> = {}): ShowFlags => ({
   ...overrides,
 });
 
-export type LoadResult = { terminal: PATH; pushes: number; looped: boolean };
+type LoadResult = { terminal: PATH; pushes: number; looped: boolean };
 
 const navigateArgOf = (page: PATH, state: ShowFlagsState): PATH | null => {
-  const verdict = evalPageGate(page, state, false);
+  const verdict = evalRoute(page, state, false);
   return verdict.status === 'redirect' ? verdict.to : null;
 };
 
@@ -86,108 +92,176 @@ const IDENTITIES: Identity[] = [
   ),
 ];
 
-// Flags varied independently on top of an identity; everything the guards and
-// resolution rules never read stays false. CAN_CREATE_IDVTC mirrors ICS.
+const MANAGER = '0x00000000000000000000000000000000000000a1' as Address;
+const REWARDS = '0x00000000000000000000000000000000000000a2' as Address;
+const CLAIMER = '0x00000000000000000000000000000000000000a3' as Address;
+
+const idle = { canCreate: false, isPending: false };
+const noClaim = { canClaim: false, isPending: false };
+
+const BASE_INPUTS: ShowFlagsInputs = {
+  chainId: 1,
+  isAccountActive: false,
+  address: undefined,
+  nodeOperator: undefined,
+  isOperatorPending: false,
+  hasInvites: false,
+  hasLockedBond: false,
+  hasKeys: false,
+  isInfoLoading: false,
+  hasReferrer: false,
+  canCreate: idle,
+  canCreate0x01: idle,
+  canCreate0x02: idle,
+  canCreateICS: idle,
+  canCreateIDVTC: idle,
+  canCreateCM: idle,
+  hasApplyOptions: false,
+  canClaimICS: noClaim,
+  canClaimIDVTC: noClaim,
+  icsApplyEnabled: false,
+  isReporter: false,
+  isReportingRolePending: false,
+  hasCmSdk: true,
+  isTopUpEnablerRole: false,
+  isTopUpRolePending: false,
+  topUpSupported: false,
+  isTopUpSupportedPending: false,
+  isTopUpSupportedLoading: false,
+  isSurveysAvailable: false,
+  isCSM: false,
+  isCSM02: false,
+  isCM: false,
+  isCsmFamily: false,
+  isIdvtcType: false,
+  isOperatorTypePending: false,
+};
+
+// Raw query results varied independently; flags then come from the real deriveShowFlagsState
 const VARY = [
-  'CAN_CREATE_0X01',
-  'CAN_CREATE_ICS',
-  'CAN_CREATE_0X02',
-  'CAN_CREATE_CM',
-  'ICS_APPLY_ENABLED',
-  'CAN_CLAIM_ICS',
-  'CAN_CLAIM_IDVTC',
-  'EL_DELAYED_PENALTY_REPORTER',
-  'CAN_TOGGLE_TOP_UP',
-  'IS_SURVEYS_ACTIVE',
-  'IS_IDVTC',
-  'HAS_INVITES',
-] as const satisfies readonly ShowRule[];
+  'create0x01',
+  'createICS',
+  'createIDVTC',
+  'create0x02',
+  'createCM',
+  'icsApplyEnabled',
+  'claimICS',
+  'claimIDVTC',
+  'reporter',
+  'topUpEnabler',
+  'topUpSupported',
+  'surveys',
+  'idvtcType',
+  'invites',
+] as const;
+type Vary = (typeof VARY)[number];
 
-const fromIdentity = ({ module, connected, role }: Identity): ShowFlags => {
-  const hasManager = role === 'manager' || role === 'both';
-  const hasRewards = role === 'rewards' || role === 'both';
-  const isOperator = hasManager || hasRewards;
-  const hasClaimer = role === 'claimer';
+const bit = (name: Vary) => 1 << VARY.indexOf(name);
+const bits = (...names: Vary[]) =>
+  names.reduce((mask, name) => mask | bit(name), 0);
+
+// Combinations the query layer can never produce are not offered
+const allowedVary = ({ module, connected, role }: Identity): number => {
   const family = module === 'csm' || module === 'csm_02';
-  return makeFlags({
-    IS_CONNECTED_WALLET: connected,
-    NOT_NODE_OPERATOR: module === 'none',
-    IS_NODE_OPERATOR: isOperator,
-    HAS_MANAGER_ROLE: hasManager,
-    HAS_REWARDS_ROLE: hasRewards,
-    HAS_CLAIMER_ROLE: hasClaimer,
-    HAS_ANY_ROLE: isOperator || hasClaimer,
-    HAS_OWNER_ROLE: hasRewards,
-    IS_CSM: module === 'csm',
-    IS_CSM_02: module === 'csm_02',
-    IS_CSM_FAMILY: family,
-    IS_CSM_FAMILY_SCOPE: family || module === 'none',
-    IS_CM: module === 'cm',
-  });
+  const isOperator =
+    role === 'manager' || role === 'rewards' || role === 'both';
+  const isOwner = role === 'rewards' || role === 'both';
+  let mask = bit('icsApplyEnabled');
+  if (connected) {
+    mask |= bits(
+      'create0x01',
+      'createICS',
+      'createIDVTC',
+      'create0x02',
+      'createCM',
+      'reporter',
+      'topUpEnabler',
+      'topUpSupported',
+      'invites',
+    );
+  }
+  if (module === 'csm' && isOwner) mask |= bits('claimICS', 'claimIDVTC');
+  if (family) mask |= bit('surveys');
+  if (family && isOperator) mask |= bit('idvtcType');
+  return mask;
 };
 
-// Mirrors the derivations in shared/hooks/use-show-rule.ts and the hooks behind
-// it: states the real flags can never produce are excluded.
-const isPossible = (flags: ShowFlags): boolean => {
-  const {
-    IS_CONNECTED_WALLET: connected,
-    IS_NODE_OPERATOR: isOperator,
-    IS_CSM: isCsm,
-    IS_CSM_FAMILY: family,
-  } = flags;
+const inputsFor = (identity: Identity, mask: number): ShowFlagsInputs => {
+  const { module, connected, role } = identity;
+  const on = (name: Vary) => Boolean(mask & bit(name));
+  const hasOperator = module !== 'none';
+  const address = !connected
+    ? undefined
+    : role === 'claimer'
+      ? CLAIMER
+      : role === 'rewards'
+        ? REWARDS
+        : MANAGER;
+  const nodeOperator = hasOperator
+    ? ({
+        managerAddress: MANAGER,
+        rewardsAddress: role === 'both' ? MANAGER : REWARDS,
+        claimerAddress: CLAIMER,
+        extendedManagerPermissions: false,
+      } as unknown as NodeOperatorShortInfo)
+    : undefined;
+  const create = (name: Vary) => ({ canCreate: on(name), isPending: false });
+  const create0x01 = create('create0x01');
+  const createICS = create('createICS');
+  const createIDVTC = create('createIDVTC');
+  const create0x02 = create('create0x02');
+  const createCM = create('createCM');
+  const family = module === 'csm' || module === 'csm_02';
 
-  const needsWallet =
-    flags.CAN_CREATE_0X01 ||
-    flags.CAN_CREATE_ICS ||
-    flags.CAN_CREATE_0X02 ||
-    flags.CAN_CREATE_CM ||
-    flags.CAN_CLAIM_ICS ||
-    flags.CAN_CLAIM_IDVTC ||
-    flags.EL_DELAYED_PENALTY_REPORTER ||
-    flags.HAS_INVITES;
-  if (needsWallet && !connected) return false;
-  // claims are strict-CSM and need the owner role
-  if (
-    (flags.CAN_CLAIM_ICS || flags.CAN_CLAIM_IDVTC) &&
-    !(isCsm && isOperator)
-  ) {
-    return false;
-  }
-  // an IDVTC operator cannot claim IDVTC
-  if (flags.IS_IDVTC && (!isOperator || !family || flags.CAN_CLAIM_IDVTC)) {
-    return false;
-  }
-  if (flags.CAN_TOGGLE_TOP_UP && !flags.IS_CM) return false;
-  return !(flags.IS_SURVEYS_ACTIVE && !family);
-};
-
-const applyVary = (base: ShowFlags, mask: number): ShowFlags => {
-  const overrides: Partial<ShowFlags> = {};
-  VARY.forEach((rule, index) => {
-    overrides[rule] = Boolean(mask & (1 << index));
-  });
-  const merged = { ...base, ...overrides };
-  const canCreate =
-    merged.CAN_CREATE_0X01 ||
-    merged.CAN_CREATE_ICS ||
-    merged.CAN_CREATE_0X02 ||
-    merged.CAN_CREATE_CM;
   return {
-    ...merged,
-    CAN_CREATE_IDVTC: merged.CAN_CREATE_ICS,
-    CAN_CREATE: canCreate,
-    EL_TOP_UP_ALLOCATION_ENABLER: merged.EL_DELAYED_PENALTY_REPORTER,
-    HAS_APPLY_OPTIONS: merged.ICS_APPLY_ENABLED && !merged.CAN_CREATE_ICS,
+    ...BASE_INPUTS,
+    isAccountActive: connected,
+    address,
+    nodeOperator,
+    hasInvites: on('invites'),
+    canCreate: {
+      canCreate:
+        create0x01.canCreate ||
+        createICS.canCreate ||
+        createIDVTC.canCreate ||
+        create0x02.canCreate ||
+        createCM.canCreate,
+      isPending: false,
+    },
+    canCreate0x01: create0x01,
+    canCreateICS: createICS,
+    canCreateIDVTC: createIDVTC,
+    canCreate0x02: create0x02,
+    canCreateCM: createCM,
+    hasApplyOptions: on('icsApplyEnabled') && !createICS.canCreate,
+    canClaimICS: { canClaim: on('claimICS'), isPending: false },
+    canClaimIDVTC: { canClaim: on('claimIDVTC'), isPending: false },
+    icsApplyEnabled: on('icsApplyEnabled'),
+    isReporter: on('reporter'),
+    isTopUpEnablerRole: on('topUpEnabler'),
+    topUpSupported: on('topUpSupported'),
+    isSurveysAvailable: on('surveys'),
+    isCSM: module === 'csm',
+    isCSM02: module === 'csm_02',
+    isCM: module === 'cm',
+    isCsmFamily: family,
+    isIdvtcType: on('idvtcType'),
   };
 };
 
 export const buildStates = (): ShowFlags[] => {
   const states: ShowFlags[] = [];
   for (const identity of IDENTITIES) {
-    const base = fromIdentity(identity);
-    for (let mask = 0; mask < 1 << VARY.length; mask += 1) {
-      const flags = applyVary(base, mask);
-      if (isPossible(flags)) states.push(flags);
+    const allowed = allowedVary(identity);
+    for (let mask = allowed; ; mask = (mask - 1) & allowed) {
+      // IDVTC operators cannot claim IDVTC
+      const clash = mask & bit('idvtcType') && mask & bit('claimIDVTC');
+      if (!clash) {
+        states.push(
+          deriveShowFlagsState(inputsFor(identity, mask)) as ShowFlags,
+        );
+      }
+      if (mask === 0) break;
     }
   }
   return states;

@@ -2,7 +2,7 @@ import { PATH } from 'consts/urls';
 import { GroupPage } from 'features/group';
 import { useModule, useOperatorGroupId } from 'modules/web3';
 import { useNodeOperatorId } from 'modules/web3/operator-provider/node-operator-provider';
-import { Navigate, PageGate } from 'shared/navigate';
+import { LoadingPage, Navigate, PageGate } from 'shared/navigate';
 
 const Page = () => {
   const { module } = useModule();
@@ -13,8 +13,10 @@ const Page = () => {
   });
 
   return (
-    <PageGate path={PATH.GROUP} dataLoading={isPending}>
-      {groupId && nodeOperatorId !== undefined ? (
+    <PageGate path={PATH.GROUP}>
+      {isPending ? (
+        <LoadingPage />
+      ) : groupId && nodeOperatorId !== undefined ? (
         <GroupPage nodeOperatorId={nodeOperatorId} />
       ) : (
         <Navigate path={PATH.MY_OPERATORS} />

@@ -1,50 +1,53 @@
 import { PATH } from 'consts/urls';
 import { useDappStatus } from 'modules/web3';
-import { FC, PropsWithChildren, useRef } from 'react';
+import { FC, PropsWithChildren, useLayoutEffect, useRef } from 'react';
 import { useInitialLoading, useShowFlagsState } from 'shared/hooks';
-import { LoadingPage, SplashPage } from '../inner-pages';
+import { LoadingPage } from '../inner-pages';
 import { Navigate } from '../navigate';
-import { evalPageGate } from './gate-verdict';
-import { resolveLatch } from './latch';
+import { evalRoute } from './gate-verdict';
+import { pendingRules } from './route-terminal';
+import { usePendingWarning } from './use-pending-warning';
 
 type Props = {
   path?: PATH;
-  /** Page-data loading, applied after access is granted */
-  dataLoading?: boolean;
   /** Keep rendering children for the connected address once access was granted */
   latch?: boolean;
 };
 
 export const PageGate: FC<PropsWithChildren<Props>> = ({
   path,
-  dataLoading,
   latch,
   children,
 }) => {
   const state = useShowFlagsState();
   const { address, isAccountActive } = useDappStatus();
-  const latchedForRef = useRef<string | undefined>(undefined);
+  const latchedFor = useRef<string | undefined>(undefined);
   const isInitialLoading = useInitialLoading();
 
-  const currentAddress = isAccountActive ? address : undefined;
-  const latched =
-    !!latch && !!currentAddress && latchedForRef.current === currentAddress;
-  if (isInitialLoading && !latched) return <LoadingPage />;
+  const current = isAccountActive ? address : undefined;
+  const latched = !!latch && !!current && latchedFor.current === current;
+  const loading = isInitialLoading && !latched;
+  const verdict = loading ? undefined : evalRoute(path, state, latched);
 
-  const verdict = evalPageGate(path, state, latched);
-  const redirect =
-    verdict.status === 'redirect' ? (
-      <Navigate replace path={verdict.to} />
-    ) : null;
+  // Written after commit so a discarded render cannot latch
+  const keepsLatch =
+    verdict?.status === 'ok' || (verdict?.status === 'pending' && latched);
+  const nextLatch = keepsLatch ? current : undefined;
+  useLayoutEffect(() => {
+    if (latch) latchedFor.current = nextLatch;
+  });
 
-  let granted = verdict.status === 'ok';
-  if (latch) {
-    // render-time ref write is safe: resolveLatch is idempotent for equal inputs
-    const next = resolveLatch(latchedForRef.current, granted, currentAddress);
-    latchedForRef.current = redirect ? undefined : next.latchedFor;
-    granted = next.show && !redirect;
+  const stuck = verdict?.status === 'pending' && !latched;
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  usePendingWarning(stuck, `<PageGate> ${path}`, () =>
+    pendingRules(path, stateRef.current),
+  );
+
+  if (!verdict) return <LoadingPage />;
+  if (verdict.status === 'redirect') {
+    return <Navigate replace path={verdict.to} />;
   }
-
-  if (granted) return dataLoading ? <SplashPage /> : <>{children}</>;
-  return redirect ?? <SplashPage />;
+  if (stuck) return <LoadingPage />;
+  return <>{children}</>;
 };

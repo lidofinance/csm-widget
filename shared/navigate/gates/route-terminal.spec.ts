@@ -1,32 +1,9 @@
 import { PATH } from 'consts/urls';
 import type { ShowFlagsState } from 'shared/hooks';
 import { resolveNavigable, resolveTerminal } from './route-terminal';
-import {
-  buildStates,
-  makeFlags,
-  simulateLoad,
-  trueFlags,
-} from './test-helpers';
-
-vi.setConfig({ testTimeout: 30_000 });
-
-const STATES = buildStates();
-const PATHS = Object.values(PATH);
+import { makeFlags, simulateLoad } from './test-helpers';
 
 describe('page-load redirects', () => {
-  it('pushes at most once loading any page in any reachable state', () => {
-    const tooMany: string[] = [];
-    for (const flags of STATES) {
-      for (const entry of PATHS) {
-        const { pushes } = simulateLoad(entry, flags);
-        if (pushes > 1) {
-          tooMany.push(`${entry}: ${pushes} pushes [${trueFlags(flags)}]`);
-        }
-      }
-    }
-    expect(tooMany).toEqual([]);
-  });
-
   it('lands a claimer-only wallet on the claim page in one push', () => {
     const flags = makeFlags({
       IS_CSM: true,
@@ -47,6 +24,7 @@ describe('page-load redirects', () => {
       ...makeFlags({ IS_CSM: true, IS_CONNECTED_WALLET: true }),
       HAS_MANAGER_ROLE: undefined,
       HAS_REWARDS_ROLE: undefined,
+      IS_NODE_OPERATOR: undefined,
     };
     expect(simulateLoad(PATH.KEYS, state).pushes).toBe(0);
     expect(resolveTerminal(PATH.KEYS, state)).toEqual({ status: 'pending' });

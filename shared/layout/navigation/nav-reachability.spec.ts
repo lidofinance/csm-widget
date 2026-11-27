@@ -27,8 +27,6 @@ const isVisible = (route: NavRouteData, flags: ShowFlags): boolean => {
   return evaluateShowRules(route.showRules, (rule) => flags[rule]);
 };
 
-vi.setConfig({ testTimeout: 30_000 });
-
 const STATES = buildStates();
 
 describe('nav items reach their page', () => {

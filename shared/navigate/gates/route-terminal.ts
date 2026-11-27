@@ -1,12 +1,11 @@
 import { PATH } from 'consts/urls';
-import type { ShowFlagsState } from 'shared/hooks';
-import { coerceShowFlags } from 'utils/coerce-show-flags';
-import { evalPageGate } from './gate-verdict';
+import type { ShowFlagsState, ShowRule } from 'shared/hooks';
+import { evalRoute, runRoute } from './gate-verdict';
 
 export type TerminalResult =
   { status: 'ready'; path: PATH } | { status: 'pending' };
 
-// Runaway backstop only; route-consistency.spec proves the graph never loops
+// Runaway backstop only; route-graph.spec proves the graph never loops
 export const HOP_CAP = 10;
 
 /** The page the browser rests on when navigating toward `start`; `pending` while a needed flag is loading */
@@ -14,11 +13,10 @@ export const resolveTerminal = (
   start: PATH,
   state: ShowFlagsState,
 ): TerminalResult => {
-  const flags = coerceShowFlags(state);
   let current = start;
 
   for (let hop = 0; hop < HOP_CAP; hop += 1) {
-    const verdict = evalPageGate(current, state, false, flags);
+    const verdict = evalRoute(current, state, false);
     if (verdict.status === 'pending') return verdict;
     if (verdict.status === 'ok') return { status: 'ready', path: current };
     current = verdict.to;
@@ -29,8 +27,23 @@ export const resolveTerminal = (
   return { status: 'ready', path: PATH.HOME };
 };
 
-/** Terminal for callers that cannot show a splash (hrefs, imperative nav); `path` unchanged while flags load, the destination PageGate resolves it */
+/** For callers without a splash (hrefs); unchanged while loading, the destination PageGate resolves it */
 export const resolveNavigable = (path: PATH, state: ShowFlagsState): PATH => {
   const terminal = resolveTerminal(path, state);
   return terminal.status === 'ready' ? terminal.path : path;
+};
+
+/** Loading flags blocking `path`; diagnostics only */
+export const pendingRules = (
+  path: PATH | undefined,
+  state: ShowFlagsState,
+): ShowRule[] => {
+  let current = path;
+  for (let hop = 0; hop < HOP_CAP; hop += 1) {
+    const { verdict, unset } = runRoute(current, state, false);
+    if (verdict.status === 'pending') return unset;
+    if (verdict.status === 'ok') return [];
+    current = verdict.to;
+  }
+  return [];
 };
