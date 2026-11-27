@@ -1,18 +1,16 @@
 import { PATH } from 'consts/urls';
 import { SurveysPage } from 'features/surveys';
 import { useRouter } from 'next/router';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => {
   const router = useRouter();
   const slug = router.query.slug as string[] | undefined;
 
   return (
-    <GateLoaded>
-      <Gate rule="IS_SURVEYS_ACTIVE" fallback={<Navigate path={PATH.HOME} />}>
-        <SurveysPage slug={slug} />
-      </Gate>
-    </GateLoaded>
+    <PageGate path={PATH.SURVEYS}>
+      <SurveysPage slug={slug} />
+    </PageGate>
   );
 };
 

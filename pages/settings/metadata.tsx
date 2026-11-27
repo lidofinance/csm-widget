@@ -1,15 +1,11 @@
 import { PATH } from 'consts/urls';
 import { MetadataPage } from 'features/metadata';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <GateLoaded>
-    <Gate rule="IS_CM" fallback={<Navigate path={PATH.HOME} />}>
-      <Gate rule="IS_NODE_OPERATOR" fallback={<Navigate path={PATH.HOME} />}>
-        <MetadataPage />
-      </Gate>
-    </Gate>
-  </GateLoaded>
+  <PageGate path={PATH.SETTINGS_METADATA}>
+    <MetadataPage />
+  </PageGate>
 );
 
 export default Page;

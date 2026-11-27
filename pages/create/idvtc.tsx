@@ -1,11 +1,12 @@
 import { OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
+import { PATH } from 'consts/urls';
 import { CreateOperatorPage } from 'features/create-node-operator';
-import { CreatePageGate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <CreatePageGate rule="CAN_CREATE_IDVTC">
+  <PageGate path={PATH.CREATE_IDVTC} latch>
     <CreateOperatorPage type={OPERATOR_TYPE.CSM_IDVTC} />
-  </CreatePageGate>
+  </PageGate>
 );
 
 export default Page;

@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { Card, Description, Stack } from '@lidofinance/lido-app-ui';
 import { ShowRule, useShowFlags } from 'shared/hooks';
 import { useNavItems } from 'shared/layout/navigation/use-nav-items';
-import { getCorrectPath } from 'shared/navigate/get-correct-path';
+import { resolvePath } from 'shared/navigate/gates/route-resolution';
 import s from './claimer-debug-panel.module.css';
 
 const FLAGS: ShowRule[] = [
@@ -44,10 +44,10 @@ export const ClaimerDebugPanel: FC = () => {
           </div>
         ))}
         <Description color="secondary">
-          getCorrectPath (expected for claimer-only)
+          resolvePath (expected for claimer-only)
         </Description>
         {PATHS.map(([from, expected]) => {
-          const actual = getCorrectPath(from, flags);
+          const actual = resolvePath(from, flags);
           return (
             <div className={s.row} key={from}>
               <span>{from}</span>

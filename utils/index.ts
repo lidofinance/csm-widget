@@ -18,6 +18,7 @@ export * from './format-percent';
 export * from './get-array-sum';
 export * from './contract-errors';
 export * from './error-tree';
+export * from './evaluate-show-rules';
 export * from './get-error-code';
 export * from './get-error-description';
 export * from './get-etherscan-link';

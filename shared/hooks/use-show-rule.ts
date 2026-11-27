@@ -15,13 +15,14 @@ import {
   useOperatorBalance,
   useIsTopUpAllocationSupported,
   useOperatorInfo,
+  useSmSDK,
 } from 'modules/web3';
 import { useOperatorType } from 'modules/web3/hooks/use-operator-type';
 import { useReferrer } from './use-referrer';
 import { useCallback, useMemo } from 'react';
 import {
-  useCanClaimICS,
-  useCanClaimIDVTC,
+  useCanClaimICSFlag,
+  useCanClaimIDVTCFlag,
   useCanCreate0x01,
   useCanCreate0x02,
   useCanCreateCM,
@@ -32,6 +33,8 @@ import {
   useIcsApplyEnabled,
 } from 'shared/hooks';
 import { Address, isAddressEqual } from 'viem';
+import { coerceShowFlags } from 'utils/coerce-show-flags';
+import { evaluateShowRules } from 'utils/evaluate-show-rules';
 import { isSurveysAvailable } from './is-surveys-available';
 
 export type ShowRule =
@@ -70,6 +73,12 @@ export type ShowRule =
   | 'IS_IDVTC';
 
 export type ShowFlags = Record<ShowRule, boolean>;
+
+/** `undefined` means the flag's data is still loading */
+export type ShowFlagsState = Record<ShowRule, boolean | undefined>;
+
+const pendingGate = (pending: boolean, value: boolean) =>
+  pending ? undefined : value;
 
 const isManagerRole = (
   nodeOperator: NodeOperatorShortInfo | undefined,
@@ -116,36 +125,47 @@ const isOwnerRole = (
     : isRewardsRole(nodeOperator, address);
 };
 
-export const useShowFlags = (): ShowFlags => {
+export const useShowFlagsState = (): ShowFlagsState => {
   const { isAccountActive, address, chainId } = useDappStatus();
-  const { nodeOperator } = useNodeOperator();
+  const { nodeOperator, isPending: isOperatorPending } = useNodeOperator();
   const { data: invites } = useInvites();
-  const { data: isTopUpEnablerRole } = useHasProtocolRole(
-    'ENABLE_TOP_UP_ALLOCATION_ROLE',
-    MODULE_NAME.CM,
-  );
-  const { data: reportingRoleModules } = useHasReportDelayedPenaltyRole();
+  const cmSdk = useSmSDK(MODULE_NAME.CM);
+  const { data: isTopUpEnablerRole, isPending: isTopUpRolePending } =
+    useHasProtocolRole('ENABLE_TOP_UP_ALLOCATION_ROLE', MODULE_NAME.CM);
+  const { data: reportingRoleModules, isPending: isReportingRolePending } =
+    useHasReportDelayedPenaltyRole();
   const { data: balance } = useOperatorBalance({
     nodeOperatorId: nodeOperator?.nodeOperatorId,
   });
-  const { data: info } = useOperatorInfo({
+  const { data: info, isLoading: isInfoLoading } = useOperatorInfo({
     nodeOperatorId: nodeOperator?.nodeOperatorId,
   });
-  const canClaimICS = useCanClaimICS();
-  const canClaimIDVTC = useCanClaimIDVTC();
-  const { data: operatorType } = useOperatorType(nodeOperator);
-  const { canCreate: canCreateNO } = useCanCreateNodeOperator();
-  const { canCreate: canCreate0x01 } = useCanCreate0x01();
-  const { canCreate: canCreate0x02 } = useCanCreate0x02();
-  const { canCreate: canCreateICS } = useCanCreateICS();
-  const { canCreate: canCreateIDVTC } = useCanCreateIDVTC();
-  const { canCreate: canCreateCM } = useCanCreateCM();
+  const canClaimICSFlag = useCanClaimICSFlag();
+  const canClaimIDVTCFlag = useCanClaimIDVTCFlag();
+  const { data: operatorType, isPending: isOperatorTypePending } =
+    useOperatorType(nodeOperator);
+  const { canCreate: canCreateNO, isPending: isCanCreatePending } =
+    useCanCreateNodeOperator();
+  const { canCreate: canCreate0x01, isPending: isCreate0x01Pending } =
+    useCanCreate0x01();
+  const { canCreate: canCreate0x02, isPending: isCreate0x02Pending } =
+    useCanCreate0x02();
+  const { canCreate: canCreateICS, isPending: isCreateICSPending } =
+    useCanCreateICS();
+  const { canCreate: canCreateIDVTC, isPending: isCreateIDVTCPending } =
+    useCanCreateIDVTC();
+  const { canCreate: canCreateCM, isPending: isCreateCMPending } =
+    useCanCreateCM();
   const createOptions = useCreateOptions();
   const referrer = useReferrer();
   const featureFlags = useFeatureFlags();
   const { module, isCsmFamily } = useModule();
   const icsApplyEnabled = useIcsApplyEnabled();
-  const { data: topUpSupported } = useIsTopUpAllocationSupported();
+  const {
+    data: topUpSupported,
+    isPending: isTopUpSupportedPending,
+    isLoading: isTopUpSupportedLoading,
+  } = useIsTopUpAllocationSupported();
 
   const hasManagerRole =
     isAccountActive && isManagerRole(nodeOperator, address);
@@ -154,76 +174,154 @@ export const useShowFlags = (): ShowFlags => {
   const hasClaimerRole =
     isAccountActive && isClaimerRole(nodeOperator, address);
   const isNodeOperator = hasManagerRole || hasRewardsRole;
+  const isOperatorUnknown = isAccountActive && isOperatorPending;
+  const canClaimICS = canClaimICSFlag.canClaim && isAccountActive;
+  const canClaimIDVTC = canClaimIDVTCFlag.canClaim && isAccountActive;
 
   return useMemo(
     () => ({
       ['IS_MAINNET']: chainId === CHAINS.Mainnet,
       ['IS_CONNECTED_WALLET']: isAccountActive,
-      ['NOT_NODE_OPERATOR']: !nodeOperator,
-      ['IS_NODE_OPERATOR']: isNodeOperator,
-      ['CAN_CREATE']: !!canCreateNO,
-      ['CAN_CREATE_0X01']: canCreate0x01,
-      ['CAN_CREATE_ICS']: canCreateICS,
-      ['CAN_CREATE_IDVTC']: canCreateIDVTC,
-      ['CAN_CREATE_0X02']: canCreate0x02,
-      ['CAN_CREATE_CM']: canCreateCM,
-      ['HAS_KEYS']: !!info?.totalAddedKeys,
-      ['HAS_MANAGER_ROLE']: hasManagerRole,
-      ['HAS_REWARDS_ROLE']: hasRewardsRole,
-      ['HAS_CLAIMER_ROLE']: hasClaimerRole,
-      ['HAS_ANY_ROLE']: isNodeOperator || hasClaimerRole,
-      ['HAS_OWNER_ROLE']: isAccountActive && isOwnerRole(nodeOperator, address),
+      ['NOT_NODE_OPERATOR']: pendingGate(isOperatorUnknown, !nodeOperator),
+      ['IS_NODE_OPERATOR']: pendingGate(isOperatorUnknown, isNodeOperator),
+      ['CAN_CREATE']: pendingGate(
+        isAccountActive && isCanCreatePending,
+        !!canCreateNO,
+      ),
+      ['CAN_CREATE_0X01']: pendingGate(
+        isAccountActive && isCreate0x01Pending,
+        canCreate0x01,
+      ),
+      ['CAN_CREATE_ICS']: pendingGate(
+        isAccountActive && isCreateICSPending,
+        canCreateICS,
+      ),
+      ['CAN_CREATE_IDVTC']: pendingGate(
+        isAccountActive && isCreateIDVTCPending,
+        canCreateIDVTC,
+      ),
+      ['CAN_CREATE_0X02']: pendingGate(
+        isAccountActive && isCreate0x02Pending,
+        canCreate0x02,
+      ),
+      ['CAN_CREATE_CM']: pendingGate(
+        isAccountActive && isCreateCMPending,
+        canCreateCM,
+      ),
+      ['HAS_KEYS']: pendingGate(isInfoLoading, !!info?.totalAddedKeys),
+      ['HAS_MANAGER_ROLE']: pendingGate(isOperatorUnknown, hasManagerRole),
+      ['HAS_REWARDS_ROLE']: pendingGate(isOperatorUnknown, hasRewardsRole),
+      ['HAS_CLAIMER_ROLE']: pendingGate(isOperatorUnknown, hasClaimerRole),
+      ['HAS_ANY_ROLE']: pendingGate(
+        isOperatorUnknown,
+        isNodeOperator || hasClaimerRole,
+      ),
+      ['HAS_OWNER_ROLE']: pendingGate(
+        isOperatorUnknown,
+        isAccountActive && isOwnerRole(nodeOperator, address),
+      ),
       ['HAS_INVITES']: !!invites?.length,
       ['HAS_LOCKED_BOND']: !!balance?.locked,
       ['HAS_REFERRER']: !!referrer,
-      ['EL_DELAYED_PENALTY_REPORTER']: (reportingRoleModules?.length ?? 0) > 0,
-      ['EL_TOP_UP_ALLOCATION_ENABLER']:
+      ['EL_DELAYED_PENALTY_REPORTER']: pendingGate(
+        isAccountActive && isReportingRolePending,
+        (reportingRoleModules?.length ?? 0) > 0,
+      ),
+      ['EL_TOP_UP_ALLOCATION_ENABLER']: pendingGate(
+        !!cmSdk && (isTopUpRolePending || isTopUpSupportedPending),
         !!isTopUpEnablerRole && !!topUpSupported,
-      ['CAN_CLAIM_ICS']: !!canClaimICS && isAccountActive,
-      ['CAN_CLAIM_IDVTC']: !!canClaimIDVTC && isAccountActive,
+      ),
+      ['CAN_CLAIM_ICS']: pendingGate(
+        isAccountActive && canClaimICSFlag.isPending,
+        canClaimICS,
+      ),
+      ['CAN_CLAIM_IDVTC']: pendingGate(
+        isAccountActive && canClaimIDVTCFlag.isPending,
+        canClaimIDVTC,
+      ),
       ['ICS_APPLY_ENABLED']: icsApplyEnabled,
-      ['HAS_APPLY_OPTIONS']: createOptions.some(({ kind }) => kind === 'apply'),
-      ['IS_SURVEYS_ACTIVE']: isSurveysAvailable(module, featureFlags),
-      ['IS_CSM']: module === MODULE_NAME.CSM,
-      ['IS_CSM_02']: module === MODULE_NAME.CSM_02,
-      ['IS_CSM_FAMILY']: isCsmFamily,
-      ['IS_CSM_FAMILY_SCOPE']: isCsmFamily || !nodeOperator,
-      ['IS_CM']: module === MODULE_NAME.CM,
-      ['CAN_TOGGLE_TOP_UP']: module === MODULE_NAME.CM && !!topUpSupported,
-      ['IS_IDVTC']: isNodeOperator && operatorType === OPERATOR_TYPE.CSM_IDVTC,
+      ['HAS_APPLY_OPTIONS']: pendingGate(
+        isAccountActive && isCanCreatePending,
+        createOptions.some(({ kind }) => kind === 'apply'),
+      ),
+      ['IS_SURVEYS_ACTIVE']: pendingGate(
+        isOperatorUnknown,
+        isSurveysAvailable(module, featureFlags),
+      ),
+      ['IS_CSM']: pendingGate(isOperatorUnknown, module === MODULE_NAME.CSM),
+      ['IS_CSM_02']: pendingGate(
+        isOperatorUnknown,
+        module === MODULE_NAME.CSM_02,
+      ),
+      ['IS_CSM_FAMILY']: pendingGate(isOperatorUnknown, isCsmFamily),
+      ['IS_CSM_FAMILY_SCOPE']: pendingGate(
+        isOperatorUnknown,
+        isCsmFamily || !nodeOperator,
+      ),
+      ['IS_CM']: pendingGate(isOperatorUnknown, module === MODULE_NAME.CM),
+      ['CAN_TOGGLE_TOP_UP']: pendingGate(
+        isOperatorUnknown || isTopUpSupportedLoading,
+        module === MODULE_NAME.CM && !!topUpSupported,
+      ),
+      ['IS_IDVTC']: pendingGate(
+        isNodeOperator && isOperatorTypePending,
+        isNodeOperator && operatorType === OPERATOR_TYPE.CSM_IDVTC,
+      ),
     }),
     [
       chainId,
       isAccountActive,
+      isOperatorUnknown,
       nodeOperator,
       hasManagerRole,
       hasRewardsRole,
       hasClaimerRole,
       isNodeOperator,
       canCreateNO,
+      isCanCreatePending,
       canCreate0x01,
+      isCreate0x01Pending,
       canCreate0x02,
+      isCreate0x02Pending,
       canCreateICS,
+      isCreateICSPending,
       canCreateIDVTC,
+      isCreateIDVTCPending,
       canCreateCM,
+      isCreateCMPending,
       info?.totalAddedKeys,
+      isInfoLoading,
       address,
       invites?.length,
       balance?.locked,
       referrer,
       reportingRoleModules,
+      isReportingRolePending,
+      cmSdk,
       isTopUpEnablerRole,
+      isTopUpRolePending,
       canClaimICS,
+      canClaimICSFlag.isPending,
       canClaimIDVTC,
+      canClaimIDVTCFlag.isPending,
       featureFlags,
       module,
       operatorType,
+      isOperatorTypePending,
       isCsmFamily,
       icsApplyEnabled,
       createOptions,
       topUpSupported,
+      isTopUpSupportedPending,
+      isTopUpSupportedLoading,
     ],
   );
+};
+
+export const useShowFlags = (): ShowFlags => {
+  const state = useShowFlagsState();
+
+  return useMemo(() => coerceShowFlags(state), [state]);
 };
 
 export const useShowRule = () => {
@@ -253,13 +351,7 @@ export const useFilterShowRules = <T extends ShowRuleProps>(items: T[]) => {
           ({ modules }) =>
             !modules || (module !== undefined && modules.includes(module)),
         )
-        .filter(
-          ({ showRules }) =>
-            !showRules?.length ||
-            showRules.some((rule) =>
-              Array.isArray(rule) ? rule.every(check) : check(rule),
-            ),
-        ),
+        .filter(({ showRules }) => evaluateShowRules(showRules, check)),
     [check, items, module],
   );
 };

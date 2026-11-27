@@ -1,6 +1,6 @@
 import { PATH } from 'consts/urls';
 import { ShowFlags } from 'shared/hooks';
-import { getCorrectPath } from './get-correct-path';
+import { resolvePath } from './route-resolution';
 
 const flags = (patch: Partial<ShowFlags>): ShowFlags =>
   ({
@@ -18,10 +18,10 @@ const flags = (patch: Partial<ShowFlags>): ShowFlags =>
     ...patch,
   }) as ShowFlags;
 
-describe('getCorrectPath(PATH.CREATE)', () => {
+describe('resolvePath(PATH.CREATE)', () => {
   it('sends an operator who cannot create to their keys', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.CREATE,
         flags({ CAN_CREATE: false, HAS_MANAGER_ROLE: true }),
       ),
@@ -34,14 +34,12 @@ describe('getCorrectPath(PATH.CREATE)', () => {
     ['CAN_CREATE_IDVTC'],
     ['CAN_CREATE_0X02'],
   ] as const)('keeps /create when only %s is set', (flag) => {
-    expect(getCorrectPath(PATH.CREATE, flags({ [flag]: true }))).toBe(
-      PATH.CREATE,
-    );
+    expect(resolvePath(PATH.CREATE, flags({ [flag]: true }))).toBe(PATH.CREATE);
   });
 
   it('keeps /create when several types are creatable', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.CREATE,
         flags({ CAN_CREATE_0X01: true, CAN_CREATE_0X02: true }),
       ),
@@ -49,14 +47,14 @@ describe('getCorrectPath(PATH.CREATE)', () => {
   });
 
   it('keeps /create when nothing is creatable and there is no role', () => {
-    expect(getCorrectPath(PATH.CREATE, flags({ CAN_CREATE: false }))).toBe(
+    expect(resolvePath(PATH.CREATE, flags({ CAN_CREATE: false }))).toBe(
       PATH.CREATE,
     );
   });
 
   it('keeps /create when an apply card is present', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.CREATE,
         flags({ CAN_CREATE_0X01: true, HAS_APPLY_OPTIONS: true }),
       ),
@@ -65,7 +63,7 @@ describe('getCorrectPath(PATH.CREATE)', () => {
 
   it('keeps /create for apply plus CM', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.CREATE,
         flags({ CAN_CREATE_CM: true, HAS_APPLY_OPTIONS: true }),
       ),
@@ -73,14 +71,14 @@ describe('getCorrectPath(PATH.CREATE)', () => {
   });
 
   it('sends a CM-only wallet to /create/cm', () => {
-    expect(getCorrectPath(PATH.CREATE, flags({ CAN_CREATE_CM: true }))).toBe(
+    expect(resolvePath(PATH.CREATE, flags({ CAN_CREATE_CM: true }))).toBe(
       PATH.CREATE_CM,
     );
   });
 
   it('keeps /create when CM and 0x01 are both creatable', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.CREATE,
         flags({ CAN_CREATE_CM: true, CAN_CREATE_0X01: true }),
       ),
@@ -88,32 +86,32 @@ describe('getCorrectPath(PATH.CREATE)', () => {
   });
 });
 
-describe('getCorrectPath — settings metadata', () => {
+describe('resolvePath — settings metadata', () => {
   it('metadata settings stay for CM operators only', () => {
-    expect(getCorrectPath(PATH.SETTINGS_METADATA, flags({ IS_CM: true }))).toBe(
+    expect(resolvePath(PATH.SETTINGS_METADATA, flags({ IS_CM: true }))).toBe(
       PATH.SETTINGS_METADATA,
     );
-    expect(
-      getCorrectPath(PATH.SETTINGS_METADATA, flags({ IS_CM: false })),
-    ).toBe(PATH.SETTINGS);
+    expect(resolvePath(PATH.SETTINGS_METADATA, flags({ IS_CM: false }))).toBe(
+      PATH.SETTINGS,
+    );
   });
 });
 
-describe('getCorrectPath — bond pages', () => {
+describe('resolvePath — bond pages', () => {
   const claimer = flags({ HAS_ANY_ROLE: true });
   const operator = flags({ HAS_MANAGER_ROLE: true, HAS_ANY_ROLE: true });
 
   it('keeps a claimer-only wallet inside the claim page', () => {
-    expect(getCorrectPath(PATH.BOND, claimer)).toBe(PATH.BOND_CLAIM);
-    expect(getCorrectPath(PATH.BOND_CLAIM, claimer)).toBe(PATH.BOND_CLAIM);
-    expect(getCorrectPath(PATH.BOND_ADD, claimer)).toBe(PATH.BOND_CLAIM);
-    expect(getCorrectPath(PATH.BOND_UNLOCK, claimer)).toBe(PATH.BOND_CLAIM);
+    expect(resolvePath(PATH.BOND, claimer)).toBe(PATH.BOND_CLAIM);
+    expect(resolvePath(PATH.BOND_CLAIM, claimer)).toBe(PATH.BOND_CLAIM);
+    expect(resolvePath(PATH.BOND_ADD, claimer)).toBe(PATH.BOND_CLAIM);
+    expect(resolvePath(PATH.BOND_UNLOCK, claimer)).toBe(PATH.BOND_CLAIM);
   });
 
   it('keeps a role holder on the hub', () => {
-    expect(getCorrectPath(PATH.BOND, operator)).toBe(PATH.BOND);
+    expect(resolvePath(PATH.BOND, operator)).toBe(PATH.BOND);
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.BOND,
         flags({ HAS_REWARDS_ROLE: true, HAS_ANY_ROLE: true }),
       ),
@@ -121,36 +119,36 @@ describe('getCorrectPath — bond pages', () => {
   });
 
   it('leaves an operator on the requested bond page', () => {
-    expect(getCorrectPath(PATH.BOND_ADD, operator)).toBe(PATH.BOND_ADD);
-    expect(getCorrectPath(PATH.BOND_UNLOCK, operator)).toBe(PATH.BOND_UNLOCK);
+    expect(resolvePath(PATH.BOND_ADD, operator)).toBe(PATH.BOND_ADD);
+    expect(resolvePath(PATH.BOND_UNLOCK, operator)).toBe(PATH.BOND_UNLOCK);
   });
 
   it('sends a wallet with no role home', () => {
-    expect(getCorrectPath(PATH.BOND, flags({}))).toBe(PATH.HOME);
-    expect(getCorrectPath(PATH.BOND_CLAIM, flags({}))).toBe(PATH.HOME);
-    expect(getCorrectPath(PATH.BOND_ADD, flags({}))).toBe(PATH.HOME);
+    expect(resolvePath(PATH.BOND, flags({}))).toBe(PATH.HOME);
+    expect(resolvePath(PATH.BOND_CLAIM, flags({}))).toBe(PATH.HOME);
+    expect(resolvePath(PATH.BOND_ADD, flags({}))).toBe(PATH.HOME);
   });
 });
 
-describe('getCorrectPath — type claim pages', () => {
+describe('resolvePath — type claim pages', () => {
   it('keeps an owner eligible to claim on the claim page', () => {
     expect(
-      getCorrectPath(PATH.TYPE_ICS_CLAIM, flags({ CAN_CLAIM_ICS: true })),
+      resolvePath(PATH.TYPE_ICS_CLAIM, flags({ CAN_CLAIM_ICS: true })),
     ).toBe(PATH.TYPE_ICS_CLAIM);
     expect(
-      getCorrectPath(PATH.TYPE_IDVTC_CLAIM, flags({ CAN_CLAIM_IDVTC: true })),
+      resolvePath(PATH.TYPE_IDVTC_CLAIM, flags({ CAN_CLAIM_IDVTC: true })),
     ).toBe(PATH.TYPE_IDVTC_CLAIM);
   });
 
   it('redirects a non-owner manager off the claim page even with a role', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.TYPE_ICS_CLAIM,
         flags({ HAS_MANAGER_ROLE: true, CAN_CLAIM_ICS: false }),
       ),
     ).not.toBe(PATH.TYPE_ICS_CLAIM);
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.TYPE_IDVTC_CLAIM,
         flags({ HAS_MANAGER_ROLE: true, CAN_CLAIM_IDVTC: false }),
       ),
@@ -159,13 +157,13 @@ describe('getCorrectPath — type claim pages', () => {
 
   it('falls back to the type system page when apply is enabled', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.TYPE_ICS_CLAIM,
         flags({ CAN_CLAIM_ICS: false, ICS_APPLY_ENABLED: true }),
       ),
     ).toBe(PATH.TYPE_ICS_SYSTEM);
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.TYPE_IDVTC_CLAIM,
         flags({ CAN_CLAIM_IDVTC: false, ICS_APPLY_ENABLED: true }),
       ),
@@ -174,13 +172,13 @@ describe('getCorrectPath — type claim pages', () => {
 
   it('falls back to home when apply is disabled', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.TYPE_ICS_CLAIM,
         flags({ CAN_CLAIM_ICS: false, ICS_APPLY_ENABLED: false }),
       ),
     ).toBe(PATH.HOME);
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.TYPE_IDVTC_CLAIM,
         flags({ CAN_CLAIM_IDVTC: false, ICS_APPLY_ENABLED: false }),
       ),
@@ -188,40 +186,40 @@ describe('getCorrectPath — type claim pages', () => {
   });
 });
 
-describe('getCorrectPath — settings hub', () => {
+describe('resolvePath — settings hub', () => {
   it('keeps the hub for wallets with a manager or rewards role', () => {
-    expect(
-      getCorrectPath(PATH.SETTINGS, flags({ HAS_MANAGER_ROLE: true })),
-    ).toBe(PATH.SETTINGS);
-    expect(
-      getCorrectPath(PATH.SETTINGS, flags({ HAS_REWARDS_ROLE: true })),
-    ).toBe(PATH.SETTINGS);
+    expect(resolvePath(PATH.SETTINGS, flags({ HAS_MANAGER_ROLE: true }))).toBe(
+      PATH.SETTINGS,
+    );
+    expect(resolvePath(PATH.SETTINGS, flags({ HAS_REWARDS_ROLE: true }))).toBe(
+      PATH.SETTINGS,
+    );
   });
 
   it('sends claimer-only wallets and invitees to the inbox', () => {
-    expect(getCorrectPath(PATH.SETTINGS, flags({ HAS_ANY_ROLE: true }))).toBe(
+    expect(resolvePath(PATH.SETTINGS, flags({ HAS_ANY_ROLE: true }))).toBe(
       PATH.SETTINGS_INBOX,
     );
-    expect(getCorrectPath(PATH.SETTINGS, flags({}))).toBe(PATH.SETTINGS_INBOX);
+    expect(resolvePath(PATH.SETTINGS, flags({}))).toBe(PATH.SETTINGS_INBOX);
   });
 });
 
-describe('getCorrectPath(PATH.KEYS)', () => {
+describe('resolvePath(PATH.KEYS)', () => {
   it('keeps the hub for a manager', () => {
-    expect(getCorrectPath(PATH.KEYS, flags({ HAS_MANAGER_ROLE: true }))).toBe(
+    expect(resolvePath(PATH.KEYS, flags({ HAS_MANAGER_ROLE: true }))).toBe(
       PATH.KEYS,
     );
   });
 
   it('keeps the hub for a rewards-only wallet', () => {
-    expect(getCorrectPath(PATH.KEYS, flags({ HAS_REWARDS_ROLE: true }))).toBe(
+    expect(resolvePath(PATH.KEYS, flags({ HAS_REWARDS_ROLE: true }))).toBe(
       PATH.KEYS,
     );
   });
 
   it('keeps the hub for a manager with zero keys', () => {
     expect(
-      getCorrectPath(
+      resolvePath(
         PATH.KEYS,
         flags({ HAS_MANAGER_ROLE: true, HAS_KEYS: false }),
       ),
@@ -229,38 +227,38 @@ describe('getCorrectPath(PATH.KEYS)', () => {
   });
 
   it('sends a wallet without a role to create', () => {
-    expect(getCorrectPath(PATH.KEYS, flags({}))).toBe(PATH.CREATE);
+    expect(resolvePath(PATH.KEYS, flags({}))).toBe(PATH.CREATE);
   });
 });
 
-describe('getCorrectPath(PATH.KEYS_DELETE)', () => {
+describe('resolvePath(PATH.KEYS_DELETE)', () => {
   it('keeps delete for a manager', () => {
     expect(
-      getCorrectPath(PATH.KEYS_DELETE, flags({ HAS_MANAGER_ROLE: true })),
+      resolvePath(PATH.KEYS_DELETE, flags({ HAS_MANAGER_ROLE: true })),
     ).toBe(PATH.KEYS_DELETE);
   });
 
   it('keeps delete for a rewards-only wallet', () => {
     expect(
-      getCorrectPath(PATH.KEYS_DELETE, flags({ HAS_REWARDS_ROLE: true })),
+      resolvePath(PATH.KEYS_DELETE, flags({ HAS_REWARDS_ROLE: true })),
     ).toBe(PATH.KEYS_DELETE);
   });
 
   it('sends a wallet without a role to create', () => {
-    expect(getCorrectPath(PATH.KEYS_DELETE, flags({}))).toBe(PATH.CREATE);
+    expect(resolvePath(PATH.KEYS_DELETE, flags({}))).toBe(PATH.CREATE);
   });
 });
 
-describe('getCorrectPath(PATH.KEYS_SUBMIT)', () => {
+describe('resolvePath(PATH.KEYS_SUBMIT)', () => {
   it('sends a non-manager to the hub', () => {
     expect(
-      getCorrectPath(PATH.KEYS_SUBMIT, flags({ HAS_REWARDS_ROLE: true })),
+      resolvePath(PATH.KEYS_SUBMIT, flags({ HAS_REWARDS_ROLE: true })),
     ).toBe(PATH.KEYS);
   });
 
   it('keeps submit for a manager', () => {
     expect(
-      getCorrectPath(PATH.KEYS_SUBMIT, flags({ HAS_MANAGER_ROLE: true })),
+      resolvePath(PATH.KEYS_SUBMIT, flags({ HAS_MANAGER_ROLE: true })),
     ).toBe(PATH.KEYS_SUBMIT);
   });
 });

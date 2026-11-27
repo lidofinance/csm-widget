@@ -1,16 +1,11 @@
-import { PATH } from 'consts';
+import { PATH } from 'consts/urls';
 import { OperatorTypePage } from 'features/operator-type';
-import { FC } from 'react';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
-const Page: FC = () => (
-  <GateLoaded>
-    <Gate rule="IS_CSM_FAMILY_SCOPE" fallback={<Navigate path={PATH.HOME} />}>
-      <Gate rule="ICS_APPLY_ENABLED" fallback={<Navigate path={PATH.HOME} />}>
-        <OperatorTypePage />
-      </Gate>
-    </Gate>
-  </GateLoaded>
+const Page = () => (
+  <PageGate path={PATH.TYPE}>
+    <OperatorTypePage />
+  </PageGate>
 );
 
 export default Page;

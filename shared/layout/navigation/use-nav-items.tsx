@@ -23,6 +23,7 @@ import {
   CounterSurveys,
 } from 'shared/counters';
 import { ShowRuleProps, useFilterShowRules } from 'shared/hooks';
+import { NAV_ROUTES, NavRouteName } from './nav-routes';
 
 export type Route = ShowRuleProps & {
   name: string;
@@ -33,125 +34,27 @@ export type Route = ShowRuleProps & {
   colored?: boolean;
 };
 
-const routes: Route[] = [
-  {
-    name: 'Validate with Lido',
-    path: PATH.HOME,
-    icon: <HomeIcon />,
-    subPaths: [PATH.CSM],
-    showRules: ['NOT_NODE_OPERATOR'],
-  },
-  {
-    name: 'Dashboard',
-    path: PATH.HOME,
-    icon: <IconDashboard />,
-    showRules: ['HAS_ANY_ROLE'],
-  },
-  {
-    name: 'Keys',
-    path: PATH.KEYS,
-    icon: <IconKeyRound />,
-    subPaths: [PATH.KEYS_SUBMIT, PATH.KEYS_DELETE, PATH.KEYS_NORMALIZE],
-    showRules: ['IS_NODE_OPERATOR'],
-    suffix: <CounterInvalidKeys />,
-  },
-  {
-    name: 'Bond & Rewards',
-    path: PATH.BOND,
-    icon: <IconWallet />,
-    subPaths: [PATH.BOND_ADD, PATH.BOND_CLAIM, PATH.BOND_UNLOCK],
-    showRules: ['HAS_ANY_ROLE'],
-    suffix: <CounterLockedBond />,
-  },
-  {
-    name: 'Settings',
-    path: PATH.SETTINGS,
-    icon: <GearIcon />,
-    subPaths: [
-      PATH.SETTINGS_REWARDS_ADDRESS,
-      PATH.SETTINGS_MANAGER_ADDRESS,
-      PATH.SETTINGS_CLAIMER,
-      PATH.SETTINGS_SPLITS,
-      PATH.SETTINGS_INBOX,
-      PATH.SETTINGS_METADATA,
-      PATH.SETTINGS_GENERAL,
-      PATH.IDVTC_DKG,
-      PATH.IDVTC_MEMBERS,
-    ],
-    showRules: ['IS_NODE_OPERATOR'],
-    suffix: <CounterInvites />,
-  },
-  {
-    name: 'My Operators',
-    path: PATH.MY_OPERATORS,
-    icon: <UsersIcon />,
-    subPaths: [PATH.GROUP],
-    showRules: ['IS_NODE_OPERATOR'],
-    suffix: <CounterMyOperators />,
-  },
-  {
-    name: 'Surveys',
-    path: PATH.SURVEYS,
-    icon: <FileIcon />,
-    showRules: ['IS_SURVEYS_ACTIVE'],
-    suffix: <CounterSurveys />,
-  },
-  {
-    name: 'Create Operator',
-    path: PATH.CREATE,
-    icon: <IconPlus />,
-    subPaths: [
-      PATH.CREATE_0x01,
-      PATH.CREATE_ICS,
-      PATH.CREATE_IDVTC,
-      PATH.CREATE_0x02,
-      PATH.CREATE_CM,
-    ],
-    showRules: ['CAN_CREATE'],
-  },
-  {
-    name: 'Inbox Requests',
-    path: PATH.SETTINGS_INBOX,
-    icon: <GearIcon />,
-    showRules: [
-      ['HAS_INVITES', 'NOT_NODE_OPERATOR'],
-      ['HAS_INVITES', 'HAS_CLAIMER_ROLE'],
-    ],
-    suffix: <CounterInvites />,
-  },
-  {
-    name: 'Delayed penalty',
-    path: PATH.DELAYED_PENALTY,
-    icon: <EthIcon />,
-    subPaths: [PATH.DELAYED_PENALTY_REPORT, PATH.DELAYED_PENALTY_CANCEL],
-    showRules: ['EL_DELAYED_PENALTY_REPORTER'],
-  },
-  {
-    name: 'Top-up allocation',
-    path: PATH.TOP_UP_ALLOCATION,
-    icon: <MeterIcon />,
-    showRules: ['EL_TOP_UP_ALLOCATION_ENABLER'],
-  },
-  {
-    name: 'Operator Type',
-    path: PATH.TYPE,
-    icon: <IconUser />,
-    subPaths: [
-      PATH.TYPE_0X02,
-      PATH.TYPE_ICS_SYSTEM,
-      PATH.TYPE_ICS_APPLY,
-      PATH.TYPE_ICS_CLAIM,
-      PATH.TYPE_IDVTC_DESCRIPTION,
-      PATH.TYPE_IDVTC_APPLY,
-      PATH.TYPE_IDVTC_CLAIM,
-    ],
-    showRules: [
-      'CAN_CLAIM_ICS',
-      'CAN_CLAIM_IDVTC',
-      ['IS_CSM_FAMILY_SCOPE', 'ICS_APPLY_ENABLED'],
-    ],
-    suffix: <CounterClaimType />,
-  },
-];
+const presentation: Record<
+  NavRouteName,
+  { icon: JSX.Element; suffix?: ReactNode }
+> = {
+  'Validate with Lido': { icon: <HomeIcon /> },
+  Dashboard: { icon: <IconDashboard /> },
+  Keys: { icon: <IconKeyRound />, suffix: <CounterInvalidKeys /> },
+  'Bond & Rewards': { icon: <IconWallet />, suffix: <CounterLockedBond /> },
+  Settings: { icon: <GearIcon />, suffix: <CounterInvites /> },
+  'My Operators': { icon: <UsersIcon />, suffix: <CounterMyOperators /> },
+  Surveys: { icon: <FileIcon />, suffix: <CounterSurveys /> },
+  'Create Operator': { icon: <IconPlus /> },
+  'Inbox Requests': { icon: <GearIcon />, suffix: <CounterInvites /> },
+  'Delayed penalty': { icon: <EthIcon /> },
+  'Top-up allocation': { icon: <MeterIcon /> },
+  'Operator Type': { icon: <IconUser />, suffix: <CounterClaimType /> },
+};
+
+const routes: Route[] = NAV_ROUTES.map((route) => ({
+  ...route,
+  ...presentation[route.name],
+}));
 
 export const useNavItems = () => useFilterShowRules(routes);

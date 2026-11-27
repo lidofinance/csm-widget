@@ -38,7 +38,7 @@ const useAppReady = (isError: boolean) => {
   return isClient && (router.isReady || isError);
 };
 
-const PageGate: FC<PropsWithChildren<{ enabled: boolean }>> = ({
+const SupportedGate: FC<PropsWithChildren<{ enabled: boolean }>> = ({
   enabled,
   children,
 }) =>
@@ -78,7 +78,7 @@ const App = (props: AppProps<AppParams>): JSX.Element => {
           fallback={<Providers web3={false}>{fallbackPage}</Providers>}
         >
           <Providers web3={web3}>
-            <PageGate enabled={web3 && !isError}>{page}</PageGate>
+            <SupportedGate enabled={web3 && !isError}>{page}</SupportedGate>
           </Providers>
         </ErrorBoundary>
       ) : (
