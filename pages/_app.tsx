@@ -11,13 +11,16 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Toaster } from '@lidofinance/lido-app-ui';
 import { Providers } from 'providers';
-import { memo } from 'react';
+import { FC, memo } from 'react';
 import {
   AppShellLoader,
   ErrorBoundary,
   SecurityStatusBanner,
 } from 'shared/components';
 import { useIsClient } from 'shared/hooks';
+import { InternalErrorPage } from 'shared/layout';
+import { GateSupported } from 'shared/navigate';
+import { ActiveOperatorAlertsWatcher } from 'shared/notifications';
 import { nprogress } from 'utils';
 import { MaintenancePage } from 'features/welcome/maintenance-page';
 
@@ -37,33 +40,26 @@ type AppParams = {
   dummy?: boolean;
 };
 
+const Chrome: FC = () => (
+  <>
+    <Toaster position="bottom-center" />
+    <SecurityStatusBanner />
+  </>
+);
+
 const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
   const { pageProps } = props;
-  const { isReady } = useRouter();
+  const router = useRouter();
   const isClient = useIsClient();
   const isError = !!pageProps?.isError;
   // Next never marks the router ready on /404
-  const isMounted = isClient && (isReady || isError);
+  const isMounted = isClient && (router.isReady || isError);
   const isMaintenance = config.maintenance;
+  const web3 = !isMaintenance && !pageProps?.dummy;
 
-  const renderApp = (dummy?: boolean) => (
-    <Providers dummy={dummy} isError={isError}>
-      <Toaster position="bottom-center" />
-      {isMaintenance ? <MaintenancePage /> : <MemoApp {...props} />}
-      <SecurityStatusBanner />
-    </Providers>
-  );
-
-  const renderContent = () => {
-    if (!isMounted) return <AppShellLoader />;
-    // error pages must still render if the wallet/SDK tree is what's failing
-    if (isError) {
-      return (
-        <ErrorBoundary fallback={renderApp(true)}>{renderApp()}</ErrorBoundary>
-      );
-    }
-    return renderApp(isMaintenance || pageProps?.dummy);
-  };
+  const page = isMaintenance ? <MaintenancePage /> : <MemoApp {...props} />;
+  // error pages must still render if the wallet/SDK tree is what's failing
+  const fallbackPage = isError || isMaintenance ? page : <InternalErrorPage />;
 
   return (
     <>
@@ -75,7 +71,31 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
         />
         <title>{WIDGET_TITLE} | Lido</title>
       </Head>
-      {renderContent()}
+      {isMounted ? (
+        <ErrorBoundary
+          resetKey={router.asPath}
+          fallback={
+            <Providers web3={false}>
+              {fallbackPage}
+              <Chrome />
+            </Providers>
+          }
+        >
+          <Providers web3={web3}>
+            {web3 && !isError ? (
+              <GateSupported failed={<InternalErrorPage />}>
+                <ActiveOperatorAlertsWatcher />
+                {page}
+              </GateSupported>
+            ) : (
+              page
+            )}
+            <Chrome />
+          </Providers>
+        </ErrorBoundary>
+      ) : (
+        <AppShellLoader />
+      )}
     </>
   );
 };

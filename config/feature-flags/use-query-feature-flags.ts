@@ -26,7 +26,7 @@ export const useQueryFeatureFlags = () => {
   const query = useSearchParams();
 
   useEffect(() => {
-    if (!query || !featureFlags) return;
+    if (!query) return;
 
     Object.entries(FEATURE_FLAG_QUERY_MAPPING).forEach(
       ([queryParam, flagName]) => {

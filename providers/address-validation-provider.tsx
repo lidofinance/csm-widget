@@ -11,23 +11,21 @@ import { useApiAddressValidation } from 'shared/hooks';
 import invariant from 'tiny-invariant';
 import { Address } from 'viem';
 
-const AddressValidationContext = createContext<{
+type AddressValidationValue = {
   isValidAddress: boolean;
   resetIsValidAddress: () => void;
   validateAddress: (address?: Address) => Promise<boolean>;
-}>({
-  isValidAddress: true,
-  resetIsValidAddress: () => {},
-  validateAddress: async () => {
-    return true;
-  },
-});
+};
+
+const AddressValidationContext = createContext<AddressValidationValue | null>(
+  null,
+);
 AddressValidationContext.displayName = 'AddressValidationContext';
 
 export const useAddressValidation = () => {
   const value = useContext(AddressValidationContext);
   invariant(
-    value !== null,
+    value,
     'useAddressValidation was used outside of AddressValidationProvider',
   );
   return value;

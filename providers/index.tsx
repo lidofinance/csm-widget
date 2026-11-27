@@ -1,4 +1,4 @@
-import { LinkProvider } from '@lidofinance/lido-app-ui';
+import { CookieThemeProvider, LinkProvider } from '@lidofinance/lido-app-ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { FC, PropsWithChildren } from 'react';
 
@@ -6,21 +6,16 @@ import { ConfigProvider } from 'config';
 
 import { SurveysAuthProvider } from 'modules/surveys-sdk';
 import { NodeOperatorProvider, Web3Provider } from 'modules/web3';
-import { AppLink, ExternalLink, GateSupported } from 'shared/navigate';
+import { AppLink, ExternalLink } from 'shared/navigate';
 import { SelectOperatorWatcher } from 'shared/node-operator/choose-operator-modal';
-import {
-  ActiveOperatorAlertsWatcher,
-  NotificationsProvider,
-} from 'shared/notifications';
+import { NotificationsProvider } from 'shared/notifications';
 import { hashKey } from 'utils';
 import { AddressValidationProvider } from './address-validation-provider';
 import { AppEffects } from './app-effects';
 import { ModalProvider } from './modal-provider';
-import { ThemeProvider } from './theme-provider';
 
 type Props = {
-  dummy?: boolean;
-  isError?: boolean;
+  web3: boolean;
 };
 
 const queryClient = new QueryClient({
@@ -32,48 +27,34 @@ const queryClient = new QueryClient({
   },
 });
 
-export const Providers: FC<PropsWithChildren<Props>> = ({
-  children,
-  dummy,
-  isError,
-}) => (
+const OperatorProviders: FC<PropsWithChildren> = ({ children }) => (
+  <Web3Provider>
+    <NodeOperatorProvider>
+      <ModalProvider>
+        <NotificationsProvider>
+          <SelectOperatorWatcher />
+          <SurveysAuthProvider>{children}</SurveysAuthProvider>
+        </NotificationsProvider>
+      </ModalProvider>
+    </NodeOperatorProvider>
+  </Web3Provider>
+);
+
+export const Providers: FC<PropsWithChildren<Props>> = ({ children, web3 }) => (
   <QueryClientProvider client={queryClient}>
     <ConfigProvider>
       <AppEffects />
-      <ThemeProvider>
-        {dummy ? (
+      <CookieThemeProvider>
+        <AddressValidationProvider>
           <LinkProvider component={AppLink} externalComponent={ExternalLink}>
-            <ModalProvider>{children}</ModalProvider>
+            {web3 ? (
+              <OperatorProviders>{children}</OperatorProviders>
+            ) : (
+              <ModalProvider>{children}</ModalProvider>
+            )}
           </LinkProvider>
-        ) : (
-          <Web3Provider>
-            <AddressValidationProvider>
-              <NodeOperatorProvider>
-                <LinkProvider
-                  component={AppLink}
-                  externalComponent={ExternalLink}
-                >
-                  <ModalProvider>
-                    <NotificationsProvider>
-                      <SelectOperatorWatcher />
-                      <SurveysAuthProvider>
-                        {isError ? (
-                          children
-                        ) : (
-                          <GateSupported>
-                            <ActiveOperatorAlertsWatcher />
-                            {children}
-                          </GateSupported>
-                        )}
-                      </SurveysAuthProvider>
-                    </NotificationsProvider>
-                  </ModalProvider>
-                </LinkProvider>
-              </NodeOperatorProvider>
-            </AddressValidationProvider>
-          </Web3Provider>
-        )}
-      </ThemeProvider>
+        </AddressValidationProvider>
+      </CookieThemeProvider>
     </ConfigProvider>
   </QueryClientProvider>
 );

@@ -31,7 +31,6 @@ export type { SmSDK };
 export type CsmFamilySDK = SmSDKFor<MODULE_NAME.CSM | MODULE_NAME.CSM_02>;
 
 type LidoSDKContextValue = {
-  chainId: CHAINS;
   core: LidoSDKCore;
   stake: LidoSDKStake;
   withdraw: LidoSDKWithdraw;
@@ -136,7 +135,6 @@ export const LidoSDKProvider = ({ children }: React.PropsWithChildren) => {
         rpcProvider: publicClient,
         web3Provider: walletClient,
       },
-      'CSM',
     );
 
     const stake = new LidoSDKStake({ core });
@@ -161,7 +159,6 @@ export const LidoSDKProvider = ({ children }: React.PropsWithChildren) => {
     });
 
     return {
-      chainId: core.chainId,
       core,
       stake,
       withdraw,

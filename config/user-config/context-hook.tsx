@@ -14,8 +14,6 @@ export type UserConfigContextType = UserConfigDefaultType & {
   savedUserConfig: SavedUserConfig;
   setSavedUserConfig: (config: SavedUserConfig) => void;
   resetSavedUserConfig: () => void;
-  isWalletConnectionAllowed: boolean;
-  setIsWalletConnectionAllowed: (isAllowed: boolean) => void;
 };
 
 export const useUserConfigContext = () => {
@@ -23,9 +21,6 @@ export const useUserConfigContext = () => {
     qaToolsEnabled ? STORAGE_USER_CONFIG : undefined,
     DEFAULT_STATE,
   );
-
-  const [isWalletConnectionAllowed, setIsWalletConnectionAllowed] =
-    useState(true);
 
   const [savedUserConfig, setSavedUserConfig] = useState<SavedUserConfig>({
     ...DEFAULT_STATE,
@@ -53,13 +48,6 @@ export const useUserConfigContext = () => {
       savedUserConfig,
       setSavedUserConfig: setSavedConfigAndRemember,
       resetSavedUserConfig,
-      isWalletConnectionAllowed,
-      setIsWalletConnectionAllowed,
     };
-  }, [
-    isWalletConnectionAllowed,
-    savedUserConfig,
-    setSavedConfigAndRemember,
-    resetSavedUserConfig,
-  ]);
+  }, [savedUserConfig, setSavedConfigAndRemember, resetSavedUserConfig]);
 };

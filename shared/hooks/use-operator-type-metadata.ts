@@ -4,31 +4,23 @@ import {
   getOperatorTypeByCurveId,
   OPERATOR_TYPE,
 } from '@lidofinance/lido-csm-sdk';
-import { useConfig } from 'config';
+import { config } from 'config';
 import { getCurveMetadata, getDisplayOperatorType } from 'consts';
 import { useCallback, useMemo } from 'react';
 
-const useDefaultChain = () => {
-  const {
-    config: { defaultChain },
-  } = useConfig();
-  return defaultChain;
-};
-
 export const useModuleOperatorTypeGetter = () => {
-  const defaultChain = useDefaultChain();
   return useCallback(
     (curve: CurveRef | undefined) =>
-      getOperatorTypeByCurveId(defaultChain, curve),
-    [defaultChain],
+      getOperatorTypeByCurveId(config.defaultChain, curve),
+    [],
   );
 };
 
 export const useCurveMetadataGetter = () => {
-  const defaultChain = useDefaultChain();
   return useCallback(
-    (curve: CurveRef | undefined) => getCurveMetadata(defaultChain, curve),
-    [defaultChain],
+    (curve: CurveRef | undefined) =>
+      getCurveMetadata(config.defaultChain, curve),
+    [],
   );
 };
 
@@ -38,7 +30,7 @@ export const useModuleOperatorType = (curve: CurveRef | undefined) =>
 // Display variant: unmapped-but-defined curves classify as CUSTOM_CURVE.
 // Use the strict useModuleOperatorType for logic branches.
 export const useDisplayOperatorType = (curve: CurveRef | undefined) =>
-  getDisplayOperatorType(useDefaultChain(), curve);
+  getDisplayOperatorType(config.defaultChain, curve);
 
 export const useCurveMetadata = (curve: CurveRef | undefined) =>
   useCurveMetadataGetter()(curve);
@@ -47,9 +39,9 @@ export const useCurveMetadata = (curve: CurveRef | undefined) =>
 export const useOperatorTypeCurve = <T extends OPERATOR_TYPE>(
   type: T | undefined,
 ) => {
-  const defaultChain = useDefaultChain();
   return useMemo(
-    () => (type ? getCurveRefByOperatorType(defaultChain, type) : undefined),
-    [defaultChain, type],
+    () =>
+      type ? getCurveRefByOperatorType(config.defaultChain, type) : undefined,
+    [type],
   );
 };

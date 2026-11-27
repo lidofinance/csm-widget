@@ -1,29 +1,7 @@
-import { Button, ErrorPage } from '@lidofinance/lido-app-ui';
 import { GetStaticProps } from 'next';
-import Head from 'next/head';
-import { FC } from 'react';
-import { PATH } from 'consts/urls';
-import { Layout } from 'shared/layout';
+import { InternalErrorPage } from 'shared/layout/internal-error-page';
 
-const Page500: FC = () => {
-  return (
-    <Layout pageName="500" dummy="semi">
-      <Head>
-        <title>Lido | Internal Server Error</title>
-      </Head>
-      <ErrorPage
-        code="500"
-        action={
-          <Button size="big" href={PATH.HOME}>
-            Back to dashboard
-          </Button>
-        }
-      />
-    </Layout>
-  );
-};
-
-export default Page500;
+export default InternalErrorPage;
 
 export const getStaticProps: GetStaticProps = () => ({
   props: { isError: true },

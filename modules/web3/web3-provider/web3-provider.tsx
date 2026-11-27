@@ -68,11 +68,8 @@ export const useMainnetOnlyWagmi = () => {
 };
 
 export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
-  const {
-    defaultChain: defaultChainId,
-    walletconnectProjectId,
-    isWalletConnectionAllowed,
-  } = useUserConfig();
+  const { defaultChain: defaultChainId, walletconnectProjectId } =
+    useUserConfig();
   const { themeName } = useThemeToggle();
 
   const { supportedChains, defaultChain } = useMemo(() => {
@@ -140,7 +137,7 @@ export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
       // Wagmi config args
       transports: transportMap,
       chains: supportedChains,
-      autoConnect: isWalletConnectionAllowed,
+      autoConnect: true,
       ssr: true,
       ccipRead: false,
       pollingInterval: config.PROVIDER_POLLING_INTERVAL,
@@ -158,7 +155,6 @@ export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
     supportedChains,
     defaultChain,
     walletconnectProjectId,
-    isWalletConnectionAllowed,
     transportMap,
   ]);
 
