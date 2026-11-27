@@ -1,6 +1,4 @@
-import { v4 as uuid } from 'uuid';
 import {
-  memo,
   useMemo,
   useCallback,
   useContext,
@@ -8,10 +6,8 @@ import {
   useRef,
   useState,
 } from 'react';
+import invariant from 'tiny-invariant';
 
-/**
- * Utility types
- */
 type EmptyObj = Record<string, never>;
 
 type BaseModalProps = { open?: boolean; onClose?: () => void };
@@ -22,33 +18,21 @@ export type ModalComponentType<P extends object = EmptyObj> = React.FC<
   ModalProps<P>
 >;
 
-/**
- * Context definition
- */
 export type ModalContextValue = {
-  openModal: <P extends object>(
-    modal: ModalComponentType<P>,
-    props: P,
-  ) => {
-    modalSession: string;
-    updateProps: (nextProps: P) => void;
-    closeModal: () => void;
-  };
+  openModal: <P extends object>(modal: ModalComponentType<P>, props: P) => void;
   closeModal: <P extends object>(modal?: ModalComponentType<P>) => void;
 };
 
-export const modalContext = createContext({} as ModalContextValue);
+const modalContext = createContext<ModalContextValue | null>(null);
 
-/**
- * Context accessors
- */
-export const useModalActions = () => {
-  const { openModal, closeModal } = useContext(modalContext);
-  return { openModal, closeModal };
+export const useModalActions = (): ModalContextValue => {
+  const context = useContext(modalContext);
+  invariant(context, 'useModalActions must be used within ModalProvider');
+  return context;
 };
 
 export const useModal = <P extends object>(modal: ModalComponentType<P>) => {
-  const { openModal, closeModal } = useContext(modalContext);
+  const { openModal, closeModal } = useModalActions();
 
   return useMemo(
     () => ({
@@ -59,74 +43,57 @@ export const useModal = <P extends object>(modal: ModalComponentType<P>) => {
   );
 };
 
-export const getUseModal = <P extends object>(modal: ModalComponentType<P>) => {
-  return () => useModal(modal);
+type ModalState = {
+  modal: React.ComponentType<any>;
+  props: any;
+  key: number;
+  open: boolean;
 };
 
-/**
- * Context provider
- */
-type ModalProviderRaw = {
+type ModalProviderProps = {
   children?: React.ReactNode;
 };
 
-const ModalProviderRaw = ({ children }: ModalProviderRaw) => {
-  const modalSessionRef = useRef('');
-  const [modalState, setModalState] = useState<{
-    modal: React.ComponentType<any>;
-    props: any;
-  } | null>(null);
+export const ModalProvider = ({ children }: ModalProviderProps) => {
+  const stateRef = useRef<ModalState | null>(null);
+  const [state, setState] = useState<ModalState | null>(null);
+
+  const update = useCallback((next: ModalState) => {
+    stateRef.current = next;
+    setState(next);
+  }, []);
 
   const openModal: ModalContextValue['openModal'] = useCallback(
     (modal, props) => {
-      const modalSession = uuid();
-      modalSessionRef.current = modalSession;
-      setModalState({ modal, props });
-
-      /**
-       * Sessin-based handlers
-       */
-      const updateProps = (nextProps: typeof props) => {
-        if (modalSessionRef.current === modalSession) {
-          setModalState(
-            (prevState) =>
-              prevState && { modal: prevState.modal, props: nextProps },
-          );
-        }
-      };
-
-      const closeModal = () => {
-        setTimeout(() => {
-          if (modalSessionRef.current === modalSession) setModalState(null);
-        }, 0);
-      };
-
-      return {
-        modalSession,
-        updateProps,
-        closeModal,
-      };
+      const prev = stateRef.current;
+      const reuse = !!prev && prev.open && prev.modal === modal;
+      update({
+        modal,
+        props,
+        open: true,
+        key: reuse ? prev.key : (prev?.key ?? 0) + 1,
+      });
     },
-    [],
+    [update],
   );
 
-  const closeModal: ModalContextValue['closeModal'] = useCallback((modal) => {
-    // setTimeout helps to get rid of this error:
-    // "Can't perform a react state update on an unmounted component"
-    // after WalletConnect connection
-    setTimeout(() => {
-      setModalState((prevState) => {
-        if (modal && modal !== prevState?.modal) return prevState;
-        return null;
-      });
-    }, 0);
-  }, []);
+  const closeModal: ModalContextValue['closeModal'] = useCallback(
+    (modal) => {
+      const keyAtCall = stateRef.current?.key;
+      // Deferred so a close issued in the same tick as a following open
+      // (confirm -> tx modal, AppLink onClick) does not close the new modal.
+      setTimeout(() => {
+        const prev = stateRef.current;
+        if (!prev || !prev.open || prev.key !== keyAtCall) return;
+        if (modal && modal !== prev.modal) return;
+        update({ ...prev, open: false });
+      }, 0);
+    },
+    [update],
+  );
 
   const context = useMemo(
-    () => ({
-      openModal,
-      closeModal,
-    }),
+    () => ({ openModal, closeModal }),
     [openModal, closeModal],
   );
 
@@ -135,11 +102,14 @@ const ModalProviderRaw = ({ children }: ModalProviderRaw) => {
   return (
     <modalContext.Provider value={context}>
       {children}
-      {modalState && (
-        <modalState.modal open onClose={handleClose} {...modalState.props} />
+      {state && (
+        <state.modal
+          key={state.key}
+          onClose={handleClose}
+          {...state.props}
+          open={state.open}
+        />
       )}
     </modalContext.Provider>
   );
 };
-
-export const ModalProvider = memo(ModalProviderRaw);

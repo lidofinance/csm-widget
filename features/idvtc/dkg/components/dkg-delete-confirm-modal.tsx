@@ -1,6 +1,6 @@
 import { Body, Button, Stack } from '@lidofinance/lido-app-ui';
 import type { ModalComponentType } from 'providers/modal-provider';
-import { ConfirmModalProps, getUseConfirmModal } from 'shared/hooks';
+import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
 
 type DkgDeleteConfirmProps = ConfirmModalProps & { fileName: string };
@@ -20,6 +20,5 @@ export const DkgDeleteConfirmModal: ModalComponentType<
   </FormModalShell>
 );
 
-export const useDkgDeleteConfirm = getUseConfirmModal<{ fileName: string }>(
-  DkgDeleteConfirmModal,
-);
+export const useDkgDeleteConfirm = () =>
+  useConfirmModal<{ fileName: string }>(DkgDeleteConfirmModal);

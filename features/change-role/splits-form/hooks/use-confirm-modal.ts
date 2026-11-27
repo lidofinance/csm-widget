@@ -1,4 +1,5 @@
-import { getUseConfirmModal } from 'shared/hooks';
+import { useConfirmModal } from 'shared/hooks';
 import { ConfirmSplitsModalApp } from '../confirm-splits-modal-app';
 
-export const useConfirmSplitsModal = getUseConfirmModal(ConfirmSplitsModalApp);
+export const useConfirmSplitsModal = () =>
+  useConfirmModal(ConfirmSplitsModalApp);

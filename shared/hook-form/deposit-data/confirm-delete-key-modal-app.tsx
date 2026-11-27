@@ -1,6 +1,6 @@
 import { Button, IconWarning, Stack } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
-import { ConfirmModalProps, getUseConfirmModal } from 'shared/hooks';
+import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
 
 const WARNING_ICON_STYLE = { color: 'var(--lido-app-ui-color-icons-warning)' };
@@ -28,6 +28,5 @@ export const ConfirmDeleteKeyModalApp: FC<
   </FormModalShell>
 );
 
-export const useConfirmDeleteKeyModal = getUseConfirmModal(
-  ConfirmDeleteKeyModalApp,
-);
+export const useConfirmDeleteKeyModal = () =>
+  useConfirmModal(ConfirmDeleteKeyModalApp);

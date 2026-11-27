@@ -30,9 +30,3 @@ export const useConfirmModal = <T>(
     [m],
   );
 };
-
-export const getUseConfirmModal = <T>(
-  modal: ModalComponentType<ConfirmModalProps & T>,
-) => {
-  return () => useConfirmModal(modal);
-};

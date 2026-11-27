@@ -7,7 +7,7 @@ import { ConfigProvider } from 'config';
 import { SurveysAuthProvider } from 'modules/surveys-sdk';
 import { NodeOperatorProvider, Web3Provider } from 'modules/web3';
 import { AppLink, ExternalLink } from 'shared/navigate';
-import { SelectOperatorWatcher } from 'shared/node-operator/choose-operator-modal';
+import { SelectOperatorGate } from 'shared/node-operator/choose-operator-modal';
 import { NotificationsProvider } from 'shared/notifications';
 import { hashKey } from 'utils';
 import { AddressValidationProvider } from './address-validation-provider';
@@ -32,7 +32,7 @@ const OperatorProviders: FC<PropsWithChildren> = ({ children }) => (
     <NodeOperatorProvider>
       <ModalProvider>
         <NotificationsProvider>
-          <SelectOperatorWatcher />
+          <SelectOperatorGate />
           <SurveysAuthProvider>{children}</SurveysAuthProvider>
         </NotificationsProvider>
       </ModalProvider>

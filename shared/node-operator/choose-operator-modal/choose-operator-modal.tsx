@@ -2,7 +2,7 @@ import { Modal, Spinner, Stack } from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import { useAvailableOperators, useNodeOperator } from 'modules/web3';
 import type { ModalComponentType } from 'providers/modal-provider';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import {
   CaptionStyle,
   CreateSection,
@@ -18,7 +18,9 @@ const CREATE_EVENTS = {
   csm: MATOMO_CLICK_EVENTS_TYPES.chooseOperatorCreateCsm,
 };
 
-export const ChooseOperatorModal: ModalComponentType = ({ onClose }) => {
+export const ChooseOperatorModal: ModalComponentType<object> = ({
+  onClose,
+}) => {
   const {
     dismissSelection,
     switchNodeOperator,
@@ -41,11 +43,6 @@ export const ChooseOperatorModal: ModalComponentType = ({ onClose }) => {
         : list,
     [list, selectionFilter],
   );
-
-  const handleClose = useCallback(() => {
-    dismissSelection();
-    onClose?.();
-  }, [dismissSelection, onClose]);
 
   if (isDiscovering) {
     return (
@@ -74,7 +71,7 @@ export const ChooseOperatorModal: ModalComponentType = ({ onClose }) => {
           ? 'Choose an existing operator to continue, or create a new one'
           : 'Choose an existing operator to continue'
       }
-      onClose={handleClose}
+      onClose={onClose}
       className={s.modal}
       data-testid="selectOperatorModal"
     >

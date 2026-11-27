@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSearchParams } from 'shared/hooks/use-search-params';
-import { isTruthy } from 'utils';
+import { isTruthy } from 'utils/is-truthy';
 import { useFeatureFlags } from './hooks';
 import {
   DISABLE_DEPOSIT_DATA_SIGNATURE_VALIDATION,

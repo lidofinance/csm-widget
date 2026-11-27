@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { Address } from 'shared/components/address';
-import { getUseConfirmModal } from 'shared/hooks';
+import { useConfirmModal } from 'shared/hooks';
 import { SurveyConfirmModal, SurveyConfirmModalProps } from '../components';
 
 const ConfirmRemoveDelegateModalApp: FC<
@@ -12,6 +12,5 @@ const ConfirmRemoveDelegateModalApp: FC<
   </SurveyConfirmModal>
 );
 
-export const useConfirmRemoveDelegateModal = getUseConfirmModal(
-  ConfirmRemoveDelegateModalApp,
-);
+export const useConfirmRemoveDelegateModal = () =>
+  useConfirmModal(ConfirmRemoveDelegateModalApp);

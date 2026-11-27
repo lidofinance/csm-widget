@@ -74,7 +74,6 @@
     "react-hook-form": "^7.60.0",
     "reef-knot": "9.0.0",
     "tiny-invariant": "^1.1.0",
-    "uuid": "^14.0.0",
     "viem": "2.55.18",
     "wagmi": "3.7.6",
     "zod": "^4.1.12"

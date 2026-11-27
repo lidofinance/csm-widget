@@ -35,5 +35,5 @@ Rules:
 - Archetype A pages pass `wide` to `Layout`. Archetype B pages keep the default narrow `PageContent` (600px).
 - `NoAccessNotice` and `PausedNotice` come from `shared/form-page`. The `shared/components` export of the same name is gone.
 - Success stays in the tx modal (`TxStageSuccess`) by default. Forms whose success is form state (create, claim ICS/IDVTC) render `SuccessScreen` in place of `FormReady` and pass `FormPage done`.
-- Confirm modals are app-only `*-modal-app.tsx` components on `FormModalShell`, registered directly via `getUseConfirmModal`.
+- Confirm modals are app-only `*-modal-app.tsx` components on `FormModalShell`, opened through a `hooks/use-confirm-modal.ts` hook, `export const useFoo = () => useConfirmModal(FooModalApp)` (`useConfirmModal` from `shared/hooks`).
 - Reference forms: `features/add-keys/add-keys/` (A) and `features/change-role/claimer-form/` (B).

@@ -3,13 +3,12 @@ import { LIDO_OPERATOR_PORTAL_PERFORMANCE_ORACLE } from 'consts/external-links';
 import { MODULE_METADATA } from 'consts/module';
 import { useModule } from 'modules/web3';
 import type { ModalComponentType } from 'providers/modal-provider';
-import invariant from 'tiny-invariant';
 
 const LIST_STYLE = { margin: 0, paddingLeft: 20 };
 
 export const WhyModal: ModalComponentType = ({ open, onClose }) => {
   const { module } = useModule();
-  invariant(module);
+  if (!module) return null;
   const { shortName } = MODULE_METADATA[module];
 
   return (

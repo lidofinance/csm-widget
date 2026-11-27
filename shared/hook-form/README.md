@@ -308,7 +308,7 @@ export const ConfirmMyModal: ModalComponentType<ConfirmModalProps> = ({
   );
 ```
 
-The app variant uses `FormModalShell ui="app" open onClose={onReject} title subtitle data-testid` (pass `isClosable={false}` for a modal that must not close). Open it from the flow's `confirm` through `getUseConfirmModal(ConfirmMyModal)`.
+The app variant uses `FormModalShell ui="app" open onClose={onReject} title subtitle data-testid` (pass `isClosable={false}` for a modal that must not close). Open it from the flow's `confirm` through a hook, `export const useConfirmMy = () => useConfirmModal(ConfirmMyModal)` (`useConfirmModal` from `shared/hooks`).
 
 ### Success
 
