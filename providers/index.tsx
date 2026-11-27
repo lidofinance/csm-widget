@@ -14,10 +14,8 @@ import {
 } from 'shared/notifications';
 import { hashKey } from 'utils';
 import { AddressValidationProvider } from './address-validation-provider';
-import { AppFlagProvider } from './app-flag';
-import { InpageNavigationProvider } from './inpage-navigation';
+import { AppEffects } from './app-effects';
 import { ModalProvider } from './modal-provider';
-import { ModifyProvider } from './modify-provider';
 import { ThemeProvider } from './theme-provider';
 
 type Props = {
@@ -41,49 +39,41 @@ export const Providers: FC<PropsWithChildren<Props>> = ({
 }) => (
   <QueryClientProvider client={queryClient}>
     <ConfigProvider>
-      <AppFlagProvider>
-        <ModifyProvider>
-          <ThemeProvider>
-            <InpageNavigationProvider>
-              {dummy ? (
+      <AppEffects />
+      <ThemeProvider>
+        {dummy ? (
+          <LinkProvider component={AppLink} externalComponent={ExternalLink}>
+            <ModalProvider>{children}</ModalProvider>
+          </LinkProvider>
+        ) : (
+          <Web3Provider>
+            <AddressValidationProvider>
+              <NodeOperatorProvider>
                 <LinkProvider
                   component={AppLink}
                   externalComponent={ExternalLink}
                 >
-                  <ModalProvider>{children}</ModalProvider>
+                  <ModalProvider>
+                    <NotificationsProvider>
+                      <SelectOperatorWatcher />
+                      <SurveysAuthProvider>
+                        {isError ? (
+                          children
+                        ) : (
+                          <GateSupported>
+                            <ActiveOperatorAlertsWatcher />
+                            {children}
+                          </GateSupported>
+                        )}
+                      </SurveysAuthProvider>
+                    </NotificationsProvider>
+                  </ModalProvider>
                 </LinkProvider>
-              ) : (
-                <Web3Provider>
-                  <AddressValidationProvider>
-                    <NodeOperatorProvider>
-                      <LinkProvider
-                        component={AppLink}
-                        externalComponent={ExternalLink}
-                      >
-                        <ModalProvider>
-                          <NotificationsProvider>
-                            <SelectOperatorWatcher />
-                            <SurveysAuthProvider>
-                              {isError ? (
-                                children
-                              ) : (
-                                <GateSupported>
-                                  <ActiveOperatorAlertsWatcher />
-                                  {children}
-                                </GateSupported>
-                              )}
-                            </SurveysAuthProvider>
-                          </NotificationsProvider>
-                        </ModalProvider>
-                      </LinkProvider>
-                    </NodeOperatorProvider>
-                  </AddressValidationProvider>
-                </Web3Provider>
-              )}
-            </InpageNavigationProvider>
-          </ThemeProvider>
-        </ModifyProvider>
-      </AppFlagProvider>
+              </NodeOperatorProvider>
+            </AddressValidationProvider>
+          </Web3Provider>
+        )}
+      </ThemeProvider>
     </ConfigProvider>
   </QueryClientProvider>
 );

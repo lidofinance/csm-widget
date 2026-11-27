@@ -48,7 +48,6 @@ export const SubmitButton: FC<SubmitButtonProps> = ({
         type="button"
         size={size}
         fullWidth={fullWidth}
-        disabled={connect.disabled}
         onClick={connect.handleClick}
         data-testid="connectBtn"
       >

@@ -17,7 +17,7 @@ import {
   useOperatorInfo,
 } from 'modules/web3';
 import { useOperatorType } from 'modules/web3/hooks/use-operator-type';
-import { useModifyContext } from 'providers/modify-provider';
+import { useReferrer } from './use-referrer';
 import { useCallback, useMemo } from 'react';
 import {
   useCanClaimICS,
@@ -141,7 +141,7 @@ export const useShowFlags = (): ShowFlags => {
   const { canCreate: canCreateIDVTC } = useCanCreateIDVTC();
   const { canCreate: canCreateCM } = useCanCreateCM();
   const createOptions = useCreateOptions();
-  const { referrer } = useModifyContext();
+  const referrer = useReferrer();
   const featureFlags = useFeatureFlags();
   const { module, isCsmFamily } = useModule();
   const icsApplyEnabled = useIcsApplyEnabled();

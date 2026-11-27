@@ -5,8 +5,8 @@ import { forwardRef, MouseEvent, useCallback, useMemo } from 'react';
 import { PATH } from 'consts/urls';
 import { useModalActions } from 'providers/modal-provider';
 import { useCorrectPath } from './use-correct-path';
-import { useForwardedQuery } from './use-forwarded-query';
 import { buildNavigateTarget } from './build-navigate-target';
+import { useForwardedQuery } from './use-forwarded-query';
 
 const PATHS: string[] = Object.values(PATH);
 

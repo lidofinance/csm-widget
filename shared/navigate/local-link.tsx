@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { ParsedUrlQuery } from 'querystring';
 
 import { PATH } from 'consts/urls';
-import { useInpageNavigation } from 'providers/inpage-navigation';
+import { navigateInpageAnchor } from './use-inpage-navigation';
 import { trackMatomoEvent, WithMatomoEvent } from 'utils';
 import { AppLink } from './app-link';
 import { isInpageAnchor } from './is-inpage-anchor';
@@ -31,7 +31,6 @@ export const LocalLink: FC<WithMatomoEvent<LocalLinkProps>> = ({
   ...restProps
 }) => {
   const router = useRouter();
-  const { navigateInpageAnchor } = useInpageNavigation();
 
   const target = path ?? router.pathname;
   const sameRoute = target === router.pathname;
@@ -47,7 +46,7 @@ export const LocalLink: FC<WithMatomoEvent<LocalLinkProps>> = ({
       onClick?.(event);
       if (inpage && !event.defaultPrevented) navigateInpageAnchor(event);
     },
-    [matomoEvent, onClick, inpage, navigateInpageAnchor],
+    [matomoEvent, onClick, inpage],
   );
 
   return <AppLink {...restProps} href={href} onClick={onClickHandler} />;
