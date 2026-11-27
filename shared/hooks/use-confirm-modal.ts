@@ -1,4 +1,4 @@
-import { ModalComponentType, useModal } from 'providers/modal-provider';
+import { ModalComponentType, useModal } from 'shared/modal';
 import { useCallback } from 'react';
 
 export type ConfirmModalProps = {

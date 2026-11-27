@@ -1,7 +1,9 @@
 import { FC, PropsWithChildren, useCallback, useMemo, useState } from 'react';
 import { TableContext } from './context';
-import { Sort, SortFunctions } from './type';
-import { applySortCirteria, cropPage } from './utils';
+import { Sort, SortFunctions } from './types';
+import { applySortCriteria, cropPage } from './utils';
+
+const EMPTY: never[] = [];
 
 type Props<T = any> = {
   data: T[] | undefined;
@@ -11,7 +13,7 @@ type Props<T = any> = {
 
 export const TableProvider: FC<PropsWithChildren<Props>> = ({
   children,
-  data: rawData = [],
+  data: rawData = EMPTY,
   sort: sortFunctions,
   defaultSort,
 }) => {
@@ -27,27 +29,28 @@ export const TableProvider: FC<PropsWithChildren<Props>> = ({
   const [data, pages] = useMemo(() => {
     const sortedData = Array.from(rawData);
     if (sort) {
-      sortedData.sort(applySortCirteria(sort, sortFunctions));
+      sortedData.sort(applySortCriteria(sort, sortFunctions));
     }
     return cropPage(sortedData, page, pageSize);
   }, [rawData, sort, page, pageSize, sortFunctions]);
 
+  const value = useMemo(
+    () => ({
+      rawData,
+      sortFunctions,
+      data,
+      pageSize,
+      pages,
+      page,
+      sort,
+      setPage,
+      setPageSize,
+      setSort,
+    }),
+    [rawData, sortFunctions, data, pageSize, pages, page, sort, setPageSize],
+  );
+
   return (
-    <TableContext.Provider
-      value={{
-        rawData,
-        sortFunctions,
-        data,
-        pageSize,
-        pages,
-        page,
-        sort,
-        setPage,
-        setPageSize,
-        setSort,
-      }}
-    >
-      {children}
-    </TableContext.Provider>
+    <TableContext.Provider value={value}>{children}</TableContext.Provider>
   );
 };

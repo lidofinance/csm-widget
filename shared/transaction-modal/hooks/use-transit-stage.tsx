@@ -1,4 +1,4 @@
-import { useModalActions } from 'providers/modal-provider';
+import { useModalActions } from 'shared/modal';
 import { useCallback, useEffect, useRef } from 'react';
 import { TransactionModal, useTransactionModal } from '../transaction-modal';
 import { useDappStatus } from 'modules/web3';

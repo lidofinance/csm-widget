@@ -1,7 +1,7 @@
 import { Button } from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES, PATH } from 'consts';
 import { OperatorRef } from 'modules/web3';
-import { useModalActions } from 'providers/modal-provider';
+import { useModalActions } from 'shared/modal';
 import { FC, ReactNode, useCallback } from 'react';
 import { trackMatomoEvent } from 'utils';
 import { useSwitchOperator } from '../use-switch-operator';

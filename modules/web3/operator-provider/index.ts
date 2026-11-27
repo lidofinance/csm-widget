@@ -8,3 +8,4 @@ export * from './merge-operators';
 export * from './has-operator-role';
 export * from './use-operated-node-operator';
 export { clearCachedOperator } from './use-cached-id';
+export * from './create-type-context';

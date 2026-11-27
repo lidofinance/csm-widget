@@ -17,7 +17,7 @@ import { keepsManageRole } from 'features/idvtc/members/utils/keeps-manage-role'
 import { useSurveyInFlowAuth } from 'features/idvtc/shared/use-survey-in-flow-auth';
 import { operatorKey } from 'modules/surveys-sdk';
 import { useAppendOperator, useSmSDK } from 'modules/web3';
-import { useModalActions } from 'providers/modal-provider';
+import { useModalActions } from 'shared/modal';
 import { useCallback } from 'react';
 import {
   type Executable,

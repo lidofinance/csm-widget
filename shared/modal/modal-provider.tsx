@@ -3,18 +3,20 @@ import {
   useCallback,
   useContext,
   createContext,
+  useEffect,
   useRef,
   useState,
 } from 'react';
 import invariant from 'tiny-invariant';
 
-type EmptyObj = Record<string, never>;
+// Above the app-ui Modal exit transition (140ms) so the exit animation can finish.
+const UNMOUNT_DELAY_MS = 250;
 
 type BaseModalProps = { open?: boolean; onClose?: () => void };
 
-export type ModalProps<P extends object = EmptyObj> = BaseModalProps & P;
+export type ModalProps<P extends object = object> = BaseModalProps & P;
 
-export type ModalComponentType<P extends object = EmptyObj> = React.FC<
+export type ModalComponentType<P extends object = object> = React.FC<
   ModalProps<P>
 >;
 
@@ -79,18 +81,23 @@ export const ModalProvider = ({ children }: ModalProviderProps) => {
 
   const closeModal: ModalContextValue['closeModal'] = useCallback(
     (modal) => {
-      const keyAtCall = stateRef.current?.key;
-      // Deferred so a close issued in the same tick as a following open
-      // (confirm -> tx modal, AppLink onClick) does not close the new modal.
-      setTimeout(() => {
-        const prev = stateRef.current;
-        if (!prev || !prev.open || prev.key !== keyAtCall) return;
-        if (modal && modal !== prev.modal) return;
-        update({ ...prev, open: false });
-      }, 0);
+      const prev = stateRef.current;
+      if (!prev || !prev.open) return;
+      if (modal && modal !== prev.modal) return;
+      update({ ...prev, open: false });
     },
     [update],
   );
+
+  useEffect(() => {
+    if (!state || state.open) return;
+    const timer = setTimeout(() => {
+      if (stateRef.current !== state) return;
+      stateRef.current = null;
+      setState(null);
+    }, UNMOUNT_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [state]);
 
   const context = useMemo(
     () => ({ openModal, closeModal }),

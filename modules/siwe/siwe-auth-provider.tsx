@@ -1,6 +1,6 @@
 import { useDappStatus } from 'modules/web3';
-import { useAddressValidation } from 'providers/address-validation-provider';
-import { useModalActions } from 'providers/modal-provider';
+import { useAddressValidation } from 'shared/address-validation';
+import { useModalActions } from 'shared/modal';
 import { FC, PropsWithChildren, useCallback, useMemo, useRef } from 'react';
 import { useSessionStorage } from 'shared/hooks';
 import invariant from 'tiny-invariant';

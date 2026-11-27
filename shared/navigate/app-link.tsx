@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { forwardRef, MouseEvent, useCallback, useMemo } from 'react';
 
 import { PATH } from 'consts/urls';
-import { useModalActions } from 'providers/modal-provider';
+import { useModalActions } from 'shared/modal';
 import { useCorrectPath } from './use-correct-path';
 import { buildNavigateTarget } from './build-navigate-target';
 import { useForwardedQuery } from './use-forwarded-query';

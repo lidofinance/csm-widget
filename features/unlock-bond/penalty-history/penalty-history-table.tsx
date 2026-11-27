@@ -7,7 +7,7 @@ import {
   Typography,
 } from '@lidofinance/lido-app-ui';
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
-import { TablePagination, useTable } from 'providers/table-provider';
+import { TablePagination, useTable } from 'shared/table';
 import { FC } from 'react';
 import { TxLinkEtherscan } from 'shared/components';
 import { FormatToken } from 'shared/formatters';

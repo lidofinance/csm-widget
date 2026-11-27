@@ -1,5 +1,5 @@
 import { ValidatorRewardsEntity } from '@lidofinance/lido-csm-sdk';
-import { SortCriteria, SortFunctions } from 'providers/table-provider';
+import { SortCriteria, SortFunctions } from 'shared/table';
 
 const sortByDate: SortCriteria<ValidatorRewardsEntity> = (item) => [
   item.startTimestamp,

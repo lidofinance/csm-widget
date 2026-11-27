@@ -1,5 +1,5 @@
 import { Body, Button, Stack } from '@lidofinance/lido-app-ui';
-import type { ModalComponentType } from 'providers/modal-provider';
+import type { ModalComponentType } from 'shared/modal';
 import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
 

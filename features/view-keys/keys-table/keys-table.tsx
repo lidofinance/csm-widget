@@ -9,7 +9,7 @@ import {
   useNodeOperatorId,
   useOperatorTopUpQueue,
 } from 'modules/web3';
-import { TablePagination, useTable } from 'providers/table-provider';
+import { TablePagination, useTable } from 'shared/table';
 import { FC, useMemo } from 'react';
 import { useMaxPriorityKeyIndex } from 'shared/hooks';
 import { BalanceCell } from './balance-cell';

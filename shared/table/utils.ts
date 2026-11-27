@@ -1,4 +1,4 @@
-import { Sort, SortCriteria, SortDirection, SortFunctions } from './type';
+import { Sort, SortCriteria, SortDirection, SortFunctions } from './types';
 
 export const cropPage = <T>(_data: T[], page: number, pageSize: number) => {
   const start = page * pageSize;
@@ -8,7 +8,7 @@ export const cropPage = <T>(_data: T[], page: number, pageSize: number) => {
   return [data, pages] as const;
 };
 
-export const applySortCirteria = <T = any>(
+export const applySortCriteria = <T = any>(
   sort: Sort<T>,
   sortFunctions?: SortFunctions<T>,
 ) =>

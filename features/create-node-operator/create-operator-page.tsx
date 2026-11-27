@@ -1,4 +1,4 @@
-import { CreateTypeProvider } from 'providers/create-type-provider';
+import { CreateTypeProvider } from 'modules/web3';
 import { FC } from 'react';
 import { CreatableOperatorType } from 'shared/hooks';
 import { Layout } from 'shared/layout';

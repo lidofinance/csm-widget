@@ -6,7 +6,7 @@ import {
   TableColumn,
 } from '@lidofinance/lido-app-ui';
 import { OperatorWithLockedBond, TOKENS } from '@lidofinance/lido-csm-sdk';
-import { TablePagination, useTable } from 'providers/table-provider';
+import { TablePagination, useTable } from 'shared/table';
 import { FC } from 'react';
 import { FormatToken } from 'shared/formatters';
 import { formatDate, isDayInPast } from 'utils';

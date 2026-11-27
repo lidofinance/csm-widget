@@ -2,7 +2,7 @@ import { Modal, TextLink, Typography } from '@lidofinance/lido-app-ui';
 import { LIDO_OPERATOR_PORTAL_PERFORMANCE_ORACLE } from 'consts/external-links';
 import { MODULE_METADATA } from 'consts/module';
 import { useModule } from 'modules/web3';
-import type { ModalComponentType } from 'providers/modal-provider';
+import type { ModalComponentType } from 'shared/modal';
 
 const LIST_STYLE = { margin: 0, paddingLeft: 20 };
 
