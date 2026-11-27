@@ -1,6 +1,6 @@
 name: Harbor image (prod)
 
-run-name: Build and push csm-widget:${{ inputs.tag }} to prod
+run-name: Build and push operators-superapp:${{ inputs.tag }} to prod
 
 # Released GitHub release => Run_on_release dispatches this workflow on main => prod cluster.
 on:
@@ -44,5 +44,5 @@ jobs:
       target: prod
       tag: ${{ needs.release-tag.outputs.tag }}
       harbor_project: team-csm
-      image: csm-widget
+      image: operators-superapp
     secrets: inherit

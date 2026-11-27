@@ -2,8 +2,6 @@ name: Web security checks
 run-name: Web security checks. Env [prod]
 
 on:
-  schedule:
-    - cron: "0 */6 * * *" # Every 6 hours: prod + webSecurity
   workflow_dispatch:
 
 jobs:

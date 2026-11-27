@@ -2,8 +2,6 @@ name: Contract security checks
 run-name: Contract security checks. Env [prod]
 
 on:
-  schedule:
-    - cron: "30 */6 * * *" # Every 6 hours: prod + contractSecurityCheck
   workflow_dispatch:
 
 jobs:
