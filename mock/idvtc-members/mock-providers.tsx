@@ -1,11 +1,8 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { FC, PropsWithChildren } from 'react';
 import { SiweAuthContext } from 'modules/siwe/siwe-auth-context';
 import type { SiweAuthContextType } from 'modules/siwe/types';
-import {
-  NodeOperatorContext,
-  NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import type { ModuleNodeOperator } from 'modules/web3/operator-provider/types';
 import { MOCK_OPERATOR_ID } from './data';
 
@@ -22,25 +19,13 @@ const mockSiweAuth: SiweAuthContextType = {
   handleAuthError: () => {},
 };
 
-const mockNodeOperator: NodeOperatorContextValue = {
-  isPending: false,
-  needsSelection: false,
-  isDiscovering: false,
-  dismissSelection: () => {},
-  requestSelection: () => {},
-  selectionFilter: undefined,
-  nodeOperator: {
-    nodeOperatorId: MOCK_OPERATOR_ID,
-    module: MODULE_NAME.CSM,
-  } as ModuleNodeOperator,
-  activeModule: MODULE_NAME.CSM,
-  switchNodeOperator: () => {},
-};
+const operator = {
+  nodeOperatorId: MOCK_OPERATOR_ID,
+  module: MODULE_NAME.CSM,
+} as ModuleNodeOperator;
 
 export const MockMembersProvider: FC<PropsWithChildren> = ({ children }) => (
   <SiweAuthContext.Provider value={mockSiweAuth}>
-    <NodeOperatorContext.Provider value={mockNodeOperator}>
-      {children}
-    </NodeOperatorContext.Provider>
+    <MockNodeOperator nodeOperator={operator}>{children}</MockNodeOperator>
   </SiweAuthContext.Provider>
 );

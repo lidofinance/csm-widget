@@ -7,7 +7,7 @@ import {
 import { WIDGET_TITLE } from 'consts';
 import { PATH } from 'consts/urls';
 import {
-  useAvailableOperators,
+  useOperatorSelection,
   useDappStatus,
   useModule,
   useSmVersionSupported,
@@ -30,7 +30,7 @@ const OperatorNavigation: FC = () => {
   const { module } = useModule();
   const { data: isSupported } = useSmVersionSupported(module);
   const { isSupportedChain } = useDappStatus();
-  const { data: list } = useAvailableOperators();
+  const { operators: list } = useOperatorSelection();
   const routes = useNavItems();
   const pathname = useRouterPath();
 
@@ -43,11 +43,7 @@ const OperatorNavigation: FC = () => {
   return (
     <Sidebar
       logo={<SidebarLogo />}
-      footer={
-        !showFooter ? undefined : (
-          <OperatorSwitcher />
-        )
-      }
+      footer={!showFooter ? undefined : <OperatorSwitcher />}
     >
       {showItems && (
         <SidebarGroup label="My node operator" data-testid="navBlockMain">

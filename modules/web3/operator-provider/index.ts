@@ -1,9 +1,10 @@
-export * from './forget-cached-operator';
 export * from './node-operator-provider';
-export * from './use-available-operators';
+export * from './use-operators-query';
 export * from './use-append-operator';
 export * from './types';
+export * from './is-same-operator';
 export * from './use-module';
 export * from './merge-operators';
 export * from './has-operator-role';
 export * from './use-operated-node-operator';
+export { clearCachedOperator } from './use-cached-id';

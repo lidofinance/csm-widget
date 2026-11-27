@@ -1,3 +1,4 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useUserConfig } from 'config/user-config';
@@ -12,10 +13,6 @@ import {
   KEY_STETH_POOL_DATA,
   useDappStatus,
 } from 'modules/web3';
-import {
-  NodeOperatorContext,
-  type NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import { FC, PropsWithChildren, useMemo } from 'react';
 import { WagmiProvider } from 'wagmi';
 import { AutoConnect } from '../shared/auto-connect';
@@ -41,33 +38,21 @@ const MockOperatorProvider: FC<
 > = ({ nodeOperatorId, children }) => {
   const { address } = useDappStatus();
 
-  const operatorCtx: NodeOperatorContextValue = useMemo(
+  const nodeOperator = useMemo(
     () => ({
-      isPending: false,
-      needsSelection: false,
-      isDiscovering: false,
-      dismissSelection: () => {},
-      requestSelection: () => {},
-      selectionFilter: undefined,
-      nodeOperator: {
-        nodeOperatorId,
-        managerAddress: MOCK_MANAGER,
-        rewardsAddress: MOCK_REWARDS_ADDRESS,
-        extendedManagerPermissions: false,
-        curveId: 0n,
-        claimerAddress: address ?? MOCK_CLAIMER,
-        module: MODULE_NAME.CSM,
-      },
-      activeModule: MODULE_NAME.CSM,
-      switchNodeOperator: () => {},
+      nodeOperatorId,
+      managerAddress: MOCK_MANAGER,
+      rewardsAddress: MOCK_REWARDS_ADDRESS,
+      extendedManagerPermissions: false,
+      curveId: 0n,
+      claimerAddress: address ?? MOCK_CLAIMER,
+      module: MODULE_NAME.CSM,
     }),
     [nodeOperatorId, address],
   );
 
   return (
-    <NodeOperatorContext.Provider value={operatorCtx}>
-      {children}
-    </NodeOperatorContext.Provider>
+    <MockNodeOperator nodeOperator={nodeOperator}>{children}</MockNodeOperator>
   );
 };
 

@@ -1,3 +1,4 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
 import { FC, PropsWithChildren } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useForm, FormProvider } from 'react-hook-form';
@@ -9,14 +10,11 @@ import {
   createMockCurveParams,
   type MockScenarioData,
 } from './mock-data';
-import {
-  NodeOperatorContext,
-  NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { STRATEGY_IMMUTABLE } from 'consts';
 import {
   KEY_DEPOSIT_QUEUE_BATCHES,
+  ModuleNodeOperator,
   KEY_OPERATOR_CURVE_ID,
   KEY_OPERATOR_INFO,
   KEY_SHARE_LIMIT,
@@ -89,21 +87,10 @@ export const MockDepositQueueProvider: FC<
     );
   }
 
-  // Mock node operator context value
-  const mockNodeOperatorContextValue: NodeOperatorContextValue = {
-    isPending: false,
-    needsSelection: false,
-    isDiscovering: false,
-    dismissSelection: () => {},
-    requestSelection: () => {},
-    selectionFilter: undefined,
-    nodeOperator: {
-      id: BigInt(scenario.nodeOperatorId),
-      // Add other required properties if needed
-    } as any,
-    activeModule: MODULE_NAME.CSM,
-    switchNodeOperator: () => {}, // Mock function
-  };
+  const mockNodeOperator = {
+    nodeOperatorId: BigInt(scenario.nodeOperatorId),
+    module: MODULE_NAME.CSM,
+  } as ModuleNodeOperator;
 
   // Create form with mock data
   const formMethods = useForm({
@@ -113,9 +100,9 @@ export const MockDepositQueueProvider: FC<
   return (
     <QueryClientProvider client={queryClient}>
       <FormProvider {...formMethods}>
-        <NodeOperatorContext.Provider value={mockNodeOperatorContextValue}>
+        <MockNodeOperator nodeOperator={mockNodeOperator}>
           {children}
-        </NodeOperatorContext.Provider>
+        </MockNodeOperator>
       </FormProvider>
     </QueryClientProvider>
   );

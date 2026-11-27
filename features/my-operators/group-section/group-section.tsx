@@ -6,12 +6,13 @@ import {
 } from '@lidofinance/lido-app-ui';
 import { MODULE_NAME, NodeOperatorId } from '@lidofinance/lido-csm-sdk';
 import {
-  useAvailableOperators,
+  isSameOperator,
+  useOperatorSelection,
   useNodeOperator,
   useOperatorGroupStakeSummary,
 } from 'modules/web3';
 import { FC, useEffect, useMemo } from 'react';
-import { formatGroupLabel, isSameOperator } from 'shared/node-operator/utils';
+import { formatGroupLabel } from 'shared/node-operator/utils';
 import { GroupMemberCard } from './group-member-card';
 import { GroupSectionSkeleton } from './group-section-skeleton';
 import { GroupSummaryCard } from './group-summary-card';
@@ -32,7 +33,7 @@ export const GroupSection: FC<Props> = ({ nodeOperatorId, onMissing }) => {
     isError,
   } = useOperatorGroupStakeSummary({ nodeOperatorId, module: MODULE_NAME.CM });
   const { nodeOperator } = useNodeOperator();
-  const { data: available } = useAvailableOperators();
+  const { operators: available } = useOperatorSelection();
   const {
     members,
     totals,
