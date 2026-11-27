@@ -40,6 +40,7 @@ export * from './use-operator-type-parameters';
 export * from './use-router-path';
 export * from './use-search-params';
 export * from './use-session-storage';
+export * from './show-flags-provider';
 export * from './use-show-rule';
 export * from './use-sorted-keys';
 export * from './use-strike-dates';

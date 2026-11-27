@@ -5,6 +5,7 @@ import {
   OperatorSelectionContext,
   OperatorSelectionContextValue,
 } from 'modules/web3';
+import { ShowFlagsProvider } from 'shared/hooks';
 import {
   NodeOperatorContext,
   type NodeOperatorContextValue,
@@ -49,7 +50,7 @@ export const MockNodeOperator: FC<Props> = ({
   return (
     <NodeOperatorContext.Provider value={nodeOperatorValue}>
       <OperatorSelectionContext.Provider value={selectionValue}>
-        {children}
+        <ShowFlagsProvider>{children}</ShowFlagsProvider>
       </OperatorSelectionContext.Provider>
     </NodeOperatorContext.Provider>
   );

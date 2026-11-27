@@ -10,6 +10,7 @@ import { ConfigProvider } from 'config';
 
 import { SurveysAuthProvider } from 'modules/surveys-sdk';
 import { NodeOperatorProvider, Web3Provider } from 'modules/web3';
+import { ShowFlagsProvider } from 'shared/hooks';
 import { AppLink, ExternalLink } from 'shared/navigate';
 import { SelectOperatorGate } from 'shared/node-operator/choose-operator-modal';
 import { NotificationsProvider } from 'shared/notifications';
@@ -36,15 +37,17 @@ const OperatorProviders: FC<PropsWithChildren> = ({ children }) => (
   <Web3Provider>
     <AddressValidationProvider>
       <NodeOperatorProvider>
-        <ModalProvider>
-          <NotificationsProvider>
-            <SelectOperatorGate />
-            <SurveysAuthProvider>
-              {children}
-              <SecurityStatusBanner />
-            </SurveysAuthProvider>
-          </NotificationsProvider>
-        </ModalProvider>
+        <ShowFlagsProvider>
+          <ModalProvider>
+            <NotificationsProvider>
+              <SelectOperatorGate />
+              <SurveysAuthProvider>
+                {children}
+                <SecurityStatusBanner />
+              </SurveysAuthProvider>
+            </NotificationsProvider>
+          </ModalProvider>
+        </ShowFlagsProvider>
       </NodeOperatorProvider>
     </AddressValidationProvider>
   </Web3Provider>

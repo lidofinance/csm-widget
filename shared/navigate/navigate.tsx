@@ -2,7 +2,7 @@ import { PATH } from 'consts/urls';
 import { FC, ReactNode, useEffect } from 'react';
 import { resolveTerminal } from './gates/route-terminal';
 import { SplashPage } from './inner-pages';
-import { useOptionalShowFlagsState } from './use-correct-path';
+import { useOptionalShowFlagsState } from './use-optional-show-flags-state';
 import { useNavigate } from './use-navigate';
 
 type Props = {
