@@ -2,6 +2,9 @@ name: Test CSM-widget
 run-name: CSM-widget Tests. Env [${{ github.event.schedule == '0 5 * * *' && 'prod' || inputs.stand_type || 'testnet' }}]
 
 on:
+  schedule:
+    - cron: "0 5 * * *" # Every day at 5 AM UTC: prod + smoke
+    - cron: "0 6 * * *" # Every day at 6 AM UTC: testnet + "-"
   workflow_dispatch:
     inputs:
       stand_type:
@@ -69,6 +72,7 @@ on:
 
 jobs:
   test:
+    if: ${{ github.event_name != 'schedule' || github.repository == 'lidofinance/csm-widget' }}
     name: CSM widget
     uses: ./.github/workflows/e2e-tests.yml
     secrets: inherit

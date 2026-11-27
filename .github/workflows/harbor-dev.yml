@@ -1,6 +1,6 @@
 name: Harbor image (dev)
 
-run-name: Build and push operators-superapp:dev to dev
+run-name: Build and push image:dev to dev
 
 # develop => dev cluster. Registry and credentials are chosen by the reusable workflow per target.
 on:
@@ -20,5 +20,5 @@ jobs:
     with:
       target: dev
       harbor_project: team-csm
-      image: operators-superapp
+      image: ${{ github.repository == 'lidofinance/operators-superapp' && 'operators-superapp' || 'csm-widget' }}
     secrets: inherit

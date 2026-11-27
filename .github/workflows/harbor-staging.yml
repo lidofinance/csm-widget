@@ -1,6 +1,6 @@
 name: Harbor image (staging)
 
-run-name: Build and push operators-superapp:staging to staging
+run-name: Build and push image:staging to staging
 
 # main => staging cluster. Registry and credentials are chosen by the reusable workflow per target.
 on:
@@ -20,5 +20,5 @@ jobs:
     with:
       target: staging
       harbor_project: team-csm
-      image: operators-superapp
+      image: ${{ github.repository == 'lidofinance/operators-superapp' && 'operators-superapp' || 'csm-widget' }}
     secrets: inherit
