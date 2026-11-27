@@ -20,10 +20,7 @@ import {
   PageDisclaimers,
   TestEnvBanner,
 } from 'shared/components';
-import {
-  NotificationsToasts,
-  UnsupportedChainBanner,
-} from 'shared/notifications';
+import { NotificationsToasts } from 'shared/notifications';
 import { trackMatomoPageEvent } from 'utils';
 import { Footer } from './footer';
 import { Crumb, Crumbs, useCrumbs } from './crumbs';
@@ -74,7 +71,6 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
               <Main className={s.main}>
                 <PageContent variant={fullwidth || wide ? 'default' : 'narrow'}>
                   <AppStack direction="column" gap={24} align="stretch">
-                    {!mode && <UnsupportedChainBanner />}
                     <Hidden above="md" data-testid="pageTitle">
                       <Crumbs crumbs={crumbs} />
                     </Hidden>

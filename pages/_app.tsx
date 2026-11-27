@@ -51,7 +51,7 @@ const PageGate: FC<PropsWithChildren<{ enabled: boolean }>> = ({
     <>{children}</>
   );
 
-const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
+const App = (props: AppProps<AppParams>): JSX.Element => {
   const { isError = false, dummy = false } = props.pageProps ?? {};
   const { asPath } = useRouter();
   const isReady = useAppReady(isError);
@@ -88,4 +88,4 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
   );
 };
 
-export default AppWrapper;
+export default App;
