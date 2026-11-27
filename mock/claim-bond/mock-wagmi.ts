@@ -1,4 +1,5 @@
-import { wagmiChainMap } from 'modules/web3/web3-provider/web3-provider';
+import type { SUPPORTED_CHAINS } from '@lidofinance/lido-csm-sdk';
+import { wagmiChainMap } from 'modules/web3/web3-provider/chains';
 import { Address } from 'viem';
 import { Config, createConfig, http } from 'wagmi';
 import { mock } from 'wagmi/connectors';
@@ -8,7 +9,7 @@ import { mock } from 'wagmi/connectors';
 // useDappStatus() reports a connected address on the stand's default chain —
 // enough to satisfy the claimBond CLAIMER access gate without a real wallet.
 export const createMockWagmiConfig = (
-  chainId: number,
+  chainId: SUPPORTED_CHAINS,
   account: Address,
 ): Config => {
   const chain = wagmiChainMap[chainId];

@@ -32,7 +32,7 @@ export const SiweAuthProvider: FC<PropsWithChildren<SiweAuthProviderProps>> = ({
   const { address } = useDappStatus();
   const siwe = useSiwe({ statement: SIWE_STATEMENT });
   const [token, setToken] = useSessionStorage<string | undefined>(
-    `siwe-token-${address}`,
+    address ? `siwe-token-${address}` : undefined,
     undefined,
   );
   // Prevents concurrent signIn() calls when multiple queries expire simultaneously.

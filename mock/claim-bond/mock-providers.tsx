@@ -1,7 +1,7 @@
 import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useUserConfig } from 'config/user-config';
+import { config } from 'config';
 import { ClaimBondForm } from 'features/claim-bond/claim-bond-form';
 import { ClaimBondDataProvider } from 'features/claim-bond/claim-bond-form/context';
 import {
@@ -59,12 +59,11 @@ const MockOperatorProvider: FC<
 export const MockClaimBondProvider: FC<
   PropsWithChildren<{ scenario: ClaimBondScenarioData }>
 > = ({ scenario, children }) => {
-  const { defaultChain } = useUserConfig();
   const nodeOperatorId = BigInt(scenario.nodeOperatorId ?? 1);
 
   const wagmiConfig = useMemo(
-    () => createMockWagmiConfig(defaultChain, MOCK_CLAIMER),
-    [defaultChain],
+    () => createMockWagmiConfig(config.defaultChain, MOCK_CLAIMER),
+    [],
   );
 
   const queryClient = useMemo(() => {

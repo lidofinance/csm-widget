@@ -1,11 +1,9 @@
 import { config } from 'config';
-import { useMemo } from 'react';
 import {
   type Transport,
   fallback,
   createTransport,
   http,
-  Chain,
   UnsupportedProviderMethodError,
   InvalidParamsRpcError,
 } from 'viem';
@@ -21,7 +19,9 @@ const DISABLED_METHODS = new Set([
 ]);
 
 // Viem fallback transport wrapped with project-wide request guards
-const guardedFallbackTransport = (mainTransports: Transport[]): Transport => {
+export const guardedFallbackTransport = (
+  mainTransports: Transport[],
+): Transport => {
   return (params) => {
     const defaultTransport = fallback(mainTransports)(params);
     let externalOnResponse: OnResponseFn;
@@ -91,28 +91,10 @@ const guardedFallbackTransport = (mainTransports: Transport[]): Transport => {
   };
 };
 
-// returns Viem transport map backed by the project's backend RPC
-export const useWeb3Transport = (
-  supportedChains: Chain[],
-  backendRpcMap: Record<number, string>,
-) => {
-  return useMemo(() => {
-    const batchConfig = {
-      wait: config.PROVIDER_BATCH_TIME,
-      batchSize: config.PROVIDER_MAX_BATCH,
-    };
-
-    return supportedChains.reduce(
-      (transportMap, chain) => {
-        transportMap[chain.id] = guardedFallbackTransport([
-          http(backendRpcMap[chain.id], {
-            batch: batchConfig,
-            name: backendRpcMap[chain.id],
-          }),
-        ]);
-        return transportMap;
-      },
-      {} as Record<number, Transport>,
-    );
-  }, [backendRpcMap, supportedChains]);
+export const batchConfig = {
+  wait: config.PROVIDER_BATCH_TIME,
+  batchSize: config.PROVIDER_MAX_BATCH,
 };
+
+export const backendTransport = (url: string) =>
+  http(url, { batch: batchConfig, name: url });

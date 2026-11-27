@@ -1,7 +1,7 @@
 import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME, type NodeOperatorInfo } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useUserConfig } from 'config/user-config';
+import { config } from 'config';
 import {
   KEY_FEE_SPLITS,
   KEY_OPERATOR_BALANCE,
@@ -72,12 +72,11 @@ const MockOperatorProvider: FC<
 export const MockMyOperatorsProvider: FC<
   PropsWithChildren<{ variant?: MyOperatorsVariant }>
 > = ({ variant = 'csm-many', children }) => {
-  const { defaultChain } = useUserConfig();
   const record = VARIANTS[variant];
 
   const wagmiConfig = useMemo(
-    () => createMockWagmiConfig(defaultChain, ADDRESS),
-    [defaultChain],
+    () => createMockWagmiConfig(config.defaultChain, ADDRESS),
+    [],
   );
 
   const queryClient = useMemo(() => {

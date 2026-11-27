@@ -105,10 +105,9 @@ export const LidoSDKProvider = ({ children }: React.PropsWithChildren) => {
   const clApiUrl = useClApiUrl();
   const {
     savedUserConfig: { ipfsGateways: userIpfsGateways },
-    defaultIpfsGateways,
   } = useUserConfig();
   const ipfsGateways =
-    userIpfsGateways.length > 0 ? userIpfsGateways : defaultIpfsGateways;
+    userIpfsGateways.length > 0 ? userIpfsGateways : config.ipfsGateways;
 
   const wagmiConfig = useConfig();
   const { mutate: switchChain } = useSwitchChain();

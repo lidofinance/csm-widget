@@ -1,7 +1,7 @@
 import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME, type NodeOperatorInfo } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useUserConfig } from 'config/user-config';
+import { config } from 'config';
 import {
   KEY_CUSTOM_REWARDS_CLAIMER,
   KEY_FEE_SPLITS,
@@ -38,12 +38,11 @@ import { VARIANTS, type DashboardVariant } from './variants';
 export const MockDashboardProvider: FC<
   PropsWithChildren<{ variant: DashboardVariant }>
 > = ({ variant, children }) => {
-  const { defaultChain } = useUserConfig();
   const record = VARIANTS[variant];
 
   const wagmiConfig = useMemo(
-    () => createMockWagmiConfig(defaultChain, record.wallet),
-    [defaultChain, record],
+    () => createMockWagmiConfig(config.defaultChain, record.wallet),
+    [record],
   );
 
   const queryClient = useMemo(() => {

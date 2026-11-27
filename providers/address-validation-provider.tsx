@@ -47,7 +47,8 @@ export const AddressValidationProvider = ({
     async (addressToValidate?: Address) => {
       const isValid =
         !addressToValidate || (await validateAddressAPI(addressToValidate));
-      setIsValidAddress(isValid);
+      // only the user closing the modal clears a failure
+      if (!isValid) setIsValidAddress(false);
       return isValid;
     },
     [validateAddressAPI],
