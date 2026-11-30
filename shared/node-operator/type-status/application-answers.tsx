@@ -6,16 +6,22 @@ type AnswerSectionProps = PropsWithChildren<{
   title: string;
   action?: ReactNode;
   dataTestId?: string;
+  titleTestId?: string;
 }>;
 
 export const AnswerSection: FC<AnswerSectionProps> = ({
   title,
   action,
   dataTestId,
+  titleTestId,
   children,
 }) => (
   <StretchStack gap={12} data-testid={dataTestId}>
-    <SectionTitle title={title} action={action} />
+    <SectionTitle
+      title={title}
+      action={action}
+      dataTestId={{ title: titleTestId }}
+    />
     {children}
   </StretchStack>
 );

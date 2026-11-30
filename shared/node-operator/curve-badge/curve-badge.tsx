@@ -9,9 +9,10 @@ type Props = {
   type?: DisplayOperatorType;
   curve?: CurveRef;
   inline?: boolean;
+  dataTestId?: string;
 };
 
-export const CurveBadge: FC<Props> = ({ type, curve, inline }) => {
+export const CurveBadge: FC<Props> = ({ type, curve, inline, dataTestId }) => {
   const typeFromCurve = useDisplayOperatorType(curve);
   const resolved = type ?? typeFromCurve;
 
@@ -21,6 +22,7 @@ export const CurveBadge: FC<Props> = ({ type, curve, inline }) => {
     <span
       className={s.root}
       data-inline={inline || undefined}
+      data-testid={dataTestId}
       style={{ '--curve-gradient': CURVE_GRADIENTS[resolved] } as CSSProperties}
     >
       {OPERATOR_TYPE_METADATA[resolved].short}

@@ -32,7 +32,7 @@ type Row = {
 
 const getRowKey = ({ id }: Row) => id;
 const getRowProps = ({ id }: Row) => ({
-  dataTestId: { root: id === 'total' ? 'totalScoreBreakdown' : undefined },
+  dataTestId: { root: id === 'total' ? 'totalScoreBreakdown' : id },
 });
 
 const COLUMNS: TableColumn<Row>[] = [

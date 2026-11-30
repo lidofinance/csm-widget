@@ -77,6 +77,7 @@ const SubmitKeysPage: FC<Props> = ({ type }) => {
                   <SubmitAside
                     confirm={<KeysConfirm />}
                     rows={<SubmitKeysFormInfo />}
+                    rowsTestId="submitKeysFormInfo"
                   >
                     <CreateSubmitButton />
                   </SubmitAside>
