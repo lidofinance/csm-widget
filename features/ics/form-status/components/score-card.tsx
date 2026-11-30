@@ -41,14 +41,25 @@ const COLUMNS: TableColumn<Row>[] = [
     header: 'Category',
     render: ({ title, passed }) => (
       <Stack direction="row" align="center" gap={8}>
-        <span className={s.scoreIcon} data-passed={passed || undefined}>
+        <span
+          className={s.scoreIcon}
+          data-passed={passed || undefined}
+          data-testid="scoreStatusIcon"
+        >
           {passed ? <IconCheck /> : <IconCross />}
         </span>
-        {title}
+        <span data-testid="categoryTitle">{title}</span>
       </Stack>
     ),
   },
-  { key: 'required', header: 'Required', align: 'right' },
+  {
+    key: 'required',
+    header: 'Required',
+    align: 'right',
+    render: ({ required }) => (
+      <span data-testid="requiredPoints">{required}</span>
+    ),
+  },
   {
     key: 'value',
     header: 'Your score',
