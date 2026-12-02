@@ -4,7 +4,6 @@ import {
   useContext,
   createContext,
   useEffect,
-  useRef,
   useState,
 } from 'react';
 import invariant from 'tiny-invariant';
@@ -57,45 +56,33 @@ type ModalProviderProps = {
 };
 
 export const ModalProvider = ({ children }: ModalProviderProps) => {
-  const stateRef = useRef<ModalState | null>(null);
   const [state, setState] = useState<ModalState | null>(null);
 
-  const update = useCallback((next: ModalState) => {
-    stateRef.current = next;
-    setState(next);
-  }, []);
-
   const openModal: ModalContextValue['openModal'] = useCallback(
-    (modal, props) => {
-      const prev = stateRef.current;
-      const reuse = !!prev && prev.open && prev.modal === modal;
-      update({
+    (modal, props) =>
+      setState((prev) => ({
         modal,
         props,
         open: true,
-        key: reuse ? prev.key : (prev?.key ?? 0) + 1,
-      });
-    },
-    [update],
+        key:
+          prev?.open && prev.modal === modal ? prev.key : (prev?.key ?? 0) + 1,
+      })),
+    [],
   );
 
   const closeModal: ModalContextValue['closeModal'] = useCallback(
-    (modal) => {
-      const prev = stateRef.current;
-      if (!prev || !prev.open) return;
-      if (modal && modal !== prev.modal) return;
-      update({ ...prev, open: false });
-    },
-    [update],
+    (modal) =>
+      setState((prev) =>
+        !prev?.open || (modal && modal !== prev.modal)
+          ? prev
+          : { ...prev, open: false },
+      ),
+    [],
   );
 
   useEffect(() => {
     if (!state || state.open) return;
-    const timer = setTimeout(() => {
-      if (stateRef.current !== state) return;
-      stateRef.current = null;
-      setState(null);
-    }, UNMOUNT_DELAY_MS);
+    const timer = setTimeout(() => setState(null), UNMOUNT_DELAY_MS);
     return () => clearTimeout(timer);
   }, [state]);
 
