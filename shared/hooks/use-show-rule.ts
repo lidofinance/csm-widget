@@ -2,7 +2,7 @@ import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { useModule } from 'modules/web3';
 import { useCallback, useContext, useMemo } from 'react';
 import invariant from 'tiny-invariant';
-import { evaluateShowRules } from 'utils/evaluate-show-rules';
+import { filterByShowRules } from './filter-by-show-rules';
 import { ShowFlagsContext } from './show-flags-provider';
 
 export type ShowRule =
@@ -83,15 +83,8 @@ export const useFilterShowRules = <T extends ShowRuleProps>(items: T[]) => {
   const state = useShowFlagsState();
   const { module } = useModule();
 
-  return useMemo(() => {
-    // Pending NOT_* stays visible so items don't pop in after the operator loads
-    const check = (rule: ShowRule) => state[rule] ?? rule.startsWith('NOT_');
-
-    return items
-      .filter(
-        ({ modules }) =>
-          !modules || (module !== undefined && modules.includes(module)),
-      )
-      .filter(({ showRules }) => evaluateShowRules(showRules, check));
-  }, [state, items, module]);
+  return useMemo(
+    () => filterByShowRules(items, state, module),
+    [state, items, module],
+  );
 };

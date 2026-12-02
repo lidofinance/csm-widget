@@ -31,7 +31,6 @@ export type Route = ShowRuleProps & {
   icon: JSX.Element;
   subPaths?: PATH[];
   suffix?: ReactNode;
-  colored?: boolean;
 };
 
 const presentation: Record<

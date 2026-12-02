@@ -1,8 +1,8 @@
 import type { NodeOperatorShortInfo } from '@lidofinance/lido-csm-sdk';
 import { Address, isAddressEqual } from 'viem';
+import { mainnet } from 'viem/chains';
+import { hasOperatorRole } from 'modules/web3/operator-provider/has-operator-role';
 import type { ShowFlagsState } from './use-show-rule';
-
-const MAINNET_CHAIN_ID = 1;
 
 const pendingGate = (pending: boolean, value: boolean) =>
   pending ? undefined : value;
@@ -91,13 +91,14 @@ export const deriveShowFlagsState = (i: ShowFlagsInputs): ShowFlagsState => {
     isAccountActive && isRewardsRole(nodeOperator, address);
   const hasClaimerRole =
     isAccountActive && isClaimerRole(nodeOperator, address);
-  const isNodeOperator = hasManagerRole || hasRewardsRole;
+  const isNodeOperator =
+    isAccountActive && !!nodeOperator && hasOperatorRole(nodeOperator, address);
   const isOperatorUnknown = isAccountActive && i.isOperatorPending;
   const createGate = (input: CreateInput) =>
     pendingGate(isAccountActive && input.isPending, input.canCreate);
 
   return {
-    IS_MAINNET: i.chainId === MAINNET_CHAIN_ID,
+    IS_MAINNET: i.chainId === mainnet.id,
     IS_CONNECTED_WALLET: isAccountActive,
     NOT_NODE_OPERATOR: pendingGate(isOperatorUnknown, !nodeOperator),
     IS_NODE_OPERATOR: pendingGate(isOperatorUnknown, isNodeOperator),

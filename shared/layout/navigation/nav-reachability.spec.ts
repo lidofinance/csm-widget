@@ -1,4 +1,6 @@
+import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { PATH } from 'consts/urls';
+import { filterByShowRules } from 'shared/hooks/filter-by-show-rules';
 import type { ShowFlags } from 'shared/hooks';
 import { resolveTerminal } from 'shared/navigate/gates/route-terminal';
 import {
@@ -6,25 +8,17 @@ import {
   simulateLoad,
   trueFlags,
 } from 'shared/navigate/gates/test-helpers';
-import { evaluateShowRules } from 'utils/evaluate-show-rules';
 import { NAV_ROUTES, NavRouteData } from './nav-routes';
 
-// Mirrors useFilterShowRules; module names match MODULE_NAME values
 const isVisible = (route: NavRouteData, flags: ShowFlags): boolean => {
   const moduleName = flags.IS_CSM
-    ? 'CSM'
+    ? MODULE_NAME.CSM
     : flags.IS_CSM_02
-      ? 'CSM_02'
+      ? MODULE_NAME.CSM_02
       : flags.IS_CM
-        ? 'CM'
+        ? MODULE_NAME.CM
         : undefined;
-  if (
-    route.modules &&
-    !(moduleName && (route.modules as string[]).includes(moduleName))
-  ) {
-    return false;
-  }
-  return evaluateShowRules(route.showRules, (rule) => flags[rule]);
+  return filterByShowRules([route], flags, moduleName).length > 0;
 };
 
 const STATES = buildStates();

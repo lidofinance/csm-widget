@@ -2,6 +2,7 @@ export * from './use-ens-resolution';
 export * from './use-ens-input';
 export * from './use-api-address-validation';
 export * from './use-awaiter';
+export * from './filter-by-show-rules';
 export * from './use-can-claim-ics';
 export * from './use-can-claim-idvtc';
 export * from './use-can-perform';
