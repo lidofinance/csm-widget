@@ -6,8 +6,7 @@ import {
   Stack,
   Tooltip,
 } from '@lidofinance/lido-app-ui';
-import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
-import { MODULE_METADATA, OPERATOR_TYPE_METADATA } from 'consts';
+import { OPERATOR_TYPE_METADATA } from 'consts';
 import { FC } from 'react';
 import { useOperatorTypeCurve } from 'shared/hooks';
 import { TypeBadgeButton } from 'shared/node-operator/operator-type';
@@ -18,7 +17,7 @@ import { VisibleType } from './prepend-blocked-0x01';
 import s from './type-card.module.css';
 
 export const TypeCard: FC<{ type: VisibleType }> = ({ type }) => {
-  const metadata = type.type ? OPERATOR_TYPE_METADATA[type.type] : undefined;
+  const metadata = OPERATOR_TYPE_METADATA[type.type];
   const curve = useOperatorTypeCurve(type.type);
 
   return (
@@ -26,31 +25,23 @@ export const TypeCard: FC<{ type: VisibleType }> = ({ type }) => {
       grow
       gap={16}
       justify="between"
-      data-testid={
-        metadata
-          ? `operatorTypeCard-${metadata.short.toLowerCase()}`
-          : 'operatorTypeCard-cm'
-      }
+      data-testid={`operatorTypeCard-${metadata.short.toLowerCase()}`}
     >
       <Stack gap={16}>
-        {type.type && (
-          <div>
-            <TypeBadgeButton
-              displayType={type.type}
-              curve={curve}
-              data-testid="operatorTypeCardBadge"
-            />
-          </div>
-        )}
+        <div>
+          <TypeBadgeButton
+            displayType={type.type}
+            curve={curve}
+            data-testid="operatorTypeCardBadge"
+          />
+        </div>
         <Stack gap={8}>
-          <H3 as="h2">
-            {metadata?.short ?? MODULE_METADATA[MODULE_NAME.CM].title}
-          </H3>
+          <H3 as="h2">{metadata.short}</H3>
           <div className={s.tagline}>
             <Description as="p">{getTypeTagline(type.type)}</Description>
           </div>
         </Stack>
-        {type.type && curve && <Parameters type={type.type} />}
+        {curve && <Parameters type={type.type} />}
       </Stack>
       {type.disabledReason ? (
         <Tooltip content={type.disabledReason} position="bottom" width={320}>

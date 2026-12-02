@@ -4,7 +4,7 @@ import { PATH } from 'consts/urls';
 
 export type VisibleType = {
   key: string;
-  type?: OPERATOR_TYPE;
+  type: OPERATOR_TYPE;
   href: PATH;
   label: string;
   matomoEvent: MATOMO_CLICK_EVENTS_TYPES;

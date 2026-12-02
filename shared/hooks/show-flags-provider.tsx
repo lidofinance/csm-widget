@@ -24,7 +24,7 @@ import {
   useCanCreateICS,
   useCanCreateIDVTC,
   useCanCreateNodeOperator,
-  useCreateOptions,
+  buildCreateOptions,
   useIcsApplyEnabled,
 } from 'shared/hooks';
 import { isSurveysAvailable } from './is-surveys-available';
@@ -60,17 +60,28 @@ const useComputeShowFlagsState = (): ShowFlagsState => {
     useCanCreate0x01();
   const { canCreate: canCreate0x02, isPending: isCreate0x02Pending } =
     useCanCreate0x02();
-  const { canCreate: canCreateICS, isPending: isCreateICSPending } =
-    useCanCreateICS();
+  const createICS = useCanCreateICS();
+  const createIDVTC = useCanCreateIDVTC();
+  const { canCreate: canCreateICS, isPending: isCreateICSPending } = createICS;
   const { canCreate: canCreateIDVTC, isPending: isCreateIDVTCPending } =
-    useCanCreateIDVTC();
+    createIDVTC;
   const { canCreate: canCreateCM, isPending: isCreateCMPending } =
     useCanCreateCM();
-  const createOptions = useCreateOptions();
   const referrer = useReferrer();
   const featureFlags = useFeatureFlags();
-  const { module, isCsmFamily } = useModule();
+  const { module, isCSM, isCSM02, isCM, isCsmFamily } = useModule();
   const icsApplyEnabled = useIcsApplyEnabled();
+  const createOptions = useMemo(
+    () =>
+      buildCreateOptions({
+        canCreate0x01,
+        canCreate0x02,
+        ics: createICS,
+        idvtc: createIDVTC,
+        icsApplyEnabled,
+      }),
+    [canCreate0x01, canCreate0x02, createICS, createIDVTC, icsApplyEnabled],
+  );
   const {
     data: topUpSupported,
     isPending: isTopUpSupportedPending,
@@ -129,9 +140,9 @@ const useComputeShowFlagsState = (): ShowFlagsState => {
         isTopUpSupportedPending,
         isTopUpSupportedLoading,
         isSurveysAvailable: isSurveysAvailable(module, featureFlags),
-        isCSM: module === MODULE_NAME.CSM,
-        isCSM02: module === MODULE_NAME.CSM_02,
-        isCM: module === MODULE_NAME.CM,
+        isCSM,
+        isCSM02,
+        isCM,
         isCsmFamily,
         isIdvtcType: isOperatorTypeIdvtc,
         isOperatorTypePending,
@@ -175,6 +186,9 @@ const useComputeShowFlagsState = (): ShowFlagsState => {
       isTopUpSupportedLoading,
       featureFlags,
       module,
+      isCSM,
+      isCSM02,
+      isCM,
       isCsmFamily,
       isOperatorTypeIdvtc,
       isOperatorTypePending,

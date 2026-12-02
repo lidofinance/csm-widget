@@ -54,7 +54,6 @@ export * from './use-operator-type-status';
 export * from './use-operator-weight';
 export * from './use-operators-count';
 export * from './use-operators-with-locked-bond';
-export * from './use-other-module';
 export * from './use-share-limit-percentage';
 export * from './use-share-limit-status';
 export * from './use-share-limit';
