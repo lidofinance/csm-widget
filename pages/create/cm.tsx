@@ -1,10 +1,11 @@
+import { PATH } from 'consts/urls';
 import { CreateNodeOperatorPage } from 'features/create-node-operator';
-import { CreatePageGate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <CreatePageGate rule="CAN_CREATE_CM">
+  <PageGate path={PATH.CREATE_CM}>
     <CreateNodeOperatorPage />
-  </CreatePageGate>
+  </PageGate>
 );
 
 export default Page;

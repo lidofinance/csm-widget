@@ -3,7 +3,8 @@
 // the wallet controller for richer flows. Keep this dependency-light and the connect
 // flow in ONE place so every script (and future agent) inherits the same verified path.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -15,8 +16,24 @@ const DIST_DIR = join(CACHE_DIR, 'dist');
 const DIST_ENTRY = join(DIST_DIR, 'playwright/index.js');
 const FULL_INSTALL_ENTRY = join(CACHE_DIR, 'node_modules/csm-dev-wallet/dist/playwright/index.js');
 
+// Import a package from the repo in cwd (not from this script's location), so the scripts can live
+// outside the repo. Picks the ESM entry of `exports` (require.resolve would return the CJS build).
+export const repoImport = async (spec) => {
+  const req = createRequire(join(process.cwd(), 'package.json'));
+  const [, name, sub] = spec.match(/^((?:@[^/]+\/)?[^/]+)(?:\/(.+))?$/);
+  const base = req.resolve.paths(spec)?.find((p) => existsSync(join(p, name, 'package.json')));
+  if (!base) throw new Error(`Cannot find "${name}" from ${process.cwd()} — run the script from the repo root (after yarn install)`);
+  const dir = join(base, name);
+  const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+  const entry = pkg.exports?.[sub ? `./${sub}` : '.'];
+  const rel = typeof entry === 'string' ? entry : entry?.import?.default ?? entry?.import ?? entry?.default ?? (sub ? sub : pkg.module ?? pkg.main ?? 'index.js');
+  return import(pathToFileURL(join(dir, rel)).href);
+};
+
 export const ORIGIN = process.env.APP_ORIGIN || 'http://localhost:3000';
 export const HOODI = 560048;
+const ANVIL_CHAIN = 31337; // the only network where csm-dev-wallet signs/sends for arbitrary addresses
+const REPO_ROOT = join(HERE, '../../../..');
 
 let LOG_STDERR = false;
 // Route progress logs to stderr instead of stdout. --json callers enable this so stdout carries ONLY
@@ -53,7 +70,7 @@ export const resolveViewport = (spec) => {
 export const loadDevWallet = async () => {
   // 1. Project devDep, if ever added. Cheapest path; let Node's resolver handle it.
   try {
-    return await import('csm-dev-wallet/playwright');
+    return await repoImport('csm-dev-wallet/playwright');
   } catch {
     /* fall through to cache */
   }
@@ -120,50 +137,178 @@ const fullInstall = () => {
   return import(pathToFileURL(FULL_INSTALL_ENTRY).href);
 };
 
-const moduleKeys = (role) =>
-  role === 'rewards' ? 'rewardsAddress' : role === 'owner' ? 'ownerAddress' : 'managerAddress';
-
-// Detect which module (csm/cm) and chain the target app is serving: module from the per-build
-// /manifest.json, chain from /runtime/window-env.js. Falls back to the old SSR __NEXT_DATA__
-// (publicRuntimeConfig) for deployments that predate the static shell. Explicit overrides win.
-const fetchText = async (url) => {
-  const res = await fetch(url);
-  return res.ok ? res.text() : '';
+const moduleKeys = (role) => {
+  if (role !== 'manager' && role !== 'rewards') throw new Error(`Unknown role "${role}" — use manager|rewards`);
+  return `${role}Address`;
 };
-export const detectAppConfig = async (origin) => {
+
+// One deployment serves every module the SDK deploys on its chain; the active module comes from the
+// selected operator. `module` here only says which module's operator `operatorId` means (ids repeat
+// across modules). Lowercase names are the dev wallet's; the app's cache stores SDK names.
+const SDK_MODULE = { csm: 'CSM', csm02: 'CSM_02', cm: 'CM' };
+const SHORT_MODULE = { CSM: 'csm', CSM_02: 'csm02', CM: 'cm' };
+export const DEFAULT_MODULE = 'csm';
+export const parseModule = (v) => {
+  const m = String(v).toLowerCase().replace('_', '');
+  if (!SDK_MODULE[m]) throw new Error(`Unknown module "${v}" — use csm|csm02|cm`);
+  return m;
+};
+export const deployedModules = async (chainId) => {
   try {
-    const [html, manifest, windowEnv] = await Promise.all([
-      fetchText(origin),
-      fetchText(`${origin}/manifest.json`),
-      fetchText(`${origin}/runtime/window-env.js`),
-    ]);
-    // legacy deploys bake the csm manifest into every build, so their HTML wins
-    const legacyModule = html.match(/"module":"(CSM|CM)"/i)?.[1];
-    const module = legacyModule ? legacyModule.toLowerCase() : /Curated Module/.test(manifest) ? 'cm' : 'csm';
-    const chainId = Number(`${windowEnv}${html}`.match(/"defaultChain":(\d+)/)?.[1]) || HOODI;
-    return { module, chainId };
+    const { getDeployedModules } = await repoImport('@lidofinance/lido-csm-sdk/common');
+    return getDeployedModules(chainId).map((m) => SHORT_MODULE[m]);
   } catch (e) {
-    log(`could not detect app config from ${origin} (${e.message}); assuming csm/${HOODI}`);
-    return { module: 'csm', chainId: HOODI };
+    log(`module set not chain-checked (${e.message.split('\n')[0]}); assuming all`);
+    return Object.keys(SDK_MODULE);
   }
+};
+// Chain from /runtime/window-env.js (`window.__env__.defaultChain`).
+export const detectAppConfig = async (origin) => {
+  let chainId = HOODI;
+  try {
+    const res = await fetch(`${origin}/runtime/window-env.js`);
+    chainId = Number((res.ok ? await res.text() : '').match(/"defaultChain":(\d+)/)?.[1]) || HOODI;
+  } catch (e) {
+    log(`could not detect chain from ${origin} (${e.message}); assuming ${HOODI}`);
+  }
+  return { chainId, modules: await deployedModules(chainId) };
+};
+
+// The app caches the active operator per address in localStorage `sm-no-<checksummed address>` =
+// {id, module: SDK name}; on load the cached pick wins whenever the address still manages it.
+export const operatorCacheKey = async (address) => {
+  const { getAddress } = await repoImport('viem');
+  return `sm-no-${getAddress(address)}`;
+};
+// Seeded with a numeric id on purpose: the app rewrites it with a string id once it resolves the
+// operator, which waitOperatorResolved uses as a viewport-independent "resolved" signal.
+const operatorCacheValue = (operatorId, module) => JSON.stringify({ id: Number(operatorId), module: SDK_MODULE[parseModule(module)] });
+
+// Seeded once per tab (sessionStorage guard): an init script reruns on every navigation and would
+// otherwise undo later in-app switches.
+const seedOperatorPick = async (context, { address, operatorId, module }) => {
+  const key = await operatorCacheKey(address);
+  await context.addInitScript(
+    ([k, v]) => {
+      try {
+        if (sessionStorage.getItem('vv-operator-seeded') === k) return;
+        sessionStorage.setItem('vv-operator-seeded', k);
+        localStorage.setItem(k, v);
+      } catch {
+        /* localStorage unavailable on this page — harmless */
+      }
+    },
+    [key, operatorCacheValue(operatorId, module)],
+  );
+};
+
+const forkAccounts = async (forkUrl) => {
+  const res = await fetch(forkUrl, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_accounts', params: [] }),
+  });
+  return (await res.json()).result ?? [];
+};
+
+// `fork` true -> http://127.0.0.1:<port from fork.env> for the app chain; a string is used as-is.
+export const resolveForkUrl = (fork, chainId) => {
+  if (!fork) return null;
+  if (typeof fork === 'string') return fork;
+  const env = {};
+  try {
+    for (const l of readFileSync(join(REPO_ROOT, 'fork.env'), 'utf8').split('\n')) {
+      const m = l.match(/^\s*(\w+)\s*=\s*(\d+)/);
+      if (m) env[m[1]] = m[2];
+    }
+  } catch {
+    /* no fork.env — use defaults */
+  }
+  const port = { 1: env.MAINNET_PORT || 8545, [HOODI]: env.HOODI_PORT || 8547 }[chainId];
+  if (!port) throw new Error(`No default fork port for chain ${chainId} — pass an explicit fork URL`);
+  return `http://127.0.0.1:${port}`;
+};
+
+const assertForkReachable = async (forkUrl, chainId) => {
+  const hint = `Start it: docker compose --env-file fork.env --profile ${chainId === 1 ? 'mainnet' : 'hoodi'} up -d --wait (or: anvil -f <rpc> --port <port> --chain-id ${chainId})`;
+  let got;
+  try {
+    const res = await fetch(forkUrl, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }),
+    });
+    got = Number((await res.json()).result);
+  } catch (e) {
+    throw new Error(`Fork ${forkUrl} unreachable (${e.message}). ${hint}`);
+  }
+  if (got !== chainId) throw new Error(`Fork ${forkUrl} reports chain ${got}, app expects ${chainId} (anvil needs --chain-id ${chainId}). ${hint}`);
+};
+
+// Merge-write JSON into a localStorage key before app JS runs, keeping anything already stored there.
+const seedStorageJson = (context, key, patch) =>
+  context.addInitScript(
+    ([k, p]) => {
+      try {
+        const cur = JSON.parse(localStorage.getItem(k) || '{}');
+        const next = { ...cur, ...p };
+        for (const [pk, pv] of Object.entries(p)) {
+          if (pv && typeof pv === 'object' && !Array.isArray(pv)) next[pk] = { ...(cur[pk] || {}), ...pv };
+        }
+        localStorage.setItem(k, JSON.stringify(next));
+      } catch {
+        /* localStorage unavailable on this page — harmless */
+      }
+    },
+    [key, patch],
+  );
+
+// Click "Continue" in the "Confirm your Node Operator" modal the tx forms open before sending.
+// No-op (returns false) when it doesn't show up within `timeout`.
+export const confirmOperatorIfAsked = async (page, timeout = 30000) => {
+  const btn = page.getByRole('button', { name: 'Continue', exact: true });
+  if (!(await btn.first().waitFor({ state: 'visible', timeout }).then(() => true, () => false))) return false;
+  await btn.first().click();
+  return true;
+};
+
+// Click the SIWE "Sign in" button and wait for sessionStorage `siwe-token-<address>` = `"Bearer <jwt>"`.
+// Needs `anvilAccount` on a fork (only signing source) and a reachable survey API. Returns the token.
+export const siweSignIn = async (page, timeout = 30000) => {
+  await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
+  const handle = await page
+    .waitForFunction(
+      () => {
+        const key = Object.keys(sessionStorage).find((k) => k.startsWith('siwe-token-'));
+        return key ? sessionStorage.getItem(key) : null;
+      },
+      undefined,
+      { timeout },
+    )
+    .catch(() => {
+      throw new Error('no siwe-token after Sign in: survey API unreachable or the signature was rejected');
+    });
+  const raw = await handle.jsonValue();
+  return raw.startsWith('"') ? JSON.parse(raw) : raw; // the app stores it JSON-encoded
 };
 
 // Navigate with retries + an app-readiness wait. The local dev server cold-compiles on first hit and
 // can hang past `domcontentloaded` (the event never fires) or briefly serve 404 chunks — a single
 // plain goto then just times out. Instead: `commit` the navigation (resolves as soon as the response
 // starts, not blocked on a slow/stuck load), then wait for the app shell to actually render (the
-// connect button, the account chip, or — when a connected wallet manages 2+ operators and no cached
-// pick matches one of them — the mandatory operator-selection prompt, since the app shell is
-// deliberately hidden while that prompt is open). On failure, retry the whole navigation — a fresh
+// connect button, the account chip, or the operator-selection prompt). On failure, retry the whole navigation — a fresh
 // goto picks up freshly-compiled chunks once the server settles. Used for the first load and every
 // route change.
 const APP_READY = '[data-testid="connectBtn"], [data-testid="accountSectionHeader"], [data-testid="selectModalOperatorRow"]';
+// /test/* mock pages render <Layout dummy>: no connect button or account chip.
+const MOCK_READY = 'main h1, main h2, main h3';
+const readySelector = (url) => (/^\/test\//.test(new URL(url).pathname) ? MOCK_READY : APP_READY);
 export const gotoReady = async (page, url, { attempts = 3, navTimeout = 25000, readyTimeout = 25000 } = {}) => {
   let lastErr;
   for (let i = 1; i <= attempts; i++) {
     try {
       await page.goto(url, { waitUntil: 'commit', timeout: navTimeout });
-      await page.waitForSelector(APP_READY, { state: 'visible', timeout: readyTimeout });
+      await page.waitForSelector(readySelector(url), { state: 'visible', timeout: readyTimeout });
       if (i > 1) log(`navigate ${url}: ready on attempt ${i}`);
       return;
     } catch (e) {
@@ -220,18 +365,17 @@ export const diagnosticsSummary = (d) => {
   return { total: Object.values(counts).reduce((a, b) => a + b, 0), counts };
 };
 
-// Open the app already connected as `address` (or as operator #`operatorId`'s `role` address).
-// `origin` may be any instance (defaults to localhost:3000 / $APP_ORIGIN). module/chainId auto-detect
-// from the app unless given. `selectPrompt: true` captures the mandatory operator-selection prompt
-// instead of resolving it — see the flag's own comment below. Returns { context, wallet, page,
-// diagnostics, address, operator, origin, module, chainId, theme, viewport }. Caller is responsible
-// for context.close().
+// Open the app already connected as `address` (or as `module` operator #`operatorId`'s `role` address).
+// `origin` may be any instance (defaults to localhost:3000 / $APP_ORIGIN); chainId auto-detects from the
+// app unless given. `selectPrompt: true` captures the mandatory operator-selection prompt instead of
+// resolving it. Returns { context, wallet, page, diagnostics, address, operator, origin, module,
+// chainId, theme, viewport, … }. Caller is responsible for context.close().
 export const connectAs = async ({
   address,
   operatorId,
   role = 'manager',
   origin = ORIGIN,
-  module,
+  module = DEFAULT_MODULE, // which module `operatorId` belongs to
   chainId,
   route = '/',
   headless = true,
@@ -239,19 +383,62 @@ export const connectAs = async ({
   viewport,
   connect = true,
   selectPrompt = false, // capture the operator-selection prompt instead of auto-resolving it
+  fork, // true | RPC url: run against a local anvil fork (tx-capable wallet)
+  signing, // 'approve'|'reject'|'error'|'prompt' (default 'approve' with a fork; live chains are watch-only)
+  ipfs, // IPFS gateway url seeded into lido-user-config.ipfsGateways (fork: local kubo gateway)
+  clApiUrl, // seeded into lido-user-config.clApiUrls[chainId] (e.g. the CL mock http://localhost:5052)
+  surveyApiUrl, // seeded into lido-user-config.surveyApiUrl (dev builds only; prod CSP blocks http://localhost)
+  timeout, // ms for navigation + app-ready waits (default 25s, 60s ready after a fork reload); raise for slow first loads, e.g. mainnet fork
+  wait, // extra ms to let data cards load before the screenshot (default 2500); raise on a cold mainnet fork
+  anvilAccount, // fork only: true | index -> connect as that anvil pre-funded account (the only source that can sign messages)
+  flags, // { flagName: boolean } -> localStorage 'lido-feature-flags'
   onPage, // invoked (page, context, diagnostics) as soon as the page exists — lets callers
   //         screenshot the failure point even if a later step throws.
 } = {}) => {
   const detected = await detectAppConfig(origin);
-  module = (module ?? detected.module).toLowerCase();
+  module = parseModule(module);
   chainId = chainId ?? detected.chainId;
-  log(`target ${origin} — module=${module} chain=${chainId}`);
+  if (operatorId != null && !detected.modules.includes(module)) {
+    throw new Error(`${module} is not deployed on chain ${chainId} (deployed: ${detected.modules.join(', ')})`);
+  }
+  const forkUrl = resolveForkUrl(fork, chainId);
+  if (forkUrl) await assertForkReachable(forkUrl, chainId);
+  else if (signing) log(`WARN: signing=${signing} ignored on a live chain — live RPC is watch-only, txs would fail (use fork)`);
+  let accountSource;
+  if (anvilAccount != null && anvilAccount !== false) {
+    if (!forkUrl) throw new Error('--anvil-account needs --fork (anvil pre-funded accounts only exist on a fork)');
+    if (address) throw new Error('--anvil-account conflicts with --address (it picks the address itself); --operator N is allowed and picks N in the selection prompt');
+    const index = anvilAccount === true ? 0 : Number(anvilAccount);
+    const accounts = await forkAccounts(forkUrl);
+    if (!accounts[index]) throw new Error(`Fork ${forkUrl} has no eth_accounts[${index}] (${accounts.length} accounts)`);
+    address = accounts[index];
+    accountSource = { type: 'anvil', index };
+    log(`anvil account #${index} = ${address}`);
+  }
+  const signingMode = forkUrl ? signing ?? 'approve' : undefined;
+  // In fork mode the wallet must sit on the anvil network (31337) to sign; the dapp still sees `chainId`.
+  const walletNetwork = forkUrl ? ANVIL_CHAIN : chainId;
+  log(`target ${origin} — module=${module} chain=${chainId}${forkUrl ? ` fork=${forkUrl} signing=${signingMode}` : ''}`);
   if (theme && !['light', 'dark'].includes(theme)) throw new Error('--theme must be light or dark');
   const vp = resolveViewport(viewport);
+  const nav = timeout ? { navTimeout: timeout, readyTimeout: timeout } : undefined;
+  const forkNav = timeout ? nav : { readyTimeout: 60000 };
 
   const { launch } = await loadDevWallet();
   const { context, wallet } = await launch({ headless });
-  await wallet.setup({ origin, network: chainId });
+  await wallet.setup({ origin, network: walletNetwork, signingMode });
+  if (forkUrl) {
+    // The wallet only learns the forked-from chain from its popup UI; without it the dapp sees 0x7a69.
+    const sw = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker', { timeout: 10000 }));
+    await sw.evaluate((id) => chrome.storage.session.set({ anvilForkedFrom: id }), chainId);
+  }
+  const userConfig = {};
+  if (forkUrl) userConfig.rpcUrls = { [chainId]: forkUrl };
+  if (clApiUrl) userConfig.clApiUrls = { [chainId]: clApiUrl };
+  if (ipfs) userConfig.ipfsGateways = [ipfs];
+  if (surveyApiUrl) userConfig.surveyApiUrl = surveyApiUrl;
+  if (Object.keys(userConfig).length) await seedStorageJson(context, 'lido-user-config', userConfig);
+  if (flags && Object.keys(flags).length) await seedStorageJson(context, 'lido-feature-flags', flags);
 
   const page = await context.newPage();
   const diagnostics = attachDiagnostics(page); // start collecting console/network health before any nav
@@ -273,9 +460,11 @@ export const connectAs = async ({
   // `connectModal` stays as a self-healing fallback if a seeded reconnect doesn't take (wagmi.store
   // schema bump, terms-version key drift, etc.).
   let target = connect ? address || null : null;
+  const pickOperator = operatorId != null && !selectPrompt;
   if (target) {
-    await wallet.setup({ origin, network: chainId, account: target }); // eth_accounts returns it from boot
+    await wallet.setup({ origin, network: walletNetwork, account: target, accountSource, signingMode }); // eth_accounts returns it from boot
     await seedConnection(context, { address: target, chainId });
+    if (pickOperator) await seedOperatorPick(context, { address: target, operatorId, module });
   }
   if (selectPrompt) {
     // Force the prompt to reappear even if an earlier run cached a pick for this address: clear only
@@ -291,22 +480,31 @@ export const connectAs = async ({
       }
     });
   }
-  await gotoReady(page, origin);
+  await gotoReady(page, origin, nav);
 
   if (connect) {
     try {
-      await wallet.setRpcUrl(page, chainId, `${origin}/api/rpc`);
+      await wallet.setRpcUrl(page, walletNetwork, forkUrl ?? `${origin}/api/rpc`);
     } catch (e) {
       log('setRpcUrl warn:', e.message);
     }
+    if (forkUrl) {
+      await page.evaluate((id) => window.ethereum.request({ method: 'wallet_testSetNetwork', params: [{ chainId: id }] }), ANVIL_CHAIN);
+      if (target) await gotoReady(page, origin, forkNav); // reload so the app boots against the fork
+    }
 
     if (!target && operatorId != null) {
-      // Operator addresses depend on module (CSM/CM differ). refreshOperators pulls live data via the
+      // The same id is a different operator in each module. refreshOperators pulls live data via the
       // app's RPC proxy; on a just-started/recompiling dev server it can come back empty, making
       // getOperator throw "not found" — retry once with an explicit rpcUrl, then a clear error.
       let op = null;
-      for (let attempt = 0; attempt < 2 && !op; attempt++) {
-        await wallet.refreshOperators(page, chainId, module, attempt ? `${origin}/api/rpc` : undefined).catch(() => {});
+      // On a cold lazy fork (mainnet) each refresh times out at the wallet's 30s RPC limit but still
+      // warms the fork's state cache, so later attempts succeed — give forks more tries.
+      for (let attempt = 0; attempt < (forkUrl ? 4 : 2) && !op; attempt++) {
+        // Fork operators may not exist live, so read the fork directly (chainId stays the app chain: the
+        // helper has no operator table for 31337).
+        const rpcUrl = forkUrl ?? (attempt ? `${origin}/api/rpc` : undefined);
+        await wallet.refreshOperators(page, chainId, module, rpcUrl).catch(() => {});
         op = await wallet.getOperator(page, String(operatorId), chainId, module).catch(() => null);
       }
       if (!op) {
@@ -315,9 +513,10 @@ export const connectAs = async ({
       target = op[moduleKeys(role)];
       if (!target) throw new Error(`Operator #${operatorId} has no ${role} address`);
       log(`${module} operator #${operatorId} ${role} = ${target}`);
-      await wallet.switchAccount(page, target);
+      await wallet.switchAccount(page, target, accountSource);
       await seedConnection(context, { address: target, chainId });
-      await gotoReady(page, origin); // reload so wagmi boots with the seeded connection
+      if (pickOperator) await seedOperatorPick(context, { address: target, operatorId, module });
+      await gotoReady(page, origin, forkUrl ? forkNav : nav); // reload so wagmi boots with the seeded connection
     }
     if (!target) throw new Error('Provide { address } or { operatorId } (or connect:false to capture the disconnected state)');
 
@@ -326,35 +525,30 @@ export const connectAs = async ({
       log('connected via seeded session (modal skipped)');
     } else {
       log('seeded reconnect did not take — using the connect modal');
-      await wallet.switchAccount(page, target);
+      await wallet.switchAccount(page, target, accountSource);
       await connectModal(page);
     }
 
-    // Only now is the wallet definitely connected, so the selection prompt (if this wallet needs one)
-    // has had its chance to render — resolving any earlier races the operators query.
-    if (!selectPrompt) await resolveOperatorSelection(page, operatorId);
+    if (!selectPrompt && operatorId == null) await resolveOperatorSelection(page);
   }
 
   if (route && route !== '/') {
-    await gotoReady(page, origin + route);
-    if (connect && !selectPrompt) await resolveOperatorSelection(page, operatorId);
+    await gotoReady(page, origin + route, forkUrl ? forkNav : nav);
+    if (connect && !selectPrompt && operatorId == null) await resolveOperatorSelection(page);
   }
-  await settle(page);
+  await settle(page, wait);
 
-  // Connecting "as operator N" only pins the wallet ADDRESS. If that address manages several
-  // operators, the app shows a default (the first / last-cached one), which may not be N — so
-  // switch the in-app operator selection to N and confirm. Done last, on the final route page,
-  // because the selection is connection-scoped and a fresh navigation resets it to the default.
+  // The seeded pick only takes when the connected address manages that module's operator; confirm it
+  // from the app's own cache, which it rewrites to whatever it resolved.
   let operator = null;
   if (connect && !selectPrompt) {
-    operator = await currentOperatorId(page);
-    if (operatorId != null && operator !== String(operatorId)) {
-      operator = (await ensureOperator(page, operatorId)).operator;
-    }
+    const current = operatorId != null ? await ensureOperator(page, operatorId, module) : await currentOperator(page);
+    operator = current.operator;
+    module = current.module ?? module;
   }
   // Verify the theme took (and fall back to the toggler if emulateMedia were ever ignored).
   if (theme) await ensureTheme(page, theme);
-  return { context, wallet, page, diagnostics, address: target, operator, origin, module, chainId, theme, viewport: vp?.name };
+  return { context, wallet, page, diagnostics, address: target, operator, origin, module, chainId, theme, viewport: vp?.name, fork: forkUrl, signing: signingMode ?? null, accountSource: accountSource ?? null, surveyApiUrl: surveyApiUrl ?? null };
 };
 
 // The verified connect flow: connectBtn -> accept Terms checkbox -> pick the injected
@@ -377,9 +571,8 @@ export const connectModal = async (page) => {
   }
 };
 
-// Is a wallet currently connected? Used to confirm a seeded reconnect. True for the normal shell
-// (header account chip) AND for a pending operator-selection prompt — that prompt replaces the shell
-// while it is open, so waiting only for the chip would read a connected wallet as disconnected.
+// Is a wallet currently connected? Used to confirm a seeded reconnect: the header account chip or a
+// pending operator-selection prompt.
 export const isConnected = (page, timeout = 15000) =>
   page
     .waitForFunction(
@@ -443,90 +636,118 @@ export const settle = async (page, extraMs = 2500) => {
   await page.waitForTimeout(extraMs);
 };
 
+// The connected account's cached operator pick ({id, module: SDK name} or null) and the header's #id.
+const readOperatorCache = (page) =>
+  page.evaluate(async () => {
+    const accounts = await window.ethereum?.request({ method: 'eth_accounts' }).catch(() => []);
+    const want = accounts?.[0] && `sm-no-${accounts[0]}`.toLowerCase();
+    const key = want && Object.keys(localStorage).find((k) => k.toLowerCase() === want);
+    let cached = null;
+    try {
+      cached = key ? JSON.parse(localStorage.getItem(key)) : null;
+    } catch {
+      /* corrupted entry — the app ignores it too */
+    }
+    const headerId = (document.querySelector('[data-testid="nodeOperatorHeader"]')?.innerText || '').match(/#(\d+)/)?.[1] ?? null;
+    return { account: accounts?.[0] ?? null, cached, headerId, prompt: !!document.querySelector('[data-testid="selectModalOperatorRow"]') };
+  });
+
 // Snapshot of what the app currently shows — handy for assertions/logging.
-export const readState = (page) =>
-  page.evaluate(() => {
+export const readState = async (page) => {
+  const base = await page.evaluate(() => {
     const t = (id) => document.querySelector(`[data-testid="${id}"]`)?.innerText?.replace(/\s+/g, ' ').trim() || null;
     return {
       url: location.pathname,
-      connected: !document.querySelector('[data-testid="connectBtn"]'),
+      // not `!connectBtn`: /test/* mock pages render neither the button nor the chip
+      connected: !!document.querySelector('[data-testid="accountSectionHeader"], [data-testid="selectModalOperatorRow"]'),
       account: t('accountSectionHeader'),
       operator: t('nodeOperatorHeader'),
       selectPrompt: !!document.querySelector('[data-testid="selectModalOperatorRow"]'),
     };
   });
+  const { operator, module } = await currentOperator(page);
+  return { ...base, operatorId: operator, module };
+};
 
 // The numeric id of the operator the app currently shows (from the header chip), or null.
-export const currentOperatorId = (page) =>
-  page.evaluate(() => {
-    const m = (document.querySelector('[data-testid="nodeOperatorHeader"]')?.innerText || '').match(/#(\d+)/);
-    return m ? m[1] : null;
-  });
+export const currentOperatorId = async (page) => (await readOperatorCache(page)).headerId;
 
-// Resolve the mandatory "Select Node Operator" prompt the app opens when the connected wallet
-// manages 2+ operators and no cached pick matches one of them. The whole row is the click target
-// (there is no per-row button). Picks #operatorId when given, else the first row; no-op when no
-// prompt is open, so it is safe to call after every navigation.
-export const resolveOperatorSelection = async (page, operatorId) => {
+// The active operator as { operator: id, module: csm|csm02|cm } (nulls when none). The module comes from
+// the app's cache because the UI names CSM and CSM_02 operators alike ("CSM#4").
+export const currentOperator = async (page) => {
+  const { cached, headerId, prompt } = await readOperatorCache(page);
+  const resolved = typeof cached?.id === 'string';
+  if (prompt || !resolved || (headerId && headerId !== cached.id)) return { operator: headerId, module: null };
+  return { operator: cached.id, module: SHORT_MODULE[cached.module] ?? null };
+};
+
+const promptRows = async (page) =>
+  (await page.getByTestId('selectModalOperatorRow').allInnerTexts().catch(() => [])).map((t) => t.replace(/\s+/g, ' ').trim());
+
+// Waits until operators loaded: the app wrote its own pick (string id), the sidebar switcher rendered
+// (desktop only, and only for wallets with operators) or the selection prompt opened.
+const waitOperatorResolved = async (page, timeout = 20000) => {
+  const { account } = await readOperatorCache(page);
+  const key = account ? await operatorCacheKey(account) : null;
+  await page
+    .waitForFunction(
+      (k) => {
+        if (document.querySelector('[data-testid="selectModalOperatorRow"], [data-testid="nodeOperatorHeader"]')) return true;
+        try {
+          return typeof JSON.parse(localStorage.getItem(k) || 'null')?.id === 'string';
+        } catch {
+          return false;
+        }
+      },
+      key,
+      { timeout },
+    )
+    .catch(() => {});
+};
+
+// Resolve the mandatory "Choose a Node Operator" prompt the app opens when the connected wallet
+// manages 2+ operators and no cached pick matches one of them by clicking its first row (the whole row
+// is the click target). To pick a specific operator use ensureOperator: rows can't tell CSM from CSM_02.
+// No-op when no prompt is open, so it is safe to call after every navigation.
+export const resolveOperatorSelection = async (page) => {
+  await waitOperatorResolved(page, 10000);
   const rows = page.getByTestId('selectModalOperatorRow');
   if (!(await rows.first().isVisible({ timeout: 3000 }).catch(() => false))) {
     return { prompted: false, selected: null };
   }
-
-  let target = rows.first();
-  if (operatorId != null) {
-    const want = String(operatorId);
-    // `#318(?!\d)` so #31 / #3 don't match #318, and #318 doesn't match #3180.
-    const match = rows.filter({ hasText: new RegExp(`#${want}(?!\\d)`) });
-    if ((await match.count()) === 0) {
-      const available = (await rows.allInnerTexts().catch(() => [])).map((t) => t.replace(/\s+/g, ' ').trim());
-      throw new Error(`Operator #${want} not available for the connected address. Selection prompt shows: ${JSON.stringify(available)}`);
-    }
-    target = match.first();
-  }
-
-  const picked = (await target.innerText().catch(() => '')).match(/#(\d+)/)?.[1] ?? null;
-  await target.click();
+  const picked = (await rows.first().innerText().catch(() => '')).match(/#(\d+)/)?.[1] ?? null;
+  await rows.first().click();
   await rows.first().waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
   await settle(page);
-  log(`selected operator #${picked} in the selection prompt`);
+  log(`selected operator #${picked} (first row) in the selection prompt`);
   return { prompted: true, selected: picked };
 };
 
-// Make the app's ACTIVE operator be #operatorId by driving the in-app switcher. No-op if it's
-// already active. This changes only the app-level operator selection, not the wallet account —
-// the connected address must manage that operator (else the switcher won't list it and we throw).
-export const ensureOperator = async (page, operatorId) => {
-  const want = String(operatorId);
-  if ((await currentOperatorId(page)) === want) return { switched: false, operator: want };
+// Make the app's active operator be `module` #operatorId: write the app's cached pick and reload (the
+// in-memory selection outranks the cache, so a storage write alone does not switch). Changes only the
+// app-level selection, not the wallet account; throws when the connected address doesn't manage it.
+export const ensureOperator = async (page, operatorId, module = DEFAULT_MODULE) => {
+  const want = { operator: String(operatorId), module: parseModule(module) };
+  const label = `${want.module}#${want.operator}`;
+  const matches = (c) => c.operator === want.operator && c.module === want.module;
+  await waitOperatorResolved(page);
+  if (matches(await currentOperator(page))) return { switched: false, ...want };
 
-  // The switcher lives in the header, which is hidden while the selection prompt is open — resolve
-  // that first, and skip the switcher entirely when the prompt already landed on the wanted operator.
-  const { selected } = await resolveOperatorSelection(page, operatorId);
-  if (selected === want) return { switched: true, operator: want };
-
-  const header = page.getByTestId('nodeOperatorHeader').first();
-  if (!(await header.isVisible({ timeout: 5000 }).catch(() => false))) {
-    throw new Error(`Cannot select operator #${want}: no operator switcher (is an operator connected?)`);
-  }
-  await header.click();
-  const rows = page.getByTestId('switchModalOperatorRow');
-  await rows.first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
-  // `#318(?!\d)` so #31 / #3 don't match #318, and #318 doesn't match #3180.
-  const target = rows.filter({ hasText: new RegExp(`#${want}(?!\\d)`) });
-  if ((await target.count()) === 0) {
-    const available = (await rows.allInnerTexts().catch(() => [])).map((t) => t.replace(/\s+/g, ' ').trim());
-    await page.keyboard.press('Escape').catch(() => {});
-    throw new Error(`Operator #${want} not available for the connected address. Switcher shows: ${JSON.stringify(available)}`);
-  }
-  await target.first().getByRole('button', { name: 'Switch' }).click();
-  await page.waitForTimeout(1500);
-  await page.keyboard.press('Escape').catch(() => {}); // close modal if it didn't auto-close
+  const { account } = await readOperatorCache(page);
+  if (!account) throw new Error(`Cannot select ${label}: no connected account`);
+  const key = await operatorCacheKey(account);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, operatorCacheValue(want.operator, want.module)]);
+  await gotoReady(page, page.url());
+  await waitOperatorResolved(page);
   await settle(page);
-  const operator = await currentOperatorId(page);
-  if (operator !== want) log(`WARN: requested #${want} but header shows #${operator} after switch`);
-  else log(`switched in-app to operator #${want}`);
-  return { switched: true, operator };
+  const current = await currentOperator(page);
+  if (!matches(current)) {
+    const rows = await promptRows(page);
+    const shown = rows.length ? `selection prompt shows ${JSON.stringify(rows)}` : `app shows ${current.module ?? '?'}#${current.operator}`;
+    throw new Error(`Operator ${label} is not available for ${account}: ${shown}`);
+  }
+  log(`switched in-app to operator ${label}`);
+  return { switched: true, ...want };
 };
 
 // Detect the app's current theme from the perceived luminance of the page background (light ≈ 0.96,

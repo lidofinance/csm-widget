@@ -1,6 +1,7 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME, type NodeOperatorInfo } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useUserConfig } from 'config/user-config';
+import { config } from 'config';
 import {
   KEY_FEE_SPLITS,
   KEY_OPERATOR_BALANCE,
@@ -11,13 +12,9 @@ import {
   KEY_OPERATOR_KEYS,
   KEY_OPERATOR_METADATA,
   KEY_OPERATOR_REWARDS,
-  KEY_OPERATORS,
+  operatorsQueryKey,
   KEY_STETH_POOL_DATA,
 } from 'modules/web3';
-import {
-  NodeOperatorContext,
-  type NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import type { OperatorRef } from 'modules/web3/operator-provider/types';
 import { FC, PropsWithChildren, useCallback, useMemo, useState } from 'react';
 import { WagmiProvider } from 'wagmi';
@@ -61,46 +58,31 @@ const MockOperatorProvider: FC<
     [active, record],
   );
 
-  const value: NodeOperatorContextValue = useMemo(
-    () => ({
-      isPending: false,
-      needsSelection: false,
-      isDiscovering: false,
-      dismissSelection: () => {},
-      requestSelection: () => {},
-      selectionFilter: undefined,
-      nodeOperator,
-      activeModule: nodeOperator?.module,
-      switchNodeOperator,
-    }),
-    [nodeOperator, switchNodeOperator],
-  );
-
   return (
-    <NodeOperatorContext.Provider value={value}>
+    <MockNodeOperator
+      nodeOperator={nodeOperator}
+      switchNodeOperator={switchNodeOperator}
+      operators={record.available}
+    >
       {children}
-    </NodeOperatorContext.Provider>
+    </MockNodeOperator>
   );
 };
 
 export const MockMyOperatorsProvider: FC<
   PropsWithChildren<{ variant?: MyOperatorsVariant }>
 > = ({ variant = 'csm-many', children }) => {
-  const { defaultChain } = useUserConfig();
   const record = VARIANTS[variant];
 
   const wagmiConfig = useMemo(
-    () => createMockWagmiConfig(defaultChain, ADDRESS),
-    [defaultChain],
+    () => createMockWagmiConfig(config.defaultChain, ADDRESS),
+    [],
   );
 
   const queryClient = useMemo(() => {
     const client = createMockQueryClient();
 
-    client.setQueryData(
-      [...KEY_OPERATORS, { address: ADDRESS }],
-      record.available,
-    );
+    client.setQueryData(operatorsQueryKey(ADDRESS), record.available);
 
     const seedOperator = ({
       operator,

@@ -9,7 +9,7 @@ import {
 } from '@lidofinance/lido-app-ui';
 import { FC, useState } from 'react';
 import type { MemberDto } from 'modules/surveys-sdk/generated';
-import { ConfirmModalProps, getUseConfirmModal } from 'shared/hooks';
+import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
 import { ConfirmationList } from '../../shared';
 import { MemberSummary } from '../initialized/member-summary';
@@ -100,4 +100,5 @@ const ConfirmRotationModal: FC<ConfirmRotationModalProps> = ({
   );
 };
 
-export const useConfirmRotationModal = getUseConfirmModal(ConfirmRotationModal);
+export const useConfirmRotationModal = () =>
+  useConfirmModal(ConfirmRotationModal);

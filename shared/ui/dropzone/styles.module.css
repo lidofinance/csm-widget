@@ -64,6 +64,11 @@
   pointer-events: none;
 }
 
+.uploadButton.uploadButton {
+  margin-top: 4px;
+  pointer-events: auto;
+}
+
 .textarea {
   display: block;
   box-sizing: border-box;
@@ -75,7 +80,6 @@
   background-color: transparent;
   color: transparent;
   caret-color: var(--lido-app-ui-color-text-default);
-  pointer-events: none;
   cursor: text;
   resize: none;
 }
@@ -85,7 +89,6 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   line-height: var(--lido-app-ui-line-height-description);
-  pointer-events: auto;
 }
 
 .textarea:disabled {

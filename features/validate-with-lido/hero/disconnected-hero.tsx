@@ -5,7 +5,7 @@ import { useConnectWallet } from 'shared/wallet/connect/use-connect-wallet';
 import { HeroCard, HeroText } from './hero-card';
 
 export const DisconnectedHero: FC = () => {
-  const { handleClick, disabled } = useConnectWallet(
+  const { handleClick } = useConnectWallet(
     MATOMO_CLICK_EVENTS_TYPES.connectToBecomeNodeOperator,
   );
 
@@ -31,7 +31,6 @@ export const DisconnectedHero: FC = () => {
             variant="primary"
             size="big"
             onClick={handleClick}
-            disabled={disabled}
             data-testid="heroConnectBtn"
           >
             Connect wallet

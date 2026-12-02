@@ -5,6 +5,8 @@ export const CSM_CREATE_STEPS = {
   create: 'Create Node Operator',
 } as const;
 
+export const CHOOSE_STEP = 'choose';
+
 export type CsmCreateStage = 'acknowledgement' | 'choose' | 'upload';
 
 export type CsmCreateSteps = { steps: string[]; current: number };

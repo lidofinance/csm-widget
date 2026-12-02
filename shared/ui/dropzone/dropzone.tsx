@@ -1,4 +1,8 @@
-import { SegmentedControl, type SegmentItem } from '@lidofinance/lido-app-ui';
+import {
+  Button,
+  SegmentedControl,
+  type SegmentItem,
+} from '@lidofinance/lido-app-ui';
 import {
   useId,
   useRef,
@@ -79,7 +83,7 @@ export const Dropzone: FC<DropzoneProps> = ({
     if (files.length > 0) onFiles?.(files);
   };
 
-  const handleZoneClick = () => {
+  const openFileChooser = () => {
     if (!disabled && !hasValue && !children) fileInputRef.current?.click();
   };
 
@@ -87,7 +91,7 @@ export const Dropzone: FC<DropzoneProps> = ({
     if (event.key !== 'Enter' && event.key !== ' ') return;
     if (event.target !== event.currentTarget) return;
     event.preventDefault();
-    handleZoneClick();
+    openFileChooser();
   };
 
   const handleFileInputChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -130,7 +134,6 @@ export const Dropzone: FC<DropzoneProps> = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={handleZoneClick}
         onKeyDown={handleZoneKeyDown}
         onPaste={onPaste != null || onChange != null ? handlePaste : undefined}
       >
@@ -139,7 +142,21 @@ export const Dropzone: FC<DropzoneProps> = ({
         ) : (
           <>
             {!hasValue && placeholder != null ? (
-              <div className={s.placeholder}>{placeholder}</div>
+              <div className={s.placeholder}>
+                {placeholder}
+                {onFiles != null ? (
+                  <Button
+                    type="button"
+                    variant="subtle"
+                    size="small"
+                    className={s.uploadButton}
+                    disabled={disabled}
+                    onClick={openFileChooser}
+                  >
+                    Choose file
+                  </Button>
+                ) : null}
+              </div>
             ) : null}
             <textarea
               className={s.textarea}
@@ -153,7 +170,6 @@ export const Dropzone: FC<DropzoneProps> = ({
               data-filled={hasValue || undefined}
               onChange={(event) => onChange?.(event.target.value)}
               onBlur={onBlur}
-              onClick={(event) => event.stopPropagation()}
             />
           </>
         )}

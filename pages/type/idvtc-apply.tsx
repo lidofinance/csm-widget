@@ -1,18 +1,11 @@
-import { PATH } from 'consts';
+import { PATH } from 'consts/urls';
 import { IdvtcApplyPage } from 'features/idvtc';
-import { FC } from 'react';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
-const IdvtcApply: FC = () => {
-  return (
-    <GateLoaded>
-      <Gate rule="IS_CSM_FAMILY_SCOPE" fallback={<Navigate path={PATH.HOME} />}>
-        <Gate rule="ICS_APPLY_ENABLED" fallback={<Navigate path={PATH.HOME} />}>
-          <IdvtcApplyPage />
-        </Gate>
-      </Gate>
-    </GateLoaded>
-  );
-};
+const Page = () => (
+  <PageGate path={PATH.TYPE_IDVTC_APPLY}>
+    <IdvtcApplyPage />
+  </PageGate>
+);
 
-export default IdvtcApply;
+export default Page;

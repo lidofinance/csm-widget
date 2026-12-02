@@ -1,7 +1,7 @@
 import { Button } from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES, PATH } from 'consts';
-import { OperatorRef, useNodeOperator } from 'modules/web3';
-import { isSameOperator, SwitchToOperatorButton } from 'shared/node-operator';
+import { isSameOperator, OperatorRef, useNodeOperator } from 'modules/web3';
+import { SwitchToOperatorButton } from 'shared/node-operator';
 import { FC } from 'react';
 import { trackMatomoEvent } from 'utils';
 

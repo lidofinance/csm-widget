@@ -1,7 +1,7 @@
 import { MODULE_NAME, getNodeOperatorRoles } from '@lidofinance/lido-csm-sdk';
 import { useOperatorCustomAddresses } from 'features/create-node-operator/banner-operator-custom-addresses';
 import { useSmSDK, useAppendOperator } from 'modules/web3';
-import { useModalActions } from 'providers/modal-provider';
+import { useModalActions } from 'shared/modal';
 import { useCallback } from 'react';
 import {
   type Executable,

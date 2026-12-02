@@ -10,7 +10,7 @@ import { TxStageMembersSignin } from 'features/idvtc/members/tx-stages/tx-stage-
 import { useSurveyInFlowAuth } from 'features/idvtc/shared/use-survey-in-flow-auth';
 import { operatorKey } from 'modules/surveys-sdk';
 import { useActiveSmSDK, useModule } from 'modules/web3';
-import { useModalActions } from 'providers/modal-provider';
+import { useModalActions } from 'shared/modal';
 import { useCallback } from 'react';
 import {
   type Executable,

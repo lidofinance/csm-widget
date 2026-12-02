@@ -1,12 +1,11 @@
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { PATH } from 'consts/urls';
 import { useCallback, useMemo } from 'react';
-import { useAvailableOperators, useNodeOperator } from 'modules/web3';
+import { useOperatorSelection } from 'modules/web3';
 import { useSwitchOperator } from 'shared/node-operator';
 
 export const useManageModule = (modules: MODULE_NAME[]) => {
-  const { data: list } = useAvailableOperators();
-  const { requestSelection } = useNodeOperator();
+  const { operators: list, requestSelection } = useOperatorSelection();
   const switchOperator = useSwitchOperator(PATH.HOME);
 
   const operators = useMemo(

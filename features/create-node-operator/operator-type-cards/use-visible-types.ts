@@ -70,14 +70,6 @@ const toVisibleType = (option: CreateOption): VisibleType => {
         primary: false,
         ...APPLY_PRESENTATION[option.type],
       };
-    case 'create-cm':
-      return {
-        key: 'cm',
-        href: PATH.CREATE_CM,
-        primary: true,
-        label: 'Continue',
-        matomoEvent: MATOMO_CLICK_EVENTS_TYPES.operatorTypeModalCreateCm,
-      };
   }
 };
 

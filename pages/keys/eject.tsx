@@ -1,12 +1,12 @@
 import { PATH } from 'consts/urls';
-import { GateLoaded, Navigate } from 'shared/navigate';
+import { Navigate, PageGate } from 'shared/navigate';
 
 const QUERY = { mode: 'eject' };
 
 const Page = () => (
-  <GateLoaded>
+  <PageGate>
     <Navigate replace path={PATH.KEYS_DELETE} query={QUERY} />
-  </GateLoaded>
+  </PageGate>
 );
 
 export default Page;

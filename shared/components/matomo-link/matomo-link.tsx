@@ -1,6 +1,6 @@
 import { IconLink, TextLink, TextLinkProps } from '@lidofinance/lido-app-ui';
 import cn from 'classnames';
-import { useInpageNavigation } from 'providers/inpage-navigation';
+import { navigateInpageAnchor } from 'shared/navigate/use-inpage-navigation';
 import { FC, MouseEvent, useCallback } from 'react';
 import { trackMatomoEvent, WithMatomoEvent } from 'utils';
 
@@ -31,8 +31,6 @@ export const MatomoLink: FC<
   $secondary,
   ...props
 }) => {
-  const { navigateInpageAnchor } = useInpageNavigation();
-
   const onClickHandler = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
       trackMatomoEvent(matomoEvent);
@@ -40,7 +38,7 @@ export const MatomoLink: FC<
       event.stopPropagation();
       onClick?.(event);
     },
-    [matomoEvent, navigateInpageAnchor, onClick, href],
+    [matomoEvent, onClick, href],
   );
 
   return (

@@ -43,21 +43,40 @@ const render = (
 const input = (html: string) => html.match(/<input[^>]*>/)?.[0] ?? '';
 
 describe('AddressField', () => {
-  it('renders the named input with the identicon and the connected button', () => {
+  it('renders the named input with the identicon and no connected button for the connected value', () => {
     const html = render({ currentAddress: ADDRESS });
 
     expect(input(html)).toContain('name="address"');
     expect(input(html)).toContain(`value="${ADDRESS}"`);
     expect(input(html)).toContain('placeholder="Ethereum address or ENS name"');
     expect(html).toContain('Identicon-module_root');
-    expect(html).toContain('>Connected address</button>');
+    expect(html).not.toContain('Use connected');
+  });
+
+  it('shows the use connected button when the field is empty', () => {
+    const html = render({ currentAddress: ADDRESS }, '');
+
+    expect(html).toContain('type="button"');
+    expect(html).toContain('>Use connected</button>');
+  });
+
+  it('hides the use connected button for the same address in another case', () => {
+    const html = render({ currentAddress: ADDRESS.toLowerCase() });
+
+    expect(html).not.toContain('Use connected');
+  });
+
+  it('prefers caller trailing over the use connected button', () => {
+    const html = render({ currentAddress: ADDRESS, trailing: <i>x</i> }, '');
+
+    expect(html).not.toContain('Use connected');
   });
 
   it('is read-only without the connected button when locked', () => {
     const html = render({ currentAddress: ADDRESS, locked: true });
 
     expect(input(html)).toContain('readonly=""');
-    expect(html).not.toContain('Connected address');
+    expect(html).not.toContain('Use connected');
   });
 
   it('renders trailing content in place of the identicon', () => {

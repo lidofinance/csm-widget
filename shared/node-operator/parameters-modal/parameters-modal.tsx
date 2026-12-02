@@ -1,7 +1,7 @@
 import { CurveRef } from '@lidofinance/lido-csm-sdk';
 import { OPERATOR_TYPE_METADATA } from 'consts';
 import { useCurveParameters } from 'modules/web3';
-import type { ModalComponentType } from 'providers/modal-provider';
+import type { ModalComponentType } from 'shared/modal';
 import { Modal } from '@lidofinance/lido-app-ui';
 import { ParametersList } from 'shared/components';
 import { useDisplayOperatorType } from 'shared/hooks';

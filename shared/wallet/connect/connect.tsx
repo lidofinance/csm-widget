@@ -7,15 +7,10 @@ import { useConnectWallet } from './use-connect-wallet';
 export const Connect: FC<
   PropsWithChildren<WithMatomoEvent<ButtonAsButtonProps>>
 > = ({ children, matomoEvent, onClick, ...rest }) => {
-  const { handleClick, disabled } = useConnectWallet(matomoEvent);
+  const { handleClick } = useConnectWallet(matomoEvent);
 
   return (
-    <Button
-      disabled={disabled}
-      onClick={handleClick}
-      data-testid="connectBtn"
-      {...rest}
-    >
+    <Button onClick={handleClick} data-testid="connectBtn" {...rest}>
       {children ?? 'Connect wallet'}
     </Button>
   );

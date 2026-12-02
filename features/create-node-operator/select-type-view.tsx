@@ -1,5 +1,6 @@
 import { Card, Divider, H2, Hidden, Stack } from '@lidofinance/lido-app-ui';
 import { FC, Fragment } from 'react';
+import { CuratedModuleBanner } from './curated-module-banner';
 import { TypeCard } from './operator-type-cards/type-card';
 import { TypesDocsNote } from './operator-type-cards/types-docs-note';
 import { useVisibleTypes } from './operator-type-cards/use-visible-types';
@@ -32,6 +33,7 @@ export const SelectTypeView: FC = () => {
           ))}
         </Stack>
       </Card>
+      <CuratedModuleBanner />
     </>
   );
 };

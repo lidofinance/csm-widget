@@ -12,6 +12,7 @@ import {
 import { SUPPORTED_CHAINS } from '@lidofinance/lido-csm-sdk';
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 
+import { config } from 'config';
 import { useUserConfig } from 'config/user-config';
 import { CHAIN_METADATA } from 'consts/chains';
 import { StretchStack } from 'shared/components';
@@ -50,12 +51,9 @@ const validateGateways = (value: string) => {
 };
 
 export const QaConfigForm = () => {
-  const {
-    savedUserConfig,
-    setSavedUserConfig,
-    resetSavedUserConfig,
-    defaultChain,
-  } = useUserConfig();
+  const { savedUserConfig, setSavedUserConfig, resetSavedUserConfig } =
+    useUserConfig();
+  const { defaultChain } = config;
 
   const rows = useMemo<ChainRow[]>(() => {
     const list: ChainRow[] = [

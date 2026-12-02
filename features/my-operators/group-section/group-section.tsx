@@ -6,12 +6,13 @@ import {
 } from '@lidofinance/lido-app-ui';
 import { MODULE_NAME, NodeOperatorId } from '@lidofinance/lido-csm-sdk';
 import {
-  useAvailableOperators,
+  isSameOperator,
+  useOperatorSelection,
   useNodeOperator,
   useOperatorGroupStakeSummary,
 } from 'modules/web3';
-import { FC, useEffect, useMemo } from 'react';
-import { formatGroupLabel, isSameOperator } from 'shared/node-operator/utils';
+import { FC, useMemo } from 'react';
+import { formatGroupLabel } from 'shared/node-operator/utils';
 import { GroupMemberCard } from './group-member-card';
 import { GroupSectionSkeleton } from './group-section-skeleton';
 import { GroupSummaryCard } from './group-summary-card';
@@ -22,17 +23,16 @@ const EMPTY: never[] = [];
 
 type Props = {
   nodeOperatorId: NodeOperatorId;
-  onMissing?: () => void;
 };
 
-export const GroupSection: FC<Props> = ({ nodeOperatorId, onMissing }) => {
+export const GroupSection: FC<Props> = ({ nodeOperatorId }) => {
   const {
     data: group,
     isPending,
     isError,
   } = useOperatorGroupStakeSummary({ nodeOperatorId, module: MODULE_NAME.CM });
   const { nodeOperator } = useNodeOperator();
-  const { data: available } = useAvailableOperators();
+  const { operators: available } = useOperatorSelection();
   const {
     members,
     totals,
@@ -40,11 +40,6 @@ export const GroupSection: FC<Props> = ({ nodeOperatorId, onMissing }) => {
     isPending: isStakePending,
     isError: isStakeError,
   } = useGroupStake(group?.operators ?? EMPTY);
-
-  const isMissing = !isPending && !isError && !group;
-  useEffect(() => {
-    if (isMissing) onMissing?.();
-  }, [isMissing, onMissing]);
 
   const sorted = useMemo(() => {
     const availableIds = new Set(

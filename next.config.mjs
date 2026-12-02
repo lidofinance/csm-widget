@@ -13,7 +13,6 @@ export const CACHE_CONTROL_PAGES = [
   // routes get Next's 1-year s-maxage, which outlives build chunk hashes
   '/',
   '/csm',
-  '/group',
   '/monitoring',
   '/operators',
   '/qa-config',

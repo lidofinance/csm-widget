@@ -1,13 +1,13 @@
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import {
   hasOperatorRole,
-  useAvailableOperators,
+  useOperatorsQuery,
   useDappStatus,
 } from 'modules/web3';
 
 export const useHasOperatorIn = (module: MODULE_NAME) => {
   const { isAccountActive, address } = useDappStatus();
-  const { data, isPending } = useAvailableOperators();
+  const { data, isPending } = useOperatorsQuery();
   return {
     hasOperator: !!data?.some(
       (operator) =>

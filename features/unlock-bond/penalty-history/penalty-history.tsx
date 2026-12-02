@@ -1,7 +1,7 @@
 import type { PenaltyRecord } from '@lidofinance/lido-csm-sdk';
 import { Accordion, Card } from '@lidofinance/lido-app-ui';
 import { useNodeOperatorId, useOperatorPenalties } from 'modules/web3';
-import { TableProvider } from 'providers/table-provider';
+import { TableProvider } from 'shared/table';
 import { FC } from 'react';
 import { WhenLoaded } from 'shared/components';
 import { PenaltyHistoryTable } from './penalty-history-table';

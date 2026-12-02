@@ -5,7 +5,7 @@ import {
   ValidatorRewardsEntity,
 } from '@lidofinance/lido-csm-sdk';
 import { useModule } from 'modules/web3';
-import { TablePagination, useTable } from 'providers/table-provider';
+import { TablePagination, useTable } from 'shared/table';
 import { FC, useMemo } from 'react';
 import { Date, Pubkey } from 'shared/components';
 import { FormatToken } from 'shared/formatters';

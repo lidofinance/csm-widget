@@ -1,6 +1,7 @@
 import { Divider, Popover, Stack, Typography } from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import {
+  isSameOperator,
   OperatorRef,
   useOperatorCurveId,
   useOperatorGroup,
@@ -9,7 +10,6 @@ import { ModuleNodeOperator } from 'modules/web3/operator-provider/types';
 import { FC, RefObject, useCallback, useMemo } from 'react';
 import {
   formatGroupLabel,
-  isSameOperator,
   OperatorAvatar,
   CaptionStyle,
   CreateSection,

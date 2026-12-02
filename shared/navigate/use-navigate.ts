@@ -1,10 +1,10 @@
 import { PATH } from 'consts/urls';
-import { useRouter } from 'next/router';
+import Router, { useRouter } from 'next/router';
 import { useCallback } from 'react';
 import { useCorrectPath } from './use-correct-path';
-import { useForwardedQuery } from './use-forwarded-query';
 import { buildNavigateTarget } from './build-navigate-target';
-import { useInpageNavigation } from 'providers/inpage-navigation';
+import { useForwardedQuery } from './use-forwarded-query';
+import { getAsPathHash } from './use-inpage-navigation';
 
 export type NavigateOptions = { replace?: boolean };
 
@@ -12,7 +12,6 @@ export const useNavigate = (keepHash?: boolean) => {
   const { push, replace: replaceRoute } = useRouter();
   const correct = useCorrectPath();
   const forwarded = useForwardedQuery();
-  const { hashNav } = useInpageNavigation();
 
   return useCallback(
     (
@@ -25,10 +24,10 @@ export const useNavigate = (keepHash?: boolean) => {
         corrected: correct(path),
         forwarded,
         query,
-        hash: keepHash ? hashNav : undefined,
+        hash: keepHash ? getAsPathHash(Router.asPath) : undefined,
       });
       return replace ? replaceRoute(target) : push(target);
     },
-    [correct, forwarded, hashNav, keepHash, push, replaceRoute],
+    [correct, forwarded, keepHash, push, replaceRoute],
   );
 };

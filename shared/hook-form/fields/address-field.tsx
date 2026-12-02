@@ -6,11 +6,12 @@ import {
   Spinner,
   Stack,
   Tag,
-  TextLink,
 } from '@lidofinance/lido-app-ui';
 import { FC, ReactNode, useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useEnsInput } from 'shared/hooks/use-ens-input';
+import { compareLowercase } from 'utils';
+import s from './address-field.module.css';
 import { FIELD_ERROR_TEST_ID } from './field-error';
 import { useFieldController } from './use-field-controller';
 
@@ -61,6 +62,20 @@ export const AddressField: FC<AddressFieldProps> = ({
     [currentAddress, name, setValue],
   );
 
+  const canUseConnected =
+    !!currentAddress && !locked && !compareLowercase(address, currentAddress);
+
+  const connectedButton = canUseConnected ? (
+    <button
+      type="button"
+      className={s.useConnected}
+      onClick={fillConnected}
+      disabled={isDisabled}
+    >
+      Use connected
+    </button>
+  ) : undefined;
+
   const icon = isLoading ? (
     <Spinner size={20} decorative data-testid="loader" />
   ) : (
@@ -79,7 +94,7 @@ export const AddressField: FC<AddressFieldProps> = ({
       placeholder={placeholder}
       spellCheck={false}
       icon={trailing == null ? icon : undefined}
-      trailing={trailing}
+      trailing={trailing ?? connectedButton}
       tooltip={tooltip}
       description={description}
       error={isLoading ? undefined : (error ?? message ?? invalid)}
@@ -104,11 +119,6 @@ export const AddressField: FC<AddressFieldProps> = ({
               >
                 {addressName}
               </Tag>
-            )}
-            {currentAddress && !locked && (
-              <TextLink onClick={fillConnected} disabled={isDisabled}>
-                Connected address
-              </TextLink>
             )}
           </Stack>
         )

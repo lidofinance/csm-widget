@@ -1,6 +1,5 @@
-import { getUseConfirmModal } from 'shared/hooks';
+import { useConfirmModal } from 'shared/hooks';
 import { ConfirmClaimIdvtcModalApp } from '../confirm-claim-idvtc-modal-app';
 
-export const useConfirmClaimIdvtcModal = getUseConfirmModal(
-  ConfirmClaimIdvtcModalApp,
-);
+export const useConfirmClaimIdvtcModal = () =>
+  useConfirmModal(ConfirmClaimIdvtcModalApp);

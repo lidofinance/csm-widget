@@ -42,19 +42,17 @@ export class CreateNodeOperatorForm {
     this.specifyCustomAdresses = this.formBlock
       .getByText('Specify custom addresses', { exact: true })
       .first();
-    this.extendedManagerPermissionsRadio = this.formBlock
-      .locator(
-        'xpath=//input[@name="extendedManagerPermissions"]/ancestor::label',
-      )
-      .getByText('Extended');
+    this.extendedManagerPermissionsRadio = this.formBlock.getByTestId(
+      'managerPermissionsExtended',
+    );
 
     this.customRewardAddressCurrentButton = this.formBlock
       .locator('xpath=//input[@name="rewardsAddress"]/ancestor::label/..')
-      .getByRole('button', { name: 'Connected address' });
+      .getByRole('button', { name: 'Use connected' });
 
     this.customManagerAddressCurrentButton = this.formBlock
       .locator('xpath=//input[@name="managerAddress"]/ancestor::label/..')
-      .getByRole('button', { name: 'Connected address' });
+      .getByRole('button', { name: 'Use connected' });
 
     // Parsed tab
     this.depositDataRow = this.formBlock.getByTestId('deposit-data-row');

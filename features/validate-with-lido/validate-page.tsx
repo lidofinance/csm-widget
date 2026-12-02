@@ -1,7 +1,7 @@
 import { Stack } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
 import {
-  useAvailableOperators,
+  useOperatorsQuery,
   useDappStatus,
   useNodeOperator,
 } from 'modules/web3';
@@ -14,7 +14,7 @@ import { ModulesSection } from './modules/modules-section';
 export const ValidatePage: FC = () => {
   const { isAccountActive: isConnected } = useDappStatus();
   const { nodeOperator } = useNodeOperator();
-  const { data: list } = useAvailableOperators();
+  const { data: list } = useOperatorsQuery();
   const needsChoice = !!list?.length && !nodeOperator;
 
   return (

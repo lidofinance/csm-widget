@@ -10,7 +10,7 @@ import { useConnectWallet } from 'shared/wallet/connect/use-connect-wallet';
 const TEST_ID = 'createNodeOperatorBtn';
 
 const ConnectButton: FC = () => {
-  const { handleClick, disabled } = useConnectWallet(
+  const { handleClick } = useConnectWallet(
     MATOMO_CLICK_EVENTS_TYPES.connectToBecomeNodeOperator,
   );
 
@@ -19,7 +19,6 @@ const ConnectButton: FC = () => {
       variant="primary"
       size="big"
       onClick={handleClick}
-      disabled={disabled}
       data-testid={TEST_ID}
     >
       Join CSM

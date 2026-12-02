@@ -88,6 +88,13 @@ export class SubmitPage {
     });
   }
 
+  async typeRawKeys(raw: string) {
+    await test.step('Click empty field and type raw deposit key data', async () => {
+      await this.rawDepositData.click();
+      await this.page.keyboard.type(raw);
+    });
+  }
+
   async fillRawKeys(raw: string) {
     await test.step('Fill raw deposit key data', async () => {
       await this.rawDepositData.fill(raw);

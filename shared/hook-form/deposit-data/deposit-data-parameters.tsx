@@ -133,7 +133,7 @@ export const DepositDataParameters: FC<DepositDataParametersProps> = ({
     <Table
       variant="dense"
       stickyHeader
-      maxHeight={150}
+      maxHeight={200}
       columns={columns}
       rows={keyData}
       rowKey={getRowKey}

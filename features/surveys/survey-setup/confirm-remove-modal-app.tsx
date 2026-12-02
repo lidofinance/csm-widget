@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { getUseConfirmModal } from 'shared/hooks';
+import { useConfirmModal } from 'shared/hooks';
 import { SurveyConfirmModal, SurveyConfirmModalProps } from '../components';
 
 const ConfirmRemoveSetupModalApp: FC<SurveyConfirmModalProps> = (props) => (
@@ -12,6 +12,5 @@ const ConfirmRemoveSetupModalApp: FC<SurveyConfirmModalProps> = (props) => (
   </SurveyConfirmModal>
 );
 
-export const useConfirmRemoveSetupModal = getUseConfirmModal(
-  ConfirmRemoveSetupModalApp,
-);
+export const useConfirmRemoveSetupModal = () =>
+  useConfirmModal(ConfirmRemoveSetupModalApp);

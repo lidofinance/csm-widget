@@ -36,7 +36,7 @@ import {
 } from 'mock/style-harness/fixtures';
 import { MockMyOperatorsProvider } from 'mock/my-operators/mock-providers';
 import { VARIANTS } from 'mock/my-operators/variants';
-import { TableProvider } from 'providers/table-provider';
+import { TableProvider } from 'shared/table';
 import { FC, PropsWithChildren, useState } from 'react';
 import {
   AddressInner,

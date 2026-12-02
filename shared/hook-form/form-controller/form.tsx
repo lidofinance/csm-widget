@@ -1,7 +1,7 @@
 import { useDappStatus } from 'modules/web3';
 import { FC, PropsWithChildren, useCallback, useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useAddressValidation } from 'providers/address-validation-provider';
+import { useAddressValidation } from 'shared/address-validation';
 import { EventSubsciption } from 'utils';
 import { trackMatomoFormEvent } from 'utils/track-matomo-event';
 import { useFormControllerContext } from './form-controller-context';

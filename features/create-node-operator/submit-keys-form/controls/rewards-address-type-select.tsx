@@ -1,106 +1,58 @@
 import {
-  Description,
-  Grid,
-  RadioButton,
-  Stack,
-  Typography,
+  SegmentedControlCard,
+  type SegmentCardItem,
 } from '@lidofinance/lido-app-ui';
-import { ChangeEvent, FC, ReactNode, useCallback } from 'react';
+import { FC } from 'react';
 import { useController } from 'react-hook-form';
 import { SubmitKeysFormInputType } from '../context';
 
-type PermissionLabelProps = {
-  title: string;
-  description: ReactNode;
-  rules: [string, string];
-};
-
-const PermissionLabel: FC<PermissionLabelProps> = ({
-  title,
-  description,
-  rules,
-}) => (
-  <Stack as="span" gap={4}>
-    <Typography as="span" variant="body" color="default" weight="bold">
-      {title}
-    </Typography>
-    <Description as="span" color="secondary">
-      {description}
-    </Description>
-    {rules.map((rule) => (
-      <Description as="span" color="secondary" key={rule}>
-        {rule}
-      </Description>
-    ))}
-  </Stack>
-);
+const ITEMS: SegmentCardItem[] = [
+  {
+    value: 'default',
+    title: 'Default',
+    dataTestId: { root: 'managerPermissionsDefault' },
+    description: (
+      <>
+        By choosing this option you will grant Rewards Address the ultimate
+        control over the Node Operator. Further changes of addresses will be
+        two-phased (proposal and confirmation).
+        <br />- Rewards Address can reset the Manager Address
+        <br />- Manager Address cannot change the Rewards Address
+      </>
+    ),
+  },
+  {
+    value: 'extended',
+    title: 'Extended',
+    dataTestId: { root: 'managerPermissionsExtended' },
+    description: (
+      <>
+        By choosing this option you will grant Manager Address the ultimate
+        control over the Node Operator, while Rewards Address is only used to
+        receive rewards
+        <br />- Rewards Address cannot reset the Manager Address
+        <br />- Manager Address can change the Rewards Address
+      </>
+    ),
+  },
+];
 
 export const RewardsAddressTypeSelect: FC = () => {
   const { field } = useController<
     SubmitKeysFormInputType,
     'extendedManagerPermissions'
   >({ name: 'extendedManagerPermissions' });
-  const { onChange: setExtended } = field;
-
-  const onChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => setExtended(e.target.value === 'on'),
-    [setExtended],
-  );
 
   return (
-    <Grid
-      columns={{ base: 2, mdDown: 1 }}
-      gap={16}
-      role="radiogroup"
+    <SegmentedControlCard
+      ref={field.ref}
+      stackAt={490}
       aria-label="Manager Address permissions type"
-    >
-      <RadioButton
-        ref={field.ref}
-        name={field.name}
-        value="off"
-        checked={!field.value}
-        onChange={onChange}
-        onBlur={field.onBlur}
-        label={
-          <PermissionLabel
-            title="Default"
-            description={
-              <>
-                By choosing this option you will grant <b>Rewards Address</b>{' '}
-                the ultimate control over the Node Operator. Further changes of
-                addresses will be two-phased (proposal and confirmation).
-              </>
-            }
-            rules={[
-              'Rewards Address can reset the Manager Address',
-              'Manager Address cannot change the Rewards Address',
-            ]}
-          />
-        }
-      />
-      <RadioButton
-        name={field.name}
-        value="on"
-        checked={field.value}
-        onChange={onChange}
-        onBlur={field.onBlur}
-        label={
-          <PermissionLabel
-            title="Extended"
-            description={
-              <>
-                By choosing this option you will grant <b>Manager Address</b>{' '}
-                the ultimate control over the Node Operator, while
-                rewards&nbsp;address is only used to receive rewards
-              </>
-            }
-            rules={[
-              'Rewards Address cannot reset the Manager Address',
-              'Manager Address can change the Rewards Address',
-            ]}
-          />
-        }
-      />
-    </Grid>
+      dataTestId={{ root: 'extendedManagerPermissions' }}
+      items={ITEMS}
+      value={field.value ? 'extended' : 'default'}
+      onChange={(v) => field.onChange(v === 'extended')}
+      onBlur={field.onBlur}
+    />
   );
 };

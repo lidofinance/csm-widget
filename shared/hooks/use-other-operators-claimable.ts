@@ -2,12 +2,12 @@ import { useQueries } from '@tanstack/react-query';
 import {
   operatorBalanceQueryOptions,
   operatorFeeSplitsQueryOptions,
+  isSameOperator,
   operatorRewardsQueryOptions,
   useLidoSDK,
   useNodeOperator,
 } from 'modules/web3';
 import { ModuleNodeOperator } from 'modules/web3/operator-provider/types';
-import { isSameOperator } from 'shared/node-operator/utils';
 import { useMemo } from 'react';
 import { calculateAvailableToClaim } from 'utils';
 import { useMyOperators } from './use-my-operators';
