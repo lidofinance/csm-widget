@@ -1,27 +1,10 @@
-import { Button, ErrorPage } from '@lidofinance/lido-app-ui';
 import { GetStaticProps } from 'next';
-import Head from 'next/head';
 import { FC } from 'react';
-import { PATH } from 'consts/urls';
-import { Layout } from 'shared/layout';
+import { ErrorScreen } from 'shared/layout/internal-error-page';
 
-const Page404: FC = () => {
-  return (
-    <Layout pageName="404" dummy="semi">
-      <Head>
-        <title>Lido | Page Not Found</title>
-      </Head>
-      <ErrorPage
-        code="404"
-        action={
-          <Button size="big" href={PATH.HOME}>
-            Back to dashboard
-          </Button>
-        }
-      />
-    </Layout>
-  );
-};
+const Page404: FC = () => (
+  <ErrorScreen code="404" title="Lido | Page Not Found" />
+);
 
 export default Page404;
 
