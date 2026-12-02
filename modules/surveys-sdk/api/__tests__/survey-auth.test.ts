@@ -48,4 +48,41 @@ describe('survey-auth', () => {
     expect(req.method).toBe('POST');
     expect(req.headers.get('Authorization')).toBeNull();
   });
+
+  it('surveysGetNonce returns clientSecret from the response', async () => {
+    installFetch(
+      makeResponse(
+        { status: 200, body: { nonce: 'n', clientSecret: 'cs' } },
+        'https://surveys.test/auth/nonce',
+      ),
+    );
+
+    expect(await surveysGetNonce()).toEqual({
+      nonce: 'n',
+      clientSecret: 'cs',
+    });
+  });
+
+  it('surveysSignin forwards clientSecret only when given', async () => {
+    const signinResponse = () =>
+      makeResponse(
+        { status: 200, body: { access_token: 'a', token_type: 'Bearer' } },
+        'https://surveys.test/auth/signin',
+      );
+
+    let fetchMock = installFetch(signinResponse());
+    await surveysSignin({ message: 'm', signature: 's', clientSecret: 'cs' });
+    expect(JSON.parse(await lastRequest(fetchMock).text())).toEqual({
+      message: 'm',
+      signature: 's',
+      clientSecret: 'cs',
+    });
+
+    fetchMock = installFetch(signinResponse());
+    await surveysSignin({ message: 'm', signature: 's' });
+    expect(JSON.parse(await lastRequest(fetchMock).text())).toEqual({
+      message: 'm',
+      signature: 's',
+    });
+  });
 });

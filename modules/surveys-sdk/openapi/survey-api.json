@@ -2838,10 +2838,15 @@
           "nonce": {
             "type": "string",
             "description": "server-issued SIWE nonce to embed in the message"
+          },
+          "clientSecret": {
+            "type": "string",
+            "description": "keep client-side, send back with signin; never include in the signed message"
           }
         },
         "required": [
-          "nonce"
+          "nonce",
+          "clientSecret"
         ]
       },
       "AuthPersonalSignDto": {
@@ -2855,6 +2860,10 @@
             "type": "string",
             "description": "signature of siwe message",
             "example": "0x0"
+          },
+          "clientSecret": {
+            "type": "string",
+            "description": "clientSecret returned by /auth/nonce for the nonce in the message"
           }
         },
         "required": [
