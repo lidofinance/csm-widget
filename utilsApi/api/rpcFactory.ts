@@ -3,12 +3,20 @@ import { pipeline } from 'node:stream/promises';
 import { ReadableStream } from 'node:stream/web';
 
 import { DEFAULT_API_ERROR_MESSAGE } from '@lidofinance/next-api-wrapper';
-import { RPCFactoryParams } from '@lidofinance/next-pages';
 import type { FetchRpcInitBody } from '@lidofinance/rpc';
-import { iterateUrls } from '@lidofinance/rpc';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { Counter } from 'prom-client';
-import { ClientError, HEALTHY_RPC_SERVICES_ARE_OVER } from './errors';
+import {
+  canonicalizeEnvelope,
+  readMethod,
+  canonicalizeParams,
+} from './canonical-request';
+import { requestRpcFactory, redactUrls } from './request-rpc';
+import {
+  ClientError,
+  HEALTHY_RPC_SERVICES_ARE_OVER,
+  SizeTooLargeError,
+} from './errors';
 import {
   baseRequestValidationFactory,
   ethCallValidationFactory,
@@ -17,6 +25,7 @@ import {
   shouldValidateRpcMethod,
   streamMaxSizeValidationFactory,
 } from './validation';
+import type { RPCFactoryParams, RpcRequest } from './types';
 
 export const rpcFactory = ({
   metrics,
@@ -24,10 +33,12 @@ export const rpcFactory = ({
   fetchRPC,
   defaultChain,
   validation,
+  upstreamTimeoutMs,
 }: RPCFactoryParams) => {
   const {
     allowedRPCMethods,
     allowedCallAddresses,
+    allowedOverrideAddresses,
     allowedLogsAddresses,
     maxResponseSize = 1_000_000,
     maxBatchCount = 20,
@@ -54,11 +65,21 @@ export const rpcFactory = ({
 
   const validateRpcMethod = rpcMethodsValidationFactory(allowedRPCMethods);
 
-  const validateEthCall =
-    allowedCallAddresses &&
-    shouldValidateRpcMethod('eth_call', allowedRPCMethods)
-      ? ethCallValidationFactory(allowedCallAddresses)
-      : undefined;
+  const callValidators: Record<
+    string,
+    ReturnType<typeof ethCallValidationFactory>
+  > = {};
+  if (allowedCallAddresses) {
+    for (const method of ['eth_call', 'eth_estimateGas']) {
+      if (shouldValidateRpcMethod(method, allowedRPCMethods)) {
+        callValidators[method] = ethCallValidationFactory(
+          allowedCallAddresses,
+          method,
+          allowedOverrideAddresses,
+        );
+      }
+    }
+  }
 
   const validateEthGetLogs =
     (allowedLogsAddresses || blockEmptyAddressGetLogs) &&
@@ -73,19 +94,16 @@ export const rpcFactory = ({
 
   const validateMaxSteamSize = streamMaxSizeValidationFactory(maxResponseSize);
 
-  const requestRPC = (chainId: number, body: FetchRpcInitBody) =>
-    iterateUrls(
-      providers[chainId],
-      // TODO: consider adding verification that body is actually matches FetchRpcInitBody
-      (url) => fetchRPC(url, { body }, { chainId }),
-      // eslint-disable-next-line @typescript-eslint/unbound-method
-      console.error,
-    );
+  const requestRPC = requestRpcFactory({
+    providers,
+    fetchRPC,
+    upstreamTimeoutMs,
+  });
 
   return async (req: NextApiRequest, res: NextApiResponse): Promise<void> => {
     const abortController = new AbortController();
     try {
-      const { chainId, requests } = validateBaseRequest(req);
+      const { chainId, requests, isBatch } = validateBaseRequest(req);
 
       const validationContext = {
         chainId,
@@ -95,23 +113,43 @@ export const rpcFactory = ({
 
       // We throw HTTP error for ANY invalid RPC request out of batch
       // because we assume that frontend must not send invalid requests at all
-      for (const request of requests) {
-        validateRpcMethod(request, validationContext);
+      const canonical: RpcRequest[] = [];
+      for (const raw of requests) {
+        const method = readMethod(raw);
+        validateRpcMethod({ method }, validationContext);
+        const envelope = canonicalizeEnvelope(raw, method);
 
-        const method = request.method;
+        const item = canonicalizeParams(envelope, {
+          allowOverrides: !!allowedOverrideAddresses && !!allowedCallAddresses,
+        });
 
-        if (method === 'eth_call' && validateEthCall) {
-          validateEthCall(request, validationContext);
+        callValidators[item.method]?.(item, validationContext);
+        if (item.method === 'eth_getLogs' && validateEthGetLogs) {
+          await validateEthGetLogs(item, validationContext);
         }
-        if (method === 'eth_getLogs' && validateEthGetLogs) {
-          await validateEthGetLogs(request, validationContext);
-        }
+        canonical.push(item);
       }
 
       const proxyedRPC = await requestRPC(
         chainId,
-        req.body as FetchRpcInitBody,
+        (isBatch ? canonical : canonical[0]) as FetchRpcInitBody,
       );
+
+      // iterateUrls returns the last response when no provider answered ok
+      if (!proxyedRPC.ok) {
+        await proxyedRPC.body?.cancel().catch(() => undefined);
+        res.status(502).json(DEFAULT_API_ERROR_MESSAGE);
+        return;
+      }
+
+      const contentLength = Number(proxyedRPC.headers.get('Content-Length'));
+      if (contentLength > maxResponseSize) {
+        await proxyedRPC.body?.cancel().catch(() => undefined);
+        rpcRequestBlocked.inc({ reason: 'response too large' });
+        throw new SizeTooLargeError(
+          `Stream size exceeds the maximum limit of ${maxResponseSize} bytes`,
+        );
+      }
 
       res.setHeader(
         'Content-Type',
@@ -132,13 +170,15 @@ export const rpcFactory = ({
       );
     } catch (error) {
       if (error instanceof ClientError) {
-        res.status(400).json(error.message ?? DEFAULT_API_ERROR_MESSAGE);
-      } else if (error instanceof Error) {
-        console.error(
-          '[rpcFactory]' + (error.message ?? DEFAULT_API_ERROR_MESSAGE),
-        );
         if (!res.headersSent) {
-          res.status(500).json(error.message ?? DEFAULT_API_ERROR_MESSAGE);
+          res
+            .status(error instanceof SizeTooLargeError ? 413 : 400)
+            .json(error.message ?? DEFAULT_API_ERROR_MESSAGE);
+        }
+      } else if (error instanceof Error) {
+        console.error('[rpcFactory] ' + redactUrls(error.message));
+        if (!res.headersSent) {
+          res.status(500).json(DEFAULT_API_ERROR_MESSAGE);
         }
       } else {
         res.status(500).json(HEALTHY_RPC_SERVICES_ARE_OVER);

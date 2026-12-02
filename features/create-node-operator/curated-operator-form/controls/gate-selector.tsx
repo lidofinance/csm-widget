@@ -1,5 +1,12 @@
 import { CurveRef } from '@lidofinance/lido-csm-sdk';
-import { Body, DataListRow, Skeleton, Stack } from '@lidofinance/lido-app-ui';
+import {
+  Body,
+  DataList,
+  DataListRow,
+  Grid,
+  Skeleton,
+  Stack,
+} from '@lidofinance/lido-app-ui';
 import { CUSTOM_CURVE, OPERATOR_TYPE_METADATA } from 'consts';
 import { useCurveParameters } from 'modules/web3';
 import { FC, useMemo } from 'react';
@@ -16,7 +23,7 @@ import { useCurveMetadataGetter } from 'shared/hooks';
 import { CurveBadge } from 'shared/node-operator';
 import { useCuratedOperatorFormData } from '../context';
 import { getGateCardTestId } from '../curated-operator-wizard';
-import { CompactListStyle, GateParamsStyle } from './styles';
+import s from './styles.module.css';
 
 type ParamGroupProps = {
   title: string;
@@ -34,11 +41,11 @@ const ParamGroup: FC<ParamGroupProps> = ({
       {title}
     </Body>
     {rows ? (
-      <CompactListStyle>
+      <DataList flush>
         {rows.map(({ label, value }, index) => (
           <DataListRow key={`${label}-${index}`} label={label} value={value} />
         ))}
-      </CompactListStyle>
+      </DataList>
     ) : (
       <Skeleton variant="text" lines={2} />
     )}
@@ -49,7 +56,12 @@ const GateCardParams: FC<{ curve: CurveRef }> = ({ curve }) => {
   const { data: parameters } = useCurveParameters(curve);
 
   return (
-    <GateParamsStyle minItemWidth={200} rowGap={16} columnGap={24}>
+    <Grid
+      className={s.gateParams}
+      minItemWidth={200}
+      rowGap={16}
+      columnGap={24}
+    >
       <ParamGroup
         title="Node Operator reward:"
         rows={
@@ -62,7 +74,7 @@ const GateCardParams: FC<{ curve: CurveRef }> = ({ curve }) => {
         rows={parameters && formatEthKeyIntervalRows(parameters.bondConfig)}
         data-testid="gateCardBondParams"
       />
-    </GateParamsStyle>
+    </Grid>
   );
 };
 

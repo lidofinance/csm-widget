@@ -1,4 +1,4 @@
-import { Grid, Skeleton, Stack, StatItem } from '@lidofinance/lido-app-ui';
+import { Grid, Stack, StatItem } from '@lidofinance/lido-app-ui';
 import { INFO_TEST_ID } from 'shared/components/bond-stats-card/bond-stats-card';
 import { FormatToken } from 'shared/formatters';
 import { FC, ReactNode } from 'react';
@@ -6,7 +6,7 @@ import { pluralKeys } from 'utils';
 import type { StakeAndKeysData } from 'utils/compute-stake-data';
 import { LegendDot, LegendMarker } from './legend';
 import { STAKE_LABELS, STAKE_TOOLTIPS } from './labels';
-import { CompactStatItem } from './styles';
+import s from './styles.module.css';
 
 type Props = {
   data: StakeAndKeysData | undefined;
@@ -22,11 +22,15 @@ export const SUMMARY_GAP = { base: 8, mdDown: 16 } as const;
 
 export const StakeAllocationStats: FC<Props> = ({ data, size, error }) => {
   const legendSize = size === 'summary' ? 24 : 20;
-  const Item = size === 'summary' ? StatItem : CompactStatItem;
+  const itemProps =
+    size === 'summary'
+      ? {}
+      : { size: 'xsmall' as const, className: s.compactStatItem };
+
+  const loading = !data && !error;
 
   const value = (amount: bigint | undefined): ReactNode => {
     if (error) return '—';
-    if (!data) return <Skeleton variant="text" />;
     return (
       <FormatToken amount={amount} maxDecimalDigits={2} trimTrailingZeros />
     );
@@ -36,11 +40,13 @@ export const StakeAllocationStats: FC<Props> = ({ data, size, error }) => {
 
   const items = (
     <>
-      <Item
+      <StatItem
+        {...itemProps}
         align="left"
         label={STAKE_LABELS.active}
         titleIcon={<LegendDot color="success" size={legendSize} />}
         info={STAKE_TOOLTIPS.active}
+        loading={loading}
         value={value(data?.activeStake)}
         subValue={keys(data?.activeKeys)}
         dataTestId={{
@@ -49,11 +55,13 @@ export const StakeAllocationStats: FC<Props> = ({ data, size, error }) => {
           subValue: 'stakeColumnActiveKeys',
         }}
       />
-      <Item
+      <StatItem
+        {...itemProps}
         align="left"
         label={STAKE_LABELS.depositable}
         titleIcon={<LegendDot color="active" size={legendSize} />}
         info={STAKE_TOOLTIPS.depositable}
+        loading={loading}
         value={value(data?.depositableStake)}
         subValue={keys(data?.depositableKeys)}
         dataTestId={{
@@ -62,7 +70,8 @@ export const StakeAllocationStats: FC<Props> = ({ data, size, error }) => {
           subValue: 'stakeColumnDepositableKeys',
         }}
       />
-      <Item
+      <StatItem
+        {...itemProps}
         align="left"
         label={size === 'summary' ? 'Total Stake Allocation' : STAKE_LABELS.tsa}
         titleIcon={<LegendMarker size={legendSize} />}
@@ -71,6 +80,7 @@ export const StakeAllocationStats: FC<Props> = ({ data, size, error }) => {
             ? 'Sum of the Target Stake Allocations of all Node Operators in the group'
             : STAKE_TOOLTIPS.tsa
         }
+        loading={loading}
         value={value(data?.targetStake)}
         subValue={keys(data?.targetKeys)}
         dataTestId={{

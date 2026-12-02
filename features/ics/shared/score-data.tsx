@@ -1,5 +1,5 @@
+/* eslint-disable jsx-a11y/alt-text */
 import { ReactNode } from 'react';
-import styled from 'styled-components';
 
 import EthStakerIcon from 'assets/icons/ics-scores/ethstaker.png';
 import StakeCatIcon from 'assets/icons/ics-scores/stakecat.png';
@@ -19,6 +19,7 @@ import GitPOAPsIcon from 'assets/icons/ics-scores/git-poap.png';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import { IcsScoresItem } from './types';
 import { MatomoLink } from 'shared/components';
+import s from './score-data.module.css';
 
 export type ScoreSource = {
   id: string;
@@ -37,19 +38,6 @@ export type ScoreItem = {
   description: ReactNode;
 };
 
-const IconStyle = (styled.img<{ src: string }>).attrs(({ src }) => ({
-  src,
-}))`
-  display: flex;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-
-  border-radius: 100%;
-  outline: 1px solid var(--lido-app-ui-color-border-default);
-  outline-offset: -1px;
-`;
-
 export const TOTAL_SCORE_REQUIRED = 15;
 
 export const SCORE_SOURCES: ScoreSource[] = [
@@ -64,7 +52,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'ethStaker',
         name: 'EthStaker solo-stakers list',
-        icon: <IconStyle src={EthStakerIcon.src} />,
+        icon: <img className={s.icon} src={EthStakerIcon.src} />,
         points: 6,
         description:
           'Submitted address is present in the latest EthStaker Solo Stakers list as a deposit address, and not excluded following the a Sybil analysis of the list',
@@ -72,7 +60,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'stakeCat',
         name: 'StakeCat solo-stakers list',
-        icon: <IconStyle src={StakeCatIcon.src} />,
+        icon: <img className={s.icon} src={StakeCatIcon.src} />,
         points: 6,
         description:
           'Submitted address is present in the latest StakeCat Solo Stakers list (Gnosischain-Solo-Stakers or Solo-Stakers-B), and not excluded following a Sybil analysis of the list',
@@ -80,7 +68,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'obolTechne',
         name: 'Obol Techne',
-        icon: <IconStyle src={ObolIcon.src} />,
+        icon: <img className={s.icon} src={ObolIcon.src} />,
         points: '4-6',
         description: (
           <>
@@ -94,7 +82,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'ssvVerified',
         name: 'SSV Verified operators',
-        icon: <IconStyle src={SSVIcon.src} />,
+        icon: <img className={s.icon} src={SSVIcon.src} />,
         points: 7,
         description:
           'Submitted address is present in the SSV Verified Operators list and does not belong to a professional operator',
@@ -102,7 +90,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'csmTestnet',
         name: 'CSM testnet participation',
-        icon: <IconStyle src={CSMIcon.src} />,
+        icon: <img className={s.icon} src={CSMIcon.src} />,
         points: '4-5',
         description: (
           <>
@@ -120,7 +108,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'csmMainnet',
         name: 'CSM mainnet participation',
-        icon: <IconStyle src={CSMIcon.src} />,
+        icon: <img className={s.icon} src={CSMIcon.src} />,
         points: 6,
         description: (
           <>
@@ -134,7 +122,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'sdvtTestnet',
         name: 'SDVTM testnet participation',
-        icon: <IconStyle src={SDVTIcon.src} />,
+        icon: <img className={s.icon} src={SDVTIcon.src} />,
         points: 5,
         description:
           'Submitted address participated in and completed the entire duration of a Simple DVT testnet with Obol, SSV, or Safestake as a home or community staker',
@@ -142,7 +130,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'sdvtMainnet',
         name: 'SDVTM mainnet participation',
-        icon: <IconStyle src={SDVTIcon.src} />,
+        icon: <img className={s.icon} src={SDVTIcon.src} />,
         points: 7,
         description:
           'Submitted address is actively participating as a home or community staker in the Lido Simple DVT Module on mainnet at the time of application submission',
@@ -160,7 +148,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'humanPassport',
         name: 'Human passport',
-        icon: <IconStyle src={HumanPassportIcon.src} />,
+        icon: <img className={s.icon} src={HumanPassportIcon.src} />,
         points: '3-8',
         description: (
           <>
@@ -187,7 +175,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'circles',
         name: 'Circles',
-        icon: <IconStyle src={CirclesIcon.src} />,
+        icon: <img className={s.icon} src={CirclesIcon.src} />,
         points: 4,
         description: (
           <>
@@ -215,7 +203,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'ssvHumanity',
         name: 'SSV Verified operators',
-        icon: <IconStyle src={SSVIcon.src} />,
+        icon: <img className={s.icon} src={SSVIcon.src} />,
         points: 3,
         description:
           'Submitted address is present in the SSV Verified Operators list and does not belong to a professional operator',
@@ -223,7 +211,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'discord',
         name: 'Discord',
-        icon: <IconStyle src={DiscordIcon.src} />,
+        icon: <img className={s.icon} src={DiscordIcon.src} />,
         points: 2,
         description: (
           <>
@@ -236,7 +224,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'twitter',
         name: 'X',
-        icon: <IconStyle src={XTwitterIcon.src} />,
+        icon: <img className={s.icon} src={XTwitterIcon.src} />,
         points: 1,
         description: (
           <>
@@ -259,7 +247,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'aragonVotes',
         name: 'Participation in Aragon Votes',
-        icon: <IconStyle src={AragonIcon.src} />,
+        icon: <img className={s.icon} src={AragonIcon.src} />,
         points: 2,
         description: (
           <>
@@ -271,7 +259,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'snapshotVotes',
         name: 'Participation in Snapshot Votes',
-        icon: <IconStyle src={SnapshotIcon.src} />,
+        icon: <img className={s.icon} src={SnapshotIcon.src} />,
         points: 1,
         description: (
           <>
@@ -283,7 +271,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'lidoGalxe',
         name: 'Lido Galxe score',
-        icon: <IconStyle src={GalxeIcon.src} />,
+        icon: <img className={s.icon} src={GalxeIcon.src} />,
         points: '4-5',
         description: (
           <>
@@ -304,7 +292,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'highSignal',
         name: 'High Signal score',
-        icon: <IconStyle src={HighSignalIcon.src} />,
+        icon: <img className={s.icon} src={HighSignalIcon.src} />,
         points: '2-5',
         description: (
           <>
@@ -347,7 +335,7 @@ export const SCORE_SOURCES: ScoreSource[] = [
       {
         id: 'gitPoaps',
         name: 'GitPOAPs',
-        icon: <IconStyle src={GitPOAPsIcon.src} />,
+        icon: <img className={s.icon} src={GitPOAPsIcon.src} />,
         points: 2,
         description:
           'Submitted address has at least one GitPOAP for contribution to the staking-related public good applications selected by CSM Committee',

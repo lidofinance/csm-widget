@@ -1,8 +1,12 @@
 import {
   Address,
+  Copy,
   IconEtherscan,
   Identicon,
+  Popover,
+  Stack,
   ThemeName,
+  Typography,
   useThemeToggle,
 } from '@lidofinance/lido-app-ui';
 import { FC, RefObject } from 'react';
@@ -14,19 +18,10 @@ import {
 } from 'reef-knot';
 import { useConnection } from 'wagmi';
 
-import { usePopoverBeak } from 'shared/components/popover-beak';
+import { EtherscanAddressLink } from 'shared/components/external-icon-link/etherscan-address-link';
 import { notifyCopied } from 'shared/hooks';
 import { Disconnect } from '../disconnect/disconnect';
-import {
-  AccountStyle,
-  AddressRowStyle,
-  AddressStyle,
-  AvatarStyle,
-  BadgeStyle,
-  CopyStyle,
-  EtherscanLinkStyle,
-  PopupStyle,
-} from './styles';
+import s from './styles.module.css';
 
 type WalletPopoverProps = {
   address: string;
@@ -35,7 +30,7 @@ type WalletPopoverProps = {
   anchorRef: RefObject<HTMLElement | null>;
 };
 
-const POPUP_OFFSET = 12;
+const POPUP_OFFSET = 4;
 
 const WalletBadge: FC = () => {
   const { connector } = useConnection();
@@ -54,7 +49,12 @@ const WalletBadge: FC = () => {
   const label = connectorName ?? connector?.name;
 
   return (
-    <BadgeStyle data-testid="providerName" title={label} aria-label={label}>
+    <span
+      className={s.badge}
+      data-testid="providerName"
+      title={label}
+      aria-label={label}
+    >
       {Icon ? (
         <Icon />
       ) : (
@@ -64,7 +64,7 @@ const WalletBadge: FC = () => {
           alt=""
         />
       )}
-    </BadgeStyle>
+    </span>
   );
 };
 
@@ -74,47 +74,61 @@ export const WalletPopover: FC<WalletPopoverProps> = ({
   onClose,
   anchorRef,
 }) => {
-  const beakRef = usePopoverBeak(anchorRef);
-
   return (
-    <PopupStyle
-      ref={beakRef}
+    <Popover
+      className={s.popup}
       open={open}
       onClose={onClose}
       anchorRef={anchorRef}
       placement="bottom"
       align="end"
+      arrow
       offset={POPUP_OFFSET}
       width={400}
       aria-label="Account"
       data-testid="walletModal"
     >
-      <AccountStyle>
-        <AvatarStyle>
+      <Stack align="center" gap={24} className={s.account}>
+        <div className={s.avatar}>
           <Identicon address={address} size={64} />
           <WalletBadge />
-        </AvatarStyle>
-        <AddressRowStyle>
-          <AddressStyle data-testid="connectedAddress">
+        </div>
+        <Stack
+          direction="row"
+          align="center"
+          justify="center"
+          gap={8}
+          className={s.addressRow}
+        >
+          <Typography
+            variant="h3"
+            weight="medium"
+            color="default"
+            as="span"
+            className={s.address}
+            data-testid="connectedAddress"
+          >
             <Address address={address} symbols={4} />
-          </AddressStyle>
-          <CopyStyle
+          </Typography>
+          <Copy
+            className={s.copy}
             text={address}
             onCopy={notifyCopied}
-            aria-label="Copy address"
+            labels={{ copy: 'Copy address', copied: 'Address copied' }}
             data-testid="copyAddressBtn"
           />
-          <EtherscanLinkStyle
+          <EtherscanAddressLink
+            className={s.etherscan}
             address={address}
             icon={<IconEtherscan />}
             aria-label="View on Etherscan"
             data-testid="etherscanBtn"
           />
-        </AddressRowStyle>
-      </AccountStyle>
+        </Stack>
+      </Stack>
       <Disconnect fullWidth variant="outline" onClick={onClose}>
         Disconnect wallet
       </Disconnect>
-    </PopupStyle>
+    </Popover>
   );
 };

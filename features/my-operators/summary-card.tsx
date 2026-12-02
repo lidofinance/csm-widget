@@ -1,6 +1,6 @@
 import {
+  Card,
   Grid,
-  Skeleton,
   Stack,
   StatItem,
   Typography,
@@ -8,7 +8,6 @@ import {
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { CSM_FAMILY_MODULES } from 'consts';
 import { FC, useId } from 'react';
-import { StretchCard } from 'shared/components';
 import {
   SUMMARY_COLUMNS,
   SUMMARY_GAP,
@@ -30,10 +29,10 @@ export const MyOperatorsSummaryCard: FC = () => {
     isPending,
   } = useMyOperatorsOverview({ modules: CSM_FAMILY_MODULES });
   const titleId = useId();
-  const loading = <Skeleton variant="text" />;
 
   return (
-    <StretchCard
+    <Card
+      align="stretch"
       dataTestId={{ root: 'myOperatorsSummary' }}
       aria-labelledby={titleId}
     >
@@ -52,16 +51,13 @@ export const MyOperatorsSummaryCard: FC = () => {
           label="Active keys"
           info="Active keys out of all non-withdrawn keys across your operators"
           dataTestId={{ ...INFO_TEST_ID, root: 'summaryActiveValidators' }}
+          loading={isPending}
           value={
-            isPending ? (
-              loading
-            ) : (
-              <ActiveKeysValue
-                active={activeValidators}
-                total={liveKeys}
-                spaced
-              />
-            )
+            <ActiveKeysValue
+              active={activeValidators}
+              total={liveKeys}
+              spaced
+            />
           }
           subValue={
             isPending ? undefined : (
@@ -84,13 +80,8 @@ export const MyOperatorsSummaryCard: FC = () => {
             root: 'summaryBondBalance',
             value: 'textContent',
           }}
-          value={
-            isPending ? (
-              loading
-            ) : (
-              <FormatToken amount={bondBalance} maxDecimalDigits={4} />
-            )
-          }
+          loading={isPending}
+          value={<FormatToken amount={bondBalance} maxDecimalDigits={4} />}
           subValue={
             isPending ? undefined : (
               <UsdValue amount={bondBalance} approx={false} />
@@ -102,13 +93,8 @@ export const MyOperatorsSummaryCard: FC = () => {
           label="Available to claim, stETH"
           info="The amount you can claim now, including rewards and excess bond across your operators"
           dataTestId={{ ...INFO_TEST_ID, root: 'summaryAvailableToClaim' }}
-          value={
-            isPending ? (
-              loading
-            ) : (
-              <FormatToken amount={availableToClaim} maxDecimalDigits={4} />
-            )
-          }
+          loading={isPending}
+          value={<FormatToken amount={availableToClaim} maxDecimalDigits={4} />}
           subValue={
             isPending ? undefined : (
               <UsdValue amount={availableToClaim} approx={false} />
@@ -116,6 +102,6 @@ export const MyOperatorsSummaryCard: FC = () => {
           }
         />
       </Grid>
-    </StretchCard>
+    </Card>
   );
 };

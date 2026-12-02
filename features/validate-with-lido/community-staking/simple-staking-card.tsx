@@ -11,7 +11,7 @@ import {
 import { CSM_NODE_SETUP_LINK } from 'consts/external-links';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
 import { FC } from 'react';
-import styled from 'styled-components';
+import { AvatarStack } from 'shared/components';
 import { trackMatomoEvent } from 'utils';
 import allnodes from 'assets/partners/simple-staking/allnodes.svg';
 import beaconchain from 'assets/partners/simple-staking/beaconchain.svg';
@@ -23,8 +23,9 @@ import ssv from 'assets/partners/simple-staking/ssv.svg';
 import stakely from 'assets/partners/simple-staking/stakely.svg';
 import { PromoCard } from '../components';
 import { LOW_CODE_PARTNERS } from './low-code-partners';
+import { PartnerAvatar } from './partner-avatar';
 
-type Partner = { name: string; src: string };
+type Partner = { name: string; src: string; href: string };
 
 type Block = {
   title: string;
@@ -43,8 +44,8 @@ const BLOCKS: Block[] = [
     title: 'Run with DVTs',
     description: 'Collaborate with peers to run CSM validators through DVTs',
     partners: [
-      { name: 'Obol', src: obol },
-      { name: 'SSV', src: ssv },
+      { name: 'Obol', src: obol, href: 'https://obol.org' },
+      { name: 'SSV', src: ssv, href: 'https://ssv.network' },
     ],
   },
   {
@@ -52,64 +53,33 @@ const BLOCKS: Block[] = [
     description:
       'Participate in the network via VaaS without needing to bootstrap or maintain a validator node',
     partners: [
-      { name: 'Allnodes', src: allnodes },
-      { name: 'Launchnodes', src: launchnodes },
-      { name: 'Stakely', src: stakely },
+      { name: 'Allnodes', src: allnodes, href: 'https://www.allnodes.com' },
+      {
+        name: 'Launchnodes',
+        src: launchnodes,
+        href: 'https://www.launchnodes.com',
+      },
+      { name: 'Stakely', src: stakely, href: 'https://stakely.io' },
     ],
   },
   {
     title: 'Performance Tracking',
     description: 'Access real-time insights into validator performance',
     partners: [
-      { name: 'beaconcha.in', src: beaconchain },
-      { name: 'MigaLabs', src: migalabs },
-      { name: 'Rated', src: rated },
+      { name: 'beaconcha.in', src: beaconchain, href: 'https://beaconcha.in' },
+      { name: 'MigaLabs', src: migalabs, href: 'https://migalabs.io' },
+      { name: 'Rated', src: rated, href: 'https://www.rated.network' },
     ],
   },
 ];
 
-const Chips = styled.div`
-  display: flex;
-`;
-
-const Chip = styled.span`
-  position: relative;
-  overflow: hidden;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--lido-app-ui-color-background-surface);
-
-  &:not(:last-child) {
-    margin-right: -8px;
-  }
-
-  img {
-    position: absolute;
-    inset: 0;
-    width: 24px;
-    height: 24px;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1px solid var(--lido-app-ui-color-border-default);
-  }
-`;
-
 const BlockView: FC<{ block: Block }> = ({ block }) => (
   <Stack direction="column" gap={8} align="start">
-    <Chips>
-      {block.partners.map(({ name, src }, index) => (
-        <Chip key={name} title={name} style={{ zIndex: 100 - index }}>
-          <img src={src} alt={name} width={24} height={24} />
-        </Chip>
+    <AvatarStack size={24}>
+      {block.partners.map(({ name, src, href }) => (
+        <PartnerAvatar key={name} name={name} src={src} href={href} />
       ))}
-    </Chips>
+    </AvatarStack>
     <Stack direction="column" gap={0}>
       <Typography variant="bodyLarge" weight="semibold">
         {block.title}

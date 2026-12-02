@@ -2,6 +2,7 @@ import {
   Description,
   Hidden,
   Layout as LibLayout,
+  Main,
   PageContent,
   SidebarInset,
   SidebarLayout,
@@ -11,19 +12,24 @@ import {
 import { FC, PropsWithChildren, ReactNode, useContext, useEffect } from 'react';
 
 import { NodeOperatorContext } from 'modules/web3/operator-provider/node-operator-provider';
-import { AlertContainer } from 'shared/alerts';
 import {
+  FaqDrawer,
+  FaqProvider,
   LegalDisclaimer,
   PageDisclaimerProvider,
   PageDisclaimers,
   TestEnvBanner,
 } from 'shared/components';
+import {
+  NotificationsToasts,
+  UnsupportedChainBanner,
+} from 'shared/notifications';
 import { trackMatomoPageEvent } from 'utils';
 import { Footer } from './footer';
 import { Crumb, Crumbs, useCrumbs } from './crumbs';
 import { Header } from './header';
 import { Navigation } from './navigation';
-import { DisclaimersStyled, MainStyled } from './styles';
+import s from './layout.module.css';
 
 type Props = {
   title?: ReactNode;
@@ -56,48 +62,53 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
 
   return (
     <PageDisclaimerProvider>
-      <LibLayout>
-        <SkipLink />
-        <TestEnvBanner />
-        <SidebarLayout>
-          <Navigation />
-          <SidebarInset>
-            <Header dummy={mode} crumbs={crumbs} />
-            <MainStyled>
-              {!mode && !fullwidth && <AlertContainer wide={wide} />}
-              <PageContent variant={fullwidth || wide ? 'default' : 'narrow'}>
-                <AppStack direction="column" gap={24} align="stretch">
-                  <Hidden above="md" data-testid="pageTitle">
-                    <Crumbs crumbs={crumbs} />
-                  </Hidden>
-                  {mainPrefix}
-                  {subtitle && (
-                    <Description
-                      as="div"
-                      color="secondary"
-                      data-testid="pageSubtitle"
+      <FaqProvider>
+        <LibLayout>
+          <SkipLink />
+          <TestEnvBanner />
+          <SidebarLayout>
+            <Navigation />
+            <SidebarInset>
+              <Header dummy={mode} crumbs={crumbs} />
+              {!mode && <NotificationsToasts />}
+              <Main className={s.main}>
+                <PageContent variant={fullwidth || wide ? 'default' : 'narrow'}>
+                  <AppStack direction="column" gap={24} align="stretch">
+                    {!mode && <UnsupportedChainBanner />}
+                    <Hidden above="md" data-testid="pageTitle">
+                      <Crumbs crumbs={crumbs} />
+                    </Hidden>
+                    {mainPrefix}
+                    {subtitle && (
+                      <Description
+                        as="div"
+                        color="secondary"
+                        data-testid="pageSubtitle"
+                      >
+                        {subtitle}
+                      </Description>
+                    )}
+                    {children}
+                  </AppStack>
+                  {!mode && (
+                    <AppStack
+                      direction="column"
+                      gap={12}
+                      align="stretch"
+                      className={s.disclaimers}
                     >
-                      {subtitle}
-                    </Description>
+                      <PageDisclaimers />
+                      <LegalDisclaimer />
+                    </AppStack>
                   )}
-                  {children}
-                </AppStack>
-                {!mode && (
-                  <DisclaimersStyled
-                    direction="column"
-                    gap={12}
-                    align="stretch"
-                  >
-                    <PageDisclaimers />
-                    <LegalDisclaimer />
-                  </DisclaimersStyled>
-                )}
-              </PageContent>
-            </MainStyled>
-            <Footer dummy={mode} />
-          </SidebarInset>
-        </SidebarLayout>
-      </LibLayout>
+                </PageContent>
+              </Main>
+              <FaqDrawer />
+              <Footer dummy={mode} />
+            </SidebarInset>
+          </SidebarLayout>
+        </LibLayout>
+      </FaqProvider>
     </PageDisclaimerProvider>
   );
 };

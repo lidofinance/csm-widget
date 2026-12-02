@@ -14,7 +14,7 @@ import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 
 import { useUserConfig } from 'config/user-config';
 import { CHAIN_METADATA } from 'consts/chains';
-import { StretchCard, StretchStack } from 'shared/components';
+import { StretchStack } from 'shared/components';
 import { isUrl } from 'utils/is-url';
 
 type FormValues = Record<string, string>;
@@ -128,7 +128,7 @@ export const QaConfigForm = () => {
 
   return (
     <>
-      <StretchCard>
+      <Card align="stretch">
         <form onSubmit={handleSubmit(save)} noValidate>
           <StretchStack gap={16}>
             {rows.map(({ chainId, name, withCl }) => (
@@ -155,7 +155,7 @@ export const QaConfigForm = () => {
             />
             <Input
               label="Surveys API URL"
-              placeholder="https://csm-surveys-api-mainnet.up.railway.app"
+              placeholder="https://csm-survey-api.lido.fi"
               error={formState.errors[SURVEY_API_URL_KEY]?.message}
               {...register(SURVEY_API_URL_KEY, { validate: validateUrl })}
             />
@@ -174,7 +174,7 @@ export const QaConfigForm = () => {
             </Stack>
           </StretchStack>
         </form>
-      </StretchCard>
+      </Card>
 
       <Card>
         <Stack gap={8}>

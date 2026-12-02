@@ -1,7 +1,7 @@
-import { Body, SectionTitle, Stack } from '@lidofinance/lido-app-ui';
+import { Card, Body, SectionTitle, Stack } from '@lidofinance/lido-app-ui';
 import { FC, useCallback, useState } from 'react';
 import { PATH } from 'consts/urls';
-import { StretchCard, WhenLoaded } from 'shared/components';
+import { WhenLoaded } from 'shared/components';
 import { useHasNonWithdrawnKeys, useNodeOperatorId } from 'modules/web3';
 import { useShowRule } from 'shared/hooks';
 import { IdvtcSiwePage } from '../idvtc-siwe-page';
@@ -15,7 +15,7 @@ import { DkgSignInPage } from './dkg-signin-page';
 import { useDkgFiles } from './hooks/use-dkg-files';
 import { useDkgUploadZone } from './hooks/use-dkg-upload-zone';
 import { useUploadDkgFiles } from './hooks/use-upload-dkg-files';
-import { DropArea } from './styles';
+import s from './styles.module.css';
 import type { DkgFileUploadItem } from './types';
 import { validateDkgBatch } from './utils/validate-dkg-batch';
 
@@ -105,15 +105,15 @@ const DkgFilesContent: FC = () => {
   );
 
   return (
-    <StretchCard>
+    <Card align="stretch">
       <WhenLoaded loading={loading} morePadding>
         {canManage ? (
           <DkgDropArea zone={zone}>{content}</DkgDropArea>
         ) : (
-          <DropArea>{content}</DropArea>
+          <div className={s.dropArea}>{content}</div>
         )}
       </WhenLoaded>
-    </StretchCard>
+    </Card>
   );
 };
 

@@ -1,13 +1,6 @@
-import { Copy, Modal, SectionTitle } from '@lidofinance/lido-app-ui';
+import { Copy, Input, SectionTitle } from '@lidofinance/lido-app-ui';
 import { FC, PropsWithChildren, ReactNode } from 'react';
 import { StretchStack } from 'shared/components';
-import { TrailingInput } from 'shared/hook-form/fields/trailing-input';
-import styled from 'styled-components';
-
-export const WideModalStyle = styled(Modal)`
-  width: 680px;
-  max-width: 100%;
-`;
 
 type AnswerSectionProps = PropsWithChildren<{
   title: string;
@@ -40,7 +33,7 @@ export const AnswerField: FC<AnswerFieldProps> = ({
   label,
   error,
 }) => (
-  <TrailingInput
+  <Input
     disabled
     name={name}
     label={label}

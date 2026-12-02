@@ -9,12 +9,11 @@ import {
   defaultErrorHandler,
   HttpMethod,
   httpMethodGuard,
-  /* `fetchRPC` is a function used to make RPC (Remote Procedure Call) requests to a server. It is
-  likely responsible for handling the actual communication with the server. */
   rateLimit,
   requestAddressMetric,
   responseTimeMetric,
   allowedCallAddresses,
+  allowedOverrideAddresses,
   allowedLogsAddresses,
   rpcFactory,
 } from 'utilsApi';
@@ -57,9 +56,11 @@ const rpc = rpcFactory({
     [CHAINS.Mainnet]: serverConfig.rpcUrls_1,
     [CHAINS.Hoodi]: serverConfig.rpcUrls_560048,
   },
+  upstreamTimeoutMs: 30_000, // 1M-block eth_getLogs need time to first byte
   validation: {
     allowedRPCMethods,
     allowedCallAddresses,
+    allowedOverrideAddresses,
     allowedLogsAddresses,
     maxBatchCount: config.PROVIDER_MAX_BATCH,
     blockEmptyAddressGetLogs: true,
@@ -68,10 +69,11 @@ const rpc = rpcFactory({
   },
 });
 
+// first item is innermost: metrics run after method guard and rate limit
 export default wrapNextRequest([
+  requestAddressMetric(Metrics.request.ethCallToAddress),
   httpMethodGuard([HttpMethod.POST]),
   rateLimit,
   responseTimeMetric(Metrics.request.apiTimings, API_ROUTES.RPC),
-  requestAddressMetric(Metrics.request.ethCallToAddress),
   defaultErrorHandler,
 ])(rpc);

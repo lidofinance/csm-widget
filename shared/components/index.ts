@@ -1,6 +1,4 @@
-export { BackgroundGradient } from './background-gradient/background-gradient';
 export { TxLinkEtherscan } from './tx-link-etherscan';
-export { Tooltip, type TooltipProps } from './tooltip/tooltip';
 export { KeysLimitWarning } from './keys-limit-warning/keys-limit-warning';
 export * from './chip';
 export * from './status-chip';
@@ -26,3 +24,6 @@ export * from './stats-card';
 export * from './hub-list';
 export * from './stretch-stack';
 export * from './stake-allocation';
+export * from './avatar-stack';
+export * from './message-box-link';
+export * from './icon-circle';

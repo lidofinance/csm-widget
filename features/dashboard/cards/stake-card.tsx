@@ -1,8 +1,8 @@
 import {
+  Card,
   IconArrowRight,
   ProgressBar,
   Stack,
-  StatCardMeta,
   TextLink,
   Typography,
 } from '@lidofinance/lido-app-ui';
@@ -15,7 +15,6 @@ import {
   useOperatorStakeSummary,
 } from 'modules/web3';
 import { FC } from 'react';
-import { StretchCard } from 'shared/components';
 import {
   KeyLimitNote,
   KeysNeededTag,
@@ -23,18 +22,11 @@ import {
   StakeAllocationRows,
 } from 'shared/components/stake-allocation';
 import { useKeysBreakdown } from 'shared/hooks';
-import styled from 'styled-components';
 import { computeStakeData, trackMatomoEvent } from 'utils';
 import { getKeysStatusItems } from '../utils/get-keys-status-items';
 import { toKeysMetaItems } from './keys-status-meta';
-
-const StakeMeta = styled(StatCardMeta)`
-  &&,
-  && * {
-    font-size: var(--lido-app-ui-font-size-tooltip);
-    line-height: var(--lido-app-ui-line-height-description);
-  }
-`;
+import s from './stake-card.module.css';
+import { StatCardMeta } from './stat-card-meta';
 
 export const StakeCard: FC = () => {
   const { module } = useModule();
@@ -68,7 +60,7 @@ export const StakeCard: FC = () => {
     : [];
 
   return (
-    <StretchCard dataTestId={{ root: 'dashboardKeysSection' }}>
+    <Card align="stretch" dataTestId={{ root: 'dashboardKeysSection' }}>
       <Stack direction="column" gap={16}>
         <Stack direction="row" justify="between" align="center">
           <Stack direction="row" gap={8} align="center">
@@ -102,8 +94,10 @@ export const StakeCard: FC = () => {
           !isError && <ProgressBar aria-label="Stake allocation" />
         )}
         <KeyLimitNote info={info} />
-        {metaItems.length > 0 && <StakeMeta items={metaItems} />}
+        {metaItems.length > 0 && (
+          <StatCardMeta items={metaItems} className={s.stakeMeta} />
+        )}
       </Stack>
-    </StretchCard>
+    </Card>
   );
 };

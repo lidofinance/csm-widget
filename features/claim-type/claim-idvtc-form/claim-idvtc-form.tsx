@@ -8,27 +8,18 @@ import { ClaimIdvtcCards, ClaimIdvtcSubmitButton } from './claim-idvtc-cards';
 import { ClaimIdvtcFormGate } from './claim-idvtc-form-gate';
 import { ClaimIdvtcSuccess } from './claim-idvtc-success';
 import { ClaimIdvtcDataProvider, ClaimIdvtcFormProvider } from './context';
-import { NarrowStyle } from './styles';
+import s from './styles.module.css';
 
 const ClaimIdvtcContent: FC = () => {
   const { justClaimed } = useClaimTypeSuccess();
   const faq = useFaq('OPERATOR_TYPE');
 
   return (
-    <FormPage
-      faq={
-        justClaimed ? undefined : (
-          <NarrowStyle>
-            <Faq items={faq} />
-          </NarrowStyle>
-        )
-      }
-      done={justClaimed}
-    >
+    <FormPage done={justClaimed}>
       {justClaimed ? (
-        <NarrowStyle>
+        <div className={s.narrow}>
           <ClaimIdvtcSuccess />
-        </NarrowStyle>
+        </div>
       ) : (
         <FormReady>
           <ClaimIdvtcFormGate>
@@ -38,6 +29,7 @@ const ClaimIdvtcContent: FC = () => {
           </ClaimIdvtcFormGate>
         </FormReady>
       )}
+      {!justClaimed && <Faq items={faq} />}
     </FormPage>
   );
 };

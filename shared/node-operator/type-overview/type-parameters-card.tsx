@@ -1,10 +1,11 @@
-import { MODULE_NAME, OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
+import { OPERATOR_TYPE, OPERATOR_TYPE_INFO } from '@lidofinance/lido-csm-sdk';
 import {
   Body,
   Card,
   InfoTooltip,
   SectionTitle,
   Skeleton,
+  Stack,
   Table,
   Tag,
 } from '@lidofinance/lido-app-ui';
@@ -23,29 +24,15 @@ import {
   useOperatorTypeCurve,
   useOperatorTypeParameters,
 } from 'shared/hooks';
-import styled from 'styled-components';
+import { getTypeColumns } from './get-type-columns';
+import s from './type-parameters-card.module.css';
 
 type Props = {
-  type: OPERATOR_TYPE.CSM_ICS | OPERATOR_TYPE.CSM_IDVTC;
+  type:
+    OPERATOR_TYPE.CSM_ICS | OPERATOR_TYPE.CSM_IDVTC | OPERATOR_TYPE.CSM2_DEF;
 };
 
 type ParameterRow = ReturnType<typeof useParameters>[number];
-
-const HeaderStyle = styled.span`
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-`;
-
-const ValuesStyle = styled.ul`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-`;
 
 const HIDDEN_PARAMETERS = ['Penalty fee'];
 
@@ -54,7 +41,7 @@ const Values: FC<{ values?: ReactNode[]; strong?: boolean }> = ({
   strong,
 }) =>
   values ? (
-    <ValuesStyle>
+    <Stack as="ul" gap={8} className={s.values}>
       {values.map((value, index) => (
         <li key={index}>
           <Body as="span" color="default" weight={strong ? 'bold' : undefined}>
@@ -62,7 +49,7 @@ const Values: FC<{ values?: ReactNode[]; strong?: boolean }> = ({
           </Body>
         </li>
       ))}
-    </ValuesStyle>
+    </Stack>
   ) : (
     <Skeleton variant="text" />
   );
@@ -71,34 +58,31 @@ const ColumnHeader: FC<{ title: string; current: boolean }> = ({
   title,
   current,
 }) => (
-  <HeaderStyle>
+  <Stack as="span" inline direction="row" wrap align="center" gap={8}>
     {title}
     {current && <Tag variant="neutral">Current type</Tag>}
-  </HeaderStyle>
+  </Stack>
 );
 
 export const TypeParametersCard: FC<Props> = ({ type }) => {
-  // ICS/IDVTC live in CSM only: other modules and pre-operator contribute just the DEF baseline.
   const { nodeOperator } = useNodeOperator();
-  const csmOperator =
-    nodeOperator?.module === MODULE_NAME.CSM ? nodeOperator : undefined;
-  const { data: operatorCurve } = useOperatorCurveId(csmOperator);
+  const { data: operatorCurve } = useOperatorCurveId(nodeOperator);
 
   const typeCurve = useOperatorTypeCurve(type);
   const defCurve = useOperatorTypeCurve(OPERATOR_TYPE.CSM_DEF);
-
-  const holdsTarget =
-    !!operatorCurve && operatorCurve.curveId === typeCurve?.curveId;
-  const ownOtherCurve = !!operatorCurve && !holdsTarget;
-  const baseCurve = ownOtherCurve ? operatorCurve : defCurve;
+  const { baseCurve, baseCurrent, baseOwnTitle, holdsTarget } = getTypeColumns({
+    type,
+    operatorCurve,
+    typeCurve,
+    defCurve,
+  });
 
   const { data: baseParams } = useCurveParameters(baseCurve);
   const { data: typeParams } = useOperatorTypeParameters(type);
-  const isDefBase = baseCurve?.curveId === defCurve?.curveId;
   const baseShort = useCurveMetadata(baseCurve)?.short ?? '';
-  const baseTitle = ownOtherCurve && !isDefBase ? baseShort : 'Default';
+  const baseTitle = baseOwnTitle ? baseShort : 'Default';
 
-  const parameters = useParameters(MODULE_NAME.CSM).filter(
+  const parameters = useParameters(OPERATOR_TYPE_INFO[type].module).filter(
     ({ title }) => !HIDDEN_PARAMETERS.includes(title),
   );
 
@@ -127,9 +111,7 @@ export const TypeParametersCard: FC<Props> = ({ type }) => {
             },
             {
               key: 'base',
-              header: (
-                <ColumnHeader title={baseTitle} current={ownOtherCurve} />
-              ),
+              header: <ColumnHeader title={baseTitle} current={baseCurrent} />,
               render: ({ render }) => (
                 <Values values={baseParams && render(baseParams)} />
               ),

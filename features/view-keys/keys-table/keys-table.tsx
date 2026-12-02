@@ -12,17 +12,25 @@ import {
 import { TablePagination, useTable } from 'providers/table-provider';
 import { FC, useMemo } from 'react';
 import { useMaxPriorityKeyIndex } from 'shared/hooks';
-import styled from 'styled-components';
 import { BalanceCell } from './balance-cell';
+import { getStrikeDotsWidth } from './get-strike-dots';
 import { KeyCell } from './key-cell';
 import { StatusCell } from './status-cell';
 import { StrikeDots } from './strike-dots';
+import s from './styles.module.css';
+import { useStrikesThreshold } from './use-strikes-threshold';
 
 type Row = KeyWithStatus;
 
-const FooterStyled = styled.div`
-  width: 100%;
-`;
+const DEFAULT_STRIKES_THRESHOLD = 3;
+const STRIKES_HEADER_WIDTH = 72;
+const CELL_PADDING = 10;
+const EDGE_CELL_PADDING = 32;
+
+const getStrikesColumnWidth = (threshold: number, isLast: boolean) =>
+  Math.max(STRIKES_HEADER_WIDTH, getStrikeDotsWidth(threshold)) +
+  CELL_PADDING +
+  (isLast ? EDGE_CELL_PADDING : CELL_PADDING);
 
 const selectTopUpPositions = ({ total, keys }: OperatorTopUpQueue) => ({
   total,
@@ -30,6 +38,8 @@ const selectTopUpPositions = ({ total, keys }: OperatorTopUpQueue) => ({
 });
 
 const getRowKey = (key: Row) => String(key.index);
+
+const getRowProps = () => ({ className: s.keyRow });
 
 export const KeysTable: FC = () => {
   const maxPriorityKeyIndex = useMaxPriorityKeyIndex();
@@ -40,6 +50,8 @@ export const KeysTable: FC = () => {
     nodeOperatorId,
     select: selectTopUpPositions,
   });
+
+  const threshold = useStrikesThreshold();
 
   const showBalance = !!module && MODULE_PROFILE[module].allocatedBalance;
 
@@ -72,9 +84,12 @@ export const KeysTable: FC = () => {
               header: 'Strikes',
               sortable: true,
               align: 'center',
-              width: 80,
+              width: getStrikesColumnWidth(
+                threshold ?? DEFAULT_STRIKES_THRESHOLD,
+                !showBalance,
+              ),
               render: ({ strikes }) => (
-                <span data-testid="strikesCountCell">
+                <span className={s.cellLine} data-testid="strikesCountCell">
                   <StrikeDots strikes={strikes} />
                 </span>
               ),
@@ -90,7 +105,7 @@ export const KeysTable: FC = () => {
               align: 'right',
               width: 160,
               render: ({ effectiveBalance }) => (
-                <span data-testid="balanceCell">
+                <span className={s.cellLine} data-testid="balanceCell">
                   <BalanceCell effectiveBalance={effectiveBalance} />
                 </span>
               ),
@@ -98,7 +113,7 @@ export const KeysTable: FC = () => {
           ]
         : []),
     ],
-    [isCsmFamily, showBalance, maxPriorityKeyIndex, topUpQueue],
+    [isCsmFamily, showBalance, threshold, maxPriorityKeyIndex, topUpQueue],
   );
 
   return (
@@ -106,17 +121,14 @@ export const KeysTable: FC = () => {
       columns={columns}
       rows={data}
       rowKey={getRowKey}
+      getRowProps={getRowProps}
       minWidth={720}
       sort={sort && { key: String(sort.column), direction: sort.direction }}
       onSortChange={({ key, direction }) =>
         setSort({ column: key as keyof Row, direction })
       }
       emptyState={<EmptyState title="No keys at the moment" />}
-      footer={
-        <FooterStyled>
-          <TablePagination />
-        </FooterStyled>
-      }
+      footer={<TablePagination />}
     />
   );
 };

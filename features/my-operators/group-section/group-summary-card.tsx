@@ -1,10 +1,10 @@
 import {
+  Card,
   MessageBox,
   Skeleton,
   Stack,
   Typography,
 } from '@lidofinance/lido-app-ui';
-import { StretchCard } from 'shared/components';
 import {
   KeysNeededTag,
   StakeAllocationBar,
@@ -31,7 +31,8 @@ export const GroupSummaryCard: FC<Props> = ({
   const weightZero = totalWeight === 0n;
 
   return (
-    <StretchCard
+    <Card
+      align="stretch"
       dataTestId={{ root: 'groupSummaryCard' }}
       aria-labelledby={titleId}
     >
@@ -69,10 +70,10 @@ export const GroupSummaryCard: FC<Props> = ({
           {totals ? (
             <StakeAllocationBar data={totals} weightZero={weightZero} />
           ) : (
-            <Skeleton variant="block" style={{ height: 8 }} />
+            <Skeleton variant="block" height={8} />
           )}
         </Stack>
       )}
-    </StretchCard>
+    </Card>
   );
 };

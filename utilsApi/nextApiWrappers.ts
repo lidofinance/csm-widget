@@ -1,6 +1,5 @@
-import type { Histogram, Counter } from 'prom-client';
+import type { Counter } from 'prom-client';
 
-import { getStatusLabel } from '@lidofinance/api-metrics';
 import {
   RequestWrapper,
   DefaultErrorHandlerArgs,
@@ -8,6 +7,7 @@ import {
 } from '@lidofinance/next-api-wrapper';
 import { rateLimitWrapper } from '@lidofinance/next-ip-rate-limit';
 
+import { config } from 'config';
 import { getServerConfig } from './server-config';
 
 import { SUPPORTED_CHAINS } from '@lidofinance/lido-csm-sdk';
@@ -87,34 +87,18 @@ export const httpMethodGuard =
     await next?.(req, res, next);
   };
 
-export const responseTimeMetric =
-  (metrics: Histogram<string>, route: string): RequestWrapper =>
-  async (req, res, next) => {
-    let status = '2xx';
-    const endMetric = metrics.startTimer({ route });
-
-    try {
-      await next?.(req, res, next);
-      status = getStatusLabel(res.statusCode);
-    } catch (error) {
-      status = getStatusLabel(res.statusCode);
-      // throw error up the stack
-      throw error;
-    } finally {
-      endMetric({ status });
-    }
-  };
+export { responseTimeMetric } from '@lidofinance/next-api-wrapper';
 
 export const requestAddressMetric =
   (metrics: Counter<string>): RequestWrapper =>
   async (req, res, next) => {
-    const referer = req.headers.referer as string;
     const chainId = req.query.chainId as unknown as SUPPORTED_CHAINS;
 
-    if (req.body) {
+    const calls = Array.isArray(req.body) ? req.body : [req.body];
+
+    if (req.body && calls.length <= config.PROVIDER_MAX_BATCH) {
       collectRequestAddressMetric({
-        calls: Array.isArray(req.body) ? req.body : [req.body],
-        referer,
+        calls,
         chainId,
         metrics,
       });

@@ -2,20 +2,16 @@ import {
   Address,
   Button,
   Grid,
-  IconLink,
   MessageBox,
   Stack,
-  TextLink,
   Typography,
 } from '@lidofinance/lido-app-ui';
-import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
-import { useDappStatus } from 'modules/web3';
 import { FC, Fragment, useCallback, useState } from 'react';
+import { EtherscanAddressLink } from 'shared/components';
 import { ConfirmModalProps } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
-import styled from 'styled-components';
 import invariant from 'tiny-invariant';
-import { getEtherscanAddressLink, trackMatomoEvent } from 'utils';
+import s from './confirm-custom-addresses-modal-app.module.css';
 import { getAddressesConfirmState } from './confirm-custom-addresses-steps';
 
 type ConfirmCustomAddressesModalAppProps = ConfirmModalProps & {
@@ -24,30 +20,6 @@ type ConfirmCustomAddressesModalAppProps = ConfirmModalProps & {
   managerAddress?: string;
   extendedManagerPermissions: boolean;
 };
-
-const PermissionsListStyle = styled.ol`
-  margin: 0;
-  padding-left: 20px;
-`;
-
-const DotStyle = styled.span<{ $done: boolean }>`
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: ${({ $done }) =>
-    $done
-      ? 'var(--lido-app-ui-color-text-default)'
-      : 'var(--lido-app-ui-color-border-default)'};
-`;
-
-const DotLineStyle = styled.span<{ $done: boolean }>`
-  width: 24px;
-  height: 2px;
-  background: ${({ $done }) =>
-    $done
-      ? 'var(--lido-app-ui-color-text-default)'
-      : 'var(--lido-app-ui-color-border-default)'};
-`;
 
 const StepDots: FC<{ count: number; current: number }> = ({
   count,
@@ -62,8 +34,13 @@ const StepDots: FC<{ count: number; current: number }> = ({
   >
     {Array.from({ length: count }, (_, index) => (
       <Fragment key={index}>
-        {index > 0 && <DotLineStyle $done={index <= current} />}
-        <DotStyle $done={index <= current} />
+        {index > 0 && (
+          <span
+            className={s.dotLine}
+            data-done={index <= current || undefined}
+          />
+        )}
+        <span className={s.dot} data-done={index <= current || undefined} />
       </Fragment>
     ))}
   </Stack>
@@ -72,30 +49,21 @@ const StepDots: FC<{ count: number; current: number }> = ({
 const AddressRow: FC<{ label: string; address: string }> = ({
   label,
   address,
-}) => {
-  const { chainId } = useDappStatus();
-
-  return (
-    <Stack direction="column" gap={4}>
-      <Typography variant="body" color="secondary" as="span">
-        {label}
-      </Typography>
-      <Typography variant="body" as="div">
-        <Address address={address} symbols={0}>
-          <TextLink
-            external
-            href={getEtherscanAddressLink(chainId, address)}
-            icon={<IconLink />}
-            aria-label={`View ${label} on Etherscan`}
-            onClick={() =>
-              trackMatomoEvent(MATOMO_CLICK_EVENTS_TYPES.etherscanAddressLink)
-            }
-          />
-        </Address>
-      </Typography>
-    </Stack>
-  );
-};
+}) => (
+  <Stack direction="column" gap={4}>
+    <Typography variant="body" color="secondary" as="span">
+      {label}
+    </Typography>
+    <Typography variant="body" as="div">
+      <Address address={address} symbols={0}>
+        <EtherscanAddressLink
+          address={address}
+          aria-label={`View ${label} on Etherscan`}
+        />
+      </Address>
+    </Typography>
+  </Stack>
+);
 
 export const ConfirmCustomAddressesModalApp: FC<
   ConfirmCustomAddressesModalAppProps
@@ -129,7 +97,7 @@ export const ConfirmCustomAddressesModalApp: FC<
       open={open}
       onClose={onReject}
       title="Confirm addresses configuration"
-      data-testid="confirmCustomAddressesModal"
+      dataTestId={{ root: 'confirmCustomAddressesModal' }}
     >
       <Stack direction="column" gap={24}>
         <Stack direction="column" gap={8}>
@@ -150,14 +118,14 @@ export const ConfirmCustomAddressesModalApp: FC<
           </Stack>
         ) : (
           <MessageBox icon={false}>
-            <PermissionsListStyle>
+            <ol className={s.permissionsList}>
               <li>
                 Rewards Address <b>cannot</b> reset the Manager Address
               </li>
               <li>
                 Manager Address <b>can</b> reset the Rewards Address
               </li>
-            </PermissionsListStyle>
+            </ol>
           </MessageBox>
         )}
 

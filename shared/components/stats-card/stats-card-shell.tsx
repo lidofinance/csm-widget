@@ -1,27 +1,6 @@
 import { Card, Stack } from '@lidofinance/lido-app-ui';
 import { FC, ReactNode } from 'react';
-import styled from 'styled-components';
-
-const CardStyled = styled(Card)`
-  && {
-    padding: 0;
-    overflow: hidden;
-    align-items: stretch;
-    gap: 0;
-  }
-`;
-
-const BodyStyled = styled(Stack)<{ $compactOnMobile?: boolean }>`
-  padding: 24px;
-
-  ${({ $compactOnMobile }) =>
-    $compactOnMobile &&
-    `
-    @media (max-width: 599px) {
-      padding: 20px;
-    }
-  `}
-`;
+import s from './stats-card-shell.module.css';
 
 type StatsCardShellProps = {
   header?: ReactNode;
@@ -38,11 +17,21 @@ export const StatsCardShell: FC<StatsCardShellProps> = ({
   dataTestId,
   compactOnMobile,
 }) => (
-  <CardStyled dataTestId={{ root: dataTestId }}>
+  <Card
+    align="stretch"
+    padding={0}
+    gap={0}
+    clip
+    dataTestId={{ root: dataTestId }}
+  >
     {header}
-    <BodyStyled gap={24} $compactOnMobile={compactOnMobile}>
+    <Stack
+      gap={24}
+      className={s.body}
+      data-compact={compactOnMobile || undefined}
+    >
       {children}
       {actions}
-    </BodyStyled>
-  </CardStyled>
+    </Stack>
+  </Card>
 );

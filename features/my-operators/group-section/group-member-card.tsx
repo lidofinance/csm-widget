@@ -1,4 +1,5 @@
 import {
+  Card,
   Divider,
   Skeleton,
   Stack,
@@ -9,7 +10,6 @@ import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import { OperatorRef, useOperatorCurveId } from 'modules/web3';
 import { FC, useMemo } from 'react';
-import { StretchCard } from 'shared/components';
 import {
   KeyLimitNote,
   KeysNeededTag,
@@ -23,27 +23,10 @@ import {
   OperatorAddresses,
   useOperatorTitle,
 } from 'shared/node-operator';
-import styled from 'styled-components';
 import { formatBP, formatPercent } from 'utils';
 import { CardHeader, OperatorCardAction } from '../parts';
+import s from './group-member-card.module.css';
 import type { GroupMemberStake } from './use-group-stake';
-
-const NameRowStyle = styled(Stack)`
-  && {
-    min-width: 0;
-  }
-
-  && > :first-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  && > :not(:first-child) {
-    flex-shrink: 0;
-  }
-`;
 
 type Props = {
   member: GroupMemberStake;
@@ -66,7 +49,8 @@ export const GroupMemberCard: FC<Props> = ({ member, isCurrent }) => {
   const weightZero = weight === 0n;
 
   return (
-    <StretchCard
+    <Card
+      align="stretch"
       data-operator-id={nodeOperatorId.toString()}
       data-operator-module={MODULE_NAME.CM}
       aria-labelledby={titleId}
@@ -84,7 +68,12 @@ export const GroupMemberCard: FC<Props> = ({ member, isCurrent }) => {
               <Stack direction="row" gap={12} align="start" grow>
                 <OperatorAvatar operator={ref} size={36} />
                 <Stack direction="column" grow>
-                  <NameRowStyle direction="row" gap={8} align="center">
+                  <Stack
+                    direction="row"
+                    gap={8}
+                    align="center"
+                    className={s.nameRow}
+                  >
                     <Typography
                       id={titleId}
                       title={title}
@@ -103,7 +92,7 @@ export const GroupMemberCard: FC<Props> = ({ member, isCurrent }) => {
                         Current
                       </Tag>
                     )}
-                  </NameRowStyle>
+                  </Stack>
                   <Stack direction="row" gap={{ base: 24, smDown: 16 }}>
                     <Typography
                       variant="body"
@@ -179,6 +168,6 @@ export const GroupMemberCard: FC<Props> = ({ member, isCurrent }) => {
           matomoSwitch={MATOMO_CLICK_EVENTS_TYPES.groupSwitchOperator}
         />
       </Stack>
-    </StretchCard>
+    </Card>
   );
 };

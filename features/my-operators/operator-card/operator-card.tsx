@@ -1,14 +1,14 @@
 import {
+  Card,
   Divider,
   Grid,
-  Skeleton,
   Stack,
+  StatItem,
   Typography,
 } from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import { ModuleNodeOperator } from 'modules/web3/operator-provider/types';
-import { FC, ReactNode, useMemo } from 'react';
-import { StretchCard } from 'shared/components';
+import { FC, useMemo } from 'react';
 import { INFO_TEST_ID } from 'shared/components/bond-stats-card/bond-stats-card';
 import { FormatToken } from 'shared/formatters';
 import { useDisplayOperatorType, useOperatorOverview } from 'shared/hooks';
@@ -25,7 +25,6 @@ import {
   IssuesTag,
   OperatorCardAction,
 } from '../parts';
-import { CardStatItem } from './card-stat-item';
 
 const STATS_COLUMNS = { base: 3, smDown: 1 };
 
@@ -58,11 +57,9 @@ export const OperatorCard: FC<Props> = ({ operator }) => {
     ? counts.depositable + counts.activationPending + counts.active
     : 0;
 
-  const value = (pending: boolean, node: ReactNode): ReactNode =>
-    pending ? <Skeleton variant="text" /> : node;
-
   return (
-    <StretchCard
+    <Card
+      align="stretch"
       data-operator-id={nodeOperatorId.toString()}
       data-operator-module={module}
       aria-labelledby={titleId}
@@ -114,50 +111,53 @@ export const OperatorCard: FC<Props> = ({ operator }) => {
             gap={16}
             dataTestId={{ root: 'operatorStats' }}
           >
-            <CardStatItem
+            <StatItem
+              size="small"
               align="left"
               label="Active keys"
               info="Active keys out of all non-withdrawn keys of the Node Operator"
-              value={value(
-                isKeysPending,
+              loading={isKeysPending}
+              value={
                 counts ? (
                   <ActiveKeysValue active={counts.active} total={liveKeys} />
                 ) : (
                   '—'
-                ),
-              )}
+                )
+              }
               dataTestId={{ ...INFO_TEST_ID, root: 'operatorActiveKeys' }}
             />
-            <CardStatItem
+            <StatItem
+              size="small"
               align="left"
               label="Balance, stETH"
               info="Total bond currently held for the Node Operator"
-              value={value(
-                isBondPending,
+              loading={isBondPending}
+              value={
                 <FormatToken
                   amount={bond?.current}
                   trimTrailingZeros
                   fallback="—"
-                />,
-              )}
+                />
+              }
               dataTestId={{
                 ...INFO_TEST_ID,
                 root: 'operatorBondBalance',
                 value: 'textContent',
               }}
             />
-            <CardStatItem
+            <StatItem
+              size="small"
               align="left"
               label="Available, stETH"
               info="The amount you can claim now, including rewards and excess bond"
-              value={value(
-                isBondPending || isRewardsPending,
+              loading={isBondPending || isRewardsPending}
+              value={
                 <FormatToken
                   amount={availableToClaim}
                   trimTrailingZeros
                   fallback="—"
-                />,
-              )}
+                />
+              }
               dataTestId={{ ...INFO_TEST_ID, root: 'operatorAvailableToClaim' }}
             />
           </Grid>
@@ -167,6 +167,6 @@ export const OperatorCard: FC<Props> = ({ operator }) => {
           matomoSwitch={MATOMO_CLICK_EVENTS_TYPES.myOperatorsSwitch}
         />
       </Stack>
-    </StretchCard>
+    </Card>
   );
 };

@@ -1,20 +1,13 @@
 import type { PenaltyRecord } from '@lidofinance/lido-csm-sdk';
-import { Accordion, Card, Stack } from '@lidofinance/lido-app-ui';
+import { Accordion, Card } from '@lidofinance/lido-app-ui';
 import { useNodeOperatorId, useOperatorPenalties } from 'modules/web3';
-import { TablePagination, TableProvider } from 'providers/table-provider';
+import { TableProvider } from 'providers/table-provider';
 import { FC } from 'react';
-import styled from 'styled-components';
 import { WhenLoaded } from 'shared/components';
 import { PenaltyHistoryTable } from './penalty-history-table';
 import { sortFunctions } from './sort';
+import s from './penalty-history.module.css';
 import { EnrichedPenalty } from './types';
-
-const CardStyled = styled(Card)`
-  && {
-    padding: 0 24px;
-    gap: 0;
-  }
-`;
 
 const getPenaltyTypeLabel = (record: PenaltyRecord): string => {
   if (record.type === 'compensated') return 'Compensation';
@@ -40,7 +33,7 @@ export const PenaltyHistory: FC = () => {
   });
 
   return (
-    <CardStyled>
+    <Card gap={0} className={s.card}>
       <Accordion
         title="History"
         border={false}
@@ -52,17 +45,11 @@ export const PenaltyHistory: FC = () => {
           sort={sortFunctions}
           defaultSort={{ column: 'timestamp', direction: 'desc' }}
         >
-          <WhenLoaded
-            loading={isPending}
-            empty={!data?.length && 'No penalty history'}
-          >
-            <Stack gap={16}>
-              <PenaltyHistoryTable />
-              <TablePagination />
-            </Stack>
+          <WhenLoaded loading={isPending}>
+            <PenaltyHistoryTable />
           </WhenLoaded>
         </TableProvider>
       </Accordion>
-    </CardStyled>
+    </Card>
   );
 };

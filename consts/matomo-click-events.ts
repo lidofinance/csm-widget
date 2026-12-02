@@ -28,6 +28,8 @@ export const enum MATOMO_CLICK_EVENTS_TYPES {
   validateLearnMoreCurated = 'validateLearnMoreCurated',
   validateLearnMoreCm = 'validateLearnMoreCm',
   validateCreateCm = 'validateCreateCm',
+  validateManageCsm = 'validateManageCsm',
+  validateManageCm = 'validateManageCm',
   csmCreateOperator = 'csmCreateOperator',
   csmLearnMore = 'csmLearnMore',
   csmHowItWorks = 'csmHowItWorks',
@@ -45,7 +47,7 @@ export const enum MATOMO_CLICK_EVENTS_TYPES {
   partnerSedge = 'partnerSedge',
   partnerEthdocker = 'partnerEthdocker',
   partnerEthPillar = 'partnerEthPillar',
-  partnerPremia = 'partnerPremia',
+  partnerStereum = 'partnerStereum',
   operatorTypeModalJoinPermissionless = 'operatorTypeModalJoinPermissionless',
   operatorTypeModalJoinCsm02 = 'operatorTypeModalJoinCsm02',
   operatorTypeModalApplyIcs = 'operatorTypeModalApplyIcs',
@@ -224,6 +226,14 @@ export const MATOMO_CLICK_EVENTS: Record<
     'Push «Create new NO» for Curated v2 on Validate with Lido screen',
     'validate_create_cm',
   ),
+  [MATOMO_CLICK_EVENTS_TYPES.validateManageCsm]: createEvent(
+    'Push «Manage» for CSM on Validate with Lido screen',
+    'validate_manage_csm',
+  ),
+  [MATOMO_CLICK_EVENTS_TYPES.validateManageCm]: createEvent(
+    'Push «Manage» for Curated v2 on Validate with Lido screen',
+    'validate_manage_cm',
+  ),
   [MATOMO_CLICK_EVENTS_TYPES.csmCreateOperator]: createEvent(
     'Push «Create a Node Operator» on Community Staking screen',
     'csm_create_operator',
@@ -289,9 +299,9 @@ export const MATOMO_CLICK_EVENTS: Record<
     'Click partner «EthPillar» link on StarterPack screen',
     'starterpack_partner_ethpillar_link',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.partnerPremia]: createEvent(
-    'Click partner «Premia» link on StarterPack screen',
-    'starterpack_partner_premia_link',
+  [MATOMO_CLICK_EVENTS_TYPES.partnerStereum]: createEvent(
+    'Click partner «Stereum» link on StarterPack screen',
+    'starterpack_partner_stereum_link',
   ),
   [MATOMO_CLICK_EVENTS_TYPES.operatorTypeModalJoinPermissionless]: createEvent(
     'Push «Join permissionlessly» button on Operator Type modal',

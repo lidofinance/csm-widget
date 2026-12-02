@@ -1,20 +1,13 @@
-import { EmptyState, IconKeyRound } from '@lidofinance/lido-app-ui';
+import { Card, EmptyState, IconKeyRound } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
-import { StretchCard } from 'shared/components/stretch-stack/stretch-stack';
-import styled from 'styled-components';
-
-const IconStyled = styled(IconKeyRound)`
-  width: 48px;
-  height: 48px;
-  color: var(--lido-app-ui-color-text-secondary);
-`;
+import s from './keys-empty.module.css';
 
 export const KeysEmpty: FC = () => (
-  <StretchCard dataTestId={{ root: 'viewKeysBlock' }}>
+  <Card align="stretch" dataTestId={{ root: 'viewKeysBlock' }}>
     <EmptyState
-      illustration={<IconStyled />}
+      illustration={<IconKeyRound className={s.icon} />}
       title="No keys at the moment"
       description="Once you add keys, they’ll appear here"
     />
-  </StretchCard>
+  </Card>
 );

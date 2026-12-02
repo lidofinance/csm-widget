@@ -3,6 +3,7 @@ import {
   DataList,
   DataListRow,
   SectionTitle,
+  Stack,
   TableBody,
   TableCell,
   TableHead,
@@ -15,7 +16,7 @@ import { FC, useState } from 'react';
 import { CLAIM_SUMMARY_ROWS } from './claim-summary-rows';
 import { getClaimTypeSummary } from './claim-type-summary';
 import { ParameterChangesModal } from './parameter-changes-modal';
-import { ChangesBoxStyle, DataListFlushStyle } from './styles';
+import s from './styles.module.css';
 
 export type ClaimChangesVariant = 'change' | 'compare';
 
@@ -43,7 +44,7 @@ export const ClaimChanges: FC<ClaimChangesProps> = ({
   const toSummary = getClaimTypeSummary(to);
 
   return (
-    <ChangesBoxStyle data-testid={dataTestId}>
+    <Stack gap={16} className={s.changesBox} dataTestId={{ root: dataTestId }}>
       <SectionTitle
         title={title}
         action={
@@ -58,17 +59,15 @@ export const ClaimChanges: FC<ClaimChangesProps> = ({
         }
       />
       {variant === 'change' ? (
-        <DataListFlushStyle>
-          <DataList divided>
-            {CLAIM_SUMMARY_ROWS.map(({ label, render }) => (
-              <DataListRow
-                key={label}
-                label={label}
-                value={{ from: render(fromSummary), to: render(toSummary) }}
-              />
-            ))}
-          </DataList>
-        </DataListFlushStyle>
+        <DataList divided flush>
+          {CLAIM_SUMMARY_ROWS.map(({ label, render }) => (
+            <DataListRow
+              key={label}
+              label={label}
+              value={{ from: render(fromSummary), to: render(toSummary) }}
+            />
+          ))}
+        </DataList>
       ) : (
         <TableRoot variant="dense">
           <TableHead>
@@ -97,6 +96,6 @@ export const ClaimChanges: FC<ClaimChangesProps> = ({
           { parameters: to, title: toLabel },
         ]}
       />
-    </ChangesBoxStyle>
+    </Stack>
   );
 };
