@@ -64,7 +64,6 @@ export const NAV_ROUTES: NavRouteData[] = [
   {
     name: 'My Operators',
     path: PATH.MY_OPERATORS,
-    subPaths: [PATH.GROUP],
     showRules: ['IS_NODE_OPERATOR'],
   },
   {

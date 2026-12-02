@@ -327,7 +327,6 @@ const ALLOWED: Case[] = [
     PATH.TOP_UP_ALLOCATION,
   ],
   [PATH.MY_OPERATORS, 'operator', MANAGER, PATH.MY_OPERATORS],
-  [PATH.GROUP, 'CM operator', CM_OP, PATH.GROUP],
   [
     PATH.IDVTC_DKG,
     'IDVTC operator',
@@ -474,8 +473,6 @@ const DENIED: Case[] = [
     PATH.HOME,
   ],
   [PATH.MY_OPERATORS, 'wallet without operator', WALLET, PATH.HOME],
-  [PATH.GROUP, 'CSM operator', CSM_OP, PATH.MY_OPERATORS],
-  [PATH.GROUP, 'wallet without operator', WALLET, PATH.HOME],
   [PATH.IDVTC_DKG, 'non-IDVTC operator', CSM_OP, PATH.HOME],
   [
     PATH.IDVTC_DKG,

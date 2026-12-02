@@ -23,7 +23,7 @@ test.describe(
     test(
       qase(
         216,
-        'Should navigate to group page from dashboard via operator group link',
+        'Should navigate to My Operators from dashboard via operator group link',
       ),
       async ({ widgetService }) => {
         const { dashboardPage, groupPage, page } = widgetService;
@@ -35,16 +35,8 @@ test.describe(
         });
         await operatorGroupLink.click();
 
-        await expect(page).toHaveURL(/\/group/);
+        await expect(page).toHaveURL('/operators');
         await expect(groupPage.sectionTitle).toContainText('Operator Group #');
-      },
-    );
-
-    test(
-      qase(217, 'Should navigate to My Operators via the crumb'),
-      async ({ widgetService }) => {
-        await widgetService.groupPage.myOperatorsCrumb.click();
-        await expect(widgetService.page).toHaveURL('/operators');
       },
     );
 

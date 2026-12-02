@@ -11,7 +11,7 @@ import {
   useNodeOperator,
   useOperatorGroupStakeSummary,
 } from 'modules/web3';
-import { FC, useEffect, useMemo } from 'react';
+import { FC, useMemo } from 'react';
 import { formatGroupLabel } from 'shared/node-operator/utils';
 import { GroupMemberCard } from './group-member-card';
 import { GroupSectionSkeleton } from './group-section-skeleton';
@@ -23,10 +23,9 @@ const EMPTY: never[] = [];
 
 type Props = {
   nodeOperatorId: NodeOperatorId;
-  onMissing?: () => void;
 };
 
-export const GroupSection: FC<Props> = ({ nodeOperatorId, onMissing }) => {
+export const GroupSection: FC<Props> = ({ nodeOperatorId }) => {
   const {
     data: group,
     isPending,
@@ -41,11 +40,6 @@ export const GroupSection: FC<Props> = ({ nodeOperatorId, onMissing }) => {
     isPending: isStakePending,
     isError: isStakeError,
   } = useGroupStake(group?.operators ?? EMPTY);
-
-  const isMissing = !isPending && !isError && !group;
-  useEffect(() => {
-    if (isMissing) onMissing?.();
-  }, [isMissing, onMissing]);
 
   const sorted = useMemo(() => {
     const availableIds = new Set(

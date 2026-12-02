@@ -7,7 +7,6 @@ import { skipIf, test } from './test.fixture';
 const WIDGET_PAGES = [
   '/',
   '/create',
-  '/group',
   '/keys/submit',
   '/keys/delete',
   '/keys',

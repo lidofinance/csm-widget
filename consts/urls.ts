@@ -58,8 +58,6 @@ export const PATH = {
   SURVEYS_DELEGATES: '/surveys/delegates',
   SURVEYS_DELEGATOR: '/surveys/delegator',
 
-  GROUP: '/group',
-
   MY_OPERATORS: '/operators',
 
   QA_CONFIG: '/qa-config',
