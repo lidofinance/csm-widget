@@ -303,7 +303,7 @@ test.describe(
             qase.parameters({ label });
             const currentAddress = mnemonicToAccount(secretPhrase).address;
 
-            await test.step('Click "Connected address" button', async () => {
+            await test.step('Click "Use connected" button', async () => {
               await getConnectedButton(step2).click();
             });
 

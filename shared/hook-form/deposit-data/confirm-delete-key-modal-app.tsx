@@ -1,9 +1,8 @@
-import { Button, IconWarning, Stack } from '@lidofinance/lido-app-ui';
+import { Body, Button, H3, IconWarning, Stack } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
 import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
-
-const WARNING_ICON_STYLE = { color: 'var(--lido-app-ui-color-icons-warning)' };
+import s from './confirm-delete-key-modal-app.module.css';
 
 export const ConfirmDeleteKeyModalApp: FC<
   ConfirmModalProps & { open?: boolean }
@@ -11,12 +10,18 @@ export const ConfirmDeleteKeyModalApp: FC<
   <FormModalShell
     open={open}
     onClose={onReject}
-    title="Are you sure you want to delete the key?"
-    subtitle="You are deleting the key from the .json file"
     dataTestId={{ root: 'confirmDeleteKeyModal' }}
   >
-    <Stack direction="column" gap={24} align="center">
-      <IconWarning width={40} height={40} style={WARNING_ICON_STYLE} />
+    <Stack direction="column" gap={32}>
+      <Stack direction="column" gap={24} align="center">
+        <IconWarning width={64} height={64} className={s.icon} />
+        <Stack direction="column" gap={8} className={s.text}>
+          <H3 as="h2">Are you sure you want to delete the key?</H3>
+          <Body color="secondary">
+            You are deleting the key from the .json file
+          </Body>
+        </Stack>
+      </Stack>
       <Button
         fullWidth
         onClick={onConfirm}
