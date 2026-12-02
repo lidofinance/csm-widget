@@ -39,9 +39,11 @@ test.describe(
         await applicationForm.signInForm.signIn();
 
         await expect(
-          widgetService.page.locator('text=Submit application'),
+          widgetService.page.locator(
+            'text=You are requesting ICS operator type for the following address:',
+          ),
         ).toBeVisible();
-
+        await applicationForm.page.waitForTimeout(2000);
         const address = mnemonicToAccount(secretPhrase).address;
         const siweToken =
           await applicationForm.signInForm.getSessionStorageData(

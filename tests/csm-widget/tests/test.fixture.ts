@@ -147,6 +147,11 @@ export const test = base.extend<
       );
       await clMock.install(browserService.getBrowserContextPage().context());
 
+      await browserService
+        .getBrowserContextPage()
+        .context()
+        .grantPermissions(['clipboard-read', 'clipboard-write']);
+
       // fulfilled locally so tests never hit the external validation API
       await browserService
         .getBrowserContextPage()

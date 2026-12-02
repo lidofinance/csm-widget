@@ -259,34 +259,57 @@ test.describe(
           'Your application earned 4 out of the 15 points required to qualify',
         );
 
-        await test.step('Verify types of proofs sections', async () => {
-          await expect(
-            applicationForm.applicationFormStatus.totalScoreBreakdown,
-          ).toBeVisible();
-          await expect(
-            applicationForm.applicationFormStatus.proofOfHumanityCollapse,
-          ).toBeVisible();
-          await expect(
-            applicationForm.applicationFormStatus.proofOfExperienceCollapse,
-          ).toBeVisible();
-          await expect(
-            applicationForm.applicationFormStatus.proofOfEngagementCollapse,
-          ).toBeVisible();
+        const status = applicationForm.applicationFormStatus;
+        const rows = [
+          {
+            row: status.proofOfExperienceRow,
+            title: 'Proof-of-Experience',
+            required: '5',
+            points: '2',
+          },
+          {
+            row: status.proofOfHumanityRow,
+            title: 'Proof-of-Humanity',
+            required: '4',
+            points: '1',
+          },
+          {
+            row: status.proofOfEngagementRow,
+            title: 'Proof-of-Engagement',
+            required: '2',
+            points: '1',
+          },
+          {
+            row: status.totalScoreBreakdown,
+            title: 'Total score',
+            required: '15',
+            points: '4',
+          },
+        ];
+
+        await test.step('Verify score table rows', async () => {
+          for (const { row, title, required, points } of rows) {
+            await expect(row.getByTestId('categoryTitle')).toHaveText(title);
+            await expect(row.getByTestId('requiredPoints')).toHaveText(
+              required,
+            );
+            await expect(row.getByTestId('points')).toHaveText(points);
+            await expect(
+              row.getByTestId('scoreStatusIcon'),
+            ).not.toHaveAttribute('data-passed');
+          }
         });
 
-        await test.step('Verify points of each proof section', async () => {
-          await expect(
-            applicationForm.applicationFormStatus.totalScoreBreakdown,
-          ).toContainText('4 points');
-          await expect(
-            applicationForm.applicationFormStatus.proofOfHumanityCollapse,
-          ).toContainText('1 point');
-          await expect(
-            applicationForm.applicationFormStatus.proofOfExperienceCollapse,
-          ).toContainText('2 points');
-          await expect(
-            applicationForm.applicationFormStatus.proofOfEngagementCollapse,
-          ).toContainText('1 point');
+        await test.step('Verify points in score breakdown', async () => {
+          await status.openScoreBreakdown();
+          await expect(status.scoreBreakdownTotal).toContainText('4 points');
+          await expect(status.proofOfExperienceCollapse).toContainText(
+            '2 points',
+          );
+          await expect(status.proofOfHumanityCollapse).toContainText('1 point');
+          await expect(status.proofOfEngagementCollapse).toContainText(
+            '1 point',
+          );
         });
       },
     );
@@ -321,21 +344,15 @@ test.describe(
         const proofOfExperienceCollapse =
           applicationForm.applicationFormStatus.proofOfExperienceCollapse;
 
-        await test.step('Verify max points for category', async () => {
-          await expect(proofOfExperienceCollapse).toContainText('8 points');
-        });
-
-        await test.step('Expand proofOfExperience category', async () => {
-          await proofOfExperienceCollapse.click();
+        await test.step('Open score breakdown', async () => {
+          await applicationForm.applicationFormStatus.openScoreBreakdown();
           await proofOfExperienceCollapse
             .getByTestId('categoryItemsWrapper')
             .waitFor({ state: 'visible' });
         });
 
-        await test.step('Verify min score tip is not visible', async () => {
-          await expect(
-            proofOfExperienceCollapse.getByTestId('minScoreTip'),
-          ).toBeHidden();
+        await test.step('Verify max points for category', async () => {
+          await expect(proofOfExperienceCollapse).toContainText('8 points');
         });
 
         await test.step('Verify all score items', async () => {
@@ -391,21 +408,15 @@ test.describe(
         const proofOfHumanityCollapse =
           applicationForm.applicationFormStatus.proofOfHumanityCollapse;
 
-        await test.step('Verify max points for category', async () => {
-          await expect(proofOfHumanityCollapse).toContainText('8 points');
-        });
-
-        await test.step('Expand proofOfHumanity category', async () => {
-          await proofOfHumanityCollapse.click();
+        await test.step('Open score breakdown', async () => {
+          await applicationForm.applicationFormStatus.openScoreBreakdown();
           await proofOfHumanityCollapse
             .getByTestId('categoryItemsWrapper')
             .waitFor({ state: 'visible' });
         });
 
-        await test.step('Verify min score tip is not visible', async () => {
-          await expect(
-            proofOfHumanityCollapse.getByTestId('minScoreTip'),
-          ).toBeHidden();
+        await test.step('Verify max points for category', async () => {
+          await expect(proofOfHumanityCollapse).toContainText('8 points');
         });
 
         await test.step('Verify all score items', async () => {
@@ -459,21 +470,15 @@ test.describe(
         const proofOfEngagementCollapse =
           applicationForm.applicationFormStatus.proofOfEngagementCollapse;
 
-        await test.step('Verify max points for category', async () => {
-          await expect(proofOfEngagementCollapse).toContainText('7 points');
-        });
-
-        await test.step('Expand proofOfEngagement category', async () => {
-          await proofOfEngagementCollapse.click();
+        await test.step('Open score breakdown', async () => {
+          await applicationForm.applicationFormStatus.openScoreBreakdown();
           await proofOfEngagementCollapse
             .getByTestId('categoryItemsWrapper')
             .waitFor({ state: 'visible' });
         });
 
-        await test.step('Verify min score tip is not visible', async () => {
-          await expect(
-            proofOfEngagementCollapse.getByTestId('minScoreTip'),
-          ).toBeHidden();
+        await test.step('Verify max points for category', async () => {
+          await expect(proofOfEngagementCollapse).toContainText('7 points');
         });
 
         await test.step('Verify all score items', async () => {

@@ -95,7 +95,12 @@ const computeDomain = (forkVersion: string): Uint8Array => {
 };
 
 export class KeysGeneratorService {
-  constructor(private options: KeysGeneratorOptions) {}
+  // no parameter property: node runs this file with type stripping only
+  private options: KeysGeneratorOptions;
+
+  constructor(options: KeysGeneratorOptions) {
+    this.options = options;
+  }
 
   /**
    * Generates valid deposit data for CSM/CM with random keys

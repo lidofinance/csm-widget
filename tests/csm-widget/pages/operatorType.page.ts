@@ -57,7 +57,7 @@ export class OperatorTypePage extends BasePage {
 
   async openTypePage() {
     await test.step('Open the Operator Type page', async () => {
-      await this.openWithRetry('/type', this.idvtcApplyButton);
+      await this.openWithRetry('/type', this.page.getByText('CURRENT TYPE'));
     });
   }
 

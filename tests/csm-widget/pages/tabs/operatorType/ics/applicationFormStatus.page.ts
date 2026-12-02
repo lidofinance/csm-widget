@@ -16,8 +16,17 @@ export class ApplicationFormStatus {
   discordLinkInput: Locator;
   discordLinkLabel: Locator;
 
-  // proof of
+  // "Your score" table
+  scorePointsSection: Locator;
+  proofOfHumanityRow: Locator;
+  proofOfExperienceRow: Locator;
+  proofOfEngagementRow: Locator;
   totalScoreBreakdown: Locator;
+  viewBreakdownBtn: Locator;
+
+  // "Score breakdown" modal
+  scoreBreakdownModal: Locator;
+  scoreBreakdownTotal: Locator;
   proofOfHumanityCollapse: Locator;
   proofOfExperienceCollapse: Locator;
   proofOfEngagementCollapse: Locator;
@@ -26,9 +35,9 @@ export class ApplicationFormStatus {
     this.page = page;
     this.form = page.getByTestId('applicationFormStatus');
     this.scoreChip = this.form.getByTestId('scoreChip');
-    this.applicationSection = this.form.getByTestId('applicationSection');
-    this.applicationInfo =
-      this.applicationSection.getByTestId('applicationInfo');
+    // The "View application" modal renders in a portal, outside the form
+    this.applicationSection = page.getByTestId('applicationSection');
+    this.applicationInfo = this.form.getByTestId('applicationInfo');
 
     this.mainAddressInput = this.applicationSection.locator(
       'input[name="mainAddress"]',
@@ -50,10 +59,37 @@ export class ApplicationFormStatus {
     this.discordLinkLabel = this.applicationSection.locator(
       'xpath=//input[@name="discordLink"]/ancestor::label',
     );
-    // proof of
-    this.totalScoreBreakdown = this.form.getByTestId('totalScoreBreakdown');
-    this.proofOfHumanityCollapse = this.form.locator('#proofOfHumanity');
-    this.proofOfExperienceCollapse = this.form.locator('#proofOfExperience');
-    this.proofOfEngagementCollapse = this.form.locator('#proofOfEngagement');
+    // "Your score" table: rows have testids, each row has the
+    // categoryTitle, scoreStatusIcon, requiredPoints and points cells
+    this.scorePointsSection = this.form.getByTestId('scorePointsSection');
+    this.proofOfHumanityRow =
+      this.scorePointsSection.getByTestId('proofOfHumanity');
+    this.proofOfExperienceRow =
+      this.scorePointsSection.getByTestId('proofOfExperience');
+    this.proofOfEngagementRow =
+      this.scorePointsSection.getByTestId('proofOfEngagement');
+    this.totalScoreBreakdown = this.scorePointsSection.getByTestId(
+      'totalScoreBreakdown',
+    );
+    this.viewBreakdownBtn = this.scorePointsSection.getByRole('button', {
+      name: 'View breakdown',
+    });
+    // The score breakdown modal renders in a portal, outside the form.
+    // Category sections there have ids, not testids
+    this.scoreBreakdownModal = page.getByTestId('scoreBreakdownModal');
+    this.scoreBreakdownTotal = this.scoreBreakdownModal.getByTestId(
+      'scoreBreakdownTotal',
+    );
+    this.proofOfHumanityCollapse =
+      this.scoreBreakdownModal.locator('#proofOfHumanity');
+    this.proofOfExperienceCollapse =
+      this.scoreBreakdownModal.locator('#proofOfExperience');
+    this.proofOfEngagementCollapse =
+      this.scoreBreakdownModal.locator('#proofOfEngagement');
+  }
+
+  async openScoreBreakdown() {
+    await this.viewBreakdownBtn.click();
+    await this.scoreBreakdownModal.waitFor({ state: 'visible' });
   }
 }

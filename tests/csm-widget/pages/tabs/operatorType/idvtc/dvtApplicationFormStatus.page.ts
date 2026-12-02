@@ -27,9 +27,9 @@ export class DvtApplicationFormStatus {
     this.operatorTypeStatus = this.form.getByTestId('operatorTypeStatus');
     this.operatorTypeChip = this.operatorTypeStatus.getByTestId('scoreChip');
 
-    this.applicationSection = this.form.getByTestId('applicationSection');
-    this.applicationInfo =
-      this.applicationSection.getByTestId('applicationInfo');
+    // The "View application" modal renders in a portal, outside the form
+    this.applicationSection = page.getByTestId('applicationSection');
+    this.applicationInfo = this.form.getByTestId('applicationInfo');
     this.submittedDate = this.applicationSection.getByTestId('submittedDate');
 
     this.mainAddressInput = this.applicationSection.locator(

@@ -15,7 +15,7 @@ test.describe(
       qase(158, 'Should open main page after connect wallet'),
       async ({ widgetService }) => {
         await widgetService.page
-          .getByText('CSM node operator starter pack')
+          .getByText('Become a Node Operator')
           .waitFor({ state: 'visible' });
       },
     );

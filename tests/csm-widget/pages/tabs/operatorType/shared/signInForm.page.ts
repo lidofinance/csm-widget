@@ -31,9 +31,12 @@ export class SignInForm extends BasePage {
 
       await this.walletPage.confirmTx();
 
-      await this.page.waitForSelector(`text=Submit application`, {
-        timeout: STAGE_WAIT_TIMEOUT,
-      });
+      // Shared by the ICS and IDVTC apply forms
+      await this.page
+        .getByText(
+          /You are requesting (ICS|IDVTC) operator type for the following address/,
+        )
+        .waitFor({ timeout: STAGE_WAIT_TIMEOUT });
     });
   }
 }

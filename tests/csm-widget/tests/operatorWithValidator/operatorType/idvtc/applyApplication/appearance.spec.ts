@@ -63,11 +63,11 @@ test.describe(
         await test.step('Socials heading and description', async () => {
           await expect(applyForm.socialProofSection).toContainText('Socials');
           await expect(applyForm.socialProofSection).toContainText(
-            'You must add your social accounts. To prove you own an account, post a message. For more info see the guide',
+            'You must add your social accounts. To prove you own an account, post a message.',
           );
           await expect(
             applyForm.socialProofSection.getByRole('link', {
-              name: 'the guide',
+              name: 'View the guide',
             }),
           ).toHaveAttribute(
             'href',
