@@ -84,18 +84,15 @@ test.describe(
     test(
       qase(425, 'Should open Lido operators after click'),
       async ({ widgetService, widgetConfig }) => {
-        const operatorsBaseUrl = normalizeBaseUrl(
-          widgetConfig.standConfig.toolsConfig.urls.operators,
-        );
         const stakingModuleIndex =
           widgetConfig.standConfig.toolsConfig.stakingModuleIndex;
+        // The operator page lives inside the app now, so it opens in the same tab
         const operatorsUrlPattern = new RegExp(
-          `^${escapeRegex(operatorsBaseUrl)}/module/${stakingModuleIndex}/\\d+/?$`,
+          `/node-operators/${stakingModuleIndex}/\\d+/?$`,
           'i',
         );
 
-        const [operatorsPortalPage] = await Promise.all([
-          widgetService.dashboardPage.waitForPage(PAGE_WAIT_TIMEOUT),
+        await Promise.all([
           matomoEventService.waitForEvent(
             'e_n',
             'csm_widget_dashboard_external_operators_link',
@@ -103,7 +100,7 @@ test.describe(
           widgetService.dashboardPage.tools.operatorsPortal.click(),
         ]);
 
-        await expect(operatorsPortalPage).toHaveURL(operatorsUrlPattern);
+        await expect(widgetService.page).toHaveURL(operatorsUrlPattern);
       },
     );
 

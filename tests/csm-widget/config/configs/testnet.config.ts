@@ -35,7 +35,6 @@ export class TestnetConfig extends BaseConfig {
       toolsConfig: {
         urls: {
           beaconchain: 'https://hoodi.beaconcha.in',
-          operators: 'https://operators-hoodi.testnet.fi',
           feesMonitoring: 'https://fees-monitoring-hoodi.testnet.fi',
           csmSentinel: 'https://github.com/lidofinance/sm-sentinel',
         },

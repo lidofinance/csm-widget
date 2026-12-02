@@ -2318,10 +2318,10 @@
     json-with-bigint "^3.5.12"
     zod "^4.6.6"
 
-"@lidofinance/lido-ethereum-sdk@^4.8.0":
-  version "4.8.0"
-  resolved "https://registry.yarnpkg.com/@lidofinance/lido-ethereum-sdk/-/lido-ethereum-sdk-4.8.0.tgz#190ff16c004b08d9618fb96c1507729140bde66c"
-  integrity sha512-KjU0opfkc4D92tUXB8H6bsnBuC5/JEEGydJ418CNf5/ib2H6YzTTzG+MQF3gFNYN1ho21Qa4tyEXY1ipWHfcag==
+"@lidofinance/lido-ethereum-sdk@^4.11.0":
+  version "4.11.0"
+  resolved "https://registry.yarnpkg.com/@lidofinance/lido-ethereum-sdk/-/lido-ethereum-sdk-4.11.0.tgz#282381fd2ac7897c7db3ccf4f7cc9912c293bd43"
+  integrity sha512-WN7d5M3PBoSj+CIrN4u/3kxeqHhiiHf5ABRgfEA1cgBtQxpRNrx3AlMwfdtzQgmC/hCqdF+s5nLaJ2YUeoJ6WQ==
   dependencies:
     "@openzeppelin/merkle-tree" "^1.0.8"
     blockstore-core "^5.0.4"

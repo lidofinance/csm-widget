@@ -1,8 +1,8 @@
 import { Accordion, Body } from '@lidofinance/lido-app-ui';
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { MODULE_METADATA } from 'consts/module';
-import { getExternalLinks } from 'consts/external-links';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
+import { PATH } from 'consts/urls';
 import { useOtherModule } from 'modules/web3';
 import { FC } from 'react';
 import { MatomoLink } from 'shared/components';
@@ -12,7 +12,6 @@ const REPLACEMENTS: Record<string, string> = {
 };
 
 export const OtherModuleBanner: FC<{ module: MODULE_NAME }> = ({ module }) => {
-  const { operatorsWidget } = getExternalLinks();
   const { data } = useOtherModule(undefined, module);
   const moduleName = (data && REPLACEMENTS[data]) ?? data;
 
@@ -32,9 +31,9 @@ export const OtherModuleBanner: FC<{ module: MODULE_NAME }> = ({ module }) => {
         <MatomoLink
           $inline
           matomoEvent={MATOMO_CLICK_EVENTS_TYPES.otherModuleLink}
-          href={`${operatorsWidget}/submitter`}
+          href={PATH.KEY_SUBMITTER}
         >
-          operators.lido.fi
+          Key submitter
         </MatomoLink>
       </Body>
     </Accordion>

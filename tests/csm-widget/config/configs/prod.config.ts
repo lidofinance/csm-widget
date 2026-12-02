@@ -35,7 +35,6 @@ export class ProdConfig extends BaseConfig {
       toolsConfig: {
         urls: {
           beaconchain: 'https://beaconcha.in',
-          operators: 'https://operators.lido.fi',
           feesMonitoring: 'https://fees-monitoring.lido.fi',
           csmSentinel: 'https://github.com/lidofinance/sm-sentinel',
           beaconchainEntity: 'https://beaconcha.in',

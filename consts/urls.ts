@@ -3,6 +3,10 @@ import { OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
 export const PATH = {
   HOME: '/',
 
+  OVERVIEW: '/overview',
+  NODE_OPERATORS: '/node-operators',
+  KEY_SUBMITTER: '/key-submitter',
+
   CSM: '/csm',
 
   CREATE: '/create',
@@ -65,6 +69,12 @@ export const PATH = {
 } as const;
 
 export type PATH = (typeof PATH)[keyof typeof PATH];
+
+/** Protocol-level page of one node operator, keyed by staking module id as in the old operators widget */
+export const getNodeOperatorPath = (
+  moduleId: number | bigint | string,
+  operatorId: number | bigint | string,
+) => `${PATH.NODE_OPERATORS}/${moduleId}/${operatorId}`;
 
 export const CREATE_PATH_BY_TYPE = {
   [OPERATOR_TYPE.CSM_DEF]: PATH.CREATE_0x01,

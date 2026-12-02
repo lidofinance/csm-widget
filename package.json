@@ -37,7 +37,7 @@
     "@lidofinance/api-rpc": "^0.63.0",
     "@lidofinance/lido-app-ui": "npm:@exromany/lido-app-ui@0.0.1-pre.8",
     "@lidofinance/lido-csm-sdk": "4.0.0-alpha.3",
-    "@lidofinance/lido-ethereum-sdk": "^4.8.0",
+    "@lidofinance/lido-ethereum-sdk": "^4.11.0",
     "@lidofinance/next-api-wrapper": "^0.63.0",
     "@lidofinance/next-ip-rate-limit": "^0.63.0",
     "@lidofinance/next-pages": "^0.63.0",
@@ -184,7 +184,9 @@
   "engines": {
     "node": ">=24.0.0 <25.0.0"
   },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
   "volta": {
-    "node": "24.14.0"
+    "node": "24.14.0",
+    "yarn": "1.22.22"
   }
 }

@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import {
   IconArrowNarrowUpRight,
+  IconArrowRight,
   SmallCard,
   Tag,
 } from '@lidofinance/lido-app-ui';
@@ -31,14 +32,17 @@ const PinnedFooterCard = styled(SmallCard)`
   }
 `;
 
+const isExternalHref = (href: string) => /^https?:\/\//i.test(href);
+
 export const ToolCard: FC<{ tool: Tool }> = ({ tool }) => {
   const Logo = LOGOS[tool.logo];
+  const external = isExternalHref(tool.href);
   return (
     <PinnedFooterCard
-      external
+      external={external}
       href={tool.href}
       logo={<Logo />}
-      icon={<IconArrowNarrowUpRight />}
+      icon={external ? <IconArrowNarrowUpRight /> : <IconArrowRight />}
       title={tool.title}
       description={tool.description}
       footer={<Tag variant={tool.tagVariant}>{tool.category}</Tag>}

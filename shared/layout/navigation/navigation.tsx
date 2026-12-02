@@ -1,4 +1,6 @@
 import {
+  IconBox,
+  IconDashboard,
   Logo,
   Sidebar,
   SidebarGroup,
@@ -23,7 +25,37 @@ const SidebarLogo: FC = () => (
   <Logo variant="full" product={WIDGET_TITLE} href={PATH.HOME} />
 );
 
-const ShellNavigation: FC = () => <Sidebar logo={<SidebarLogo />} />;
+// Protocol-level pages: reachable with or without an active node operator
+const ProtocolGroup: FC = () => {
+  const pathname = useRouterPath();
+
+  return (
+    <SidebarGroup label="Protocol" data-testid="navBlockProtocol">
+      <SidebarItem
+        href={PATH.OVERVIEW}
+        data-testid="navItem"
+        icon={<IconDashboard />}
+        active={getIsActivePath(pathname, PATH.OVERVIEW)}
+      >
+        Overview
+      </SidebarItem>
+      <SidebarItem
+        href={PATH.NODE_OPERATORS}
+        data-testid="navItem"
+        icon={<IconBox />}
+        active={getIsActivePath(pathname, PATH.NODE_OPERATORS)}
+      >
+        Operators
+      </SidebarItem>
+    </SidebarGroup>
+  );
+};
+
+const ShellNavigation: FC = () => (
+  <Sidebar logo={<SidebarLogo />}>
+    <ProtocolGroup />
+  </Sidebar>
+);
 
 const OperatorNavigation: FC = () => {
   const isLoading = useInitialLoading();
@@ -43,12 +75,9 @@ const OperatorNavigation: FC = () => {
   return (
     <Sidebar
       logo={<SidebarLogo />}
-      footer={
-        !showFooter ? undefined : (
-          <OperatorSwitcher />
-        )
-      }
+      footer={!showFooter ? undefined : <OperatorSwitcher />}
     >
+      <ProtocolGroup />
       {showItems && (
         <SidebarGroup label="My node operator" data-testid="navBlockMain">
           {routes.map(({ name, path, subPaths, icon, suffix }) => (

@@ -65,7 +65,6 @@ type ExternalLinksConstants = {
 
   beaconchain: string;
   feesMonitoring: string;
-  operatorsWidget: string;
   ratedExplorer: string;
   migalabsDashboard: string;
   migalabs: string;
@@ -94,7 +93,6 @@ export const EXTERNAL_LINKS_BY_NETWORK: Record<
     },
 
     feesMonitoring: 'https://fees-monitoring.lido.fi',
-    operatorsWidget: 'https://operators.lido.fi',
     beaconchain: 'https://beaconcha.in',
     ratedExplorer: 'https://explorer.rated.network',
     migalabsDashboard: 'https://migalabs.io/entities',
@@ -119,7 +117,6 @@ export const EXTERNAL_LINKS_BY_NETWORK: Record<
     },
 
     feesMonitoring: 'https://fees-monitoring-hoodi.testnet.fi',
-    operatorsWidget: 'https://operators-hoodi.testnet.fi',
     beaconchain: 'https://hoodi.beaconcha.in',
     ratedExplorer: '',
     migalabsDashboard: '',

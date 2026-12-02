@@ -1,0 +1,76 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  gap: var(--lido-app-ui-space-32);
+  padding: var(--lido-app-ui-space-8);
+}
+
+.heroText {
+  display: flex;
+  max-width: 600px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lido-app-ui-space-16);
+}
+
+.heroImage {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+@media (width <= 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroImage {
+    display: none;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lido-app-ui-space-8);
+}
+
+.operatorCell {
+  font-weight: var(--lido-app-ui-font-weight-medium);
+}
+
+.mutedCell {
+  color: var(--lido-app-ui-color-text-tertiary);
+}
+
+.delta {
+  margin-left: var(--lido-app-ui-space-6);
+  font-size: var(--lido-app-ui-font-size-label);
+}
+
+.tableFooter {
+  width: 100%;
+  padding: var(--lido-app-ui-space-12) var(--lido-app-ui-space-16);
+}
+
+.success {
+  color: var(--lido-app-ui-color-text-success);
+}
+
+.error {
+  color: var(--lido-app-ui-color-text-error);
+}
+
+.secondary {
+  color: var(--lido-app-ui-color-text-secondary);
+}
+
+/* Previous period stays on screen while the next one loads */
+.stale {
+  opacity: 0.5;
+  transition: opacity var(--lido-app-ui-duration-fast)
+    var(--lido-app-ui-easing-standard);
+}

@@ -5,6 +5,7 @@ import {
   useOperatorKeysWithStatus,
   useSmSDK,
 } from 'modules/web3';
+import { getNodeOperatorPath } from 'consts/urls';
 import { mainnet } from 'viem/chains';
 import { getBeaconchainDashboardLink } from './beaconchain-dashboard-link';
 import { useChainName } from './use-chain-name';
@@ -48,10 +49,8 @@ export const useFeesMonitoningLink = () => {
 export const useOperatorPortalLink = () => {
   const nodeOperatorId = useNodeOperatorId();
   const sdk = useSmSDK();
-  const { operatorsWidget } = useExternalLinks();
-  if (!operatorsWidget || !sdk || nodeOperatorId === undefined) return null;
-  const { moduleId } = sdk.core;
-  return `${operatorsWidget}/module/${moduleId}/${nodeOperatorId}`;
+  if (!sdk || nodeOperatorId === undefined) return null;
+  return getNodeOperatorPath(sdk.core.moduleId, nodeOperatorId);
 };
 
 export const useRatedLink = () => {

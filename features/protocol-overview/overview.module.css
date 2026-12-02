@@ -1,0 +1,102 @@
+.section {
+  scroll-margin-top: calc(
+    var(--lido-app-ui-header-height) + var(--lido-app-ui-space-16)
+  );
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lido-app-ui-space-12) var(--lido-app-ui-space-16);
+}
+
+.valueSkeleton {
+  width: 120px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-8);
+}
+
+.copyLink {
+  opacity: 0;
+  transition: opacity var(--lido-app-ui-duration-fast)
+    var(--lido-app-ui-easing-standard);
+}
+
+.section:hover .copyLink,
+.titleRow:focus-within .copyLink {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .copyLink {
+    opacity: 1;
+  }
+}
+
+.cardBody {
+  padding: var(--lido-app-ui-space-24);
+}
+
+.chartPlaceholder {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--lido-app-ui-border-radius-sm);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--lido-app-ui-color-background-default),
+    var(--lido-app-ui-color-background-default) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  color: var(--lido-app-ui-color-text-tertiary);
+  text-align: center;
+}
+
+.nestedName {
+  padding-left: var(--lido-app-ui-space-20);
+}
+
+.moduleIcon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+}
+
+.legendName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-8);
+}
+
+.unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lido-app-ui-space-24);
+  border-radius: var(--lido-app-ui-border-radius-card);
+  background: var(--lido-app-ui-color-background-surface);
+  text-align: center;
+}
+
+.moduleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.moduleLink:hover {
+  color: var(--lido-app-ui-color-text-active);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}

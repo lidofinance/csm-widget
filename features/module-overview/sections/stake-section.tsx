@@ -1,0 +1,164 @@
+import {
+  Card,
+  DataListRow,
+  Description,
+  Grid,
+  Stack,
+  StatCard,
+  TextLink,
+  Typography,
+} from '@lidofinance/lido-app-ui';
+import {
+  CapacityBreakdown,
+  ChartPlaceholder,
+  OverviewSection,
+  SectionState,
+  renderValue,
+} from 'features/protocol-overview/components';
+import { OVERVIEW_MODULES } from 'features/protocol-overview/consts';
+import type { OverviewModuleKey } from 'features/protocol-overview/types';
+import { FC, ReactNode } from 'react';
+import { formatDate } from 'utils';
+import {
+  formatInteger,
+  formatSignedInteger,
+  getDeltaTone,
+  NO_VALUE,
+} from 'utils/formatters';
+import { MODULE_PAGES, MODULE_SECTION_IDS } from '../consts';
+import { useModuleStake } from '../hooks/use-module-overview';
+import styles from '../module-overview.module.css';
+import type { ModuleStake } from '../types';
+
+type Props = { module: OverviewModuleKey };
+
+const KeysDelta: FC<{ delta: number }> = ({ delta }) => {
+  const label = formatSignedInteger(delta);
+  return (
+    <Typography as="span" variant="description" color={getDeltaTone(label)}>
+      {label}
+    </Typography>
+  );
+};
+
+const getNextOperatorLabel = (
+  module: OverviewModuleKey,
+  operator: NonNullable<ModuleStake['nextOperator']>,
+) => operator.name ?? `${MODULE_PAGES[module].operatorIdPrefix}#${operator.id}`;
+
+const SummaryCards: FC<Props> = ({ module }) => {
+  const query = useModuleStake(module);
+  const { data } = query;
+  const value = (render: (stake: ModuleStake) => ReactNode) =>
+    renderValue(query, render);
+
+  return (
+    <Grid columns={{ base: 3, mdDown: 1 }} gap={8}>
+      <StatCard
+        title="Active keys"
+        value={value(({ activeKeys }) => formatInteger(activeKeys))}
+        secondary={
+          data?.activeKeysDelta != null ? (
+            <KeysDelta delta={data.activeKeysDelta} />
+          ) : undefined
+        }
+      />
+      <StatCard
+        title="Last deposit"
+        value={value(({ lastDepositAt }) =>
+          lastDepositAt === null
+            ? NO_VALUE
+            : formatDate(lastDepositAt, 'd MMM'),
+        )}
+        secondary={
+          data?.lastDepositAt != null
+            ? formatDate(data.lastDepositAt, 'h:mm:ss a')
+            : undefined
+        }
+      />
+      <StatCard
+        title="Next operator to receive deposits"
+        value={value(({ nextOperator }) =>
+          nextOperator ? getNextOperatorLabel(module, nextOperator) : NO_VALUE,
+        )}
+      />
+    </Grid>
+  );
+};
+
+const ActiveStakeCard: FC<{ stake: ModuleStake }> = ({ stake }) => (
+  <Card align="stretch">
+    <Stack direction="column" gap={16} align="stretch">
+      <div className={styles.cardHeader}>
+        <Typography variant="body">Active Stake</Typography>
+        <Description>
+          Source:{' '}
+          <TextLink size="inherit" href={stake.activeStakeSource.href}>
+            {stake.activeStakeSource.name}
+          </TextLink>
+        </Description>
+      </div>
+      {/* TODO: AreaChart from lido-app-ui */}
+      <ChartPlaceholder label="Active stake history" height={200} />
+    </Stack>
+  </Card>
+);
+
+const TotalStakeCard: FC<{ module: OverviewModuleKey; stake: ModuleStake }> = ({
+  module,
+  stake,
+}) => (
+  <Card align="stretch">
+    <Stack direction="column" gap={16} align="stretch">
+      <Typography variant="body">Total stake</Typography>
+      <CapacityBreakdown
+        label={`${OVERVIEW_MODULES[module].title} stake and capacity`}
+        totalStake={stake.protocolStake}
+        activeStake={stake.activeStake}
+        availableCapacity={stake.availableCapacity}
+        stakeShareLimit={stake.stakeShareLimit}
+        extraRows={
+          <>
+            {stake.topUpCapacity !== null && (
+              <DataListRow
+                label="Available top-up capacity, ETH"
+                value={formatInteger(stake.topUpCapacity)}
+              />
+            )}
+            {stake.depositableKeys && (
+              <DataListRow
+                label="Depositable keys capacity, ETH"
+                value={
+                  <span>
+                    <Typography as="span" variant="body" color="tertiary">
+                      {formatInteger(stake.depositableKeys.keys)} keys
+                    </Typography>{' '}
+                    {formatInteger(stake.depositableKeys.eth)}
+                  </span>
+                }
+              />
+            )}
+          </>
+        }
+      />
+    </Stack>
+  </Card>
+);
+
+export const ModuleStakeSection: FC<Props> = ({ module }) => {
+  const { data, isPending } = useModuleStake(module);
+
+  return (
+    <OverviewSection id={MODULE_SECTION_IDS.stake} title="Stake">
+      <SummaryCards module={module} />
+      <SectionState data={data} isPending={isPending} height={280}>
+        {(stake) => (
+          <Grid columns={{ base: 2, mdDown: 1 }} gap={8}>
+            <ActiveStakeCard stake={stake} />
+            <TotalStakeCard module={module} stake={stake} />
+          </Grid>
+        )}
+      </SectionState>
+    </OverviewSection>
+  );
+};

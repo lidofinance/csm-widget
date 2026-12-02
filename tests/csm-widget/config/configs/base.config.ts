@@ -31,7 +31,6 @@ export type StandConfig = {
   toolsConfig: {
     urls: {
       beaconchain: string;
-      operators: string;
       feesMonitoring: string;
       csmSentinel: string;
       beaconchainEntity?: string;

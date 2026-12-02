@@ -356,7 +356,7 @@ export const MATOMO_CLICK_EVENTS: Record<
     'create_success_subscribe_events_link',
   ),
   [MATOMO_CLICK_EVENTS_TYPES.otherModuleLink]: createEvent(
-    'Click «operators.lido.fi» link for other module',
+    'Click «Key submitter» link for other module',
     'operator_in_other_module_link',
   ),
   [MATOMO_CLICK_EVENTS_TYPES.howToClaimEthSuccessLink]: createEvent(
