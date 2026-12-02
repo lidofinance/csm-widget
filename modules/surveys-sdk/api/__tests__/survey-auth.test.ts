@@ -12,6 +12,8 @@ vi.mock('config', () => ({
 import { surveysGetNonce, surveysSignin } from '../survey-auth';
 import { installFetch, lastRequest, makeResponse } from './fetch-mock';
 
+const CS = 'cs';
+
 describe('survey-auth', () => {
   afterEach(() => vi.restoreAllMocks());
 
@@ -52,14 +54,14 @@ describe('survey-auth', () => {
   it('surveysGetNonce returns clientSecret from the response', async () => {
     installFetch(
       makeResponse(
-        { status: 200, body: { nonce: 'n', clientSecret: 'cs' } },
+        { status: 200, body: { nonce: 'n', clientSecret: CS } },
         'https://surveys.test/auth/nonce',
       ),
     );
 
     expect(await surveysGetNonce()).toEqual({
       nonce: 'n',
-      clientSecret: 'cs',
+      clientSecret: CS,
     });
   });
 
@@ -71,11 +73,11 @@ describe('survey-auth', () => {
       );
 
     let fetchMock = installFetch(signinResponse());
-    await surveysSignin({ message: 'm', signature: 's', clientSecret: 'cs' });
+    await surveysSignin({ message: 'm', signature: 's', clientSecret: CS });
     expect(JSON.parse(await lastRequest(fetchMock).text())).toEqual({
       message: 'm',
       signature: 's',
-      clientSecret: 'cs',
+      clientSecret: CS,
     });
 
     fetchMock = installFetch(signinResponse());
