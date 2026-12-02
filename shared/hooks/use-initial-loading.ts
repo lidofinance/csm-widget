@@ -1,6 +1,6 @@
 import { useDappStatus, useSmStatus } from 'modules/web3';
 import { useModule, useNodeOperator } from 'modules/web3/operator-provider';
-import { useAvailableOperators } from 'modules/web3/operator-provider/use-available-operators';
+import { useOperatorsQuery } from 'modules/web3/operator-provider/use-operators-query';
 import { useEffect } from 'react';
 import { useConnection } from 'wagmi';
 
@@ -11,7 +11,7 @@ export const useInitialLoading = (externalLoading?: boolean) => {
   // no active operator → useSmStatus() has no target module and stays disabled forever
   const { isPending: isStatusLoading, error: statusError } = useSmStatus();
   const { isPending: isOperatorsLoading } = useNodeOperator();
-  const { error: operatorsError } = useAvailableOperators();
+  const { error: operatorsError } = useOperatorsQuery();
 
   useEffect(() => {
     if (statusError) {

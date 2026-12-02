@@ -1,5 +1,5 @@
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
-import { useAvailableOperators, useDappStatus } from 'modules/web3';
+import { useOperatorsQuery, useDappStatus } from 'modules/web3';
 import { hasOperatorRole } from 'modules/web3/operator-provider/has-operator-role';
 import { ModuleNodeOperator } from 'modules/web3/operator-provider/types';
 import { useMemo } from 'react';
@@ -17,12 +17,7 @@ const byModuleThenId = (a: ModuleNodeOperator, b: ModuleNodeOperator) =>
 /** Operators where the wallet is manager or rewards address; claimer-only entries excluded. */
 export const useMyOperators = () => {
   const { address } = useDappStatus();
-  const {
-    data: list,
-    isPending,
-    isPlaceholderData,
-    isError,
-  } = useAvailableOperators();
+  const { data: list, isPending, isError } = useOperatorsQuery();
 
   const data = useMemo(
     () =>
@@ -30,5 +25,5 @@ export const useMyOperators = () => {
     [list, address],
   );
 
-  return { data, isPending: isPending || isPlaceholderData, isError };
+  return { data, isPending, isError };
 };

@@ -1,21 +1,26 @@
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { CREATE_PATH_BY_TYPE } from 'consts/urls';
 import { useFaq } from 'faq';
+import { useRouter } from 'next/router';
 import { FC, useState } from 'react';
 import { Faq } from 'shared/components';
 import { FormPage, WizardStepper } from 'shared/form-page';
-import { getCreateFlow, useCreateOptions } from 'shared/hooks';
+import { useCreateFlow } from 'shared/hooks';
 import { Layout } from 'shared/layout';
 import { useNavigate } from 'shared/navigate';
 import { AcknowledgementView } from './acknowledgement';
 import { BannerOperatorCustomAddresses } from './banner-operator-custom-addresses';
-import { CREATE_CRUMBS } from './create-crumbs';
-import { getCsmCreateSteps } from './csm-create-steps';
+import {
+  CHOOSE_STEP,
+  CSM_CREATE_STEPS,
+  getCsmCreateSteps,
+} from './csm-create-steps';
 import { SelectTypeView } from './select-type-view';
 
 export const CreateFlow: FC = () => {
-  const { showAck, willChoose, directType } = getCreateFlow(useCreateOptions());
-  const [acknowledged, setAcknowledged] = useState(false);
+  const { showAck, willChoose, directType } = useCreateFlow();
+  const { query } = useRouter();
+  const [acknowledged, setAcknowledged] = useState(query.step === CHOOSE_STEP);
   const navigate = useNavigate();
   const faq = useFaq('BOND', MODULE_NAME.CSM);
   const onAck = showAck && !acknowledged;
@@ -34,14 +39,25 @@ export const CreateFlow: FC = () => {
     willChoose,
   );
 
+  const handleStepClick = (index: number) => {
+    if (steps[index] !== CSM_CREATE_STEPS.acknowledgement) return;
+    setAcknowledged(false);
+    window.scrollTo({ top: 0 });
+  };
+
   return (
     <Layout
       wide
       pageName={onAck ? 'CreateAcknowledgement' : 'SelectOperatorType'}
-      breadcrumbs={CREATE_CRUMBS}
     >
       <FormPage
-        steps={<WizardStepper steps={steps} current={current} />}
+        steps={
+          <WizardStepper
+            steps={steps}
+            current={current}
+            onStepClick={showAck && !onAck ? handleStepClick : undefined}
+          />
+        }
         notices={onAck ? <BannerOperatorCustomAddresses /> : undefined}
       >
         {onAck ? (

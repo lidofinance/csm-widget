@@ -1,5 +1,5 @@
 import { Drawer, Fab, IconQuestion } from '@lidofinance/lido-app-ui';
-import { useInpageNavigation } from 'providers/inpage-navigation';
+import { useInpageNavigation } from 'shared/navigate/use-inpage-navigation';
 import { FC, useCallback, useEffect, useRef } from 'react';
 import { Faq as FaqItem } from 'types';
 import { AccordionNavigatable } from '../accordion-navigatable';

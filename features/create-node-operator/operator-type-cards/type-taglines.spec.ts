@@ -1,5 +1,4 @@
-import { MODULE_NAME, OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
-import { MODULE_METADATA } from 'consts/module';
+import { OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
 import { OPERATOR_TYPE_METADATA } from 'consts/operator-type-metadata';
 import { getTypeTagline } from './type-taglines';
 
@@ -23,9 +22,5 @@ describe('getTypeTagline', () => {
     expect(getTypeTagline(OPERATOR_TYPE.CSM_LEA)).toBe(
       OPERATOR_TYPE_METADATA[OPERATOR_TYPE.CSM_LEA].description,
     );
-  });
-
-  it('describes the Curated Module without a type', () => {
-    expect(getTypeTagline()).toBe(MODULE_METADATA[MODULE_NAME.CM].description);
   });
 });

@@ -6,10 +6,16 @@ vi.mock('@lidofinance/lido-app-ui', async () => ({
   Steps: ({
     steps,
     current,
+    onStepClick,
   }: {
     steps: { label: string }[];
     current: number;
-  }) => <ol data-current={current}>{steps.map((s) => s.label).join('|')}</ol>,
+    onStepClick?: (index: number) => void;
+  }) => (
+    <ol data-current={current} data-clickable={!!onStepClick}>
+      {steps.map((s) => s.label).join('|')}
+    </ol>
+  ),
 }));
 
 const STEPS = [
@@ -40,4 +46,18 @@ it('marks every step done when done', () => {
   );
   expect(html).toContain('data-current="4"');
   expect(html).toContain('Step 4 of 4');
+});
+
+it('forwards onStepClick to Steps', () => {
+  const html = renderToStaticMarkup(
+    <WizardStepper steps={STEPS} current={2} onStepClick={() => undefined} />,
+  );
+  expect(html).toContain('data-clickable="true"');
+});
+
+it('is not clickable without onStepClick', () => {
+  const html = renderToStaticMarkup(
+    <WizardStepper steps={STEPS} current={2} />,
+  );
+  expect(html).toContain('data-clickable="false"');
 });

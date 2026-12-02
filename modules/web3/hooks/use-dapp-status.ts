@@ -1,5 +1,5 @@
 import { SUPPORTED_CHAINS } from '@lidofinance/lido-csm-sdk';
-import { useUserConfig } from 'config/user-config';
+import { config } from 'config';
 import { Address } from 'viem';
 import { useConnection } from 'wagmi';
 
@@ -18,7 +18,7 @@ export const useDappStatus = (): Result => {
     isConnected: isWalletConnected,
   } = useConnection();
 
-  const { defaultChain: chainId } = useUserConfig();
+  const chainId = config.defaultChain;
 
   const isSupportedChain = walletChainId ? walletChainId === chainId : true;
 

@@ -12,8 +12,6 @@ const nav = {
   hashNav: '',
   resetInpageAnchor: vi.fn(),
   resetSpecificAnchor: vi.fn(),
-  scrollToAnchor: vi.fn(),
-  navigateInpageAnchor: vi.fn(),
 };
 
 const state = {
@@ -32,8 +30,10 @@ vi.mock('react', async (orig) => ({
   },
 }));
 
-vi.mock('providers/inpage-navigation', () => ({
+vi.mock('shared/navigate/use-inpage-navigation', () => ({
   useInpageNavigation: () => nav,
+  scrollToAnchor: vi.fn(),
+  navigateInpageAnchor: vi.fn(),
 }));
 
 vi.mock('./faq-provider', () => ({

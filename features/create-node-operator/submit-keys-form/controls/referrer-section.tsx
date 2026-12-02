@@ -1,6 +1,6 @@
 import { Disclosure, SectionTitle, Stack } from '@lidofinance/lido-app-ui';
 import { REF_MAPPING } from 'consts/ref-mapping';
-import { useModifyContext } from 'providers/modify-provider';
+import { useReferrer } from 'shared/hooks';
 import { FC, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { AddressField } from 'shared/hook-form/fields';
@@ -11,7 +11,7 @@ import { useConfirmRemoveReferrerModal } from '../hooks/use-confirm-modal';
 
 export const ReferrerSection: FC = () => {
   const check = useShowRule();
-  const { referrer: modifyReferrer } = useModifyContext();
+  const modifyReferrer = useReferrer();
   const { setValue } = useFormContext<SubmitKeysFormInputType>();
   const referrer = useWatch<SubmitKeysFormInputType, 'referrer'>({
     name: 'referrer',

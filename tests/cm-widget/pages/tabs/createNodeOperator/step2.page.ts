@@ -45,7 +45,7 @@ export class CreateOperatorStep2Page extends BasePage {
       this.managerAddressContainer.getByTestId('inputMessageError');
     this.managerAddressConnectedButton = this.managerAddressContainer.getByRole(
       'button',
-      { name: 'Connected address' },
+      { name: 'Use connected' },
     );
     this.managerAddressTooltipIcon = this.managerAddressContainer.getByRole(
       'img',
@@ -62,7 +62,7 @@ export class CreateOperatorStep2Page extends BasePage {
       this.rewardAddressContainer.getByTestId('inputMessageError');
     this.rewardAddressConnectedButton = this.rewardAddressContainer.getByRole(
       'button',
-      { name: 'Connected address' },
+      { name: 'Use connected' },
     );
     this.rewardAddressTooltipIcon = this.rewardAddressContainer.getByRole(
       'img',

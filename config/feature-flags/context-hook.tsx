@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { useLocalStorage } from 'shared/hooks/use-local-storage';
 import { FeatureFlagsType } from './types';
@@ -13,39 +13,22 @@ export type FeatureFlagsContextType = FeatureFlagsType & {
   setFeatureFlag: (featureFlag: keyof FeatureFlagsType, value: boolean) => void;
 };
 
-export const useFeatureFlagsContext = () => {
-  const [featureFlagsLocalStorage, setFeatureFlagsLocalStorage] =
-    useLocalStorage(
-      qaToolsEnabled ? STORAGE_FEATURE_FLAGS : undefined,
-      FEATURE_FLAGS_DEFAULT,
-    );
-
-  const [featureFlagsState, setFeatureFlagsState] = useState<FeatureFlagsType>(
+export const useFeatureFlagsContext = (): FeatureFlagsContextType => {
+  const [stored, setStored] = useLocalStorage(
+    qaToolsEnabled ? STORAGE_FEATURE_FLAGS : undefined,
     FEATURE_FLAGS_DEFAULT,
   );
-
-  useEffect(() => {
-    setFeatureFlagsState(featureFlagsLocalStorage);
-  }, [featureFlagsLocalStorage]);
 
   const setFeatureFlag = useCallback(
     (featureFlag: keyof FeatureFlagsType, value: boolean) => {
       if (!qaToolsEnabled) return;
-      const newFlags = {
-        ...featureFlagsState,
-        [featureFlag]: value,
-      };
-      setFeatureFlagsLocalStorage(newFlags);
-      setFeatureFlagsState(newFlags);
+      setStored((prev) => ({ ...prev, [featureFlag]: value }));
     },
-    [featureFlagsState, setFeatureFlagsLocalStorage],
+    [setStored],
   );
 
-  return useMemo(() => {
-    return {
-      ...FEATURE_FLAGS_DEFAULT,
-      ...featureFlagsState,
-      setFeatureFlag: setFeatureFlag,
-    };
-  }, [featureFlagsState, setFeatureFlag]);
+  return useMemo(
+    () => ({ ...FEATURE_FLAGS_DEFAULT, ...stored, setFeatureFlag }),
+    [stored, setFeatureFlag],
+  );
 };

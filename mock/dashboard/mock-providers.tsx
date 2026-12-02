@@ -1,6 +1,7 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
 import { MODULE_NAME, type NodeOperatorInfo } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useUserConfig } from 'config/user-config';
+import { config } from 'config';
 import {
   KEY_CUSTOM_REWARDS_CLAIMER,
   KEY_FEE_SPLITS,
@@ -15,14 +16,10 @@ import {
   KEY_OPERATOR_REWARDS,
   KEY_OPERATOR_STAKE_INFO,
   KEY_OPERATOR_WEIGHT,
-  KEY_OPERATORS,
+  operatorsQueryKey,
   KEY_STETH_POOL_DATA,
   KEY_TOP_UP_ALLOCATION,
 } from 'modules/web3';
-import {
-  NodeOperatorContext,
-  type NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import { FC, PropsWithChildren, useMemo } from 'react';
 import { zeroAddress } from 'viem';
 import { WagmiProvider } from 'wagmi';
@@ -41,12 +38,11 @@ import { VARIANTS, type DashboardVariant } from './variants';
 export const MockDashboardProvider: FC<
   PropsWithChildren<{ variant: DashboardVariant }>
 > = ({ variant, children }) => {
-  const { defaultChain } = useUserConfig();
   const record = VARIANTS[variant];
 
   const wagmiConfig = useMemo(
-    () => createMockWagmiConfig(defaultChain, record.wallet),
-    [defaultChain, record],
+    () => createMockWagmiConfig(config.defaultChain, record.wallet),
+    [record],
   );
 
   const queryClient = useMemo(() => {
@@ -64,10 +60,7 @@ export const MockDashboardProvider: FC<
       ...rest
     } = record.info;
 
-    client.setQueryData(
-      [...KEY_OPERATORS, { address: record.wallet }],
-      [operator],
-    );
+    client.setQueryData(operatorsQueryKey(record.wallet), [operator]);
     client.setQueryData([...KEY_OPERATOR_KEYS, idKey], record.keys);
     client.setQueryData(
       [...KEY_OPERATOR_BALANCE, idKey],
@@ -134,28 +127,18 @@ export const MockDashboardProvider: FC<
     return client;
   }, [record]);
 
-  const nodeOperatorValue: NodeOperatorContextValue = useMemo(
-    () => ({
-      isPending: false,
-      needsSelection: false,
-      isDiscovering: false,
-      dismissSelection: () => {},
-      requestSelection: () => {},
-      selectionFilter: undefined,
-      nodeOperator: record.operator,
-      activeModule: record.operator.module,
-      switchNodeOperator: () => {},
-    }),
-    [record],
-  );
+  const operators = useMemo(() => [record.operator], [record]);
 
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
         <AutoConnect>
-          <NodeOperatorContext.Provider value={nodeOperatorValue}>
+          <MockNodeOperator
+            nodeOperator={record.operator}
+            operators={operators}
+          >
             {children}
-          </NodeOperatorContext.Provider>
+          </MockNodeOperator>
         </AutoConnect>
       </QueryClientProvider>
     </WagmiProvider>

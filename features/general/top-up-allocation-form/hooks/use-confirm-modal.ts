@@ -1,6 +1,5 @@
-import { getUseConfirmModal } from 'shared/hooks';
+import { useConfirmModal } from 'shared/hooks';
 import { ConfirmDisableTopUpModalApp } from '../confirm-disable-top-up-modal-app';
 
-export const useConfirmDisableTopUpModal = getUseConfirmModal(
-  ConfirmDisableTopUpModalApp,
-);
+export const useConfirmDisableTopUpModal = () =>
+  useConfirmModal(ConfirmDisableTopUpModalApp);

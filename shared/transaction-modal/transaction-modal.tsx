@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext } from 'react';
 import { useConnectorInfo } from 'reef-knot';
-import { getUseModal, ModalComponentType } from 'providers/modal-provider';
+import { useModal, ModalComponentType } from 'shared/modal';
 import { getFormRetry } from 'shared/hook-form/form-controller/form-retry';
 import { FormModalShell } from './form-modal-shell';
 import { isClosableOnLedgerStage } from './is-closable-on-ledger';
@@ -34,4 +34,4 @@ export const TransactionModal: ModalComponentType<TransactionModalProps> = ({
   );
 };
 
-export const useTransactionModal = getUseModal(TransactionModal);
+export const useTransactionModal = () => useModal(TransactionModal);

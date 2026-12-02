@@ -6,7 +6,11 @@ import {
 } from 'consts';
 import { useCuratedGatesEligibility } from 'modules/web3';
 import { FC, useMemo } from 'react';
-import { useCreateOptions, useModuleOperatorTypeGetter } from 'shared/hooks';
+import {
+  useCanCreateCM,
+  useCreateOptions,
+  useModuleOperatorTypeGetter,
+} from 'shared/hooks';
 import { useNavigate } from 'shared/navigate';
 import { trackMatomoEvent } from 'utils';
 import { ModuleMenuIcon, ModuleMenuIconProps } from '../module-menu-icon';
@@ -76,7 +80,7 @@ export const useCreateRows = (): CreateRows => {
   const { data: gates } = useCuratedGatesEligibility();
   const getType = useModuleOperatorTypeGetter();
   const options = useCreateOptions();
-  const canCreateCm = options.some((option) => option.kind === 'create-cm');
+  const { canCreate: canCreateCm } = useCanCreateCM();
 
   const cmTypes = useMemo(
     () => [

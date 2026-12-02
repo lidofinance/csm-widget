@@ -5,7 +5,6 @@ import { useIcsApplyEnabled } from '../use-ics-apply-enabled';
 import { resolvePairedOptionKind } from './rules';
 import { useCanCreate0x01 } from './use-can-create-0x01';
 import { useCanCreate0x02 } from './use-can-create-0x02';
-import { useCanCreateCM } from './use-can-create-cm';
 import { useCanCreateICS } from './use-can-create-ics';
 import { useCanCreateIDVTC } from './use-can-create-idvtc';
 
@@ -17,8 +16,7 @@ export type ApplicableOperatorType =
 
 export type CreateOption =
   | { type: CreatableOperatorType; kind: 'create' }
-  | { type: ApplicableOperatorType; kind: 'apply' }
-  | { kind: 'create-cm' };
+  | { type: ApplicableOperatorType; kind: 'apply' };
 
 type ApplyState = ReturnType<typeof useCanCreateICS>;
 
@@ -31,29 +29,46 @@ const toPairedOption = (
   return kind && { type, kind };
 };
 
+export type CreateOptionsInput = {
+  canCreate0x01: boolean;
+  canCreate0x02: boolean;
+  ics: ApplyState;
+  idvtc: ApplyState;
+  icsApplyEnabled: boolean;
+};
+
+export const buildCreateOptions = ({
+  canCreate0x01,
+  canCreate0x02,
+  ics,
+  idvtc,
+  icsApplyEnabled,
+}: CreateOptionsInput): CreateOption[] => {
+  const options: (CreateOption | null)[] = [
+    canCreate0x01 ? { type: OPERATOR_TYPE.CSM_DEF, kind: 'create' } : null,
+    toPairedOption(OPERATOR_TYPE.CSM_ICS, ics, icsApplyEnabled),
+    toPairedOption(OPERATOR_TYPE.CSM_IDVTC, idvtc, icsApplyEnabled),
+    canCreate0x02 ? { type: OPERATOR_TYPE.CSM2_DEF, kind: 'create' } : null,
+  ];
+  return options.filter((option): option is CreateOption => option !== null);
+};
+
 export const useCreateOptions = (): CreateOption[] => {
-  const def = useCanCreate0x01();
-  const csm02 = useCanCreate0x02();
+  const { canCreate: canCreate0x01 } = useCanCreate0x01();
+  const { canCreate: canCreate0x02 } = useCanCreate0x02();
   const ics = useCanCreateICS();
   const idvtc = useCanCreateIDVTC();
-  const cm = useCanCreateCM();
   const icsApplyEnabled = useIcsApplyEnabled();
 
-  return useMemo(() => {
-    const options: (CreateOption | null)[] = [
-      def.canCreate ? { type: OPERATOR_TYPE.CSM_DEF, kind: 'create' } : null,
-      toPairedOption(OPERATOR_TYPE.CSM_ICS, ics, icsApplyEnabled),
-      toPairedOption(OPERATOR_TYPE.CSM_IDVTC, idvtc, icsApplyEnabled),
-      csm02.canCreate ? { type: OPERATOR_TYPE.CSM2_DEF, kind: 'create' } : null,
-      cm.canCreate ? { kind: 'create-cm' } : null,
-    ];
-    return options.filter((option): option is CreateOption => option !== null);
-  }, [
-    def.canCreate,
-    csm02.canCreate,
-    ics,
-    idvtc,
-    cm.canCreate,
-    icsApplyEnabled,
-  ]);
+  return useMemo(
+    () =>
+      buildCreateOptions({
+        canCreate0x01,
+        canCreate0x02,
+        ics,
+        idvtc,
+        icsApplyEnabled,
+      }),
+    [canCreate0x01, canCreate0x02, ics, idvtc, icsApplyEnabled],
+  );
 };

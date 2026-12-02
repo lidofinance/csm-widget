@@ -32,6 +32,28 @@ describe('Dropzone', () => {
     expect(render({ value: '0xabc' })).toMatch(/>0xabc<\/textarea>/);
   });
 
+  it('renders a choose-file button in the empty placeholder when onFiles is set', () => {
+    const html = render({ onFiles: () => undefined });
+    const button = tag(html, /<button[^>]*>/);
+    expect(button).toContain('type="button"');
+    expect(html).toContain('Choose file');
+  });
+
+  it('omits the choose-file button without onFiles or once filled', () => {
+    expect(render()).not.toContain('Choose file');
+    expect(render({ value: '0xabc', onFiles: () => undefined })).not.toContain(
+      'Choose file',
+    );
+  });
+
+  it('disables the choose-file button with the zone', () => {
+    const button = tag(
+      render({ disabled: true, onFiles: () => undefined }),
+      /<button[^>]*>/,
+    );
+    expect(button).toContain('disabled=""');
+  });
+
   it('renders a hidden file input with accept', () => {
     const input = tag(render(), /<input[^>]*type="file"[^>]*>/);
     expect(input).toContain('accept=".json,application/json"');

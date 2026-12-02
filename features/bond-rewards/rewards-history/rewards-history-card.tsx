@@ -1,6 +1,6 @@
 import { Card, EmptyState, Spinner, Stack } from '@lidofinance/lido-app-ui';
 import { useNodeOperatorId, useOperatorRewardsHistory } from 'modules/web3';
-import { TableProvider } from 'providers/table-provider';
+import { TableProvider } from 'shared/table';
 import { FC } from 'react';
 import { RewardsHistoryHeader } from './rewards-history-header';
 import { RewardsHistoryTable } from './rewards-history-table';

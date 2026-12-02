@@ -13,7 +13,6 @@ import { FC, useCallback, useMemo } from 'react';
 import { useFormContext, useFormState, useWatch } from 'react-hook-form';
 import invariant from 'tiny-invariant';
 import { useConfirmDeleteKeyModal } from './confirm-delete-key-modal-app';
-import s from './styles.module.css';
 import { DepositDataInputType } from './use-parse-deposit-data';
 
 type ParsedRow = {
@@ -102,13 +101,9 @@ export const DepositDataParsed: FC = () => {
             )}
           </Typography>
           {!!errors?.length && (
-            <Stack
-              gap={4}
-              className={s.errorList}
-              data-testid="deposit-data-error"
-            >
+            <Stack gap={4} data-testid="deposit-data-error">
               {errors.map((error) => (
-                <Typography key={error} variant="caption" color="secondary">
+                <Typography key={error} variant="description" color="tertiary">
                   {error}
                 </Typography>
               ))}
@@ -120,6 +115,8 @@ export const DepositDataParsed: FC = () => {
     {
       key: 'index',
       header: 'Key number',
+      width: 112,
+      align: 'right',
       render: ({ index, errors }) => (
         <Typography
           as="span"
@@ -133,6 +130,7 @@ export const DepositDataParsed: FC = () => {
     {
       key: 'errors',
       header: 'Errors detected',
+      width: 124,
       align: 'right',
       render: ({ errors }) => (
         <Typography
@@ -147,6 +145,7 @@ export const DepositDataParsed: FC = () => {
     {
       key: 'delete',
       header: 'Delete',
+      width: 60,
       align: 'right',
       render: ({ index }) => (
         <span data-testid="deposit-data-delete-key">
@@ -169,7 +168,7 @@ export const DepositDataParsed: FC = () => {
     <Table
       variant="dense"
       stickyHeader
-      maxHeight={150}
+      maxHeight={200}
       columns={columns}
       rows={rows}
       rowKey={getRowKey}

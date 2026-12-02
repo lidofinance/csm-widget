@@ -1,13 +1,11 @@
 import { PATH } from 'consts/urls';
 import { MyOperatorsPage } from 'features/my-operators';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <GateLoaded>
-    <Gate rule="IS_NODE_OPERATOR" fallback={<Navigate path={PATH.HOME} />}>
-      <MyOperatorsPage />
-    </Gate>
-  </GateLoaded>
+  <PageGate path={PATH.MY_OPERATORS}>
+    <MyOperatorsPage />
+  </PageGate>
 );
 
 export default Page;

@@ -4,7 +4,7 @@ import {
   useNodeOperatorId,
   useOperatorKeysWithStatus,
 } from 'modules/web3';
-import { TableProvider, useTable } from 'providers/table-provider';
+import { TableProvider, useTable } from 'shared/table';
 import cn from 'classnames';
 import { FC, useLayoutEffect, useMemo } from 'react';
 import { hasStatus, selectKeysBreakdown, STATUS_GROUPS } from 'utils';

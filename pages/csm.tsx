@@ -1,13 +1,11 @@
 import { PATH } from 'consts/urls';
 import { CommunityStakingPage } from 'features/validate-with-lido';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <GateLoaded>
-    <Gate rule="NOT_NODE_OPERATOR" fallback={<Navigate path={PATH.HOME} />}>
-      <CommunityStakingPage />
-    </Gate>
-  </GateLoaded>
+  <PageGate path={PATH.CSM}>
+    <CommunityStakingPage />
+  </PageGate>
 );
 
 export default Page;

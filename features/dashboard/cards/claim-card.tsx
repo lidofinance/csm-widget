@@ -9,7 +9,7 @@ import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
 import { PATH } from 'consts/urls';
 import { useFeeSplits, useModule, useNodeOperatorId } from 'modules/web3';
-import { useModal } from 'providers/modal-provider';
+import { useModal } from 'shared/modal';
 import { FC, ReactNode } from 'react';
 import { EtherscanTxLink } from 'shared/components/external-icon-link';
 import { UsdValue } from 'shared/components/bond-stats-card/usd-value';

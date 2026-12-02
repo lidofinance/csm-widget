@@ -1,5 +1,8 @@
 import { Accordion } from '@lidofinance/lido-app-ui';
-import { useInpageNavigation } from 'providers/inpage-navigation';
+import {
+  scrollToAnchor,
+  useInpageNavigation,
+} from 'shared/navigate/use-inpage-navigation';
 import { ComponentProps, useCallback, useEffect } from 'react';
 import { trackMatomoFaqEvent } from 'utils';
 
@@ -17,8 +20,7 @@ export const AccordionNavigatable = ({
   summary,
   ...rest
 }: AccordionNavigatableProps) => {
-  const { hashNav, scrollToAnchor, resetSpecificAnchor } =
-    useInpageNavigation();
+  const { hashNav, resetSpecificAnchor } = useInpageNavigation();
 
   const handleExpandedChange = useCallback(
     (expanded: boolean) => {
@@ -36,7 +38,7 @@ export const AccordionNavigatable = ({
     if (hashNav === id) {
       scrollToAnchor(id);
     }
-  }, [hashNav, id, scrollToAnchor]);
+  }, [hashNav, id]);
 
   return (
     <Accordion

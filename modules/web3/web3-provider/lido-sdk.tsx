@@ -31,7 +31,6 @@ export type { SmSDK };
 export type CsmFamilySDK = SmSDKFor<MODULE_NAME.CSM | MODULE_NAME.CSM_02>;
 
 type LidoSDKContextValue = {
-  chainId: CHAINS;
   core: LidoSDKCore;
   stake: LidoSDKStake;
   withdraw: LidoSDKWithdraw;
@@ -106,10 +105,9 @@ export const LidoSDKProvider = ({ children }: React.PropsWithChildren) => {
   const clApiUrl = useClApiUrl();
   const {
     savedUserConfig: { ipfsGateways: userIpfsGateways },
-    defaultIpfsGateways,
   } = useUserConfig();
   const ipfsGateways =
-    userIpfsGateways.length > 0 ? userIpfsGateways : defaultIpfsGateways;
+    userIpfsGateways.length > 0 ? userIpfsGateways : config.ipfsGateways;
 
   const wagmiConfig = useConfig();
   const { mutate: switchChain } = useSwitchChain();
@@ -136,7 +134,6 @@ export const LidoSDKProvider = ({ children }: React.PropsWithChildren) => {
         rpcProvider: publicClient,
         web3Provider: walletClient,
       },
-      'CSM',
     );
 
     const stake = new LidoSDKStake({ core });
@@ -161,7 +158,6 @@ export const LidoSDKProvider = ({ children }: React.PropsWithChildren) => {
     });
 
     return {
-      chainId: core.chainId,
       core,
       stake,
       withdraw,

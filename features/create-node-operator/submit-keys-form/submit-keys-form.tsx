@@ -2,7 +2,9 @@ import { Stack, FormLayout } from '@lidofinance/lido-app-ui';
 import { OPERATOR_TYPE_INFO } from '@lidofinance/lido-csm-sdk';
 import { useFaq } from 'faq';
 import { DepositQueue } from 'features/view-keys/deposit-queue';
+import { PATH } from 'consts/urls';
 import { FC, memo, useRef } from 'react';
+import { useFormState } from 'react-hook-form';
 import { Faq } from 'shared/components';
 import {
   FormPage,
@@ -11,14 +13,14 @@ import {
   WizardStepper,
 } from 'shared/form-page';
 import { Form } from 'shared/hook-form/form-controller';
-import {
-  CreatableOperatorType,
-  getCreateFlow,
-  useCreateOptions,
-} from 'shared/hooks';
+import { useNavigate } from 'shared/navigate';
+import { CreatableOperatorType, useCreateFlow } from 'shared/hooks';
 import { useCreateSuccess } from '../create-success';
-import { getCsmCreateSteps } from '../csm-create-steps';
-import { OtherModuleBanner } from '../other-module-banner';
+import {
+  CHOOSE_STEP,
+  CSM_CREATE_STEPS,
+  getCsmCreateSteps,
+} from '../csm-create-steps';
 import { ShareLimitBanner } from '../share-limit-banner';
 import { SubmitKeysDataProvider, SubmitKeysFormProvider } from './context';
 import { AmountInput } from './controls/amount-input';
@@ -37,11 +39,36 @@ import { CsmCreateSuccess } from './success';
 
 type Props = { type: CreatableOperatorType };
 
+type UploadStepperProps = { steps: string[]; current: number; done: boolean };
+
+const UploadStepper: FC<UploadStepperProps> = ({ steps, current, done }) => {
+  const { isSubmitting } = useFormState();
+  const navigate = useNavigate();
+
+  const handleStepClick = (index: number) => {
+    const label = steps[index];
+    if (label === CSM_CREATE_STEPS.choose) {
+      void navigate(PATH.CREATE, { step: CHOOSE_STEP });
+    } else if (label === CSM_CREATE_STEPS.acknowledgement) {
+      void navigate(PATH.CREATE);
+    }
+  };
+
+  return (
+    <WizardStepper
+      steps={steps}
+      current={current}
+      done={done}
+      onStepClick={done || isSubmitting ? undefined : handleStepClick}
+    />
+  );
+};
+
 const SubmitKeysPage: FC<Props> = ({ type }) => {
   // The module being created, not the active operator's: /create has none to fall back on
   const targetModule = OPERATOR_TYPE_INFO[type].module;
   const { created } = useCreateSuccess();
-  const liveHasChoose = getCreateFlow(useCreateOptions()).willChoose;
+  const liveHasChoose = useCreateFlow().willChoose;
   // Options shrink after create; keep the pre-success step list
   const hasChooseRef = useRef(liveHasChoose);
   if (!created) hasChooseRef.current = liveHasChoose;
@@ -52,14 +79,13 @@ const SubmitKeysPage: FC<Props> = ({ type }) => {
     <FormPage
       steps={
         <>
-          <WizardStepper steps={steps} current={current} done={!!created} />
+          <UploadStepper steps={steps} current={current} done={!!created} />
           {!created && <CreateTypeHeader type={type} />}
         </>
       }
       notices={
         <>
           <ShareLimitBanner />
-          <OtherModuleBanner module={targetModule} />
           <KeysLimitWarning />
         </>
       }

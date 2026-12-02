@@ -144,7 +144,7 @@ const OperatorHeader: FC<HeaderProps> = ({ operator }) => {
             (isOperator ? (
               <TextLink
                 variant="secondary"
-                href={PATH.GROUP}
+                href={PATH.MY_OPERATORS}
                 dataTestId={{ root: 'operatorGroupLink' }}
               >
                 {groupLabel}

@@ -4,6 +4,7 @@ import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
 import { TryOtherNetworkCard } from 'features/validate-with-lido/community-staking/try-other-network-card';
 import { FC } from 'react';
 import { MatomoLink } from 'shared/components/matomo-link/matomo-link';
+import { CuratedModuleBanner } from '../curated-module-banner';
 import { StarterPackCard } from './starter-pack-card';
 
 export const AcknowledgementView: FC<{ onGetStarted: () => void }> = ({
@@ -24,6 +25,7 @@ export const AcknowledgementView: FC<{ onGetStarted: () => void }> = ({
       </Description>
     </Stack>
     <StarterPackCard onGetStarted={onGetStarted} />
+    <CuratedModuleBanner />
     <TryOtherNetworkCard />
   </>
 );

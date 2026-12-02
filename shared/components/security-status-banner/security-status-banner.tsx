@@ -1,6 +1,6 @@
 import { EmptyState, Modal } from '@lidofinance/lido-app-ui';
 
-import { useAddressValidation } from 'providers/address-validation-provider';
+import { useAddressValidation } from 'shared/address-validation';
 
 import WarningIconSrc from 'assets/icons/attention-triangle.svg';
 

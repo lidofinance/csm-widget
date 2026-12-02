@@ -10,11 +10,13 @@ import { LoadingPage, UnsupportedPage } from '../inner-pages';
 type Props = {
   fallback?: ReactNode;
   unsupported?: ReactNode;
+  failed?: ReactNode;
 };
 
 export const GateSupported: FC<PropsWithChildren<Props>> = ({
   fallback = <LoadingPage />,
   unsupported = <UnsupportedPage />,
+  failed = fallback,
   children,
 }) => {
   const { isAccountActive } = useDappStatus();
@@ -26,5 +28,7 @@ export const GateSupported: FC<PropsWithChildren<Props>> = ({
   if (isPending || (isAccountActive && isOperatorPending)) {
     return <>{fallback}</>;
   }
+  // a failed check is neither supported nor "being upgraded"
+  if (isSupported === undefined) return <>{failed}</>;
   return <>{isSupported ? children : unsupported}</>;
 };

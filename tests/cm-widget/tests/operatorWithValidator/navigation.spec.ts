@@ -253,9 +253,9 @@ test.describe(
           );
         });
 
-        await test.step('Navigate to group page on click', async () => {
+        await test.step('Navigate to My Operators on click', async () => {
           await operatorGroupLink.click();
-          await expect(widgetService.page).toHaveURL(/\/group/);
+          await expect(widgetService.page).toHaveURL('/operators');
         });
       },
     );

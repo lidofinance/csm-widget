@@ -1,5 +1,5 @@
 import { KEY_STATUS, KeyWithStatus } from '@lidofinance/lido-csm-sdk';
-import { SortCriteria, SortFunctions } from 'providers/table-provider';
+import { SortCriteria, SortFunctions } from 'shared/table';
 import { getArraySum } from 'utils';
 
 const DEFAULT_STATUS_ORDER: KEY_STATUS[] = [

@@ -6,8 +6,8 @@ import {
 } from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
 import {
-  useAvailableOperators,
   useNodeOperator,
+  useOperatorSelection,
   useOperatorCurveId,
 } from 'modules/web3';
 import { FC, useCallback, useRef, useState } from 'react';
@@ -23,8 +23,12 @@ import { SwitchPopup } from './switch-popup';
 import s from './styles.module.css';
 
 export const OperatorSwitcher: FC = () => {
-  const { nodeOperator, requestSelection, needsSelection } = useNodeOperator();
-  const { data: list } = useAvailableOperators();
+  const { nodeOperator } = useNodeOperator();
+  const {
+    requestSelection,
+    needsSelection,
+    operators: list,
+  } = useOperatorSelection();
   const { data: curve } = useOperatorCurveId(nodeOperator);
   const type = useDisplayOperatorType(curve ?? nodeOperator);
   const [open, setOpen] = useState(false);

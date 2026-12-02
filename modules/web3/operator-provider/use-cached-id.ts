@@ -1,6 +1,7 @@
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { Address } from 'viem';
-import { useLocalStorage } from 'shared/hooks';
+import { useLocalStorage } from 'shared/hooks/use-local-storage';
+import { removeStorageItem } from 'shared/hooks/use-storage';
 import { useDappStatus } from '../hooks';
 import { CachedOperatorRef } from './types';
 
@@ -18,15 +19,8 @@ const readTransform = (value: any): CachedOperatorRef | undefined =>
 // lives in the value, not the key.
 export const getCachedOperatorKey = (address: Address) => `sm-no-${address}`;
 
-export const clearCachedOperator = (address: Address) => {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(getCachedOperatorKey(address));
-    window.dispatchEvent(new Event('local-storage'));
-  } catch (error) {
-    console.warn(`Error removing localStorage key for "${address}"`);
-  }
-};
+export const clearCachedOperator = (address: Address) =>
+  removeStorageItem('localStorage', getCachedOperatorKey(address));
 
 export const useCachedId = () => {
   const { address } = useDappStatus();

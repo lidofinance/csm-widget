@@ -1,8 +1,7 @@
-import { useNodeOperator } from 'modules/web3';
+import { isSameOperator, useNodeOperator } from 'modules/web3';
 import { FC } from 'react';
 import { NavCounter } from './nav-counter';
 import { useMyOperatorsIssues } from 'shared/hooks';
-import { isSameOperator } from 'shared/node-operator/utils';
 
 // The dashboard already surfaces the active operator's issues; count only the others.
 export const CounterMyOperators: FC = () => {

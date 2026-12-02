@@ -1,11 +1,11 @@
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { getMaxBalanceToken } from 'modules/web3';
-import { useModifyContext } from 'providers/modify-provider';
+import { useReferrer } from 'shared/hooks';
 import { useFormDefaultValues } from 'shared/hook-form/form-controller';
 import { SubmitKeysFormInputType, SubmitKeysFormNetworkData } from './types';
 
 export const useSubmitKeysDefaultValues = () => {
-  const { referrer } = useModifyContext();
+  const referrer = useReferrer();
 
   return useFormDefaultValues<
     SubmitKeysFormInputType,

@@ -64,7 +64,6 @@ export const enum MATOMO_CLICK_EVENTS_TYPES {
   createSuccessBeaconchainDashboard = 'createSuccessBeaconchainDashboard',
   createSuccessBeaconchain = 'createSuccessBeaconchain',
   createSuccessSubscribeEvents = 'createSuccessSubscribeEvents',
-  otherModuleLink = 'otherModuleLink',
   howToClaimEthSuccessLink = 'howToClaimEthSuccessLink',
   // Common
   etherscanTxLink = 'etherscanTxLink',
@@ -328,7 +327,7 @@ export const MATOMO_CLICK_EVENTS: Record<
     'operator_type_modal_create_idvtc',
   ),
   [MATOMO_CLICK_EVENTS_TYPES.operatorTypeModalCreateCm]: createEvent(
-    'Push «Continue» for Curated Module on Operator Type modal',
+    'Click «Continue» in Curated Module banner on Create page',
     'operator_type_modal_create_cm',
   ),
   // Forms
@@ -364,10 +363,6 @@ export const MATOMO_CLICK_EVENTS: Record<
   [MATOMO_CLICK_EVENTS_TYPES.createSuccessSubscribeEvents]: createEvent(
     'Click «subscribe events» link after Create NO',
     'create_success_subscribe_events_link',
-  ),
-  [MATOMO_CLICK_EVENTS_TYPES.otherModuleLink]: createEvent(
-    'Click «operators.lido.fi» link for other module',
-    'operator_in_other_module_link',
   ),
   [MATOMO_CLICK_EVENTS_TYPES.howToClaimEthSuccessLink]: createEvent(
     'Click «How to claim ETH» link in success modal',

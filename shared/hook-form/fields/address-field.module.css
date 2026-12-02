@@ -1,0 +1,22 @@
+.useConnected {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--lido-app-ui-color-background-secondary);
+  color: var(--lido-app-ui-color-text-default);
+  font-family: var(--lido-app-ui-font-family);
+  font-size: 13px;
+  font-weight: var(--lido-app-ui-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.useConnected:hover:not(:disabled) {
+  background-color: var(--lido-app-ui-color-background-surface-hover);
+}
+
+.useConnected:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

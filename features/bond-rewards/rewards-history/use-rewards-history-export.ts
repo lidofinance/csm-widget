@@ -1,6 +1,6 @@
 import { ValidatorRewardsEntity } from '@lidofinance/lido-csm-sdk';
 import { useOperatorKey } from 'modules/surveys-sdk';
-import { useTable } from 'providers/table-provider';
+import { useTable } from 'shared/table';
 import { useState } from 'react';
 import { exportToCsv, formatDate, formatPercent } from 'utils';
 
