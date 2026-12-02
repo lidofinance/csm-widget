@@ -3,7 +3,7 @@ import { CreateNodeOperatorPage } from 'features/create-node-operator';
 import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <PageGate path={PATH.CREATE_CM} latch>
+  <PageGate path={PATH.CREATE_CM}>
     <CreateNodeOperatorPage />
   </PageGate>
 );

@@ -7,7 +7,7 @@ import { useSearchParams } from './use-search-params';
 import { useSessionStorage } from './use-session-storage';
 
 const REFERRER_KEY = 'referrer';
-const QUERY_REFERRER = 'ref';
+export const QUERY_REFERRER = 'ref';
 
 const useStoredReferrer = () =>
   useSessionStorage<Address | undefined>(REFERRER_KEY, undefined);

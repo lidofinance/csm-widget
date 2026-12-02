@@ -1,6 +1,6 @@
 import { PATH } from 'consts/urls';
 import type { ShowFlagsState, ShowRule } from 'shared/hooks';
-import { evalRoute, runRoute } from './gate-verdict';
+import { runRoute } from './gate-verdict';
 
 export type TerminalResult =
   { status: 'ready'; path: PATH } | { status: 'pending' };
@@ -8,16 +8,16 @@ export type TerminalResult =
 // Runaway backstop only; route-graph.spec proves the graph never loops
 export const HOP_CAP = 10;
 
+type Walk =
+  { status: 'pending'; unset: ShowRule[] } | { status: 'ready'; path: PATH };
+
 /** The page the browser rests on when navigating toward `start`; `pending` while a needed flag is loading */
-export const resolveTerminal = (
-  start: PATH,
-  state: ShowFlagsState,
-): TerminalResult => {
+const walk = (start: PATH, state: ShowFlagsState): Walk => {
   let current = start;
 
   for (let hop = 0; hop < HOP_CAP; hop += 1) {
-    const verdict = evalRoute(current, state, false);
-    if (verdict.status === 'pending') return verdict;
+    const { verdict, unset } = runRoute(current, state, false);
+    if (verdict.status === 'pending') return { status: 'pending', unset };
     if (verdict.status === 'ok') return { status: 'ready', path: current };
     current = verdict.to;
   }
@@ -25,6 +25,14 @@ export const resolveTerminal = (
   // Fail safe to the unguarded HOME so a missed cycle cannot ping-pong in the browser
   console.error(`resolveTerminal exceeded ${HOP_CAP} hops from ${start}`);
   return { status: 'ready', path: PATH.HOME };
+};
+
+export const resolveTerminal = (
+  start: PATH,
+  state: ShowFlagsState,
+): TerminalResult => {
+  const result = walk(start, state);
+  return result.status === 'pending' ? { status: 'pending' } : result;
 };
 
 /** For callers without a splash (hrefs); unchanged while loading, the destination PageGate resolves it */
@@ -38,12 +46,7 @@ export const pendingRules = (
   path: PATH | undefined,
   state: ShowFlagsState,
 ): ShowRule[] => {
-  let current = path;
-  for (let hop = 0; hop < HOP_CAP; hop += 1) {
-    const { verdict, unset } = runRoute(current, state, false);
-    if (verdict.status === 'pending') return unset;
-    if (verdict.status === 'ok') return [];
-    current = verdict.to;
-  }
-  return [];
+  if (!path) return [];
+  const result = walk(path, state);
+  return result.status === 'pending' ? result.unset : [];
 };

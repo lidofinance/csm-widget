@@ -1,10 +1,8 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { PATH } from 'consts/urls';
 import type { ShowFlagsState, ShowRule } from 'shared/hooks';
 import { evalRoute } from './gate-verdict';
 import { resolveTerminal, type TerminalResult } from './route-terminal';
-import { ROUTES } from './routes';
+import { isLatched, ROUTES } from './routes';
 
 type Assignment = Map<ShowRule, boolean | undefined>;
 type Outcome = PATH | 'pending' | 'loop';
@@ -91,26 +89,7 @@ const describeLeaf = ({ start, latched, assignment }: Leaf) =>
     .map(([rule, value]) => `${rule}=${value ?? 'pending'}`)
     .join(' ')}]`;
 
-const latchedPaths = (): PATH[] => {
-  const found: PATH[] = [];
-  const walk = (dir: string) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (/\.tsx$/.test(entry.name)) {
-        const source = readFileSync(full, 'utf8');
-        for (const [, props] of source.matchAll(/<PageGate\b([^>]*)>/g)) {
-          const key = /\bpath=\{PATH\.(\w+)\}/.exec(props)?.[1];
-          if (key && /\blatch\b(?!=)/.test(props)) {
-            found.push(PATH[key as keyof typeof PATH]);
-          }
-        }
-      }
-    }
-  };
-  walk(join(process.cwd(), 'pages'));
-  return found;
-};
+const latchedPaths = () => PATHS.filter(isLatched);
 
 describe('route graph, every assignment of the flags the routes read', () => {
   it('never loops', () => {
@@ -163,13 +142,5 @@ describe('route graph, every assignment of the flags the routes read', () => {
     for (const path of paths) {
       expect(ROUTES[path]?.some((step) => !step.once)).toBe(true);
     }
-  });
-
-  it('latches every page that has a once step', () => {
-    const latched = new Set(latchedPaths());
-    const onceless = PATHS.filter(
-      (path) => ROUTES[path]?.some((step) => step.once) && !latched.has(path),
-    );
-    expect(onceless).toEqual([]);
   });
 });

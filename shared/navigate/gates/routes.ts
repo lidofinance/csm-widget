@@ -93,15 +93,16 @@ export const ROUTES: Partial<Record<PATH, Step[]>> = {
   [PATH.SURVEYS]: [need('IS_SURVEYS_ACTIVE')],
 
   [PATH.TYPE]: [
-    decide((read) =>
-      read('ICS_APPLY_ENABLED')
-        ? undefined
-        : read('CAN_CLAIM_ICS') && read('IS_NODE_OPERATOR')
-          ? PATH.TYPE_ICS_CLAIM
-          : read('CAN_CLAIM_IDVTC') && read('IS_NODE_OPERATOR')
-            ? PATH.TYPE_IDVTC_CLAIM
-            : PATH.HOME,
-    ),
+    decide((read) => {
+      if (read('ICS_APPLY_ENABLED')) return undefined;
+      if (read('CAN_CLAIM_ICS') && read('IS_NODE_OPERATOR')) {
+        return PATH.TYPE_ICS_CLAIM;
+      }
+      if (read('CAN_CLAIM_IDVTC') && read('IS_NODE_OPERATOR')) {
+        return PATH.TYPE_IDVTC_CLAIM;
+      }
+      return PATH.HOME;
+    }),
     FAMILY,
   ],
   [PATH.TYPE_0X02]: [FAMILY],
@@ -115,3 +116,7 @@ export const ROUTES: Partial<Record<PATH, Step[]>> = {
     PATH.TYPE_IDVTC_DESCRIPTION,
   ),
 };
+
+/** Pages with a `once` step keep rendering for the connected address after access was granted */
+export const isLatched = (path: PATH | undefined): boolean =>
+  !!path && !!ROUTES[path]?.some((step) => step.once);

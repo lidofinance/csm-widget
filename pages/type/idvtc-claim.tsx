@@ -3,7 +3,7 @@ import { ClaimIdvtcPage } from 'features/claim-type';
 import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <PageGate path={PATH.TYPE_IDVTC_CLAIM} latch>
+  <PageGate path={PATH.TYPE_IDVTC_CLAIM}>
     <ClaimIdvtcPage />
   </PageGate>
 );

@@ -1,5 +1,5 @@
 import { PATH } from 'consts/urls';
-import { FC, ReactNode, useEffect, useRef } from 'react';
+import { FC, ReactNode, useEffect } from 'react';
 import { pendingRules, resolveTerminal } from './gates/route-terminal';
 import { usePendingWarning } from './gates/use-pending-warning';
 import { SplashPage } from './inner-pages';
@@ -22,8 +22,6 @@ export const Navigate: FC<Props> = ({
   const navigate = useNavigate(true);
   const state = useOptionalShowFlagsState();
   const ready = !state || resolveTerminal(path, state).status === 'ready';
-  const stateRef = useRef(state);
-  stateRef.current = state;
   const search = query ? new URLSearchParams(query).toString() : '';
 
   useEffect(() => {
@@ -35,7 +33,7 @@ export const Navigate: FC<Props> = ({
   }, [ready, navigate, path, search, replace]);
 
   usePendingWarning(!ready, `<Navigate> to ${path}`, () =>
-    stateRef.current ? pendingRules(path, stateRef.current) : [],
+    state ? pendingRules(path, state) : [],
   );
 
   return <>{fallback}</>;
