@@ -5,10 +5,12 @@ export type SiweOptions = {
 export type SiweSigninPayload = {
   message: string;
   signature: string;
+  clientSecret?: string;
 };
 
 export type SiweNonceResponse = {
   nonce: string;
+  clientSecret?: string;
 };
 
 export type SiweSigninResponse = {
