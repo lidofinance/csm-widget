@@ -1,4 +1,5 @@
-import { getUseConfirmModal } from 'shared/hooks';
-import { ConfirmHighCostModal } from '../confirm-high-cost-modal';
+import { useConfirmModal } from 'shared/hooks';
+import { ConfirmHighCostModalApp } from '../confirm-high-cost-modal-app';
 
-export const useConfirmHighCostModal = getUseConfirmModal(ConfirmHighCostModal);
+export const useConfirmHighCostModal = () =>
+  useConfirmModal(ConfirmHighCostModalApp);

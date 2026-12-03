@@ -1,13 +1,12 @@
 import { PATH } from 'consts/urls';
-import { EjectKeysPage } from 'features/eject-keys';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { Navigate, PageGate } from 'shared/navigate';
+
+const QUERY = { mode: 'eject' };
 
 const Page = () => (
-  <GateLoaded>
-    <Gate rule="HAS_OWNER_ROLE" fallback={<Navigate path={PATH.KEYS} />}>
-      <EjectKeysPage />
-    </Gate>
-  </GateLoaded>
+  <PageGate>
+    <Navigate replace path={PATH.KEYS_DELETE} query={QUERY} />
+  </PageGate>
 );
 
 export default Page;

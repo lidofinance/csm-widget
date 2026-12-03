@@ -1,8 +1,9 @@
-import { getUseConfirmModal } from 'shared/hooks';
-import { ConfirmChangeRoleModal } from '../confirm-change-role-modal';
+import { useConfirmModal } from 'shared/hooks';
+import { ConfirmChangeRoleModalApp } from '../confirm-change-role-modal-app';
 
-export const useConfirmChangeRoleModal = getUseConfirmModal<{
-  showRewards: boolean;
-  isProposal: boolean;
-  showRepropose: boolean;
-}>(ConfirmChangeRoleModal);
+export const useConfirmChangeRoleModal = () =>
+  useConfirmModal<{
+    showRewards: boolean;
+    isProposal: boolean;
+    showRepropose: boolean;
+  }>(ConfirmChangeRoleModalApp);

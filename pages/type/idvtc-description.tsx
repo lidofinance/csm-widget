@@ -1,13 +1,11 @@
+import { PATH } from 'consts/urls';
 import { IdvtcDescriptionPage } from 'features/idvtc';
-import { FC } from 'react';
-import { GateLoaded } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
-const Page: FC = () => {
-  return (
-    <GateLoaded>
-      <IdvtcDescriptionPage />
-    </GateLoaded>
-  );
-};
+const Page = () => (
+  <PageGate path={PATH.TYPE_IDVTC_DESCRIPTION}>
+    <IdvtcDescriptionPage />
+  </PageGate>
+);
 
 export default Page;

@@ -12,6 +12,7 @@ permissions: {}
 
 jobs:
   deploy:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     runs-on: ubuntu-latest
     # needs: test
     name: Build and deploy
@@ -26,6 +27,7 @@ jobs:
           TARGET: "develop"
 
   csm-smoke-tests:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     name: Post-deploy CSM smoke
     needs: deploy
     secrets: inherit
@@ -38,6 +40,7 @@ jobs:
       job_custom_name: "🚀 Post-deploy · CSM smoke"
 
   cm-smoke-tests:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     name: Post-deploy CM smoke
     needs: deploy
     secrets: inherit
@@ -49,6 +52,7 @@ jobs:
       job_custom_name: "🚀 Post-deploy · CM smoke"
 
   csm-web-security-tests:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     name: Post-deploy CSM web security checks
     needs: deploy
     secrets: inherit
@@ -64,6 +68,7 @@ jobs:
       job_custom_name: "🚀 Post-deploy · CSM web security"
 
   cm-web-security-tests:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     name: Post-deploy CM web security checks
     needs: deploy
     secrets: inherit
@@ -79,6 +84,7 @@ jobs:
       job_custom_name: "🚀 Post-deploy · CM web security"
 
   csm-contract-security-tests:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     name: Post-deploy CSM contract security checks
     needs: deploy
     secrets: inherit
@@ -92,6 +98,7 @@ jobs:
       job_custom_name: "🚀 Post-deploy · CSM contract security"
 
   cm-contract-security-tests:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     name: Post-deploy CM contract security checks
     needs: deploy
     secrets: inherit

@@ -1,36 +1,9 @@
-import {
-  MODULE_NAME,
-  NodeOperatorShortInfo,
-  OPERATOR_TYPE,
-} from '@lidofinance/lido-csm-sdk';
-import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
-import { useFeatureFlags } from 'config/feature-flags';
-import {
-  useDappStatus,
-  useHasProtocolRole,
-  useInvites,
-  useModule,
-  useNodeOperator,
-  useOperatorBalance,
-  useIsTopUpAllocationSupported,
-  useOperatorInfo,
-} from 'modules/web3';
-import { useOperatorType } from 'modules/web3/hooks/use-operator-type';
-import { useModifyContext } from 'providers/modify-provider';
-import { useCallback, useMemo } from 'react';
-import {
-  useCanClaimICS,
-  useCanClaimIDVTC,
-  useCanCreate0x01,
-  useCanCreate0x02,
-  useCanCreateICS,
-  useCanCreateIDVTC,
-  useCanCreateNodeOperator,
-  useCreateOptions,
-  useIcsApplyEnabled,
-} from 'shared/hooks';
-import { Address, isAddressEqual } from 'viem';
-import { isSurveysAvailable } from './is-surveys-available';
+import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
+import { useModule } from 'modules/web3';
+import { useCallback, useContext, useMemo } from 'react';
+import invariant from 'tiny-invariant';
+import { filterByShowRules } from './filter-by-show-rules';
+import { ShowFlagsContext } from './show-flags-provider';
 
 export type ShowRule =
   | 'IS_MAINNET'
@@ -42,6 +15,7 @@ export type ShowRule =
   | 'CAN_CREATE_ICS'
   | 'CAN_CREATE_IDVTC'
   | 'CAN_CREATE_0X02'
+  | 'CAN_CREATE_CM'
   | 'HAS_KEYS'
   | 'HAS_INVITES'
   | 'HAS_MANAGER_ROLE'
@@ -61,162 +35,31 @@ export type ShowRule =
   | 'IS_CSM'
   | 'IS_CSM_02'
   | 'IS_CSM_FAMILY'
+  | 'IS_CSM_FAMILY_SCOPE'
   | 'IS_CM'
   | 'CAN_TOGGLE_TOP_UP'
   | 'IS_IDVTC';
 
 export type ShowFlags = Record<ShowRule, boolean>;
 
-const isManagerRole = (
-  nodeOperator: NodeOperatorShortInfo | undefined,
-  address: Address | undefined,
-) => {
-  return (
-    (nodeOperator &&
-      address &&
-      isAddressEqual(nodeOperator.managerAddress, address)) ||
-    false
-  );
-};
+/** `undefined` means the flag's data is still loading */
+export type ShowFlagsState = Record<ShowRule, boolean | undefined>;
 
-const isRewardsRole = (
-  nodeOperator: NodeOperatorShortInfo | undefined,
-  address: Address | undefined,
-) => {
-  return (
-    (nodeOperator &&
-      address &&
-      isAddressEqual(nodeOperator.rewardsAddress, address)) ||
-    false
-  );
-};
-
-const isClaimerRole = (
-  nodeOperator: NodeOperatorShortInfo | undefined,
-  address: Address | undefined,
-) => {
-  return (
-    (nodeOperator?.claimerAddress &&
-      address &&
-      isAddressEqual(nodeOperator.claimerAddress, address)) ||
-    false
-  );
-};
-
-const isOwnerRole = (
-  nodeOperator: NodeOperatorShortInfo | undefined,
-  address: Address | undefined,
-) => {
-  return nodeOperator?.extendedManagerPermissions
-    ? isManagerRole(nodeOperator, address)
-    : isRewardsRole(nodeOperator, address);
+export const useShowFlagsState = (): ShowFlagsState => {
+  const state = useContext(ShowFlagsContext);
+  invariant(state, 'useShowFlagsState must be used within ShowFlagsProvider');
+  return state;
 };
 
 export const useShowFlags = (): ShowFlags => {
-  const { isAccountActive, address, chainId } = useDappStatus();
-  const { nodeOperator } = useNodeOperator();
-  const { data: invites } = useInvites();
-  const { data: isTopUpEnablerRole } = useHasProtocolRole(
-    'ENABLE_TOP_UP_ALLOCATION_ROLE',
-    MODULE_NAME.CM,
-  );
-  const { data: isReportingRole } = useHasProtocolRole(
-    'REPORT_GENERAL_DELAYED_PENALTY_ROLE',
-  );
-  const { data: balance } = useOperatorBalance({
-    nodeOperatorId: nodeOperator?.nodeOperatorId,
-  });
-  const { data: info } = useOperatorInfo({
-    nodeOperatorId: nodeOperator?.nodeOperatorId,
-  });
-  const canClaimICS = useCanClaimICS();
-  const canClaimIDVTC = useCanClaimIDVTC();
-  const { data: operatorType } = useOperatorType(nodeOperator);
-  const { canCreate: canCreateNO } = useCanCreateNodeOperator();
-  const { canCreate: canCreate0x01 } = useCanCreate0x01();
-  const { canCreate: canCreate0x02 } = useCanCreate0x02();
-  const { canCreate: canCreateICS } = useCanCreateICS();
-  const { canCreate: canCreateIDVTC } = useCanCreateIDVTC();
-  const createOptions = useCreateOptions();
-  const { referrer } = useModifyContext();
-  const featureFlags = useFeatureFlags();
-  const { module, isCsmFamily } = useModule();
-  const icsApplyEnabled = useIcsApplyEnabled();
-  const { data: topUpSupported } = useIsTopUpAllocationSupported();
-
-  const hasManagerRole =
-    isAccountActive && isManagerRole(nodeOperator, address);
-  const hasRewardsRole =
-    isAccountActive && isRewardsRole(nodeOperator, address);
-  const hasClaimerRole =
-    isAccountActive && isClaimerRole(nodeOperator, address);
-  const isNodeOperator = hasManagerRole || hasRewardsRole;
+  const state = useShowFlagsState();
 
   return useMemo(
-    () => ({
-      ['IS_MAINNET']: chainId === CHAINS.Mainnet,
-      ['IS_CONNECTED_WALLET']: isAccountActive,
-      ['NOT_NODE_OPERATOR']: !nodeOperator,
-      ['IS_NODE_OPERATOR']: isNodeOperator,
-      ['CAN_CREATE']: !!canCreateNO,
-      ['CAN_CREATE_0X01']: canCreate0x01,
-      ['CAN_CREATE_ICS']: canCreateICS,
-      ['CAN_CREATE_IDVTC']: canCreateIDVTC,
-      ['CAN_CREATE_0X02']: canCreate0x02,
-      ['HAS_KEYS']: !!info?.totalAddedKeys,
-      ['HAS_MANAGER_ROLE']: hasManagerRole,
-      ['HAS_REWARDS_ROLE']: hasRewardsRole,
-      ['HAS_CLAIMER_ROLE']: hasClaimerRole,
-      ['HAS_ANY_ROLE']: isNodeOperator || hasClaimerRole,
-      ['HAS_OWNER_ROLE']: isAccountActive && isOwnerRole(nodeOperator, address),
-      ['HAS_INVITES']: !!invites?.length,
-      ['HAS_LOCKED_BOND']: !!balance?.locked,
-      ['HAS_REFERRER']: !!referrer,
-      ['EL_DELAYED_PENALTY_REPORTER']: !!isReportingRole,
-      ['EL_TOP_UP_ALLOCATION_ENABLER']:
-        !!isTopUpEnablerRole && !!topUpSupported,
-      ['CAN_CLAIM_ICS']: !!canClaimICS && isAccountActive,
-      ['CAN_CLAIM_IDVTC']: !!canClaimIDVTC && isAccountActive,
-      ['ICS_APPLY_ENABLED']: icsApplyEnabled,
-      ['HAS_APPLY_OPTIONS']: createOptions.some(({ kind }) => kind === 'apply'),
-      ['IS_SURVEYS_ACTIVE']: isSurveysAvailable(module, featureFlags),
-      ['IS_CSM']: module === MODULE_NAME.CSM,
-      ['IS_CSM_02']: module === MODULE_NAME.CSM_02,
-      ['IS_CSM_FAMILY']: isCsmFamily,
-      ['IS_CM']: module === MODULE_NAME.CM,
-      ['CAN_TOGGLE_TOP_UP']: module === MODULE_NAME.CM && !!topUpSupported,
-      ['IS_IDVTC']: isNodeOperator && operatorType === OPERATOR_TYPE.CSM_IDVTC,
-    }),
-    [
-      chainId,
-      isAccountActive,
-      nodeOperator,
-      hasManagerRole,
-      hasRewardsRole,
-      hasClaimerRole,
-      isNodeOperator,
-      canCreateNO,
-      canCreate0x01,
-      canCreate0x02,
-      canCreateICS,
-      canCreateIDVTC,
-      info?.totalAddedKeys,
-      address,
-      invites?.length,
-      balance?.locked,
-      referrer,
-      isReportingRole,
-      isTopUpEnablerRole,
-      canClaimICS,
-      canClaimIDVTC,
-      featureFlags,
-      module,
-      operatorType,
-      isCsmFamily,
-      icsApplyEnabled,
-      createOptions,
-      topUpSupported,
-    ],
+    () =>
+      Object.fromEntries(
+        Object.entries(state).map(([rule, value]) => [rule, !!value]),
+      ) as ShowFlags,
+    [state],
   );
 };
 
@@ -237,20 +80,11 @@ export type ShowRuleProps = {
 };
 
 export const useFilterShowRules = <T extends ShowRuleProps>(items: T[]) => {
-  const check = useShowRule();
+  const state = useShowFlagsState();
   const { module } = useModule();
 
   return useMemo(
-    () =>
-      items
-        .filter(({ modules }) => !modules || modules.includes(module))
-        .filter(
-          ({ showRules }) =>
-            !showRules?.length ||
-            showRules.some((rule) =>
-              Array.isArray(rule) ? rule.every(check) : check(rule),
-            ),
-        ),
-    [check, items, module],
+    () => filterByShowRules(items, state, module),
+    [state, items, module],
   );
 };

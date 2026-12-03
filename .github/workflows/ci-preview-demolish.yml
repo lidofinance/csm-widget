@@ -13,6 +13,7 @@ permissions: {}
 
 jobs:
   deploy:
+    if: ${{ github.repository == 'lidofinance/csm-widget' }}
     runs-on: ubuntu-latest
     name: Build and deploy
     steps:

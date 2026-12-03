@@ -26,7 +26,7 @@ headed/persistent session.
 | `setSigningMode(page, 'approve'\|'reject'\|'error'\|'prompt')`       | How signing requests behave (only matters for tx flows; visual checks don't need it).                                                                                                  |
 
 `SetupOptions` of note: `account` (auto-return this address), `network` (defaults 1 — pass 560048 for Hoodi),
-`moduleAvailability: { csm, cm }`, `operators` (seed), `signingMode`. On Hoodi/Mainnet the wallet is
+`moduleAvailability: { csm, csm02, cm }`, `operators` (seed), `signingMode`. On Hoodi/Mainnet the wallet is
 watch-only (can't sign); on an Anvil fork it can impersonate for real transactions.
 
 ## Driver-agnostic "set account" RPC primitives
@@ -58,7 +58,7 @@ with `window.ethereum?.isCSMDevWallet === true`.
 3. Click `[data-testid="connectBtn"]`.
 4. Tick the Terms/Privacy checkbox (`role=checkbox`; use a forced click — a styled SVG overlays it).
 5. Click the wallet option labelled **"Browser"** (NOT MetaMask/OKX/Ledger/Coinbase/WalletConnect).
-6. Wait for `[data-testid="accountSectionHeader"]`. Disconnect = click that chip → `[data-testid="disconnectBtn"]`.
+6. Wait for `[data-testid="accountSectionHeader"]`. Disconnect = click that chip → `[data-testid="disconnectBtn"]` in the account popover.
 
 ## Driver verdicts (tested)
 
@@ -90,9 +90,8 @@ When you want a persistent, watch-it-live session instead of the headless helper
 
 ## Example: a full stateful scenario
 
-A 10-step scenario (connect → reload-persists → switch operator → settings → reload → change wallet →
-in-app operator switch → disconnect/reconnect) was validated on both the Playwright helper and dev-browser
-with identical results. Build such flows with `connectAs()` + `wallet.switchAccount()` +
-`page.getByTestId('nodeOperatorHeader').click()` then the row's "Switch" button. Key learned behaviours:
-connection and route both persist across reload; account changes update the page in-place (no redirect);
-the in-app operator switch needs no wallet event; reconnect resets the active operator to the default.
+Build stateful flows with `connectAs()` + `wallet.switchAccount()` + `ensureOperator(page, id, module)`.
+To drive the switcher UI itself (desktop): `page.getByTestId('nodeOperatorHeader').click()`, then click a
+`switchModalOperatorRow` (rows list the other operators; CSM and CSM_02 rows differ only by type tag).
+Connection and route persist across reload; account changes update the page in-place; the in-app switch
+needs no wallet event; the pick persists per address in localStorage `sm-no-<address>`.
