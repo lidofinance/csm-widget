@@ -63,6 +63,7 @@ const rpc = rpcFactory({
     allowedOverrideAddresses,
     allowedLogsAddresses,
     maxBatchCount: config.PROVIDER_MAX_BATCH,
+    maxMulticallCalls: config.MULTICALL_MAX_CALLS,
     blockEmptyAddressGetLogs: true,
     maxGetLogsRange: 1_000_000, // only 20k blocks size historical queries
     maxResponseSize: 1_000_000, // 1mb max response

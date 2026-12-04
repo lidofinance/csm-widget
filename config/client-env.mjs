@@ -16,6 +16,7 @@ const UNSAFE_CHARS = /[<>&\u2028\u2029]/g;
  *   keysApiUrl: string | undefined;
  *   feesMonitoringApiUrl: string | undefined;
  *   surveysApiUrl: string | undefined;
+ *   superappApiUrl: string | undefined;
  *   ipfsGateways: string[];
  *   devnetArtifacts: import('../scripts/load-devnet-artifacts.mjs').DevnetArtifactsEntry[] | null;
  * }} ClientEnv
@@ -41,6 +42,7 @@ export const buildClientEnv = (
   keysApiUrl: env.KEYS_API_URL,
   feesMonitoringApiUrl: env.FEES_MONITORING_API_URL,
   surveysApiUrl: env.SURVEYS_API_URL,
+  superappApiUrl: env.SUPERAPP_API_URL,
   ipfsGateways: parseUrlList(env.IPFS_GATEWAYS),
   devnetArtifacts,
 });

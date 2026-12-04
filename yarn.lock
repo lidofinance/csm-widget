@@ -2317,10 +2317,10 @@
   resolved "https://registry.yarnpkg.com/@lidofinance/github-summary-reporter/-/github-summary-reporter-1.0.0.tgz#12351a4bb3be8f2f189620e41fe579e5f98c2548"
   integrity sha512-i+OKGONoS8CH9SGAVlz/zmB/VLddldaCE9f8UH7KA5pzVtDQ++8LCHxac1HKwguqPzF5dllq3pTuXkbIH+spiw==
 
-"@lidofinance/lido-app-ui@2.0.1":
-  version "2.0.1"
-  resolved "https://registry.yarnpkg.com/@lidofinance/lido-app-ui/-/lido-app-ui-2.0.1.tgz#62b3ef651e03326c426c40b32a21336ef9f8ab8e"
-  integrity sha512-FLaxKgGB3FGTdJxh6mZ5EVhhco/wlCP6gVFEsqhZkgJtmg5WUMF1Y5roW67lnvlsblDPpvpolVcaTJm7s6mQOA==
+"@lidofinance/lido-app-ui@2.2.0":
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/@lidofinance/lido-app-ui/-/lido-app-ui-2.2.0.tgz#944539d6e2819190ca8c98c28cc0e4d0361de158"
+  integrity sha512-gRk7jOxuXsVmnlwmwl2380kD041m4cXhAqefj+KBtD1d+UYY4k8xJLLShk7TvZfZHKC5QpI+WxSvyouIZMZRhA==
   dependencies:
     "@lidofinance/lido-shared-ui" "^1.1.6"
     classnames "2.5.1"

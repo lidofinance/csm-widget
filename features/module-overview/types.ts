@@ -1,6 +1,11 @@
-// Draft data contract for the staking module pages.
+// Data contract of the staking module pages.
 // The API is designed after the UI: these types are the proposal it starts from.
 // Amounts are in ETH as plain numbers, shares are 0..1.
+//
+// `null` marks data node-operators-superapp-backend does not serve yet (see
+// the atlas: csm-widget research, superapp API coverage); the page shows it as
+// "not available yet". Whether a module has a block at all is page config
+// (`MODULE_PAGES[module].blocks`), not data.
 
 import type {
   OverviewModuleKey,
@@ -10,7 +15,7 @@ import type {
 export type DataSource = { name: string; href: string };
 
 export type ModuleKpi = {
-  tvl: number;
+  tvl: number | null;
   tvlHistory: TimePoint[];
   performance: {
     value: number;
@@ -27,22 +32,22 @@ export type ModuleStake = {
   activeKeys: number;
   /** Change of active keys; the window is not decided yet */
   activeKeysDelta: number | null;
-  /** Unix seconds */
+  /** Unix seconds; null before the first deposit */
   lastDepositAt: number | null;
   /** `name` is null for permissionless operators, shown by id */
   nextOperator: { id: number; name: string | null } | null;
   activeStakeHistory: TimePoint[];
-  activeStakeSource: DataSource;
-  activeStake: number;
+  activeStakeSource: DataSource | null;
+  activeStake: number | null;
   /** Equals top-up capacity plus depositable keys capacity when both are known */
-  availableCapacity: number;
-  /** 0x02 modules only; null when the module has no top-ups */
+  availableCapacity: number | null;
+  /** Shown for modules with `blocks.topUps` only */
   topUpCapacity: number | null;
   depositableKeys: { keys: number; eth: number } | null;
-  /** null means unlimited */
+  /** Stake share limit, 0..1; null means unlimited */
   stakeShareLimit: number | null;
   /** Total stake of the protocol, for the limit in ETH and the share */
-  protocolStake: number;
+  protocolStake: number | null;
 };
 
 export type OperatorTypeRow = {
@@ -67,9 +72,7 @@ export type ModuleOverview = {
   module: OverviewModuleKey;
   kpi: ModuleKpi;
   stake: ModuleStake;
-  /** null when the module has no operator types */
   operatorTypes: OperatorTypes | null;
-  /** null when the module has no deposit queue */
   depositQueue: DepositQueue | null;
 };
 

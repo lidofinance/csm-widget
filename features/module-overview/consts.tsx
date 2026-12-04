@@ -8,6 +8,8 @@ export type ModuleBlocks = {
   operatorTypes: boolean;
   depositQueue: boolean;
   valmart: boolean;
+  /** 0x02 modules take top-ups; the stake card shows their capacity */
+  topUps: boolean;
 };
 
 export type ModulePageMeta = {
@@ -30,7 +32,12 @@ export const MODULE_PAGES: Record<OverviewModuleKey, ModulePageMeta> = {
     description: CSM_DESCRIPTION,
     join: { label: 'Join CSM', href: PATH.CREATE },
     operatorIdPrefix: 'CSM',
-    blocks: { operatorTypes: true, depositQueue: true, valmart: false },
+    blocks: {
+      operatorTypes: true,
+      depositQueue: true,
+      valmart: false,
+      topUps: false,
+    },
   },
   'csm-0x02': {
     title: 'Community Staking 0x02',
@@ -38,14 +45,24 @@ export const MODULE_PAGES: Record<OverviewModuleKey, ModulePageMeta> = {
     description: CSM_DESCRIPTION,
     join: { label: 'Join CSM', href: PATH.CREATE_0x02 },
     operatorIdPrefix: 'CSM',
-    blocks: { operatorTypes: false, depositQueue: true, valmart: false },
+    blocks: {
+      operatorTypes: false,
+      depositQueue: true,
+      valmart: false,
+      topUps: true,
+    },
   },
   'curated-v2': {
     title: 'Curated v2',
     description:
       'The Curated Module v2 (CMv2) is the successor to the existing Curated Module. It is a permissioned module designed to accommodate a broad set of professional Node Operators under a standardized framework that introduces bond requirements, operator classification, and streamlined governance processes.',
     operatorIdPrefix: 'CMv2',
-    blocks: { operatorTypes: true, depositQueue: false, valmart: true },
+    blocks: {
+      operatorTypes: true,
+      depositQueue: false,
+      valmart: true,
+      topUps: false,
+    },
   },
   'curated-v1': {
     title: 'Curated v1',
@@ -61,14 +78,24 @@ export const MODULE_PAGES: Record<OverviewModuleKey, ModulePageMeta> = {
       </>
     ),
     operatorIdPrefix: 'CMv1',
-    blocks: { operatorTypes: false, depositQueue: false, valmart: false },
+    blocks: {
+      operatorTypes: false,
+      depositQueue: false,
+      valmart: false,
+      topUps: false,
+    },
   },
   sdvt: {
     title: 'SimpleDVT',
     description:
       'The Simple DVT Module (SDVTM) was introduced to battle-test Distributed Validator Technology (DVT) on Ethereum mainnet using both Obol and SSV Network implementations, while broadening participation in the Lido Node Operator set to include home and community stakers',
     operatorIdPrefix: 'SDVT',
-    blocks: { operatorTypes: false, depositQueue: false, valmart: false },
+    blocks: {
+      operatorTypes: false,
+      depositQueue: false,
+      valmart: false,
+      topUps: false,
+    },
   },
 };
 

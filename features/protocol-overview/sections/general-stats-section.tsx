@@ -1,7 +1,8 @@
-import { Grid, StatCard } from '@lidofinance/lido-app-ui';
+import { Grid } from '@lidofinance/lido-app-ui';
+import { StatCard } from 'features/dashboard/cards/stat-card';
 import { FC, ReactNode } from 'react';
 import { formatDate } from 'utils';
-import { OverviewSection, ValueSkeleton } from '../components';
+import { OverviewSection, orNotAvailable, ValueSkeleton } from '../components';
 import { OVERVIEW_MODULES, SECTION_IDS } from '../consts';
 import { useOverviewGeneral } from '../hooks/use-protocol-overview';
 import { formatDecimal, formatInteger, NO_VALUE } from 'utils/formatters';
@@ -15,7 +16,7 @@ export const GeneralStatsSection: FC = () => {
   const items: Item[] = [
     {
       title: 'Bond coverage, ETH',
-      value: data && formatInteger(data.bondCoverage),
+      value: data && orNotAvailable(data.bondCoverage, formatInteger),
     },
     {
       title: 'Available capacity',
@@ -33,15 +34,15 @@ export const GeneralStatsSection: FC = () => {
     },
     {
       title: 'Buffered ether, ETH',
-      value: data && formatDecimal(data.bufferedEther),
+      value: data && orNotAvailable(data.bufferedEther, formatDecimal),
     },
     {
       title: 'Depositable ether, ETH',
-      value: data && formatDecimal(data.depositableEther),
+      value: data && orNotAvailable(data.depositableEther, formatDecimal),
     },
     {
       title: 'Withdrawal queue, ETH',
-      value: data && formatDecimal(data.withdrawalQueue),
+      value: data && orNotAvailable(data.withdrawalQueue, formatDecimal),
     },
   ];
 
@@ -53,7 +54,7 @@ export const GeneralStatsSection: FC = () => {
             key={title}
             title={title}
             value={isPending ? <ValueSkeleton /> : (value ?? NO_VALUE)}
-            secondary={secondary}
+            subValue={secondary}
           />
         ))}
       </Grid>

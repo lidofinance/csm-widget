@@ -67,7 +67,7 @@ const OVERRIDES: Record<Exclude<ModuleOverviewVariant, 'loading'>, Override> = {
   }),
   // The module sits over its stake share limit; unlimited modules stay as they are
   'over-limit': (data) =>
-    data.stake.stakeShareLimit === null
+    data.stake.stakeShareLimit === null || data.stake.protocolStake === null
       ? data
       : {
           ...data,

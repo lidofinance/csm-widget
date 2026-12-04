@@ -40,8 +40,17 @@ vi.mock('./faq-provider', () => ({
   useFaqState: () => state,
 }));
 
+// The library is transformed by vitest (vitest.config.mjs), so the `useEffect`
+// mock above reaches its components too; stub the ones FaqDrawer renders
 vi.mock('@lidofinance/lido-app-ui', async (orig) => ({
   ...(await orig<object>()),
+  Fab: ({
+    dataTestId,
+    'aria-label': label,
+  }: {
+    dataTestId?: { root?: string };
+    'aria-label'?: string;
+  }) => <button data-testid={dataTestId?.root} aria-label={label} />,
   Drawer: (p: typeof drawerProps) => {
     drawerProps = p;
     return <div data-testid="drawer">{p.open ? p.children : null}</div>;

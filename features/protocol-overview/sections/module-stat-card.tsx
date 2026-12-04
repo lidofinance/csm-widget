@@ -8,15 +8,16 @@ import {
   Typography,
 } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
-import { CapacityBreakdown } from '../components';
+import { CapacityBreakdown, orNotAvailable } from '../components';
 import { getModulePath, OVERVIEW_MODULES } from '../consts';
 import styles from '../overview.module.css';
 import type { ModuleStats } from '../types';
-import { formatInteger, formatShare, NO_VALUE } from 'utils/formatters';
+import { formatInteger, formatShare } from 'utils/formatters';
 
 type ModuleStatCardProps = {
   stats: ModuleStats;
-  totalStake: number;
+  /** Protocol total stake; null when not available yet */
+  totalStake: number | null;
 };
 
 export const ModuleStatCard: FC<ModuleStatCardProps> = ({
@@ -64,20 +65,14 @@ export const ModuleStatCard: FC<ModuleStatCardProps> = ({
           <StatItem
             size="small"
             label="Bond coverage, ETH"
-            value={
-              stats.bondCoverage === null
-                ? NO_VALUE
-                : formatInteger(stats.bondCoverage)
-            }
+            value={orNotAvailable(stats.bondCoverage, formatInteger)}
           />
           <StatItem
             size="small"
             label="Performance"
-            value={
-              stats.performance === null
-                ? NO_VALUE
-                : formatShare(stats.performance, 2)
-            }
+            value={orNotAvailable(stats.performance, (value) =>
+              formatShare(value, 2),
+            )}
           />
         </Grid>
 

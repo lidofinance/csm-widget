@@ -7,9 +7,10 @@ import {
   Stack,
   StatItem,
 } from '@lidofinance/lido-app-ui';
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import {
   ChartPlaceholder,
+  NotAvailable,
   OverviewSection,
   ValueSkeleton,
 } from '../components';
@@ -23,7 +24,7 @@ const WITHDRAW_HREF = 'https://stake.lido.fi/withdrawals/request';
 
 type QueueCardProps = {
   label: string;
-  value?: string;
+  value?: ReactNode;
   isPending: boolean;
   chartLabel: string;
   ctaTitle: string;
@@ -73,7 +74,13 @@ export const QueuesSection: FC = () => {
       <Grid columns={{ base: 2, mdDown: 1 }} gap={8}>
         <QueueCard
           label="Entry queue size"
-          value={data && formatDuration(data.entryQueueDays, 'day')}
+          value={
+            data === null ? (
+              <NotAvailable />
+            ) : (
+              data && formatDuration(data.entryQueueDays, 'day')
+            )
+          }
           isPending={isPending}
           chartLabel="Entry queue size history"
           ctaTitle="Start earning immediately with Lido"
@@ -82,7 +89,13 @@ export const QueuesSection: FC = () => {
         />
         <QueueCard
           label="Withdrawal time"
-          value={data && formatDuration(data.withdrawalHours, 'hour')}
+          value={
+            data === null ? (
+              <NotAvailable />
+            ) : (
+              data && formatDuration(data.withdrawalHours, 'hour')
+            )
+          }
           isPending={isPending}
           chartLabel="Withdrawal time history"
           ctaTitle="Skip the withdrawal queue with Lido"

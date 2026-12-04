@@ -1,8 +1,24 @@
-import type { ProtocolOverview } from '../types';
-import { normalizeOverview } from './normalize-overview';
-import { PROTOCOL_OVERVIEW_STUB } from './stub';
+import { config } from 'config';
+import {
+  assertSuperappChain,
+  getModules,
+  getModulesStatistics,
+} from 'modules/superapp-api';
 
-// TODO: replace the stub with the overview API once it is designed (atlas research note
-// 2026-11-25-protocol-overview-data-gaps). On-chain parts can move to lido-csm-sdk.
-export const fetchProtocolOverview = async (): Promise<ProtocolOverview> =>
-  normalizeOverview(structuredClone(PROTOCOL_OVERVIEW_STUB));
+import type { ProtocolOverview } from '../types';
+import { overviewFromSuperapp } from './from-superapp';
+
+/**
+ * Reads the overview from node-operators-superapp-backend. Fails when
+ * SUPERAPP_API_URL is not set, a request fails or the backend serves another
+ * chain; the page shows the error.
+ */
+export const fetchProtocolOverview = async (): Promise<ProtocolOverview> => {
+  const chainId = config.defaultChain;
+  const [modules, statistics] = await Promise.all([
+    getModules(),
+    getModulesStatistics(),
+    assertSuperappChain(chainId),
+  ]);
+  return overviewFromSuperapp(chainId, modules, statistics);
+};

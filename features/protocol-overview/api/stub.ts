@@ -21,7 +21,8 @@ const makeSeries = (
     };
   });
 
-export const PROTOCOL_OVERVIEW_STUB: ProtocolOverview = {
+// `satisfies` keeps the stub complete (no `null` sections) for the mocks and specs
+export const PROTOCOL_OVERVIEW_STUB = {
   kpi: {
     tvl: 9_087_872,
     tvlHistory: makeSeries(120, 8_200_000, 9_087_872, 90_000),
@@ -204,4 +205,4 @@ export const PROTOCOL_OVERVIEW_STUB: ProtocolOverview = {
       },
     ],
   },
-};
+} satisfies ProtocolOverview;

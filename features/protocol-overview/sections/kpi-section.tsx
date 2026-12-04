@@ -1,6 +1,8 @@
-import { Grid, StatCard } from '@lidofinance/lido-app-ui';
+import { Grid } from '@lidofinance/lido-app-ui';
+import { StatCard } from 'features/dashboard/cards/stat-card';
 import { FC, ReactNode } from 'react';
-import { DeltaTag, renderValue } from '../components';
+import styles from '../overview.module.css';
+import { DeltaTag, orNotAvailable, renderValue } from '../components';
 import { useOverviewKpi } from '../hooks/use-protocol-overview';
 import { formatGini, formatInteger, formatShare } from 'utils/formatters';
 
@@ -12,27 +14,28 @@ export const KpiSection: FC = () => {
 
   return (
     <Grid columns={{ base: 2, mdDown: 1 }} gap={8}>
-      {/* TODO: TVL sparkline — AreaChart variant="sparkline" from lido-app-ui */}
+      {/* TODO: hero size and TVL sparkline — not in lido-app-ui 2.2.0 (StatItem has no hero size, no AreaChart) */}
       <StatCard
-        size="hero"
         title="TVL, ETH"
-        value={value(({ tvl }) => formatInteger(tvl))}
+        value={value(({ tvl }) => orNotAvailable(tvl, formatInteger))}
       />
       <Grid columns={2} gap={8}>
         <StatCard
-          style={{ gridColumn: '1 / -1' }}
+          className={styles.fullRow}
           title="Protocol performance"
           link={
-            data
+            data?.performance
               ? {
                   label: `Source: ${data.performance.sourceName}`,
                   href: data.performance.sourceHref,
                 }
               : undefined
           }
-          value={value(({ performance }) => formatShare(performance.value, 2))}
-          tag={
-            data ? (
+          value={value(({ performance }) =>
+            orNotAvailable(performance, ({ value }) => formatShare(value, 2)),
+          )}
+          subValue={
+            data?.performance ? (
               <DeltaTag delta={data.performance.networkDelta} />
             ) : undefined
           }
@@ -40,14 +43,16 @@ export const KpiSection: FC = () => {
         <StatCard
           title="Active unique NOs"
           value={value(({ activeOperators }) => formatInteger(activeOperators))}
-          secondary={
+          subValue={
             data?.gini != null ? `GINI: ${formatGini(data.gini)}` : undefined
           }
         />
         {/* TODO: mini world map — WorldMap from lido-app-ui */}
         <StatCard
           title="Countries"
-          value={value(({ countries }) => formatInteger(countries))}
+          value={value(({ countries }) =>
+            orNotAvailable(countries, formatInteger),
+          )}
         />
       </Grid>
     </Grid>

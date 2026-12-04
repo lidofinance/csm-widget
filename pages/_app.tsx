@@ -20,6 +20,7 @@ import {
 import { useIsClient } from 'shared/hooks';
 import { nprogress } from 'utils';
 import { MaintenancePage } from 'features/welcome/maintenance-page';
+import { getPageTitle } from 'shared/layout/page-title';
 
 // Visualize route changes
 nprogress();
@@ -39,7 +40,8 @@ type AppParams = {
 
 const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
   const { pageProps } = props;
-  const { isReady } = useRouter();
+  const { isReady, pathname, query } = useRouter();
+  const title = `${getPageTitle(pathname, query) ?? WIDGET_TITLE} | Lido`;
   const isClient = useIsClient();
   const isError = !!pageProps?.isError;
   // Next never marks the router ready on /404
@@ -70,7 +72,8 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
       {/* see https://nextjs.org/docs/messages/no-document-viewport-meta */}
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{WIDGET_TITLE} | Lido</title>
+        {/* one string child: SSR would put <!-- --> between text parts */}
+        <title>{title}</title>
       </Head>
       {renderContent()}
     </>

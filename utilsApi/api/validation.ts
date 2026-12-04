@@ -1,7 +1,11 @@
 import { Transform } from 'node:stream';
 
 import { Cache } from 'memory-cache';
-import { erc6492SignatureValidatorByteCode } from 'viem';
+import {
+  decodeFunctionData,
+  erc6492SignatureValidatorByteCode,
+  multicall3Abi,
+} from 'viem';
 
 import {
   ClientError,
@@ -76,18 +80,102 @@ const isErc6492DeploylessCall = (data: unknown) =>
   typeof data === 'string' &&
   data.toLowerCase().startsWith(ERC6492_VALIDATOR_BYTECODE);
 
+const reject = (
+  rpcRequestBlocked: ValidationContext['rpcRequestBlocked'],
+  reason: string,
+  message: string,
+): never => {
+  rpcRequestBlocked.inc({ reason });
+  throw new InvalidRequestError(message);
+};
+
+// 64 KiB of calldata; the app sends 4 KiB per aggregate3 (MULTICALL_MAX_CALLDATA)
+const MAX_MULTICALL_DATA_LENGTH = 2 + 2 * 65_536;
+
+/** Multicall3: the same address on every chain the app supports */
+export const MULTICALL3_ADDRESS = '0xca11bde05977b3631167028862be2a173976ca11';
+
+type MulticallOptions = {
+  /** Most inner calls one `aggregate3` may carry; Multicall3 is refused when unset */
+  maxMulticallCalls?: number;
+};
+
 export const ethCallValidationFactory = (
   allowedAddress: Record<number, string[]>,
   method = 'eth_call',
   allowedOverrideAddress: Record<number, string[]> = {},
+  { maxMulticallCalls }: MulticallOptions = {},
 ) => {
   const allowedCallAddressMap = createAllowedAddressMap(allowedAddress);
   const allowedOverrideMap = createAllowedAddressMap(allowedOverrideAddress);
 
+  // Multicall3 can call any contract, so it passes only as `aggregate3` whose
+  // every inner target is itself allow-listed: the proxy must not become an
+  // open RPC through it. Reads only — `eth_call`, never `eth_estimateGas`.
+  const validateMulticall = (
+    data: unknown,
+    {
+      chainId,
+      rpcRequestBlocked,
+    }: Pick<ValidationContext, 'chainId' | 'rpcRequestBlocked'>,
+  ) => {
+    if (method !== 'eth_call' || !maxMulticallCalls) {
+      reject(
+        rpcRequestBlocked,
+        `multicall not allowed for ${method}`,
+        `Address ${MULTICALL3_ADDRESS} is not allowed for ${method}`,
+      );
+    }
+    if (typeof data !== 'string' || data.length > MAX_MULTICALL_DATA_LENGTH) {
+      reject(
+        rpcRequestBlocked,
+        'multicall invalid data',
+        `Only aggregate3 is allowed on ${MULTICALL3_ADDRESS}`,
+      );
+    }
+    let calls: readonly { target: string }[];
+    try {
+      const decoded = decodeFunctionData({
+        abi: multicall3Abi,
+        data: data as `0x${string}`,
+      });
+      if (decoded.functionName !== 'aggregate3') {
+        throw new Error(`unexpected ${decoded.functionName}`);
+      }
+      calls = decoded.args[0];
+    } catch {
+      return reject(
+        rpcRequestBlocked,
+        'multicall invalid data',
+        `Only aggregate3 is allowed on ${MULTICALL3_ADDRESS}`,
+      );
+    }
+    if (calls.length === 0 || calls.length > (maxMulticallCalls ?? 0)) {
+      reject(
+        rpcRequestBlocked,
+        'multicall too many calls',
+        `Multicall must carry 1..${maxMulticallCalls} calls`,
+      );
+    }
+    const allowed = allowedCallAddressMap[chainId];
+    for (const { target } of calls) {
+      const address = target.toLowerCase();
+      if (address === MULTICALL3_ADDRESS || !allowed?.has(address)) {
+        reject(
+          rpcRequestBlocked,
+          'multicall target not allowed',
+          `Address ${target} is not allowed in multicall`,
+        );
+      }
+    }
+    return calls.length;
+  };
+
+  /** Returns how many contract calls the request makes: inner calls for Multicall3, else 1 */
   return (
     request: RpcRequest,
     { chainId, rpcRequestBlocked }: ValidationContext,
-  ) => {
+  ): number => {
     const { params } = request;
     if (!Array.isArray(params) || !params[0] || typeof params[0] !== 'object') {
       throw new InvalidRequestError(`RPC method ${method} is invalid`);
@@ -109,7 +197,9 @@ export const ethCallValidationFactory = (
       }
     }
 
-    if (typeof to === 'string') {
+    if (typeof to === 'string' && to.toLowerCase() === MULTICALL3_ADDRESS) {
+      return validateMulticall(data, { chainId, rpcRequestBlocked });
+    } else if (typeof to === 'string') {
       if (!allowedCallAddressMap[chainId]?.has(to.toLowerCase())) {
         rpcRequestBlocked.inc({ reason: `address not allowed for ${method}` });
         throw new InvalidRequestError(
@@ -127,6 +217,7 @@ export const ethCallValidationFactory = (
       rpcRequestBlocked.inc({ reason: `${method} invalid address` });
       throw new InvalidRequestError(`RPC method ${method} is invalid`);
     }
+    return 1;
   };
 };
 

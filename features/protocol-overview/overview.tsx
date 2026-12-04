@@ -1,6 +1,7 @@
 import { Stack } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
-import { useOverviewKpi } from './hooks/use-protocol-overview';
+import { SuperappErrorBanner } from './components';
+import { useOverviewQueryState } from './hooks/use-protocol-overview';
 import { useScrollToHash } from './hooks/use-scroll-to-hash';
 import {
   ClientDistributionSection,
@@ -16,11 +17,18 @@ import {
 
 export const ProtocolOverview: FC = () => {
   // All sections read one query, so its first result is when the page has its final layout
-  const { isPending } = useOverviewKpi();
+  const { isPending, error, dataUpdatedAt, isRefetching, refetch } =
+    useOverviewQueryState();
   useScrollToHash(!isPending);
 
   return (
     <Stack direction="column" gap={52} align="stretch">
+      <SuperappErrorBanner
+        error={error}
+        hasData={dataUpdatedAt > 0}
+        isRetrying={isRefetching}
+        onRetry={refetch}
+      />
       <Stack direction="column" gap={8} align="stretch">
         <KpiSection />
         <RecognitionCard />

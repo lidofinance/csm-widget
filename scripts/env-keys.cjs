@@ -32,6 +32,7 @@ module.exports = [
   { key: 'FEES_MONITORING_API_URL', optional: true },
   { key: 'IPFS_GATEWAYS', optional: true },
   { key: 'SURVEYS_API_URL', optional: true },
+  { key: 'SUPERAPP_API_URL', optional: true },
 
   { key: 'VALIDATION_FILE_PATH', optional: true },
   { key: 'DEVNET_ADDRESSES_FILE_PATH', optional: true },

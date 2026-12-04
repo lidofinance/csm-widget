@@ -16,5 +16,13 @@ export default defineConfig({
     globals: true,
     include: ['**/*.{test,spec}.{ts,tsx}'],
     exclude: [...configDefaults.exclude, 'tests/**', '.next/**'],
+    server: {
+      deps: {
+        // lido-app-ui reads `jsNumberForAddress` off `import * as` of the CJS
+        // react-jazzicon. Plain Node exposes only `default` for it, so the
+        // Identicon crashes; transforming the package applies vitest's interop.
+        inline: ['@lidofinance/lido-app-ui'],
+      },
+    },
   },
 });

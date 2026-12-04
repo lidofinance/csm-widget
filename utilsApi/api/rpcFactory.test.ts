@@ -2,6 +2,8 @@ import { PassThrough } from 'node:stream';
 
 import { DEFAULT_API_ERROR_MESSAGE } from '@lidofinance/next-api-wrapper';
 
+import { encodeFunctionData, multicall3Abi } from 'viem';
+
 import { rpcFactory } from './rpcFactory';
 
 const ALLOWED = '0x' + 'ab'.repeat(20);
@@ -189,5 +191,58 @@ describe('rpcFactory upstream status', () => {
       100,
     );
     expect(res.status).toHaveBeenCalledWith(413);
+  });
+});
+
+describe('rpcFactory contract call budget', () => {
+  const MULTICALL3 = '0xcA11bde05977b3631167028862bE2a173976CA11';
+  const aggregate3 = (count: number) =>
+    encodeFunctionData({
+      abi: multicall3Abi,
+      functionName: 'aggregate3',
+      args: [
+        Array.from({ length: count }, () => ({
+          target: ALLOWED as `0x${string}`,
+          allowFailure: true,
+          callData: '0x12345678' as const,
+        })),
+      ],
+    });
+  const call = (data: string, id: number) => ({
+    id,
+    jsonrpc: '2.0',
+    method: 'eth_call',
+    params: [{ to: MULTICALL3, data }, 'latest'],
+  });
+  // budget = 3 * 2 + maxBatchCount (4) = 10 contract calls per HTTP request
+  const budget = {
+    allowedCallAddresses: { 1: [ALLOWED] },
+    maxMulticallCalls: 3,
+    maxBatchCount: 4,
+  };
+
+  it('forwards a batch within the budget', async () => {
+    const { run, fetchRPC } = setup(budget);
+    await run([call(aggregate3(3), 1), call(aggregate3(3), 2)]);
+    expect(fetchRPC).toHaveBeenCalled();
+  });
+
+  it('rejects a batch over the budget with 400', async () => {
+    const { run, fetchRPC } = setup(budget);
+    const res = await run([
+      call(aggregate3(3), 1),
+      call(aggregate3(3), 2),
+      call(aggregate3(3), 3),
+      call(aggregate3(3), 4),
+    ]);
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(fetchRPC).not.toHaveBeenCalled();
+  });
+
+  it('refuses Multicall3 when the option is unset', async () => {
+    const { run, fetchRPC } = setup({ allowedCallAddresses: { 1: [ALLOWED] } });
+    const res = await run(call(aggregate3(1), 1));
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(fetchRPC).not.toHaveBeenCalled();
   });
 });
