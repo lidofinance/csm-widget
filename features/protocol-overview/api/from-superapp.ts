@@ -1,7 +1,7 @@
 import {
   activeKeysOf,
-  depositableKeysOf,
   getOverviewModuleKey,
+  moduleCapacityOf,
   lastDepositAtOf,
   stakeShareLimitOf,
   toNumber,
@@ -68,11 +68,11 @@ const toModuleStats = (
   operators: toNumber(stats.activeNodeOperatorsCount),
   activeKeys: activeKeysOf(stats),
   stakeShareLimit: stakeShareLimitOf(module),
-  // 0x02 modules also take top-ups, which the API does not report yet
-  availableCapacity:
-    module.withdrawalCredentialsType === 1
-      ? depositableKeysOf(stats).eth
-      : null,
+  availableCapacity: moduleCapacityOf(
+    module,
+    stats,
+    activeStakeOf(protocol, module.id),
+  ).availableCapacity,
   bondCoverage: null,
   performance: null,
   activeStake: activeStakeOf(protocol, module.id),
@@ -99,6 +99,36 @@ const toStakeDistribution = (
       nextId === null ? null : (getOverviewModuleKey(chainId, nextId) ?? null),
   };
 };
+
+/**
+ * Protocol capacity: depositable keys of the modules that take deposits, and
+ * the ETH all of them can take. A 0x02 module whose top-up is unknown (the
+ * protocol route failed) adds only its depositable keys, and the sum is
+ * flagged as a lower bound instead of becoming "not available".
+ */
+const totalCapacityOf = (
+  known: KnownModule[],
+  protocol: ApiProtocolStatisticsResponse | null,
+) =>
+  known.reduce(
+    (sum, { module, stats }) => {
+      const figures = moduleCapacityOf(
+        module,
+        stats,
+        activeStakeOf(protocol, module.id),
+      );
+      const open = module.targetShare > 0;
+      return {
+        keys: sum.keys + (open ? figures.depositableKeys.keys : 0),
+        eth:
+          sum.eth +
+          (figures.availableCapacity ??
+            (open ? figures.depositableKeys.eth : 0)),
+        isLowerBound: sum.isLowerBound || figures.availableCapacity === null,
+      };
+    },
+    { keys: 0, eth: 0, isLowerBound: false },
+  );
 
 const latestDeposit = (known: KnownModule[]) =>
   known
@@ -129,13 +159,7 @@ export const overviewFromSuperapp = (
   const rows = known.map((item) => toModuleStats(item, protocol));
   const ether = (pick: (p: ApiProtocolStatisticsResponse) => string) =>
     protocol ? weiToEth(pick(protocol)) : null;
-  const depositable = known.reduce(
-    (sum, { stats }) => {
-      const { keys, eth } = depositableKeysOf(stats);
-      return { keys: sum.keys + keys, eth: sum.eth + eth };
-    },
-    { keys: 0, eth: 0 },
-  );
+  const capacity = totalCapacityOf(known, protocol);
 
   return {
     kpi: {
@@ -148,7 +172,7 @@ export const overviewFromSuperapp = (
     },
     general: {
       bondCoverage: null,
-      availableCapacity: depositable,
+      availableCapacity: capacity,
       lastDeposit: latestDeposit(known),
       bufferedEther: ether((p) => p.bufferedEther),
       depositableEther: ether((p) => p.depositableEther),

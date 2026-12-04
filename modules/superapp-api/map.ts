@@ -10,6 +10,15 @@ import type {
 /** ETH per deposited key: the 32 ETH entry, 0x02 modules included */
 export const ETH_PER_KEY = 32;
 
+/** Max effective balance of a 0x02 validator: the capacity of one 0x02 key */
+export const MAX_EFFECTIVE_BALANCE_0X02 = 2048;
+
+/** ETH one key can hold in the module: 2048 for 0x02, 32 otherwise */
+export const keyCapacityOf = (module: ApiModule): number =>
+  module.withdrawalCredentialsType === 2
+    ? MAX_EFFECTIVE_BALANCE_0X02
+    : ETH_PER_KEY;
+
 const BASIS_POINTS = 10_000;
 
 /**
@@ -23,11 +32,15 @@ export const toNumber = (value: U256): number => {
   return Number(value);
 };
 
-/** Validators deposited and not exited */
+/**
+ * Validators deposited and not gone: minus the withdrawn keys when the module
+ * reports them, else minus the exited ones (legacy `calcActive`)
+ */
 export const activeKeysOf = (stats: ApiStatisticsCounters): number =>
   Math.max(
     0,
-    toNumber(stats.usedSigningKeys) - toNumber(stats.stoppedValidators),
+    toNumber(stats.usedSigningKeys) -
+      toNumber(stats.totalWithdrawnKeys ?? stats.stoppedValidators),
   );
 
 /** Stake share limit as 0..1; 100 % means unlimited (null) */
@@ -42,9 +55,13 @@ export const daoFeeOf = (module: ApiModule): number =>
 export const lastDepositAtOf = (module: ApiModule): number | null =>
   module.lastDepositAt > 0 ? module.lastDepositAt : null;
 
-export const depositableKeysOf = (stats: ApiStatisticsCounters) => {
+/** Depositable keys and the ETH they can take: × 32, or × 2048 for 0x02 */
+export const depositableKeysOf = (
+  stats: ApiStatisticsCounters,
+  ethPerKey = ETH_PER_KEY,
+) => {
   const keys = toNumber(stats.depositableValidatorsCount);
-  return { keys, eth: keys * ETH_PER_KEY };
+  return { keys, eth: keys * ethPerKey };
 };
 
 const WEI_PER_ETH = 10n ** 18n;
@@ -68,4 +85,56 @@ export const activeStakeOf = (
 ): number | null => {
   const row = protocol?.modules.find((item) => item.moduleId === moduleId);
   return row ? weiToEth(row.activeStake) : null;
+};
+
+export type ModuleCapacityFigures = {
+  /** ETH the module can still take; null when a needed figure is missing */
+  availableCapacity: number | null;
+  /** 0x02 only: ETH its active keys can still take by top-ups; null otherwise or when unknown */
+  topUpCapacity: number | null;
+  depositableKeys: { keys: number; eth: number };
+};
+
+/**
+ * Capacity of a module, as the legacy UI computes it (`availableCapacityRow`,
+ * `calculateTotalTopUpCapacity`). A module with a 0 % stake share limit takes
+ * no new deposits, so its capacity is 0.
+ * - 0x02: depositable keys × 2048 plus the top-up room of active keys,
+ *   active keys × 2048 − active stake. Needs `activeStake`.
+ * - Others: depositable keys × 32.
+ */
+export const moduleCapacityOf = (
+  module: ApiModule,
+  stats: ApiStatisticsCounters,
+  activeStake: number | null,
+): ModuleCapacityFigures => {
+  const keyCapacity = keyCapacityOf(module);
+  const depositableKeys = depositableKeysOf(stats, keyCapacity);
+  const closed = module.targetShare === 0;
+
+  if (module.withdrawalCredentialsType !== 2) {
+    return {
+      availableCapacity: closed ? 0 : depositableKeys.eth,
+      topUpCapacity: null,
+      depositableKeys,
+    };
+  }
+
+  if (closed) {
+    return { availableCapacity: 0, topUpCapacity: 0, depositableKeys };
+  }
+  if (activeStake === null) {
+    return { availableCapacity: null, topUpCapacity: null, depositableKeys };
+  }
+  // Below 0 when the stake runs ahead of the keys (separate snapshots, exits
+  // accounted at different times); no room is left then, so 0
+  const topUpCapacity = Math.max(
+    0,
+    activeKeysOf(stats) * keyCapacity - activeStake,
+  );
+  return {
+    availableCapacity: depositableKeys.eth + topUpCapacity,
+    topUpCapacity,
+    depositableKeys,
+  };
 };

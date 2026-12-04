@@ -2,8 +2,8 @@ import type { OverviewModuleKey } from 'features/protocol-overview/types';
 import {
   activeKeysOf,
   daoFeeOf,
-  depositableKeysOf,
   lastDepositAtOf,
+  moduleCapacityOf,
   stakeShareLimitOf,
   activeStakeOf,
   toNumber,
@@ -28,8 +28,8 @@ export const moduleFromSuperapp = (
   stats: ApiStatisticsCounters,
   protocol: ApiProtocolStatisticsResponse | null,
 ): ModuleOverview => {
-  const depositable = depositableKeysOf(stats);
-  const is0x01 = module.withdrawalCredentialsType === 1;
+  const activeStake = activeStakeOf(protocol, module.id);
+  const capacity = moduleCapacityOf(module, stats, activeStake);
   return {
     module: key,
     kpi: {
@@ -47,11 +47,10 @@ export const moduleFromSuperapp = (
       nextOperator: null,
       activeStakeHistory: [],
       activeStakeSource: null,
-      activeStake: activeStakeOf(protocol, module.id),
-      // 0x02 modules also take top-ups, which the API does not report yet
-      availableCapacity: is0x01 ? depositable.eth : null,
-      topUpCapacity: null,
-      depositableKeys: depositable,
+      activeStake,
+      availableCapacity: capacity.availableCapacity,
+      topUpCapacity: capacity.topUpCapacity,
+      depositableKeys: capacity.depositableKeys,
       stakeShareLimit: stakeShareLimitOf(module),
       // The whole protocol, Sandbox included: the module's share of the protocol
       protocolStake: protocol ? weiToEth(protocol.totalStake) : null,

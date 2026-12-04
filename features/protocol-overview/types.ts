@@ -40,7 +40,12 @@ export type ProtocolKpi = {
 
 export type GeneralStats = {
   bondCoverage: number | null;
-  availableCapacity: { keys: number; eth: number };
+  availableCapacity: {
+    keys: number;
+    eth: number;
+    /** `eth` misses 0x02 top-ups that could not be computed: a lower bound */
+    isLowerBound?: boolean;
+  };
   /** null before the first deposit */
   lastDeposit: { timestamp: number; module: OverviewModuleKey } | null;
   bufferedEther: number | null;

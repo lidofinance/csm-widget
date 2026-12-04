@@ -9,6 +9,7 @@ import {
   toNumber,
   weiToEth,
   activeStakeOf,
+  moduleCapacityOf,
 } from './map';
 import { getModuleId, getOverviewModuleKey } from './module-keys';
 
@@ -100,5 +101,49 @@ describe('activeStakeOf', () => {
   it('is null without the figures or without a row', () => {
     expect(activeStakeOf(null, 1)).toBeNull();
     expect(activeStakeOf(protocol, 99)).toBeNull();
+  });
+});
+
+describe('activeKeysOf, legacy calcActive', () => {
+  it('subtracts withdrawn keys when reported', () => {
+    expect(activeKeysOf(apiStats({ totalWithdrawnKeys: '10' }))).toBe(90);
+  });
+
+  it('subtracts exited keys otherwise', () => {
+    expect(activeKeysOf(apiStats({ totalWithdrawnKeys: null }))).toBe(96);
+  });
+});
+
+describe('depositableKeysOf', () => {
+  it('counts 32 ETH a key by default and 2048 for 0x02', () => {
+    expect(depositableKeysOf(apiStats())).toEqual({ keys: 7, eth: 224 });
+    expect(depositableKeysOf(apiStats(), 2048)).toEqual({
+      keys: 7,
+      eth: 14_336,
+    });
+  });
+});
+
+describe('moduleCapacityOf', () => {
+  it('leaves a 0x02 module without active stake not available', () => {
+    expect(
+      moduleCapacityOf(
+        apiModule({ withdrawalCredentialsType: 2, targetShare: 500 }),
+        apiStats(),
+        null,
+      ),
+    ).toEqual({
+      availableCapacity: null,
+      topUpCapacity: null,
+      depositableKeys: { keys: 7, eth: 14_336 },
+    });
+  });
+
+  it('does not need active stake for a 0x01 module', () => {
+    expect(moduleCapacityOf(apiModule(), apiStats(), null)).toEqual({
+      availableCapacity: 224,
+      topUpCapacity: null,
+      depositableKeys: { keys: 7, eth: 224 },
+    });
   });
 });

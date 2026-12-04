@@ -1,4 +1,4 @@
-import { Grid } from '@lidofinance/lido-app-ui';
+import { Grid, VisuallyHidden } from '@lidofinance/lido-app-ui';
 import { StatCard } from 'features/dashboard/cards/stat-card';
 import { FC, ReactNode } from 'react';
 import { formatDate } from 'utils';
@@ -6,6 +6,21 @@ import { OverviewSection, orNotAvailable, ValueSkeleton } from '../components';
 import { OVERVIEW_MODULES, SECTION_IDS } from '../consts';
 import { useOverviewGeneral } from '../hooks/use-protocol-overview';
 import { formatEther, formatInteger, NO_VALUE } from 'utils/formatters';
+
+// "≥" when 0x02 top-ups are missing from the sum (the protocol figures failed)
+const CapacityEth: FC<{ eth: number; isLowerBound?: boolean }> = ({
+  eth,
+  isLowerBound,
+}) =>
+  isLowerBound ? (
+    <span>
+      <span aria-hidden>≥ </span>
+      {formatInteger(eth)} ETH
+      <VisuallyHidden> or more: 0x02 top-ups are not available</VisuallyHidden>
+    </span>
+  ) : (
+    <>{formatInteger(eth)} ETH</>
+  );
 
 type Item = { title: string; value?: ReactNode; secondary?: ReactNode };
 
@@ -21,7 +36,7 @@ export const GeneralStatsSection: FC = () => {
     {
       title: 'Available capacity',
       value: data && formatInteger(data.availableCapacity.keys),
-      secondary: data && `${formatInteger(data.availableCapacity.eth)} ETH`,
+      secondary: data && <CapacityEth {...data.availableCapacity} />,
     },
     {
       title: 'Last deposit',
