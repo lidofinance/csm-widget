@@ -1,5 +1,11 @@
 import { SUPERAPP_ERROR_CODES, SuperappApiError } from './client';
-import type { ApiModule, ApiStatisticsCounters, U256 } from './types';
+import type {
+  ApiModule,
+  ApiProtocolStatisticsResponse,
+  ApiStatisticsCounters,
+  U256,
+  Wei,
+} from './types';
 
 /** ETH per deposited key: the 32 ETH entry, 0x02 modules included */
 export const ETH_PER_KEY = 32;
@@ -39,4 +45,27 @@ export const lastDepositAtOf = (module: ApiModule): number | null =>
 export const depositableKeysOf = (stats: ApiStatisticsCounters) => {
   const keys = toNumber(stats.depositableValidatorsCount);
   return { keys, eth: keys * ETH_PER_KEY };
+};
+
+const WEI_PER_ETH = 10n ** 18n;
+
+/**
+ * Wei (decimal string) to ETH. Through BigInt: a protocol total of 2.3e24 wei
+ * is beyond Number's exact range, ETH figures on the screens are not.
+ */
+export const weiToEth = (value: Wei): number => {
+  if (typeof value !== 'string' || !/^\d+$/.test(value)) {
+    throw new SuperappApiError('', null, SUPERAPP_ERROR_CODES.invalidResponse);
+  }
+  const wei = BigInt(value);
+  return Number(wei / WEI_PER_ETH) + Number(wei % WEI_PER_ETH) / 1e18;
+};
+
+/** Active stake of a module in ETH; null without protocol figures or a row for it */
+export const activeStakeOf = (
+  protocol: ApiProtocolStatisticsResponse | null,
+  moduleId: number,
+): number | null => {
+  const row = protocol?.modules.find((item) => item.moduleId === moduleId);
+  return row ? weiToEth(row.activeStake) : null;
 };

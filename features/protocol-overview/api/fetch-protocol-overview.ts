@@ -3,6 +3,7 @@ import {
   assertSuperappChain,
   getModules,
   getModulesStatistics,
+  getProtocolStatisticsOrNull,
 } from 'modules/superapp-api';
 
 import type { ProtocolOverview } from '../types';
@@ -15,10 +16,12 @@ import { overviewFromSuperapp } from './from-superapp';
  */
 export const fetchProtocolOverview = async (): Promise<ProtocolOverview> => {
   const chainId = config.defaultChain;
-  const [modules, statistics] = await Promise.all([
+  const [modules, statistics, protocol] = await Promise.all([
     getModules(),
     getModulesStatistics(),
+    // Needs the backend's EL RPC; without it the KAPI figures still show
+    getProtocolStatisticsOrNull(),
     assertSuperappChain(chainId),
   ]);
-  return overviewFromSuperapp(chainId, modules, statistics);
+  return overviewFromSuperapp(chainId, modules, statistics, protocol);
 };

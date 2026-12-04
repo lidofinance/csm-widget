@@ -27,7 +27,7 @@ const selectStake = (data: ProtocolOverview) => data.stake;
 // Cards need the protocol total for limits — read both from one snapshot
 const selectModules = (data: ProtocolOverview) => ({
   modules: data.modules,
-  totalStake: data.stake?.totalStake ?? null,
+  totalStake: data.stake?.protocolStake ?? null,
 });
 const selectQueues = (data: ProtocolOverview) => data.queues;
 const selectClients = (data: ProtocolOverview) => data.clients;

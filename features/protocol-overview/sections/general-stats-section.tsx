@@ -5,7 +5,7 @@ import { formatDate } from 'utils';
 import { OverviewSection, orNotAvailable, ValueSkeleton } from '../components';
 import { OVERVIEW_MODULES, SECTION_IDS } from '../consts';
 import { useOverviewGeneral } from '../hooks/use-protocol-overview';
-import { formatDecimal, formatInteger, NO_VALUE } from 'utils/formatters';
+import { formatEther, formatInteger, NO_VALUE } from 'utils/formatters';
 
 type Item = { title: string; value?: ReactNode; secondary?: ReactNode };
 
@@ -34,15 +34,15 @@ export const GeneralStatsSection: FC = () => {
     },
     {
       title: 'Buffered ether, ETH',
-      value: data && orNotAvailable(data.bufferedEther, formatDecimal),
+      value: data && orNotAvailable(data.bufferedEther, formatEther),
     },
     {
       title: 'Depositable ether, ETH',
-      value: data && orNotAvailable(data.depositableEther, formatDecimal),
+      value: data && orNotAvailable(data.depositableEther, formatEther),
     },
     {
       title: 'Withdrawal queue, ETH',
-      value: data && orNotAvailable(data.withdrawalQueue, formatDecimal),
+      value: data && orNotAvailable(data.withdrawalQueue, formatEther),
     },
   ];
 

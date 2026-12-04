@@ -6,9 +6,19 @@ export {
   isRetryableSuperappError,
   retrySuperappQuery,
   assertSuperappChain,
+  SUPERAPP_NOT_FOUND_CODES,
+  isSuperappNotFound,
   getModules,
   getModulesStatistics,
   getStatus,
+  getProtocolStatistics,
+  getProtocolStatisticsOrNull,
+  getKeysSummary,
+  getModuleOperator,
+  getInvalidKeys,
+  getDuplicateKeys,
+  keysPageQuery,
+  lookupKey,
 } from './client';
 export { getOverviewModuleKey, getModuleId } from './module-keys';
 export type * from './types';
@@ -20,4 +30,6 @@ export {
   daoFeeOf,
   lastDepositAtOf,
   depositableKeysOf,
+  weiToEth,
+  activeStakeOf,
 } from './map';

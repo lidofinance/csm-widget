@@ -1,5 +1,10 @@
 import { SuperappApiError } from 'modules/superapp-api';
-import { apiModule, apiStats } from 'modules/superapp-api/fixtures';
+import {
+  apiModule,
+  apiProtocol,
+  apiStats,
+  wei,
+} from 'modules/superapp-api/fixtures';
 
 import { overviewFromSuperapp } from './from-superapp';
 
@@ -35,7 +40,7 @@ describe('overviewFromSuperapp', () => {
       },
     ],
   };
-  const result = overviewFromSuperapp(HOODI, modules, statistics);
+  const result = overviewFromSuperapp(HOODI, modules, statistics, null);
 
   it('maps known modules only, in the UI order', () => {
     expect(result.modules).toEqual([
@@ -75,7 +80,7 @@ describe('overviewFromSuperapp', () => {
     });
   });
 
-  it('marks everything without a source as not available', () => {
+  it('marks everything without a source as not available (no protocol figures)', () => {
     expect(result.kpi).toMatchObject({
       tvl: null,
       performance: null,
@@ -98,7 +103,7 @@ describe('overviewFromSuperapp', () => {
   });
 
   it('fails instead of showing zeros for a chain it does not know', () => {
-    expect(() => overviewFromSuperapp(1234, modules, statistics)).toThrow(
+    expect(() => overviewFromSuperapp(1234, modules, statistics, null)).toThrow(
       SuperappApiError,
     );
   });
@@ -108,8 +113,83 @@ describe('overviewFromSuperapp', () => {
       ...modules,
       data: [...modules.data, apiModule({ id: 4 })],
     };
-    expect(() => overviewFromSuperapp(HOODI, withExtra, statistics)).toThrow(
-      SuperappApiError,
-    );
+    expect(() =>
+      overviewFromSuperapp(HOODI, withExtra, statistics, null),
+    ).toThrow(SuperappApiError);
+  });
+
+  describe('with the protocol figures', () => {
+    const protocol = apiProtocol({
+      // module 3 is Hoodi Sandbox: not shown, but part of the protocol total
+      totalStake: wei(76_288 + 64 + 135_246),
+    });
+    const full = overviewFromSuperapp(HOODI, modules, statistics, protocol);
+
+    it('fills buffered, depositable ether and the withdrawal queue', () => {
+      expect(full.general.bufferedEther).toBeCloseTo(18.103659695991, 10);
+      expect(full.general.depositableEther).toBeCloseTo(18.066885724713, 10);
+      expect(full.general.withdrawalQueue).toBeCloseTo(
+        0.036773971277525463,
+        15,
+      );
+    });
+
+    it('gives each known module its active stake', () => {
+      expect(
+        full.modules.map(({ module, activeStake }) => [module, activeStake]),
+      ).toEqual([
+        ['curated-v1', 76_288],
+        ['csm-0x02', 135_246],
+      ]);
+    });
+
+    it('splits the chart over known modules and keeps the protocol total apart', () => {
+      expect(full.stake).toEqual({
+        totalStake: 76_288 + 135_246,
+        protocolStake: 76_288 + 64 + 135_246,
+        modules: [
+          { module: 'curated-v1', stake: 76_288 },
+          { module: 'csm-0x02', stake: 135_246 },
+        ],
+        nextDepositModule: 'csm',
+      });
+    });
+
+    it.each([
+      [null, null],
+      [3, null], // Sandbox: the UI cannot show it
+      [6, 'csm-0x02'],
+    ])('next deposit module id %s → %s', (nextDepositModuleId, expected) => {
+      const result = overviewFromSuperapp(
+        HOODI,
+        modules,
+        statistics,
+        apiProtocol({ nextDepositModuleId }),
+      );
+      expect(result.stake?.nextDepositModule).toBe(expected);
+    });
+
+    it('leaves a module without a stake row out of the chart', () => {
+      const result = overviewFromSuperapp(
+        HOODI,
+        modules,
+        statistics,
+        apiProtocol({ modules: [{ moduleId: 1, activeStake: wei(10) }] }),
+      );
+      expect(result.stake?.modules).toEqual([
+        { module: 'curated-v1', stake: 10 },
+      ]);
+      expect(
+        result.modules.find((row) => row.module === 'csm-0x02')?.activeStake,
+      ).toBeNull();
+    });
+
+    it('keeps the KAPI figures equal with and without the protocol figures', () => {
+      expect(full.kpi.activeOperators).toBe(result.kpi.activeOperators);
+      expect(full.general.availableCapacity).toEqual(
+        result.general.availableCapacity,
+      );
+      expect(full.kpi.tvl).toBeNull();
+    });
   });
 });

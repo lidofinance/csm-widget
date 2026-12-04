@@ -104,7 +104,8 @@ const ActiveStakeCard: FC<{ stake: ModuleStake }> = ({ stake }) => (
           </Description>
         )}
       </div>
-      {stake.activeStake === null ? (
+      {/* No history source yet: the API serves only the current stake */}
+      {stake.activeStakeSource === null ? (
         <ComingSoon height={200} />
       ) : (
         // TODO: AreaChart from lido-app-ui

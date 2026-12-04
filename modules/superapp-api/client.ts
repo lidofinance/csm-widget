@@ -1,8 +1,15 @@
 import { config } from 'config';
 
 import type {
+  ApiDuplicateKeysResponse,
+  ApiInvalidKeysResponse,
+  ApiKeyLookupResponse,
+  ApiKeysPageParams,
+  ApiKeysSummaryResponse,
   ApiModulesResponse,
   ApiModulesStatisticsResponse,
+  ApiOperatorResponse,
+  ApiProtocolStatisticsResponse,
   ApiStatusResponse,
 } from './types';
 
@@ -25,6 +32,21 @@ export const SUPERAPP_ERROR_CODES = {
   /** A body the UI cannot read: not JSON, or not the documented shape */
   invalidResponse: 'invalid_response',
 } as const;
+
+/** "Not found" `code`s the API sends (404); a state for the screen, not a failure */
+export const SUPERAPP_NOT_FOUND_CODES = {
+  key: 'key_not_found',
+  operator: 'operator_not_found',
+  module: 'module_not_found',
+} as const;
+
+export const isSuperappNotFound = (
+  error: unknown,
+  code: (typeof SUPERAPP_NOT_FOUND_CODES)[keyof typeof SUPERAPP_NOT_FOUND_CODES],
+): boolean =>
+  error instanceof SuperappApiError &&
+  error.status === 404 &&
+  error.code === code;
 
 export class SuperappApiError extends Error {
   constructor(
@@ -118,6 +140,108 @@ export const getModules = () => withDataList<ApiModulesResponse>('/v1/modules');
 
 export const getModulesStatistics = () =>
   withDataList<ApiModulesStatisticsResponse>('/v1/modules/statistics');
+
+const WEI = /^\d+$/;
+const isWei = (value: unknown): value is string =>
+  typeof value === 'string' && WEI.test(value);
+
+/** Every figure the mappers convert, so a bad body fails here and not mid-mapping */
+const isProtocolStatistics = (
+  body: unknown,
+): body is ApiProtocolStatisticsResponse => {
+  if (typeof body !== 'object' || body === null) return false;
+  const p = body as Partial<ApiProtocolStatisticsResponse>;
+  return (
+    isWei(p.bufferedEther) &&
+    isWei(p.depositableEther) &&
+    isWei(p.withdrawalQueue) &&
+    isWei(p.totalStake) &&
+    (p.nextDepositModuleId === null ||
+      Number.isInteger(p.nextDepositModuleId)) &&
+    Array.isArray(p.modules) &&
+    p.modules.every(
+      (row) => Number.isInteger(row?.moduleId) && isWei(row?.activeStake),
+    )
+  );
+};
+
+/**
+ * Buffered and depositable ether, the withdrawal queue, the next deposit
+ * module and active stake, read from the execution layer. The route needs the
+ * backend's EL RPC and can fail (502/503) while the others work.
+ */
+export const getProtocolStatistics = async () => {
+  const path = '/v1/protocol/statistics';
+  const body = await getJson<unknown>(path);
+  if (!isProtocolStatistics(body)) {
+    throw new SuperappApiError(
+      path,
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    );
+  }
+  return body;
+};
+
+/**
+ * The protocol figures, or null when the route fails: the pages show those
+ * fields as not available and keep everything that comes from KAPI.
+ */
+export const getProtocolStatisticsOrNull = () =>
+  getProtocolStatistics().catch((error: unknown) => {
+    console.warn('superapp API: protocol statistics unavailable', error);
+    return null;
+  });
+
+/** Invalid and duplicate key counts per module and in total */
+export const getKeysSummary = () =>
+  withDataList<ApiKeysSummaryResponse>('/v1/modules/keys/summary');
+
+/** One operator; 404 `operator_not_found` or `module_not_found` */
+export const getModuleOperator = (moduleId: number, operatorIndex: number) =>
+  getJson<ApiOperatorResponse>(
+    `/v1/modules/${moduleId}/operators/${operatorIndex}`,
+  );
+
+/** Query string of a keys page; only the parameters that are set */
+export const keysPageQuery = ({
+  operatorIndex,
+  limit,
+  cursor,
+}: ApiKeysPageParams = {}): string => {
+  const params = new URLSearchParams();
+  if (operatorIndex !== undefined) {
+    params.set('operatorIndex', String(operatorIndex));
+  }
+  if (limit !== undefined) params.set('limit', String(limit));
+  if (cursor !== undefined) params.set('cursor', cursor);
+  const query = params.toString();
+  return query ? `?${query}` : '';
+};
+
+export const getInvalidKeys = (moduleId: number, page?: ApiKeysPageParams) =>
+  withDataList<ApiInvalidKeysResponse>(
+    `/v1/modules/${moduleId}/keys/invalid${keysPageQuery(page)}`,
+  );
+
+export const getDuplicateKeys = (moduleId: number, page?: ApiKeysPageParams) =>
+  withDataList<ApiDuplicateKeysResponse>(
+    `/v1/modules/${moduleId}/keys/duplicates${keysPageQuery(page)}`,
+  );
+
+const PUBKEY = /^0x[0-9a-fA-F]{96}$/;
+
+/** Where a key is used; 404 `key_not_found` when no module has it */
+export const lookupKey = (pubkey: string) => {
+  const key = pubkey.trim();
+  if (!PUBKEY.test(key)) {
+    // Not a request the API could answer; the form validates before this
+    return Promise.reject(
+      new SuperappApiError('/v1/keys', 400, 'invalid_pubkey'),
+    );
+  }
+  return withDataList<ApiKeyLookupResponse>(`/v1/keys/${key}`);
+};
 
 export const getStatus = () => getJson<ApiStatusResponse>('/v1/status');
 

@@ -5,9 +5,12 @@ import {
   lastDepositAtOf,
   stakeShareLimitOf,
   toNumber,
+  activeStakeOf,
+  weiToEth,
   type ApiModule,
   type ApiModulesResponse,
   type ApiModulesStatisticsResponse,
+  type ApiProtocolStatisticsResponse,
   type ApiStatisticsCounters,
   SUPERAPP_ERROR_CODES,
   SuperappApiError,
@@ -18,6 +21,7 @@ import {
   type ModuleStats,
   type OverviewModuleKey,
   type ProtocolOverview,
+  type StakeDistribution,
 } from '../types';
 
 type KnownModule = {
@@ -56,7 +60,10 @@ const knownModules = (
   return known;
 };
 
-const toModuleStats = ({ key, module, stats }: KnownModule): ModuleStats => ({
+const toModuleStats = (
+  { key, module, stats }: KnownModule,
+  protocol: ApiProtocolStatisticsResponse | null,
+): ModuleStats => ({
   module: key,
   operators: toNumber(stats.activeNodeOperatorsCount),
   activeKeys: activeKeysOf(stats),
@@ -68,8 +75,30 @@ const toModuleStats = ({ key, module, stats }: KnownModule): ModuleStats => ({
       : null,
   bondCoverage: null,
   performance: null,
-  activeStake: null,
+  activeStake: activeStakeOf(protocol, module.id),
 });
+
+const toStakeDistribution = (
+  chainId: number,
+  known: KnownModule[],
+  protocol: ApiProtocolStatisticsResponse,
+): StakeDistribution => {
+  const modules = known.flatMap(({ key, module }) => {
+    const stake = activeStakeOf(protocol, module.id);
+    return stake === null ? [] : [{ module: key, stake }];
+  });
+  const nextId = protocol.nextDepositModuleId;
+  return {
+    // The chart shows the modules the UI knows, so their shares add up to
+    // 100 %; the API total also counts the others (Sandbox on Hoodi)
+    totalStake: modules.reduce((sum, { stake }) => sum + stake, 0),
+    protocolStake: weiToEth(protocol.totalStake),
+    modules,
+    // An id the UI does not know cannot be shown as the next module
+    nextDepositModule:
+      nextId === null ? null : (getOverviewModuleKey(chainId, nextId) ?? null),
+  };
+};
 
 const latestDeposit = (known: KnownModule[]) =>
   known
@@ -84,17 +113,22 @@ const latestDeposit = (known: KnownModule[]) =>
 
 /**
  * The Protocol Overview from node-operators-superapp-backend: operator counts,
- * active keys, deposit capacity, the last deposit and stake share limits.
- * Everything the API has no source for yet is `null` (atlas: csm-widget
- * research, superapp API coverage).
+ * active keys, deposit capacity, the last deposit and stake share limits from
+ * KAPI; buffered and depositable ether, the withdrawal queue and stake from
+ * the protocol figures, which are `null` when that route failed. Everything
+ * the API has no source for yet is `null` (atlas: csm-widget research,
+ * superapp API coverage).
  */
 export const overviewFromSuperapp = (
   chainId: number,
   modules: ApiModulesResponse,
   statistics: ApiModulesStatisticsResponse,
+  protocol: ApiProtocolStatisticsResponse | null,
 ): ProtocolOverview => {
   const known = knownModules(chainId, modules, statistics);
-  const rows = known.map(toModuleStats);
+  const rows = known.map((item) => toModuleStats(item, protocol));
+  const ether = (pick: (p: ApiProtocolStatisticsResponse) => string) =>
+    protocol ? weiToEth(pick(protocol)) : null;
   const depositable = known.reduce(
     (sum, { stats }) => {
       const { keys, eth } = depositableKeysOf(stats);
@@ -116,11 +150,11 @@ export const overviewFromSuperapp = (
       bondCoverage: null,
       availableCapacity: depositable,
       lastDeposit: latestDeposit(known),
-      bufferedEther: null,
-      depositableEther: null,
-      withdrawalQueue: null,
+      bufferedEther: ether((p) => p.bufferedEther),
+      depositableEther: ether((p) => p.depositableEther),
+      withdrawalQueue: ether((p) => p.withdrawalQueue),
     },
-    stake: null,
+    stake: protocol ? toStakeDistribution(chainId, known, protocol) : null,
     modules: rows,
     queues: null,
     clients: null,

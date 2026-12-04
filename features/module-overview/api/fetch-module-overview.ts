@@ -5,6 +5,7 @@ import {
   getModuleId,
   getModules,
   getModulesStatistics,
+  getProtocolStatisticsOrNull,
   SUPERAPP_ERROR_CODES,
   SuperappApiError,
 } from 'modules/superapp-api';
@@ -22,9 +23,11 @@ export const fetchModuleOverview = async (
 ): Promise<ModuleOverview> => {
   const chainId = config.defaultChain;
   // Both answers are cached by the backend and shared with the overview screen
-  const [modules, statistics] = await Promise.all([
+  const [modules, statistics, protocol] = await Promise.all([
     getModules(),
     getModulesStatistics(),
+    // Needs the backend's EL RPC; without it the KAPI figures still show
+    getProtocolStatisticsOrNull(),
     assertSuperappChain(chainId),
   ]);
   const moduleId = getModuleId(chainId, module);
@@ -37,7 +40,7 @@ export const fetchModuleOverview = async (
       SUPERAPP_ERROR_CODES.moduleNotFound,
     );
   }
-  return moduleFromSuperapp(module, apiModule, stats);
+  return moduleFromSuperapp(module, apiModule, stats, protocol);
 };
 
 /** The API has no ValMart ranking yet: `null` is "not available yet" */

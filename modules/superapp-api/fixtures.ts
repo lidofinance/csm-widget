@@ -1,4 +1,8 @@
-import type { ApiModule, ApiStatisticsCounters } from './types';
+import type {
+  ApiModule,
+  ApiProtocolStatisticsResponse,
+  ApiStatisticsCounters,
+} from './types';
 
 // Test fixtures shaped like the Hoodi answers of the backend (2026-12-03).
 
@@ -35,5 +39,26 @@ export const apiStats = (
   unusedOverStakingLimit: '10',
   depositableValidatorsCount: '7',
   totalWithdrawnKeys: null,
+  ...overrides,
+});
+
+const ETH = 10n ** 18n;
+/** Whole ETH as a wei string */
+export const wei = (eth: number | bigint) => (BigInt(eth) * ETH).toString();
+
+export const apiProtocol = (
+  overrides: Partial<ApiProtocolStatisticsResponse> = {},
+): ApiProtocolStatisticsResponse => ({
+  bufferedEther: '18103659695990675172',
+  depositableEther: '18066885724713149709',
+  withdrawalQueue: '36773971277525463',
+  nextDepositModuleId: 4,
+  totalStake: wei(2_324_907),
+  modules: [
+    { moduleId: 1, activeStake: wei(76_288) },
+    { moduleId: 3, activeStake: wei(64) },
+    { moduleId: 6, activeStake: wei(135_246) },
+  ],
+  block: { number: 4_145_302, hash: `0x${'cd'.repeat(32)}`, timestamp: 1 },
   ...overrides,
 });

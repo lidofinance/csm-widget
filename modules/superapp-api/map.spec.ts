@@ -1,5 +1,5 @@
 import { SuperappApiError } from './client';
-import { apiModule, apiStats } from './fixtures';
+import { apiModule, apiProtocol, apiStats } from './fixtures';
 import {
   activeKeysOf,
   daoFeeOf,
@@ -7,6 +7,8 @@ import {
   lastDepositAtOf,
   stakeShareLimitOf,
   toNumber,
+  weiToEth,
+  activeStakeOf,
 } from './map';
 import { getModuleId, getOverviewModuleKey } from './module-keys';
 
@@ -62,5 +64,41 @@ describe('toNumber', () => {
     expect(() => toNumber(value as unknown as string)).toThrow(
       SuperappApiError,
     );
+  });
+});
+
+describe('weiToEth', () => {
+  it.each([
+    ['0', 0],
+    ['1', 1e-18],
+    ['1000000000000000000', 1],
+    ['36773971277525463', 0.036773971277525463],
+    ['18103659695990675172', 18.103659695990675],
+    // beyond 2^53 wei: exact through BigInt, Number(wei) would round
+    ['2324907594895834000000000', 2_324_907.594895834],
+  ])('%s wei → %s ETH', (value, eth) => {
+    expect(weiToEth(value)).toBeCloseTo(eth, 12);
+  });
+
+  it.each(['', '-1', '1.5', '1e18', ' 1', '0x10', null])(
+    'rejects %j',
+    (value) => {
+      expect(() => weiToEth(value as unknown as string)).toThrow(
+        SuperappApiError,
+      );
+    },
+  );
+});
+
+describe('activeStakeOf', () => {
+  const protocol = apiProtocol();
+
+  it('reads the module row in ETH', () => {
+    expect(activeStakeOf(protocol, 1)).toBe(76_288);
+  });
+
+  it('is null without the figures or without a row', () => {
+    expect(activeStakeOf(null, 1)).toBeNull();
+    expect(activeStakeOf(protocol, 99)).toBeNull();
   });
 });

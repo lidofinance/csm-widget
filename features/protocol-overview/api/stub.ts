@@ -49,6 +49,7 @@ export const PROTOCOL_OVERVIEW_STUB = {
   },
   stake: {
     totalStake: 9_087_872,
+    protocolStake: 9_087_872,
     modules: [
       { module: 'curated-v1', stake: 3_442_023 },
       { module: 'curated-v2', stake: 3_074_845 },

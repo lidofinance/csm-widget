@@ -49,7 +49,10 @@ export type GeneralStats = {
 };
 
 export type StakeDistribution = {
+  /** Sum over the modules below, so their shares add up to 100 % */
   totalStake: number;
+  /** Whole protocol, including modules the UI does not show; for limits and shares of the protocol */
+  protocolStake: number;
   modules: { module: OverviewModuleKey; stake: number }[];
   nextDepositModule: OverviewModuleKey | null;
 };
