@@ -47,9 +47,9 @@ test.describe(
       { tag: [Tags.smoke] },
       async ({ widgetService }) => {
         const operatorType = widgetService.operatorType;
-        await operatorType.openTypePage();
+        await operatorType.openIcsOverviewPage();
 
-        await test.step('ICS card is claimable', async () => {
+        await test.step('ICS banner is claimable', async () => {
           await expect(operatorType.icsCardChip).toHaveText('Issued');
           await expect(operatorType.icsApplyButton).toHaveText(
             'Claim ICS type',
@@ -62,7 +62,11 @@ test.describe(
           );
         });
 
-        await test.step('Claim page opens from the card', async () => {
+        await test.step('Claim page opens from the banner', async () => {
+          // The claim toast overlaps the banner button
+          await operatorType.claimIcsAlert
+            .getByRole('button', { name: 'Dismiss' })
+            .click();
           await operatorType.icsApplyButton.click();
           await widgetService.page.waitForURL(/\/type\/ics-claim/);
           await expect(operatorType.claimIcs.claimButton).toBeVisible({

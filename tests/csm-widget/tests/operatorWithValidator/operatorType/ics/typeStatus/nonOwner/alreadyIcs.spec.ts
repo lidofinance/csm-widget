@@ -53,14 +53,20 @@ test.describe(
 
         await operatorType.openTypePage();
 
-        await test.step('Header and ICS card show the claimed type', async () => {
-          await expect(widgetService.header.operatorTypeCurve).toContainText(
-            'ICS',
+        await test.step('Current type is ICS', async () => {
+          await expect(operatorType.operatorTypeCurrent).toContainText(
+            'Identified Community Staker',
           );
+        });
+
+        await operatorType.openIcsOverviewPage();
+
+        await test.step('ICS banner shows the claimed type', async () => {
           await expect(operatorType.icsCardChip).toHaveText('Claimed');
-          await expect(operatorType.icsApplyButton).toHaveText(
-            'View ICS status',
+          await expect(operatorType.icsCard).toContainText(
+            'Your Node Operator already has ICS type',
           );
+          await expect(operatorType.icsApplyButton).toHaveText('View details');
           await expect(operatorType.claimIcsAlert).toBeHidden();
         });
 
@@ -69,7 +75,7 @@ test.describe(
         await test.step('Apply page shows the claimed status', async () => {
           await expect(form.operatorTypeChip).toHaveText('Claimed');
           await expect(
-            form.page.getByText('Your Node Operator already has ICS type'),
+            form.page.getByText('You successfully claimed your Operator type'),
           ).toBeVisible();
           await expect(form.signInForm.form).toBeHidden();
         });

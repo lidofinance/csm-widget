@@ -16,6 +16,7 @@ export class OperatorTypePage extends BasePage {
 
   idvtcApplyButton: Locator;
   idvtcIssuedChip: Locator;
+  operatorTypeCurrent: Locator;
   icsCard: Locator;
   icsCardChip: Locator;
   icsApplyButton: Locator;
@@ -40,7 +41,9 @@ export class OperatorTypePage extends BasePage {
     this.idvtcIssuedChip = this.page
       .getByTestId('scoreChip')
       .filter({ hasText: 'Issued' });
-    this.icsCard = this.page.getByTestId('icsTypeCard');
+    this.operatorTypeCurrent = this.page.getByTestId('operatorTypeCurrent');
+    // ICS chip and action live in the banner on /type/ics-system
+    this.icsCard = this.page.getByTestId('applicationBanner');
     this.icsCardChip = this.icsCard.getByTestId('scoreChip');
     this.icsApplyButton = this.icsCard.getByTestId('icsApplyButton');
     this.claimIcsAlert = this.page.getByTestId('claimIcsAlert');
@@ -57,7 +60,16 @@ export class OperatorTypePage extends BasePage {
 
   async openTypePage() {
     await test.step('Open the Operator Type page', async () => {
-      await this.openWithRetry('/type', this.page.getByText('CURRENT TYPE'));
+      await this.openWithRetry(
+        '/type',
+        this.page.getByTestId('operatorTypeSection'),
+      );
+    });
+  }
+
+  async openIcsOverviewPage() {
+    await test.step('Open the ICS overview page', async () => {
+      await this.openWithRetry('/type/ics-system', this.pageTitle);
     });
   }
 

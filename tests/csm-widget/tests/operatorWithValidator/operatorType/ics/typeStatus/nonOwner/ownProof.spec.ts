@@ -44,13 +44,11 @@ test.describe(
       qase(649, 'Should show Issued without a claim offer'),
       async ({ widgetService }) => {
         const operatorType = widgetService.operatorType;
-        await operatorType.openTypePage();
+        await operatorType.openIcsOverviewPage();
 
-        await test.step('ICS card is issued but not claimable', async () => {
+        await test.step('ICS banner is issued but not claimable', async () => {
           await expect(operatorType.icsCardChip).toHaveText('Issued');
-          await expect(operatorType.icsApplyButton).toHaveText(
-            'View ICS status',
-          );
+          await expect(operatorType.icsApplyButton).toHaveText('View details');
         });
 
         await test.step('No claim notification and nav counter', async () => {
@@ -88,24 +86,19 @@ test.describe(
     );
 
     test(
-      qase(651, 'Should show the owner-only notice on the claim page'),
+      qase(651, 'Should redirect a non-owner off the claim page'),
       async ({ widgetService }) => {
-        const claim = widgetService.operatorType.claimIcs;
+        const operatorType = widgetService.operatorType;
 
         await test.step('Open the ICS claim page directly', async () => {
           await widgetService.page.goto('/type/ics-claim');
-          await expect(claim.formTitle).toContainText(
-            'Claim Identified Community Staker operator type',
-          );
         });
 
-        await test.step('Only the owner can claim', async () => {
-          await expect(
-            claim.page.getByText(
-              'This action can only be performed by the Rewards Address of the Node Operator',
-            ),
-          ).toBeVisible();
-          await expect(claim.claimButton).toBeHidden();
+        // Without CAN_CLAIM_ICS the route gate sends to the ICS overview
+        await test.step('Redirected to the ICS overview page', async () => {
+          await expect(widgetService.page).toHaveURL(/\/type\/ics-system$/);
+          await expect(operatorType.icsCardChip).toHaveText('Issued');
+          await expect(operatorType.claimIcs.claimButton).toBeHidden();
         });
       },
     );
