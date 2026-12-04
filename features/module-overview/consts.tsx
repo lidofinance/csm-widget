@@ -61,7 +61,7 @@ export const MODULE_PAGES: Record<OverviewModuleKey, ModulePageMeta> = {
       operatorTypes: true,
       depositQueue: false,
       valmart: true,
-      topUps: false,
+      topUps: true,
     },
   },
   'curated-v1': {

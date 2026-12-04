@@ -32,4 +32,8 @@ export {
   depositableKeysOf,
   weiToEth,
   activeStakeOf,
+  MAX_EFFECTIVE_BALANCE_0X02,
+  keyCapacityOf,
+  moduleCapacityOf,
 } from './map';
+export type { ModuleCapacityFigures } from './map';

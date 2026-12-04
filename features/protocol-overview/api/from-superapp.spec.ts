@@ -70,7 +70,13 @@ describe('overviewFromSuperapp', () => {
 
   it('sums operators and capacity over known modules', () => {
     expect(result.kpi.activeOperators).toBe(11);
-    expect(result.general.availableCapacity).toEqual({ keys: 8, eth: 256 });
+    // curated-v1: 7 × 32; csm-0x02: 1 × 2048, its top-up unknown without
+    // the protocol figures, so the ETH is a lower bound
+    expect(result.general.availableCapacity).toEqual({
+      keys: 8,
+      eth: 224 + 2048,
+      isLowerBound: true,
+    });
   });
 
   it('takes the latest deposit among known modules', () => {
@@ -186,10 +192,23 @@ describe('overviewFromSuperapp', () => {
 
     it('keeps the KAPI figures equal with and without the protocol figures', () => {
       expect(full.kpi.activeOperators).toBe(result.kpi.activeOperators);
-      expect(full.general.availableCapacity).toEqual(
-        result.general.availableCapacity,
+      expect(full.general.availableCapacity.keys).toBe(
+        result.general.availableCapacity.keys,
       );
       expect(full.kpi.tvl).toBeNull();
+    });
+
+    it('adds 0x02 top-ups to the capacity once active stake is known', () => {
+      // csm-0x02: 96 × 2048 − 135,246 = 61,362 top-up, + 1 × 2048 depositable
+      expect(
+        full.modules.find((row) => row.module === 'csm-0x02')
+          ?.availableCapacity,
+      ).toBe(61_362 + 2048);
+      expect(full.general.availableCapacity).toEqual({
+        keys: 8,
+        eth: 224 + 2048 + 61_362,
+        isLowerBound: false,
+      });
     });
   });
 });

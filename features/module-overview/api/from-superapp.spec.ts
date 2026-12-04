@@ -51,7 +51,8 @@ describe('moduleFromSuperapp', () => {
     );
     expect(result.stake.availableCapacity).toBeNull();
     expect(result.stake.topUpCapacity).toBeNull();
-    expect(result.stake.depositableKeys).toEqual({ keys: 7, eth: 224 });
+    // a 0x02 key holds up to 2048 ETH
+    expect(result.stake.depositableKeys).toEqual({ keys: 7, eth: 14_336 });
     expect(result.stake.stakeShareLimit).toBe(0.02);
   });
 
@@ -78,5 +79,73 @@ describe('moduleFromSuperapp', () => {
     );
     expect(result.stake.activeStake).toBeNull();
     expect(result.stake.protocolStake).not.toBeNull();
+  });
+
+  describe('capacity of a 0x02 module', () => {
+    const module0x02 = apiModule({
+      id: 6,
+      withdrawalCredentialsType: 2,
+      targetShare: 800,
+    });
+    // 96 active keys (100 used − 4 stopped), 7 depositable
+    const stats = apiStats();
+
+    it('adds the top-up room of active keys to the depositable keys', () => {
+      const result = moduleFromSuperapp(
+        'csm-0x02',
+        module0x02,
+        stats,
+        apiProtocol({ modules: [{ moduleId: 6, activeStake: wei(150_000) }] }),
+      );
+      // 96 × 2048 − 150,000 = 46,608; + 7 × 2048 = 14,336
+      expect(result.stake.topUpCapacity).toBe(46_608);
+      expect(result.stake.availableCapacity).toBe(46_608 + 14_336);
+    });
+
+    it('clamps a negative top-up at 0', () => {
+      const result = moduleFromSuperapp(
+        'csm-0x02',
+        module0x02,
+        stats,
+        apiProtocol({ modules: [{ moduleId: 6, activeStake: wei(250_000) }] }),
+      );
+      expect(result.stake.topUpCapacity).toBe(0);
+      expect(result.stake.availableCapacity).toBe(14_336);
+    });
+
+    it('counts active keys from withdrawn keys when reported', () => {
+      const result = moduleFromSuperapp(
+        'csm-0x02',
+        module0x02,
+        apiStats({ totalWithdrawnKeys: '10' }),
+        apiProtocol({ modules: [{ moduleId: 6, activeStake: wei(150_000) }] }),
+      );
+      expect(result.stake.activeKeys).toBe(90);
+      // 90 × 2048 − 150,000
+      expect(result.stake.topUpCapacity).toBe(34_320);
+    });
+
+    it('has no capacity at a 0 % stake share limit', () => {
+      const result = moduleFromSuperapp(
+        'csm-0x02',
+        apiModule({ id: 6, withdrawalCredentialsType: 2, targetShare: 0 }),
+        stats,
+        apiProtocol(),
+      );
+      expect(result.stake.topUpCapacity).toBe(0);
+      expect(result.stake.availableCapacity).toBe(0);
+    });
+  });
+
+  it('gives a 0x01 module no capacity at a 0 % stake share limit', () => {
+    const result = moduleFromSuperapp(
+      'curated-v1',
+      apiModule({ targetShare: 0 }),
+      apiStats(),
+      null,
+    );
+    expect(result.stake.availableCapacity).toBe(0);
+    expect(result.stake.topUpCapacity).toBeNull();
+    expect(result.stake.depositableKeys).toEqual({ keys: 7, eth: 224 });
   });
 });
