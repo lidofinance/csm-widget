@@ -1,12 +1,6 @@
-import type { ModuleStats } from '../types';
-import { getModuleCapacity } from './module-capacity';
+import { getModuleCapacity, type CapacityInput } from './module-capacity';
 
-const makeModule = (overrides: Partial<ModuleStats>): ModuleStats => ({
-  module: 'csm',
-  operators: 1,
-  activeKeys: 1,
-  bondCoverage: null,
-  performance: null,
+const makeModule = (overrides: Partial<CapacityInput>): CapacityInput => ({
   activeStake: 100,
   availableCapacity: 50,
   stakeShareLimit: null,

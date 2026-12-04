@@ -1,0 +1,213 @@
+import {
+  assertSuperappChain,
+  getModuleOperator,
+  getProtocolStatistics,
+  getProtocolStatisticsOrNull,
+  isSuperappNotFound,
+  keysPageQuery,
+  lookupKey,
+  SUPERAPP_NOT_FOUND_CODES,
+  getModules,
+  isRetryableSuperappError,
+  SUPERAPP_ERROR_CODES,
+  SuperappApiError,
+} from './client';
+
+vi.mock('config', () => ({
+  config: { superappApiUrl: 'https://superapp.test/' },
+}));
+
+const respond = (body: string, status = 200) =>
+  vi.fn().mockResolvedValue(
+    new Response(body, {
+      status,
+      headers: { 'Content-Type': 'application/json' },
+    }),
+  );
+
+const codeOf = (promise: Promise<unknown>) =>
+  promise.then(
+    () => 'resolved',
+    (error: SuperappApiError) => [error.status, error.code],
+  );
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe('isRetryableSuperappError', () => {
+  it.each([
+    [new SuperappApiError('/x', null, null), true],
+    [new SuperappApiError('/x', 503, null), true],
+    [new SuperappApiError('/x', 429, 'rate_limited'), true],
+    [new SuperappApiError('/x', 400, 'bad_request'), false],
+    [new SuperappApiError('/x', 404, null), false],
+    [
+      new SuperappApiError('/x', null, SUPERAPP_ERROR_CODES.notConfigured),
+      false,
+    ],
+    [
+      new SuperappApiError('/x', null, SUPERAPP_ERROR_CODES.chainMismatch),
+      false,
+    ],
+    [
+      new SuperappApiError('/x', null, SUPERAPP_ERROR_CODES.invalidResponse),
+      false,
+    ],
+    [new TypeError('boom'), false],
+  ])('%s → %s', (error, expected) => {
+    expect(isRetryableSuperappError(error)).toBe(expected);
+  });
+});
+
+describe('getModules', () => {
+  it('turns a body that is not JSON into a retryable error', async () => {
+    vi.stubGlobal('fetch', respond('<html>gateway</html>'));
+    const error = await getModules().catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(SuperappApiError);
+    expect(isRetryableSuperappError(error)).toBe(true);
+    expect((error as Error).cause).toBeInstanceOf(SyntaxError);
+  });
+
+  it('rejects a body without a data list', async () => {
+    vi.stubGlobal('fetch', respond('{"block":{}}'));
+    expect(await codeOf(getModules())).toEqual([
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    ]);
+  });
+
+  it('keeps the problem code of an HTTP error', async () => {
+    vi.stubGlobal('fetch', respond('{"code":"kapi_unavailable"}', 502));
+    expect(await codeOf(getModules())).toEqual([502, 'kapi_unavailable']);
+  });
+});
+
+describe('assertSuperappChain', () => {
+  it('passes on the same chain', async () => {
+    vi.stubGlobal('fetch', respond('{"chainId":560048}'));
+    await expect(assertSuperappChain(560048)).resolves.toBeUndefined();
+  });
+
+  it('fails on another chain', async () => {
+    vi.stubGlobal('fetch', respond('{"chainId":1}'));
+    expect(await codeOf(assertSuperappChain(560048))).toEqual([
+      null,
+      SUPERAPP_ERROR_CODES.chainMismatch,
+    ]);
+  });
+
+  it('skips the check, with a warning, when /v1/status is down', async () => {
+    vi.stubGlobal('fetch', respond('{}', 502));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(assertSuperappChain(560048)).resolves.toBeUndefined();
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('does not skip a client error of /v1/status', async () => {
+    vi.stubGlobal('fetch', respond('{}', 404));
+    expect(await codeOf(assertSuperappChain(560048))).toEqual([404, null]);
+  });
+});
+
+describe('keysPageQuery', () => {
+  it('is empty without parameters', () => {
+    expect(keysPageQuery()).toBe('');
+    expect(keysPageQuery({})).toBe('');
+  });
+
+  it('keeps only the set parameters, 0 included', () => {
+    expect(keysPageQuery({ operatorIndex: 0 })).toBe('?operatorIndex=0');
+    expect(
+      keysPageQuery({ operatorIndex: 39, limit: 50, cursor: 'a_B-9' }),
+    ).toBe('?operatorIndex=39&limit=50&cursor=a_B-9');
+  });
+
+  it('encodes the cursor', () => {
+    expect(keysPageQuery({ cursor: 'a b&c' })).toBe('?cursor=a+b%26c');
+  });
+});
+
+describe('lookupKey', () => {
+  const PUBKEY = `0x${'ab'.repeat(48)}`;
+
+  it('requests a valid pubkey', async () => {
+    const fetch = respond(`{"pubkey":"${PUBKEY}","data":[]}`);
+    vi.stubGlobal('fetch', fetch);
+    await lookupKey(` ${PUBKEY} `);
+    expect(fetch).toHaveBeenCalledWith(
+      `https://superapp.test/v1/keys/${PUBKEY}`,
+      expect.anything(),
+    );
+  });
+
+  it('rejects a malformed pubkey without a request', async () => {
+    const fetch = respond('{}');
+    vi.stubGlobal('fetch', fetch);
+    expect(await codeOf(lookupKey('0x1234'))).toEqual([400, 'invalid_pubkey']);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('tells "not found" from a failure', async () => {
+    vi.stubGlobal('fetch', respond('{"code":"key_not_found"}', 404));
+    const error = await lookupKey(PUBKEY).catch((e: unknown) => e);
+    expect(isSuperappNotFound(error, SUPERAPP_NOT_FOUND_CODES.key)).toBe(true);
+    expect(isSuperappNotFound(error, SUPERAPP_NOT_FOUND_CODES.operator)).toBe(
+      false,
+    );
+  });
+});
+
+describe('getModuleOperator', () => {
+  it('builds the path and surfaces operator_not_found', async () => {
+    const fetch = respond('{"code":"operator_not_found"}', 404);
+    vi.stubGlobal('fetch', fetch);
+    const error = await getModuleOperator(4, 83).catch((e: unknown) => e);
+    expect(fetch).toHaveBeenCalledWith(
+      'https://superapp.test/v1/modules/4/operators/83',
+      expect.anything(),
+    );
+    expect(isSuperappNotFound(error, SUPERAPP_NOT_FOUND_CODES.operator)).toBe(
+      true,
+    );
+  });
+});
+
+describe('getProtocolStatistics', () => {
+  const body = {
+    bufferedEther: '1',
+    depositableEther: '2',
+    withdrawalQueue: '3',
+    nextDepositModuleId: null,
+    totalStake: '4',
+    modules: [{ moduleId: 1, activeStake: '5' }],
+    block: {},
+  };
+
+  it('accepts the documented shape', async () => {
+    vi.stubGlobal('fetch', respond(JSON.stringify(body)));
+    await expect(getProtocolStatistics()).resolves.toMatchObject(body);
+  });
+
+  it.each([
+    ['a number instead of a wei string', { totalStake: 4 }],
+    ['a negative wei string', { bufferedEther: '-1' }],
+    ['a bad module row', { modules: [{ moduleId: 1, activeStake: 5 }] }],
+    ['no modules', { modules: undefined }],
+    ['a string next module id', { nextDepositModuleId: '4' }],
+  ])('rejects %s', async (_, patch) => {
+    vi.stubGlobal('fetch', respond(JSON.stringify({ ...body, ...patch })));
+    expect(await codeOf(getProtocolStatistics())).toEqual([
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    ]);
+  });
+
+  it('is null, with a warning, when the route fails', async () => {
+    vi.stubGlobal('fetch', respond('{"code":"chain_unavailable"}', 502));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(getProtocolStatisticsOrNull()).resolves.toBeNull();
+    expect(warn).toHaveBeenCalledOnce();
+  });
+});

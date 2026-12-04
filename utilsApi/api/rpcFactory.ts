@@ -15,6 +15,7 @@ import { requestRpcFactory, redactUrls } from './request-rpc';
 import {
   ClientError,
   HEALTHY_RPC_SERVICES_ARE_OVER,
+  InvalidRequestError,
   SizeTooLargeError,
 } from './errors';
 import {
@@ -45,7 +46,10 @@ export const rpcFactory = ({
     currentBlockTTLms = 60_000,
     maxGetLogsRange = 20_000,
     blockEmptyAddressGetLogs = true,
+    maxMulticallCalls,
   } = validation;
+  // Two full aggregate3s plus the rest of a batch: the app's own traffic fits
+  const maxCallsPerRequest = (maxMulticallCalls ?? 0) * 2 + maxBatchCount;
 
   // optional metrics
   const { registry, prefix = '' } = metrics ?? {};
@@ -76,6 +80,7 @@ export const rpcFactory = ({
           allowedCallAddresses,
           method,
           allowedOverrideAddresses,
+          { maxMulticallCalls },
         );
       }
     }
@@ -114,6 +119,8 @@ export const rpcFactory = ({
       // We throw HTTP error for ANY invalid RPC request out of batch
       // because we assume that frontend must not send invalid requests at all
       const canonical: RpcRequest[] = [];
+      // The rate limit counts HTTP requests; Multicall3 must not multiply them unbounded
+      let contractCalls = 0;
       for (const raw of requests) {
         const method = readMethod(raw);
         validateRpcMethod({ method }, validationContext);
@@ -123,7 +130,14 @@ export const rpcFactory = ({
           allowOverrides: !!allowedOverrideAddresses && !!allowedCallAddresses,
         });
 
-        callValidators[item.method]?.(item, validationContext);
+        contractCalls +=
+          callValidators[item.method]?.(item, validationContext) ?? 0;
+        if (maxMulticallCalls && contractCalls > maxCallsPerRequest) {
+          rpcRequestBlocked.inc({ reason: 'too many contract calls' });
+          throw new InvalidRequestError(
+            `More than ${maxCallsPerRequest} contract calls in one request`,
+          );
+        }
         if (item.method === 'eth_getLogs' && validateEthGetLogs) {
           await validateEthGetLogs(item, validationContext);
         }

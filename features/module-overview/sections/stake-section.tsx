@@ -4,15 +4,17 @@ import {
   Description,
   Grid,
   Stack,
-  StatCard,
   TextLink,
   Typography,
 } from '@lidofinance/lido-app-ui';
+import { StatCard } from 'features/dashboard/cards/stat-card';
 import {
   CapacityBreakdown,
   ChartPlaceholder,
+  ComingSoon,
   OverviewSection,
   SectionState,
+  orNotAvailable,
   renderValue,
 } from 'features/protocol-overview/components';
 import { OVERVIEW_MODULES } from 'features/protocol-overview/consts';
@@ -57,7 +59,7 @@ const SummaryCards: FC<Props> = ({ module }) => {
       <StatCard
         title="Active keys"
         value={value(({ activeKeys }) => formatInteger(activeKeys))}
-        secondary={
+        subValue={
           data?.activeKeysDelta != null ? (
             <KeysDelta delta={data.activeKeysDelta} />
           ) : undefined
@@ -70,7 +72,7 @@ const SummaryCards: FC<Props> = ({ module }) => {
             ? NO_VALUE
             : formatDate(lastDepositAt, 'd MMM'),
         )}
-        secondary={
+        subValue={
           data?.lastDepositAt != null
             ? formatDate(data.lastDepositAt, 'h:mm:ss a')
             : undefined
@@ -79,7 +81,9 @@ const SummaryCards: FC<Props> = ({ module }) => {
       <StatCard
         title="Next operator to receive deposits"
         value={value(({ nextOperator }) =>
-          nextOperator ? getNextOperatorLabel(module, nextOperator) : NO_VALUE,
+          orNotAvailable(nextOperator, (operator) =>
+            getNextOperatorLabel(module, operator),
+          ),
         )}
       />
     </Grid>
@@ -91,15 +95,22 @@ const ActiveStakeCard: FC<{ stake: ModuleStake }> = ({ stake }) => (
     <Stack direction="column" gap={16} align="stretch">
       <div className={styles.cardHeader}>
         <Typography variant="body">Active Stake</Typography>
-        <Description>
-          Source:{' '}
-          <TextLink size="inherit" href={stake.activeStakeSource.href}>
-            {stake.activeStakeSource.name}
-          </TextLink>
-        </Description>
+        {stake.activeStakeSource && (
+          <Description>
+            Source:{' '}
+            <TextLink size="inherit" href={stake.activeStakeSource.href}>
+              {stake.activeStakeSource.name}
+            </TextLink>
+          </Description>
+        )}
       </div>
-      {/* TODO: AreaChart from lido-app-ui */}
-      <ChartPlaceholder label="Active stake history" height={200} />
+      {/* No history source yet: the API serves only the current stake */}
+      {stake.activeStakeSource === null ? (
+        <ComingSoon height={200} />
+      ) : (
+        // TODO: AreaChart from lido-app-ui
+        <ChartPlaceholder label="Active stake history" height={200} />
+      )}
     </Stack>
   </Card>
 );
@@ -119,10 +130,10 @@ const TotalStakeCard: FC<{ module: OverviewModuleKey; stake: ModuleStake }> = ({
         stakeShareLimit={stake.stakeShareLimit}
         extraRows={
           <>
-            {stake.topUpCapacity !== null && (
+            {MODULE_PAGES[module].blocks.topUps && (
               <DataListRow
                 label="Available top-up capacity, ETH"
-                value={formatInteger(stake.topUpCapacity)}
+                value={orNotAvailable(stake.topUpCapacity, formatInteger)}
               />
             )}
             {stake.depositableKeys && (

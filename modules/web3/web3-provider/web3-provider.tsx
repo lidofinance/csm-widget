@@ -43,6 +43,13 @@ const WALLETS_PINNED: WalletIdsEthereum[] = [
   'walletConnect',
 ];
 
+// Contract reads go out as Multicall3 aggregate3 calls; /api/rpc checks
+// every inner target against its allowlist (utilsApi/api/validation.ts)
+const MULTICALL_CONFIG = {
+  wait: config.MULTICALL_BATCH_TIME,
+  batchSize: config.MULTICALL_MAX_CALLDATA,
+};
+
 export const wagmiChainMap = Object.values(wagmiChains).reduce(
   (acc, chain) => {
     acc[chain.id] = chain;
@@ -104,9 +111,7 @@ export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
       ssr: true,
       ccipRead: false,
       connectors: [],
-      batch: {
-        multicall: false,
-      },
+      batch: { multicall: MULTICALL_CONFIG },
       pollingInterval: config.PROVIDER_POLLING_INTERVAL,
       transports: {
         [wagmiChains.mainnet.id]: fallback([
@@ -144,9 +149,7 @@ export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
       ssr: true,
       ccipRead: false,
       pollingInterval: config.PROVIDER_POLLING_INTERVAL,
-      batch: {
-        multicall: false,
-      },
+      batch: { multicall: MULTICALL_CONFIG },
 
       // Wallets config args
       ...getDefaultWalletsModalConfig(),

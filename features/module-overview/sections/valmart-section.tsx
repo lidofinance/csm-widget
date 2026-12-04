@@ -7,6 +7,7 @@ import {
   type TableColumn,
 } from '@lidofinance/lido-app-ui';
 import {
+  ComingSoon,
   DataUnavailable,
   OverviewSection,
 } from 'features/protocol-overview/components';
@@ -162,8 +163,10 @@ export const ValMartSection: FC = () => {
     >
       {isPending ? (
         <Skeleton variant="block" style={{ height: 560 }} />
-      ) : !data ? (
+      ) : data === undefined ? (
         <DataUnavailable height={560} />
+      ) : data === null ? (
+        <ComingSoon height={560} />
       ) : (
         <Table
           className={isPlaceholderData ? styles.stale : undefined}

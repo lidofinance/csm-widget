@@ -1,0 +1,181 @@
+// Response shapes of node-operators-superapp-backend (its api/openapi.yaml,
+// served at GET /openapi.json). Hand-written: only the fields the overview
+// screens read. Integers wider than 2^53 are decimal strings (`U256`).
+
+/** Unsigned integer as a canonical decimal string */
+export type U256 = string;
+
+export type ApiBlock = {
+  number: number;
+  hash: string;
+  /** Unix seconds */
+  timestamp: number;
+};
+
+export type ApiModule = {
+  id: number;
+  nonce: U256;
+  type: string;
+  stakingModuleAddress: string;
+  /** Basis points */
+  moduleFee: number;
+  /** Basis points */
+  treasuryFee: number;
+  /** Stake share limit, basis points; 10000 is 100 % */
+  targetShare: number;
+  /** 0 active, 1 deposits paused, 2 stopped */
+  status: number;
+  name: string;
+  /** Unix seconds; 0 before the first deposit */
+  lastDepositAt: number;
+  lastDepositBlock: number;
+  exitedValidatorsCount: U256;
+  active: boolean;
+  /** 1 is 0x01, 2 is 0x02 */
+  withdrawalCredentialsType: 1 | 2;
+  lastChangedBlockHash: string;
+};
+
+export type ApiModulesResponse = {
+  data: ApiModule[];
+  block: ApiBlock;
+};
+
+export type ApiStatisticsCounters = {
+  nodeOperatorsCount: U256;
+  activeNodeOperatorsCount: U256;
+  totalSigningKeys: U256;
+  usedSigningKeys: U256;
+  unusedSigningKeys: U256;
+  stakingLimit: U256;
+  /** Exited validators, as the module contract reports them */
+  stoppedValidators: U256;
+  unusedBelowStakingLimit: U256;
+  unusedOverStakingLimit: U256;
+  depositableValidatorsCount: U256;
+  totalWithdrawnKeys: U256 | null;
+};
+
+export type ApiModulesStatisticsResponse = {
+  summary: ApiStatisticsCounters;
+  data: { moduleId: number; stats: ApiStatisticsCounters }[];
+  block: ApiBlock;
+};
+
+export type ApiStatusResponse = {
+  version: string;
+  commit: string;
+  /** Chain this backend is configured for */
+  chainId: number;
+};
+
+/** Amount in wei as a canonical decimal string */
+export type Wei = string;
+
+export type ApiProtocolStatisticsResponse = {
+  bufferedEther: Wei;
+  depositableEther: Wei;
+  /** stETH waiting for withdrawal finalization */
+  withdrawalQueue: Wei;
+  /** null when the StakingRouter allocates nothing */
+  nextDepositModuleId: number | null;
+  /** Every module, including ones the UI does not show */
+  totalStake: Wei;
+  /**
+   * 0x02 modules: getTotalModuleStake. Others: (used − stopped keys) × 32 ETH
+   * from KAPI — an approximation, not a consensus-layer balance.
+   */
+  modules: { moduleId: number; activeStake: Wei }[];
+  /** Execution-layer block of the reads; not the KAPI block of /v1/modules */
+  block: ApiBlock;
+};
+
+/** State of the backend's keys index for one module */
+export type ApiKeysIndexState = {
+  block: ApiBlock;
+  /** RFC 3339 */
+  indexedAt: string;
+};
+
+export type ApiKeyCounts = { invalidKeys: number; duplicateKeys: number };
+
+export type ApiKeysSummaryResponse = {
+  summary: ApiKeyCounts;
+  data: (ApiKeyCounts & { moduleId: number; index: ApiKeysIndexState })[];
+};
+
+export type ApiOperatorStatistics = {
+  id: U256;
+  active: boolean;
+  name: string;
+  rewardAddress: string;
+  stakingLimit: U256;
+  stoppedValidators: U256;
+  totalSigningKeys: U256;
+  usedSigningKeys: U256;
+  depositableValidatorsCount: U256;
+  totalWithdrawnKeys: U256 | null;
+  unusedBelowStakingLimit: U256;
+  unusedOverStakingLimit: U256;
+};
+
+export type ApiOperatorResponse = {
+  moduleId: number;
+  operator: ApiOperatorStatistics;
+  keys: {
+    totalKeys: number;
+    usedKeys: number;
+    invalidKeys: number;
+    duplicateKeys: number;
+  };
+  /** KAPI snapshot of the operator */
+  block: ApiBlock;
+  /** Keys index snapshot of the key counts — a different block */
+  index: ApiKeysIndexState;
+};
+
+export type ApiIndexedKey = {
+  operatorIndex: U256;
+  index: U256;
+  key: string;
+  depositSignature: string;
+  used: boolean;
+};
+
+export type ApiKeyLocation = {
+  moduleId: number;
+  operatorIndex: U256;
+  index: U256;
+  used: boolean;
+};
+
+type ApiKeysPage<T> = {
+  moduleId: number;
+  data: T[];
+  total: number;
+  /** Opaque; null on the last page */
+  nextCursor: string | null;
+  index: ApiKeysIndexState;
+};
+
+export type ApiInvalidKeysResponse = ApiKeysPage<ApiIndexedKey>;
+
+export type ApiDuplicateKeysResponse = ApiKeysPage<
+  ApiIndexedKey & { copies: ApiKeyLocation[]; copiesTotal: number }
+>;
+
+export type ApiKeysPageParams = {
+  operatorIndex?: number;
+  /** 1..100; the API's default is 100 */
+  limit?: number;
+  cursor?: string;
+};
+
+export type ApiKeyLookupResponse = {
+  pubkey: string;
+  data: (ApiKeyLocation & {
+    valid: boolean;
+    verifiedAt: string;
+    moduleIndex: ApiKeysIndexState;
+  })[];
+};

@@ -100,3 +100,47 @@
   overflow-x: auto;
   max-width: 100%;
 }
+
+.fullRow {
+  grid-column: 1 / -1;
+}
+
+/* Recognized by Ethereum.org (Figma: Protocol Summary Card) */
+.recognition {
+  display: flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-12);
+}
+
+.recognitionLogo {
+  flex-shrink: 0;
+}
+
+.recognitionBody {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--lido-app-ui-space-12);
+  min-width: 0;
+}
+
+.recognitionSummary {
+  display: flex;
+  flex-direction: column;
+}
+
+.recognitionTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lido-app-ui-space-16);
+}
+
+.recognitionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lido-app-ui-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

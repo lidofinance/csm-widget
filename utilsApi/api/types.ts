@@ -6,6 +6,8 @@ export type RpcProviders = Record<string | number, [string, ...string[]]>;
 
 export type RPCFactoryValidationParams = {
   maxBatchCount?: number;
+  /** Inner calls allowed in one Multicall3 `aggregate3`; Multicall3 is refused when unset */
+  maxMulticallCalls?: number;
   maxResponseSize?: number;
   allowedRPCMethods?: string[];
   allowedCallAddresses?: Record<number, string[]>;

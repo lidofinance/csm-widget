@@ -22,7 +22,12 @@ const base = PROTOCOL_OVERVIEW_STUB;
 const EMPTY: ProtocolOverview = {
   kpi: { ...base.kpi, tvlHistory: [] },
   general: { ...base.general, lastDeposit: null },
-  stake: { totalStake: 0, modules: [], nextDepositModule: null },
+  stake: {
+    totalStake: 0,
+    protocolStake: 0,
+    modules: [],
+    nextDepositModule: null,
+  },
   modules: [],
   queues: { ...base.queues, entryQueueHistory: [], withdrawalHistory: [] },
   clients: {

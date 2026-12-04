@@ -2,7 +2,9 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import {
   encodeDeployData,
+  encodeFunctionData,
   erc6492SignatureValidatorAbi,
+  multicall3Abi,
   erc6492SignatureValidatorByteCode,
   zeroAddress,
 } from 'viem';
@@ -317,5 +319,119 @@ describe('maxSizeTransformFactory', () => {
       SizeTooLargeError,
     );
     expect(onExceed).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('eth_call through Multicall3', () => {
+  const MULTICALL3 = '0xcA11bde05977b3631167028862bE2a173976CA11';
+  const aggregate3 = (targets: `0x${string}`[]) =>
+    encodeFunctionData({
+      abi: multicall3Abi,
+      functionName: 'aggregate3',
+      args: [
+        targets.map((target) => ({
+          target: target.toLowerCase() as `0x${string}`,
+          allowFailure: true,
+          callData: '0x12345678' as const,
+        })),
+      ],
+    });
+
+  const setupMulticall = (method = 'eth_call', maxMulticallCalls = 3) => {
+    const inc = vi.fn();
+    const validate = ethCallValidationFactory(
+      { [chainId]: [ALLOWED.toLowerCase()] },
+      method,
+      {},
+      { maxMulticallCalls },
+    );
+    const run = (data: string) =>
+      validate(
+        { method, params: [{ to: MULTICALL3, data }, 'latest'] },
+        { chainId, rpcRequestBlocked: { inc } as any, requestRPC: vi.fn() },
+      );
+    return { run, inc };
+  };
+
+  it('passes aggregate3 of allow-listed targets', () => {
+    const { run } = setupMulticall();
+    expect(() => run(aggregate3([ALLOWED, ALLOWED]))).not.toThrow();
+  });
+
+  it('rejects an inner target outside the allowlist', () => {
+    const { run, inc } = setupMulticall();
+    expect(() => run(aggregate3([ALLOWED, zeroAddress]))).toThrow(
+      InvalidRequestError,
+    );
+    expect(inc).toHaveBeenCalledWith({
+      reason: 'multicall target not allowed',
+    });
+  });
+
+  it('rejects nesting Multicall3 in itself', () => {
+    const { run } = setupMulticall();
+    expect(() => run(aggregate3([MULTICALL3]))).toThrow(InvalidRequestError);
+  });
+
+  it('rejects more inner calls than allowed, and none', () => {
+    const { run } = setupMulticall('eth_call', 2);
+    expect(() => run(aggregate3([ALLOWED, ALLOWED, ALLOWED]))).toThrow(
+      InvalidRequestError,
+    );
+    expect(() => run(aggregate3([]))).toThrow(InvalidRequestError);
+  });
+
+  it('rejects other Multicall3 functions and garbage', () => {
+    const { run } = setupMulticall();
+    const blockTimestamp = encodeFunctionData({
+      abi: multicall3Abi,
+      functionName: 'getCurrentBlockTimestamp',
+    });
+    expect(() => run(blockTimestamp)).toThrow(InvalidRequestError);
+    expect(() => run('0xdeadbeef')).toThrow(InvalidRequestError);
+  });
+
+  it('counts inner calls, and a plain call as one', () => {
+    const { run } = setupMulticall();
+    expect(run(aggregate3([ALLOWED, ALLOWED]))).toBe(2);
+    const { run: plain } = setup('eth_call');
+    expect(plain([{ to: ALLOWED, data: '0x' }])).toBe(1);
+  });
+
+  it('rejects data that is not a string or is oversized', () => {
+    const { run } = setupMulticall();
+    expect(() => run(123 as unknown as string)).toThrow(InvalidRequestError);
+    const huge = aggregate3([ALLOWED]) + '00'.repeat(70_000);
+    expect(() => run(huge)).toThrow(InvalidRequestError);
+  });
+
+  it('rejects an uppercase selector', () => {
+    const { run } = setupMulticall();
+    const data = aggregate3([ALLOWED]);
+    expect(() =>
+      run(`0x${data.slice(2, 10).toUpperCase()}${data.slice(10)}`),
+    ).toThrow(InvalidRequestError);
+  });
+
+  it('refuses Multicall3 when not enabled, and for eth_estimateGas', () => {
+    const off = ethCallValidationFactory(
+      { [chainId]: [ALLOWED.toLowerCase()] },
+      'eth_call',
+    );
+    expect(() =>
+      off(
+        {
+          method: 'eth_call',
+          params: [{ to: MULTICALL3, data: aggregate3([ALLOWED]) }],
+        },
+        {
+          chainId,
+          rpcRequestBlocked: { inc: vi.fn() } as any,
+          requestRPC: vi.fn(),
+        },
+      ),
+    ).toThrow(InvalidRequestError);
+    const { run } = setupMulticall('eth_estimateGas');
+    expect(() => run(aggregate3([ALLOWED]))).toThrow(InvalidRequestError);
   });
 });

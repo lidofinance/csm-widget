@@ -41,7 +41,7 @@ export const ModuleOperatorsSection: FC<{ module: OverviewModuleKey }> = ({
         </Button>
       }
     >
-      <SectionState data={data ?? undefined} isPending={isPending} height={280}>
+      <SectionState data={data} isPending={isPending} height={280}>
         {({ activeOperators, types }) => {
           const totalStake = types.reduce((sum, row) => sum + row.stake, 0);
           return (

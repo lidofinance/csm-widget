@@ -2,12 +2,9 @@ import { Stack } from '@lidofinance/lido-app-ui';
 import { useScrollToHash } from 'features/protocol-overview/hooks/use-scroll-to-hash';
 import type { OverviewModuleKey } from 'features/protocol-overview/types';
 import { FC } from 'react';
+import { SuperappErrorBanner } from 'features/protocol-overview/components';
 import { MODULE_PAGES } from './consts';
-import {
-  useModuleDepositQueue,
-  useModuleKpi,
-  useModuleOperatorTypes,
-} from './hooks/use-module-overview';
+import { useModuleQueryState } from './hooks/use-module-overview';
 import {
   HeroCard,
   ModuleDepositQueueSection,
@@ -17,32 +14,29 @@ import {
   ValMartSection,
 } from './sections';
 
-// The data decides once it arrives (null = the module has no such block); the config only
-// shapes the page while loading and when the data is unavailable
-const isBlockVisible = (expected: boolean, data: unknown) =>
-  data === undefined ? expected : data !== null;
-
 export const ModuleOverview: FC<{ module: OverviewModuleKey }> = ({
   module,
 }) => {
   const { blocks } = MODULE_PAGES[module];
   // Sections share one query, so its first result is when the page has its final layout
-  const { isPending } = useModuleKpi(module);
-  const operatorTypes = useModuleOperatorTypes(module);
-  const depositQueue = useModuleDepositQueue(module);
+  const { isPending, error, dataUpdatedAt, isRefetching, refetch } =
+    useModuleQueryState(module);
   useScrollToHash(!isPending);
 
+  // Blocks follow the page config, so nothing appears or disappears as data loads
   return (
     <Stack direction="column" gap={52} align="stretch">
       <HeroCard module={module} />
+      <SuperappErrorBanner
+        error={error}
+        hasData={dataUpdatedAt > 0}
+        isRetrying={isRefetching}
+        onRetry={refetch}
+      />
       <ModuleKpiSection module={module} />
       <ModuleStakeSection module={module} />
-      {isBlockVisible(blocks.operatorTypes, operatorTypes.data) && (
-        <ModuleOperatorsSection module={module} />
-      )}
-      {isBlockVisible(blocks.depositQueue, depositQueue.data) && (
-        <ModuleDepositQueueSection module={module} />
-      )}
+      {blocks.operatorTypes && <ModuleOperatorsSection module={module} />}
+      {blocks.depositQueue && <ModuleDepositQueueSection module={module} />}
       {blocks.valmart && <ValMartSection />}
     </Stack>
   );

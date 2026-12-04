@@ -74,3 +74,7 @@
   transition: opacity var(--lido-app-ui-duration-fast)
     var(--lido-app-ui-easing-standard);
 }
+
+.fullRow {
+  grid-column: 1 / -1;
+}

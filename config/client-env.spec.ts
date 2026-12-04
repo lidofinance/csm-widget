@@ -12,6 +12,7 @@ describe('buildClientEnv', () => {
       keysApiUrl: undefined,
       feesMonitoringApiUrl: undefined,
       surveysApiUrl: undefined,
+      superappApiUrl: undefined,
       ipfsGateways: [],
       devnetArtifacts: null,
     });

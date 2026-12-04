@@ -1,6 +1,10 @@
-// Draft data contract for the Protocol Overview screen.
+// Data contract of the Protocol Overview screen.
 // The API is designed after the UI: these types are the proposal it starts from.
 // Amounts are in ETH as plain numbers — the screen shows rounded protocol-level totals.
+//
+// `null` marks data node-operators-superapp-backend does not serve yet (see
+// the atlas: csm-widget research, superapp API coverage); the screen shows it
+// as "not available yet". Fields where `null` has another meaning say so.
 
 export type TimePoint = {
   /** Unix seconds */
@@ -19,7 +23,7 @@ export const OVERVIEW_MODULE_KEYS = [
 export type OverviewModuleKey = (typeof OVERVIEW_MODULE_KEYS)[number];
 
 export type ProtocolKpi = {
-  tvl: number;
+  tvl: number | null;
   tvlHistory: TimePoint[];
   performance: {
     /** 0..1 */
@@ -28,23 +32,27 @@ export type ProtocolKpi = {
     networkDelta: number;
     sourceName: string;
     sourceHref: string;
-  };
+  } | null;
   activeOperators: number;
-  gini: number;
-  countries: number;
+  gini: number | null;
+  countries: number | null;
 };
 
 export type GeneralStats = {
-  bondCoverage: number;
+  bondCoverage: number | null;
   availableCapacity: { keys: number; eth: number };
+  /** null before the first deposit */
   lastDeposit: { timestamp: number; module: OverviewModuleKey } | null;
-  bufferedEther: number;
-  depositableEther: number;
-  withdrawalQueue: number;
+  bufferedEther: number | null;
+  depositableEther: number | null;
+  withdrawalQueue: number | null;
 };
 
 export type StakeDistribution = {
+  /** Sum over the modules below, so their shares add up to 100 % */
   totalStake: number;
+  /** Whole protocol, including modules the UI does not show; for limits and shares of the protocol */
+  protocolStake: number;
   modules: { module: OverviewModuleKey; stake: number }[];
   nextDepositModule: OverviewModuleKey | null;
 };
@@ -56,8 +64,8 @@ export type ModuleStats = {
   bondCoverage: number | null;
   /** 0..1 */
   performance: number | null;
-  activeStake: number;
-  availableCapacity: number;
+  activeStake: number | null;
+  availableCapacity: number | null;
   /** Stake share limit, 0..1; null means unlimited */
   stakeShareLimit: number | null;
 };
@@ -103,10 +111,10 @@ export type InfraDistribution = {
 export type ProtocolOverview = {
   kpi: ProtocolKpi;
   general: GeneralStats;
-  stake: StakeDistribution;
+  stake: StakeDistribution | null;
   modules: ModuleStats[];
-  queues: QueueStats;
-  clients: ClientDistribution;
-  geo: GeoDistribution;
-  infra: InfraDistribution;
+  queues: QueueStats | null;
+  clients: ClientDistribution | null;
+  geo: GeoDistribution | null;
+  infra: InfraDistribution | null;
 };

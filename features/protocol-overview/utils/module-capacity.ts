@@ -1,5 +1,3 @@
-import type { ModuleStats } from '../types';
-
 export type ModuleCapacity = {
   /** Stake share limit in ETH; null when the module is unlimited */
   limitEth: number | null;
@@ -13,10 +11,12 @@ export type ModuleCapacity = {
   barMax: number;
 };
 
-export type CapacityInput = Pick<
-  ModuleStats,
-  'activeStake' | 'availableCapacity' | 'stakeShareLimit'
->;
+export type CapacityInput = {
+  activeStake: number;
+  availableCapacity: number;
+  /** Stake share limit, 0..1; null means unlimited */
+  stakeShareLimit: number | null;
+};
 
 export const getModuleCapacity = (
   { activeStake, availableCapacity, stakeShareLimit }: CapacityInput,
