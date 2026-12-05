@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useConnection } from 'wagmi';
 
 export const useInitialLoading = (externalLoading?: boolean) => {
-  const { isConnecting } = useConnection();
+  const { isConnecting, isReconnecting } = useConnection();
   const { isAccountActive } = useDappStatus();
   const { module } = useModule();
   // no active operator → useSmStatus() has no target module and stays disabled forever
@@ -27,6 +27,7 @@ export const useInitialLoading = (externalLoading?: boolean) => {
 
   return [
     isConnecting,
+    isReconnecting,
     !!module && isStatusLoading,
     isAccountActive && isOperatorsLoading,
     externalLoading,
