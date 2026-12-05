@@ -54,7 +54,9 @@ export const PendingChangeCard: FC = () => {
         data-testid="pendingAddress"
         tags={
           isAddressEqual(proposedAddress, address) && (
-            <Tag variant="neutral">You</Tag>
+            <Tag variant="neutral" dataTestId={{ root: 'youChip' }}>
+              You
+            </Tag>
           )
         }
       />

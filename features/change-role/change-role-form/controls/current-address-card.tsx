@@ -34,7 +34,11 @@ export const CurrentAddressCard: FC = () => {
         data-testid="currentAddress"
         tags={
           <>
-            {isYou && <Tag variant="neutral">You</Tag>}
+            {isYou && (
+              <Tag variant="neutral" dataTestId={{ root: 'youChip' }}>
+                You
+              </Tag>
+            )}
             {isOwner && <Tag variant="neutral">Owner</Tag>}
           </>
         }

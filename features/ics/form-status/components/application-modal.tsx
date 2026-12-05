@@ -40,6 +40,7 @@ export const ApplicationModal: FC<Props> = ({
         <AnswerSection
           title="Additional addresses"
           dataTestId="additionalAddressesSection"
+          titleTestId="additionalAddressesTitle"
         >
           <Stack gap={8}>
             {form.additionalAddresses.map((address, index) => (

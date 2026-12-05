@@ -48,7 +48,7 @@ const TokenInfoRows: FC = () => {
 };
 
 export const AddBondAside: FC = () => (
-  <SubmitAside rows={<TokenInfoRows />}>
+  <SubmitAside rows={<TokenInfoRows />} rowsTestId="addBondTokenInfo">
     <SubmitButton>Add bond</SubmitButton>
   </SubmitAside>
 );
