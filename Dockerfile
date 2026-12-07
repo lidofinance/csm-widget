@@ -1,8 +1,10 @@
-ARG ALPINE_VERSION=3.24
-FROM node:24-alpine${ALPINE_VERSION} AS node-base
+# Lido's DHI mirror, needs docker login; without access override both with a public node image (README)
+ARG NODE_DEV_IMAGE=docker.io/lidofinance/dhi-node:24.22.3-alpine3.24-dev@sha256:665a173e7d07f3707c68311c6722c91a4524eb7ffd09fe8f400f62fa12d81fd8
+ARG NODE_IMAGE=docker.io/lidofinance/dhi-node:24.22.3-alpine3.24@sha256:4544851709621aa77a18134101ef4cd6af39233cf57bdfe2adcc17e2e72866db
 
 # dependencies for the build
-FROM node-base AS deps
+# hadolint ignore=DL3006
+FROM ${NODE_DEV_IMAGE} AS deps
 
 WORKDIR /app
 
@@ -10,7 +12,8 @@ COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile --non-interactive --ignore-scripts && yarn cache clean
 
 # runtime-only dependencies, kept apart so the final image never sees devDependencies
-FROM node-base AS prod-deps
+# hadolint ignore=DL3006
+FROM ${NODE_DEV_IMAGE} AS prod-deps
 
 WORKDIR /app
 
@@ -23,10 +26,7 @@ FROM deps AS build
 
 COPY . .
 
-# Runtime build metadata (surfaced in the footer + /api metrics). The reusable
-# Harbor workflow passes these as build-args; regenerate build-info.json from
-# them so the bundled values reflect the actual build. Local builds without
-# these args keep the tracked REPLACE_WITH_* placeholders untouched.
+# the Harbor workflow passes these as build-args; local builds without them keep the REPLACE_WITH_* placeholders
 ARG BUILD_VERSION
 ARG BUILD_BRANCH
 ARG BUILD_COMMIT
@@ -40,13 +40,9 @@ RUN if [ -n "$BUILD_COMMIT" ]; then \
     && yarn build:all \
     && rm -rf .next/*/cache
 
-# runtime image
-FROM node-base AS runner
-
-# runtime is plain node; bundled npm/yarn/corepack deps are frequent scanner findings
-RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
-      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
-      /opt/yarn-v* /usr/local/bin/yarn /usr/local/bin/yarnpkg
+# runtime image: no shell, wget or package managers, so no RUN below
+# hadolint ignore=DL3006
+FROM ${NODE_IMAGE} AS runner
 
 ARG BASE_PATH=""
 ARG DEFAULT_CHAIN="1"
@@ -79,7 +75,7 @@ EXPOSE 3000
 
 # start-period covers app.prepare(); k8s ignores this and uses its own probes
 HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=3 \
-  CMD wget -q -O /dev/null "http://localhost:${PORT:-3000}${BASE_PATH}/api/health" || exit 1
+  CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+(process.env.BASE_PATH||'')+'/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 
 # node must be PID 1 to receive SIGTERM and exit truthfully; yarn and `node --run`
 # both forward the signal but exit non-zero. Mirrors the `start` script — keep in sync.
