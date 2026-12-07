@@ -31,6 +31,7 @@ import { useUserConfig } from 'config/user-config';
 import { walletMetricProps } from 'consts/matomo-wallets-events';
 
 import { useWeb3Transport } from './use-web3-transport';
+import { WalletRestoreProvider } from './wallet-restore';
 import { LidoSDKProvider } from './lido-sdk';
 import { http, PublicClient } from 'viem';
 import invariant from 'tiny-invariant';
@@ -174,7 +175,9 @@ export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
             theme={themeName === 'dark' ? 'dark' : 'light'}
           />
 
-          <LidoSDKProvider>{children}</LidoSDKProvider>
+          <WalletRestoreProvider>
+            <LidoSDKProvider>{children}</LidoSDKProvider>
+          </WalletRestoreProvider>
         </ReefKnotProvider>
       </WagmiProvider>
     </Web3ProviderContext.Provider>

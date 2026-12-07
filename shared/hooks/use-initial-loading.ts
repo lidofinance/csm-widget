@@ -1,4 +1,4 @@
-import { useDappStatus, useSmStatus } from 'modules/web3';
+import { useDappStatus, useSmStatus, useWalletRestoring } from 'modules/web3';
 import { useModule, useNodeOperator } from 'modules/web3/operator-provider';
 import { useAvailableOperators } from 'modules/web3/operator-provider/use-available-operators';
 import { useEffect } from 'react';
@@ -6,6 +6,7 @@ import { useConnection } from 'wagmi';
 
 export const useInitialLoading = (externalLoading?: boolean) => {
   const { isConnecting } = useConnection();
+  const isRestoring = useWalletRestoring();
   const { isAccountActive } = useDappStatus();
   const { module } = useModule();
   // no active operator → useSmStatus() has no target module and stays disabled forever
@@ -27,6 +28,7 @@ export const useInitialLoading = (externalLoading?: boolean) => {
 
   return [
     isConnecting,
+    isRestoring,
     !!module && isStatusLoading,
     isAccountActive && isOperatorsLoading,
     externalLoading,

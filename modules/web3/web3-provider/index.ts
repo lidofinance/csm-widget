@@ -8,3 +8,4 @@ export {
   useSmSDK,
   useTargetSmSDK,
 } from './lido-sdk';
+export { useWalletRestoring } from './wallet-restore';
