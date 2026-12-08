@@ -21,6 +21,20 @@ describe('HubRow', () => {
     expect(html).toContain('<svg');
   });
 
+  it('does not nest anchors when value contains a link', () => {
+    const html = renderToStaticMarkup(
+      <HubRow
+        title="Roles"
+        href={PATH.SETTINGS}
+        value={<a href="https://etherscan.io">scan</a>}
+      />,
+    );
+    const rowLinkEnd = html.indexOf('</a>');
+    const valueLinkStart = html.indexOf('<a href="https://etherscan.io"');
+    expect(rowLinkEnd).toBeGreaterThan(-1);
+    expect(rowLinkEnd).toBeLessThan(valueLinkStart);
+  });
+
   it('renders a plain row without anchor or chevron without href', () => {
     const html = renderToStaticMarkup(
       <HubRow title="Survey" trailing={<b>ACTION</b>} />,
