@@ -58,7 +58,9 @@ export const GateSelector: FC = () => {
               {metadata.description}
             </span>
           ),
-          tags: <CurveBadge curve={gate.curve} inline />,
+          tags: (
+            <CurveBadge curve={gate.curve} inline dataTestId="gateCardBadge" />
+          ),
           children: <GateCardParams curve={gate.curve} />,
           'data-testid': getGateCardTestId(metadata.short),
         };
