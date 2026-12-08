@@ -1,5 +1,6 @@
 import { IconCopy, Input, Stack, Tag, useCopy } from '@lidofinance/lido-app-ui';
 import { FC, ReactNode } from 'react';
+import { notifyCopied } from 'shared/hooks';
 
 export type CopyFieldProps = {
   id?: string;
@@ -23,7 +24,12 @@ export const CopyField: FC<CopyFieldProps> = ({
   onCopy,
   extra,
 }) => {
-  const { copy } = useCopy(text, { onCopy });
+  const { copy } = useCopy(text, {
+    onCopy: () => {
+      notifyCopied();
+      onCopy?.();
+    },
+  });
 
   return (
     <Input

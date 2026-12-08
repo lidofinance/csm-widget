@@ -33,3 +33,15 @@
   justify-content: center;
   margin-bottom: 16px;
 }
+
+.heroActions.heroActions {
+  width: 100%;
+}
+
+.heroActions.heroActions > * {
+  flex: 1;
+}
+
+.stepper {
+  overflow-x: auto;
+}

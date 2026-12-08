@@ -1,6 +1,7 @@
 import { Steps, VisuallyHidden } from '@lidofinance/lido-app-ui';
 import { FC, useMemo } from 'react';
 import { getStepTrackText } from './wizard';
+import s from './styles.module.css';
 
 export type WizardStepperProps = {
   steps: string[];
@@ -19,7 +20,7 @@ export const WizardStepper: FC<WizardStepperProps> = ({
   const items = useMemo(() => steps.map((label) => ({ label })), [steps]);
 
   return (
-    <div>
+    <div className={s.stepper}>
       <Steps steps={items} current={active} onStepClick={onStepClick} />
       <VisuallyHidden data-testid="stepTrackText">
         {getStepTrackText(active, steps.length)}

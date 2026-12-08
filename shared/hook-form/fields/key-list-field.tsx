@@ -97,7 +97,6 @@ export const KeyListField: FC<KeyListFieldProps> = ({
           return (
             <CheckboxRow
               key={`${key.index}-${key.pubkey}`}
-              mono
               dataTestId={{ root: 'keyRow' }}
               checked={isChecked(key, position)}
               disabled={disabled}

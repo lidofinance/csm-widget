@@ -20,6 +20,7 @@ export const ParameterChangesModal: FC<ParameterChangesModalProps> = ({
   <FormModalShell
     open={open}
     onClose={onClose}
+    size="large"
     title="Parameter changes"
     dataTestId={{ root: 'parameterChangesModal' }}
   >

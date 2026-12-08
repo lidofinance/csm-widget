@@ -2,6 +2,7 @@ import {
   Divider,
   Grid,
   GridItem,
+  H3,
   IconArrowRight,
   SectionTitle,
   Stack,
@@ -96,7 +97,7 @@ export const SimpleStakingCard: FC = () => {
     <PromoCard>
       <Stack direction="column" gap={24} align="stretch">
         <SectionTitle
-          title="Simple Staking with CSM"
+          title={<H3 as="span">Simple Staking with CSM</H3>}
           titleAs="h3"
           action={
             <TextLink

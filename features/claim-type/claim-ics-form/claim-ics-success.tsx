@@ -9,8 +9,8 @@ export const ClaimIcsSuccess: FC = () => (
       <>
         You have claimed the Identified Community Staker operator type.
         <br />
-        You can see the new parameters for your Node Operator by opening the
-        operator switcher in the sidebar and clicking the ICS tag.
+        You can see the new parameters for your Node Operator by clicking the
+        ICS badge at the top of the screen.
       </>
     }
   />

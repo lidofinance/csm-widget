@@ -21,7 +21,8 @@
 }
 
 .pubkey[data-monospace] {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--lido-app-ui-font-family-mono);
+  font-weight: 300;
   font-size: 12px;
 }
 

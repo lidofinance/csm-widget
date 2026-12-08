@@ -17,14 +17,14 @@ describe('DeleteKeysLayout', () => {
     expect(html.indexOf('main-slot')).toBeLessThan(html.indexOf('aside-slot'));
   });
 
-  it('renders an empty aside when none is given', () => {
+  it('renders no aside when none is given', () => {
     const html = renderToStaticMarkup(
       <DeleteKeysLayout>
         <span>notice</span>
       </DeleteKeysLayout>,
     );
 
-    expect(html).toMatch(/<aside[^>]*>.*data-testid="emptyAside"/);
+    expect(html).not.toContain('<aside');
   });
 
   it('puts the testid on the layout root, not on a form', () => {

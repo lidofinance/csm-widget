@@ -62,7 +62,7 @@ const OptionRow: FC<OptionRowProps> = ({ option, apr }) => (
     {isStatVisible(apr) && (
       <div className={s.aprColumn}>
         <Typography variant="description" color="secondary">
-          APY up to
+          APR up to
         </Typography>
         <StatBody
           stat={apr}

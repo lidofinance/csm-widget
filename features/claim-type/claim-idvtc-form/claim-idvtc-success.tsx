@@ -18,8 +18,8 @@ export const ClaimIdvtcSuccess: FC = () => {
         <>
           You have claimed the Identified DVT Cluster operator type.
           <br />
-          You can see the new parameters for your Node Operator by opening the
-          operator switcher in the sidebar and clicking the IDVTC tag.
+          You can see the new parameters for your Node Operator by clicking the
+          IDVTC badge at the top of the screen.
         </>
       }
       notice={
