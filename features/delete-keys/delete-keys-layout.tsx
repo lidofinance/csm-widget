@@ -10,8 +10,6 @@ import {
   FormMainSkeletonContent,
 } from 'shared/form-page/form-ready';
 import { DeleteModeCards } from './delete-mode-cards';
-import s from './delete-keys-layout.module.css';
-import { EmptyAside } from './empty-aside';
 
 export type DeleteKeysLayoutProps = FormLayoutProps & {
   focusCards?: boolean;
@@ -23,14 +21,12 @@ export const DeleteKeysLayout: FC<DeleteKeysLayoutProps> = ({
   children,
   ...rest
 }) => (
-  <div className={s.root}>
-    <FormLayout aside={aside ?? <EmptyAside />} {...rest}>
-      <Stack direction="column" gap={32}>
-        <DeleteModeCards focusOnMount={focusCards} />
-        {children}
-      </Stack>
-    </FormLayout>
-  </div>
+  <FormLayout aside={aside} {...rest}>
+    <Stack direction="column" gap={32}>
+      <DeleteModeCards focusOnMount={focusCards} />
+      {children}
+    </Stack>
+  </FormLayout>
 );
 
 export const DeleteKeysFormSkeleton: FC = () => (

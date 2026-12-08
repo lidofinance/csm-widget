@@ -58,6 +58,7 @@ const AddressItem: FC<AddressItemProps> = ({
     <Address
       address={address}
       symbols={4}
+      identicon={16}
       copy
       className={s.text}
       data-size={size}

@@ -19,7 +19,7 @@ export const DepositQueue: FC<Props> = ({ module, notice }) => {
   }, [hasNotice]);
 
   return (
-    <Card align="stretch" dataTestId={{ root: 'depositQueue' }}>
+    <Card align="stretch" padding={16} dataTestId={{ root: 'depositQueue' }}>
       <Accordion
         title="View deposit queue"
         border={false}

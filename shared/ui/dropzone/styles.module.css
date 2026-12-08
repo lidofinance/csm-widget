@@ -37,6 +37,9 @@
   flex-direction: column;
   box-sizing: border-box;
   min-height: 200px;
+}
+
+.body[data-editable] {
   cursor: pointer;
 }
 
@@ -86,7 +89,8 @@
 
 .textarea[data-filled] {
   color: var(--lido-app-ui-color-text-default);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--lido-app-ui-font-family-mono);
+  font-weight: 300;
   font-size: 12px;
   line-height: var(--lido-app-ui-line-height-description);
 }

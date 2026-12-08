@@ -36,9 +36,24 @@ export const SuccessScreen: FC<SuccessScreenProps> = ({
     window.scrollTo({ top: 0 });
   }, []);
 
+  const actionsInHero = !stats && !next;
+  const actionsBlock = actions && (
+    <Stack
+      direction="row"
+      wrap
+      align="center"
+      rowGap={16}
+      columnGap={40}
+      className={actionsInHero ? s.heroActions : undefined}
+      data-testid="successActions"
+    >
+      {actions}
+    </Stack>
+  );
+
   return (
     <Stack gap={8} data-testid={dataTestId}>
-      <Card className={s.hero}>
+      <Card className={s.hero} align="stretch">
         <Stack gap={16} align="center">
           {icon != null ? (
             <span className={s.illustration} aria-hidden="true">
@@ -51,32 +66,22 @@ export const SuccessScreen: FC<SuccessScreenProps> = ({
           )}
           <H1>{title}</H1>
           <Body as="div">{description}</Body>
+          {actionsInHero && actionsBlock}
         </Stack>
       </Card>
       {notice}
       {stats && (
-        <Card>
-          <Grid minItemWidth={140} gap={24} align="start">
+        <Card align="stretch">
+          <Grid minItemWidth={200} gap={16} align="start">
             {stats}
           </Grid>
         </Card>
       )}
-      {(next || actions) && (
-        <Card>
+      {!actionsInHero && (next || actions) && (
+        <Card align="stretch">
           <Stack gap={24} align="stretch">
             {next}
-            {actions && (
-              <Stack
-                direction="row"
-                wrap
-                align="center"
-                rowGap={16}
-                columnGap={40}
-                data-testid="successActions"
-              >
-                {actions}
-              </Stack>
-            )}
+            {actionsBlock}
           </Stack>
         </Card>
       )}

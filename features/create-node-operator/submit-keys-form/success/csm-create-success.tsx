@@ -1,4 +1,4 @@
-import { StatItem } from '@lidofinance/lido-app-ui';
+import { StatItem, Stack } from '@lidofinance/lido-app-ui';
 import type { CreateSuccess } from 'features/create-node-operator/create-success/create-success';
 import { FC } from 'react';
 import { SuccessScreen } from 'shared/form-page';
@@ -25,26 +25,36 @@ export const CsmCreateSuccess: FC<{ created: CreateSuccess }> = ({
       }
       stats={
         <>
-          <StatItem
-            label="Node Operator ID"
-            value={stats.operatorName}
-            icon={<OperatorAvatar operator={created.operator} size={24} />}
-            dataTestId={{ value: 'createdOperatorId' }}
-          />
-          <StatItem
-            label="Node Operator type"
-            value={stats.typeShort}
-            icon={
-              <span className={s.typeBadgeBox}>
-                <TypeBadge type={created.type} />
-              </span>
-            }
-            dataTestId={{ value: 'createdOperatorType' }}
-          />
+          <Stack direction="row" align="center" gap={12}>
+            <OperatorAvatar operator={created.operator} size={40} />
+            <StatItem
+              align="left"
+              label="Node Operator ID"
+              value={stats.operatorName}
+              dataTestId={{ value: 'createdOperatorId' }}
+            />
+          </Stack>
+          <Stack direction="row" align="center" gap={12}>
+            <span className={s.typeBadgeBox}>
+              <TypeBadge type={created.type} />
+            </span>
+            <StatItem
+              align="left"
+              label="Node Operator type"
+              value={stats.typeShort}
+              dataTestId={{ value: 'createdOperatorType' }}
+            />
+          </Stack>
           {stats.keysCount !== undefined && (
-            <StatItem label="Keys uploaded" value={stats.keysCount} />
+            <StatItem
+              align="left"
+              label="Keys uploaded"
+              value={stats.keysCount}
+            />
           )}
-          {stats.bond && <StatItem label="Bond deposited" value={stats.bond} />}
+          {stats.bond && (
+            <StatItem align="left" label="Bond deposited" value={stats.bond} />
+          )}
         </>
       }
       next={<WhatsNext created={created} />}

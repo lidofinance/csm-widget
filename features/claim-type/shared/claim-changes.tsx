@@ -70,7 +70,7 @@ export const ClaimChanges: FC<ClaimChangesProps> = ({
         </DataList>
       ) : (
         <TableRoot variant="dense">
-          <TableHead>
+          <TableHead className={s.compareHead}>
             <TableRow>
               <TableHeaderCell />
               <TableHeaderCell>{fromLabel}</TableHeaderCell>

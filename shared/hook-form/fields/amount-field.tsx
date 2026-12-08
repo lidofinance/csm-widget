@@ -68,6 +68,8 @@ export const AmountField: FC<AmountFieldProps> = ({
     <div ref={ref}>
       <RichInput
         locked={locked}
+        tabIndex={locked ? -1 : undefined}
+        onFocus={locked ? (event) => event.target.blur() : undefined}
         decimals={18}
         name={field.name}
         value={

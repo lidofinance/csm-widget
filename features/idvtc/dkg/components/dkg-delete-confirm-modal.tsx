@@ -1,22 +1,28 @@
-import { Body, Button, Stack } from '@lidofinance/lido-app-ui';
+import { Button } from '@lidofinance/lido-app-ui';
 import type { ModalComponentType } from 'shared/modal';
 import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
+import { WarningConfirmContent } from 'shared/transaction-modal/warning-confirm-content';
 
 type DkgDeleteConfirmProps = ConfirmModalProps & { fileName: string };
 
 export const DkgDeleteConfirmModal: ModalComponentType<
   DkgDeleteConfirmProps
 > = ({ open, fileName, onConfirm, onReject }) => (
-  <FormModalShell open={open} onClose={onReject} title="Delete file">
-    <Stack direction="column" gap={24}>
-      <Body color="secondary">
-        Delete <b>{fileName}</b>? This cannot be undone.
-      </Body>
-      <Button fullWidth onClick={onConfirm}>
-        Delete
-      </Button>
-    </Stack>
+  <FormModalShell open={open} onClose={onReject}>
+    <WarningConfirmContent
+      title="Delete file"
+      description={
+        <>
+          Delete <b>{fileName}</b>? This cannot be undone.
+        </>
+      }
+      actions={
+        <Button fullWidth onClick={onConfirm}>
+          Delete
+        </Button>
+      }
+    />
   </FormModalShell>
 );
 

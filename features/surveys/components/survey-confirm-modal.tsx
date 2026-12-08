@@ -1,7 +1,8 @@
-import { Button, Stack, Typography } from '@lidofinance/lido-app-ui';
+import { Button } from '@lidofinance/lido-app-ui';
 import { FC, ReactNode } from 'react';
 import { ConfirmModalProps } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
+import { WarningConfirmContent } from 'shared/transaction-modal/warning-confirm-content';
 
 export type SurveyConfirmModalProps = ConfirmModalProps & { open?: boolean };
 
@@ -19,14 +20,15 @@ export const SurveyConfirmModal: FC<Props> = ({
   confirmLabel,
   children,
 }) => (
-  <FormModalShell open={open} onClose={onReject} title={title}>
-    <Stack direction="column" gap={24}>
-      <Typography color="secondary" variant="body" as="p">
-        {children}
-      </Typography>
-      <Button variant="error" onClick={onConfirm}>
-        {confirmLabel}
-      </Button>
-    </Stack>
+  <FormModalShell open={open} onClose={onReject}>
+    <WarningConfirmContent
+      title={title}
+      description={children}
+      actions={
+        <Button fullWidth variant="error" onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
+      }
+    />
   </FormModalShell>
 );

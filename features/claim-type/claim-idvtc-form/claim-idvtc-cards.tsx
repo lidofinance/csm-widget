@@ -2,7 +2,7 @@ import { Button, SectionTitle, Stack } from '@lidofinance/lido-app-ui';
 import { OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
 import { PATH } from 'consts/urls';
 import { FC, ReactNode } from 'react';
-import { GasCostList, SubmitButton } from 'shared/form-page';
+import { SubmitButton } from 'shared/form-page';
 import { useCurveMetadata, useDisplayOperatorType } from 'shared/hooks';
 import { useNavigate } from 'shared/navigate';
 import { ClaimChanges, ClaimTypeBadges, ClaimTypeCard } from '../shared';
@@ -39,12 +39,7 @@ export const CreateIdvtcButton: FC = () => {
 export const ClaimIdvtcSubmitButton: FC = () => {
   const { isCurrentIcs } = useClaimIdvtcFormData(true);
 
-  return (
-    <>
-      <SubmitButton>{getClaimIdvtcCopy(isCurrentIcs).cta}</SubmitButton>
-      <GasCostList />
-    </>
-  );
+  return <SubmitButton>{getClaimIdvtcCopy(isCurrentIcs).cta}</SubmitButton>;
 };
 
 const WhatsChanging: FC = () => {
@@ -62,7 +57,10 @@ const WhatsChanging: FC = () => {
   );
 };
 
-const ClaimCard: FC<{ cta: ReactNode }> = ({ cta }) => {
+const ClaimCard: FC<{ cta: ReactNode; footer?: ReactNode }> = ({
+  cta,
+  footer,
+}) => {
   const { currentType } = useClaimCurves();
   const copy = getClaimIdvtcCopy(false);
 
@@ -77,6 +75,7 @@ const ClaimCard: FC<{ cta: ReactNode }> = ({ cta }) => {
     >
       <WhatsChanging />
       {cta}
+      {footer}
     </ClaimTypeCard>
   );
 };
@@ -127,13 +126,16 @@ const CreateCard: FC = () => {
   );
 };
 
-export const ClaimIdvtcCards: FC<{ cta: ReactNode }> = ({ cta }) => {
+export const ClaimIdvtcCards: FC<{ cta: ReactNode; footer?: ReactNode }> = ({
+  cta,
+  footer,
+}) => {
   const { isCurrentIcs } = useClaimIdvtcFormData(true);
 
   if (!isCurrentIcs) {
     return (
       <div className={s.narrow}>
-        <ClaimCard cta={cta} />
+        <ClaimCard cta={cta} footer={footer} />
       </div>
     );
   }
@@ -152,6 +154,7 @@ export const ClaimIdvtcCards: FC<{ cta: ReactNode }> = ({ cta }) => {
         <UpgradeCard cta={cta} />
         <CreateCard />
       </div>
+      {footer}
     </Stack>
   );
 };

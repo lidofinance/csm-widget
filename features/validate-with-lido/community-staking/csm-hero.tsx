@@ -1,6 +1,7 @@
 import {
   Button,
   Grid,
+  H3,
   IconLink,
   Stack,
   StatItem,
@@ -36,14 +37,17 @@ const HeroStat = <T,>({ label, stat, format }: HeroStatProps<T>) => {
 
   return (
     <StatItem
+      align="left"
       label={label}
       value={
-        <StatBody
-          stat={stat}
-          format={format}
-          skeletonWidth={120}
-          skeletonHeight={36}
-        />
+        <H3 as="div">
+          <StatBody
+            stat={stat}
+            format={format}
+            skeletonWidth={120}
+            skeletonHeight={36}
+          />
+        </H3>
       }
     />
   );

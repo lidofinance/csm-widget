@@ -1,4 +1,8 @@
-import { Modal, type ModalDataTestId } from '@lidofinance/lido-app-ui';
+import {
+  Modal,
+  type ModalDataTestId,
+  type ModalSize,
+} from '@lidofinance/lido-app-ui';
 import type { FC, ReactNode } from 'react';
 
 export type ModalCloseProps = {
@@ -21,6 +25,7 @@ export type FormModalShellProps = {
   title?: ReactNode;
   subtitle?: ReactNode;
   children?: ReactNode;
+  size?: ModalSize;
   dataTestId?: ModalDataTestId;
 };
 

@@ -71,6 +71,20 @@ yarn build
 yarn start
 ```
 
+### Docker image
+
+Base images are [Docker Hardened Images](https://docs.docker.com/dhi/) from Lido's Docker Hub mirror `lidofinance/dhi-node`, pinned by digest. Pulling them needs `docker login` with the team DHI token.
+
+Without access, override both base images with the public Node image. The result is for local use only: not hardened, keeps a shell and npm/yarn.
+
+```bash
+docker build -t csm-widget \
+  --build-arg NODE_DEV_IMAGE=node:24-alpine3.24 \
+  --build-arg NODE_IMAGE=node:24-alpine3.24 .
+```
+
+The runtime image has no shell: the healthcheck is a `node` one-liner, and `docker exec … sh` does not work.
+
 ## Running Tests
 
 Unit tests need no env: `yarn test:unit` (vitest, `*.test.ts(x)` / `*.spec.ts(x)` outside `tests/`). The rest of this section is about the Playwright e2e suites.

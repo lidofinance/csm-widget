@@ -5,7 +5,8 @@ import {
   TOKENS,
 } from '@lidofinance/lido-csm-sdk';
 import { FC, ReactNode, useMemo } from 'react';
-import { useModule } from 'modules/web3';
+import { isCsmFamilyModule } from 'consts';
+import { useTargetModule } from 'modules/web3';
 import { FormatToken } from 'shared/formatters';
 import {
   formatPercent,
@@ -16,6 +17,7 @@ import {
 import { useWatch } from 'react-hook-form';
 import { DepositDataInputType } from './use-parse-deposit-data';
 import { useFormData } from '../form-controller';
+import s from './deposit-data-table.module.css';
 
 type FormData = {
   operatorInfo?: NodeOperatorInfo;
@@ -38,7 +40,8 @@ export type DepositDataParametersProps = {
 export const DepositDataParameters: FC<DepositDataParametersProps> = ({
   highlightFrom,
 }) => {
-  const { isCsmFamily } = useModule();
+  const targetModule = useTargetModule();
+  const isCsmFamily = !!targetModule && isCsmFamilyModule(targetModule);
   const [depositData] = useWatch<DepositDataInputType, ['depositData']>({
     name: ['depositData'],
   });
@@ -131,6 +134,7 @@ export const DepositDataParameters: FC<DepositDataParametersProps> = ({
 
   return (
     <Table
+      className={s.table}
       variant="dense"
       stickyHeader
       maxHeight={200}
