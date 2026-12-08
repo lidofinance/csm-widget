@@ -9,7 +9,7 @@ import { Metric } from './metric';
 import type { ChapterProps } from './types';
 
 export const EthChapter: FC<ChapterProps> = ({ operator }) => (
-  <ChapterLayout art={CHAPTER_ART.eth} nav={<StoryNav />}>
+  <ChapterLayout art={CHAPTER_ART.eth} artEffect="crystal" nav={<StoryNav />}>
     <StoryTitle>{COPY.eth.title}</StoryTitle>
     <Metric
       size={100}

@@ -9,7 +9,7 @@ import { Metric } from './metric';
 import type { ChapterProps } from './types';
 
 export const TimeChapter: FC<ChapterProps> = ({ operator }) => (
-  <ChapterLayout art={CHAPTER_ART.time} nav={<StoryNav />}>
+  <ChapterLayout art={CHAPTER_ART.time} artEffect="drift" nav={<StoryNav />}>
     <StoryTitle>{COPY.time.title}</StoryTitle>
     <Metric
       size={140}

@@ -39,6 +39,9 @@ const FULL: OperatorStats = {
   identity: 'PROOF_OF_COOL',
 };
 
+const nulls = (length: number) =>
+  Array.from<number | null>({ length }).fill(null);
+
 const NO_DUTIES: Partial<OperatorStats> = {
   activeDays: 0,
   blocksProposed: 0,
@@ -46,7 +49,7 @@ const NO_DUTIES: Partial<OperatorStats> = {
   rewardsWei: '0',
   outperformanceX: null,
   avgPerformanceBp: null,
-  monthlyPerformanceBp: Array.from<number | null>({ length: 12 }).fill(null),
+  monthlyPerformanceBp: nulls(12),
   bestMonth: null,
   performancePercentile: null,
   queueDays: null,
@@ -121,20 +124,7 @@ export const WRAPPED_SCENARIOS: WrappedScenario[] = [
       rewardsWei: '210000000000000',
       outperformanceX: null,
       avgPerformanceBp: 9912,
-      monthlyPerformanceBp: [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        9912,
-      ],
+      monthlyPerformanceBp: [...nulls(11), 9912],
       bestMonth: null,
       performancePercentile: null,
       queueDays: 0,

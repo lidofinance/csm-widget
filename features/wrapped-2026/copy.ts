@@ -2,7 +2,7 @@ import type { Identity, OperatorType } from './data/types';
 
 export const IDENTITY_COPY: Record<
   Identity,
-  { title: string; tagline: string | null }
+  { title: string; tagline: string }
 > = {
   PROOF_OF_COOL: {
     title: 'Proof of Cool',
@@ -24,8 +24,10 @@ export const IDENTITY_COPY: Record<
     title: 'Key Multiplier',
     tagline: 'You’re going to need a bigger keyring.',
   },
-  // Figma has a pasted placeholder; hidden until design delivers the line
-  KEY_PERSONALITY: { title: 'Key Personality', tagline: null },
+  KEY_PERSONALITY: {
+    title: 'Key Personality',
+    tagline: 'One key. A solo debut.', // confirm with design
+  },
   EPOCH_OPTIMIST: {
     title: 'Epoch Optimist',
     tagline: 'There’s always another epoch.',
@@ -98,7 +100,12 @@ export const COPY = {
     blocksProposed: 'Blocks proposed',
     keysManaged: 'Keys managed',
   },
-  share: { invalid: 'Invalid share link', cta: 'Open CSM' },
+  share: {
+    cta: 'Open CSM',
+    ownCta: 'See your Wrapped', // not in Figma: confirm with design
+    operator: (id: string, variant: string) => `Operator #${id} · ${variant}`,
+    copyLink: 'Copy link',
+  },
   tweet: {
     prefix: 'My 2026 @LidoFinance CSM Wrapped',
     ethEarned: 'ETH earned',

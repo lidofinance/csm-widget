@@ -1,4 +1,6 @@
-export type WrappedModule = 'CSM' | 'CSM_02';
+export const WRAPPED_MODULES = ['CSM', 'CSM_02'] as const;
+
+export type WrappedModule = (typeof WRAPPED_MODULES)[number];
 
 export type Identity =
   | 'PROOF_OF_COOL'

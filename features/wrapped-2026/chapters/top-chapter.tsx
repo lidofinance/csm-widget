@@ -33,7 +33,7 @@ export const TopChapter: FC<ChapterProps> = ({ operator }) => {
   if (bucket === null) return null;
 
   return (
-    <ChapterLayout art={CHAPTER_ART.top} nav={<StoryNav />}>
+    <ChapterLayout art={CHAPTER_ART.top} artEffect="crystal" nav={<StoryNav />}>
       <StoryTitle $size={56}>
         {COPY.top.titleLead} <Accent>{COPY.top.title(bucket)}</Accent>
       </StoryTitle>

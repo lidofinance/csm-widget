@@ -10,18 +10,19 @@ import { MetricPair } from './metric';
 import type { ChapterProps } from './types';
 
 export const JourneyChapter: FC<ChapterProps> = ({ operator }) => {
-  const { queueDays, strikes } = operator;
+  const { strikes } = operator;
+  const queueDays = operator.queueDays ?? 0;
 
   return (
-    <ChapterLayout art={CHAPTER_ART.journey} nav={<StoryNav />}>
+    <ChapterLayout art={CHAPTER_ART.journey} staggerSecond nav={<StoryNav />}>
       <StoryTitle>{COPY.journey.title}</StoryTitle>
       <MetricPair
         metrics={[
-          (queueDays ?? 0) > 0 && {
+          queueDays > 0 && {
             size: 100,
-            value: formatInt(queueDays ?? 0),
+            value: formatInt(queueDays),
             label: plural({
-              value: queueDays ?? 0,
+              value: queueDays,
               variants: COPY.journey.queueLabel,
             }),
           },

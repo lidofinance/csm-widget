@@ -56,6 +56,7 @@ export default class MyDocument extends Document {
   }
 
   render(): JSX.Element {
+    const hasPageMeta = !!this.props.__NEXT_DATA__.props?.pageProps?.meta;
     return (
       <Html lang="en">
         <Head>
@@ -97,17 +98,21 @@ export default class MyDocument extends Document {
             sizes="16x16"
             href={`${config.BASE_PATH_ASSET}/favicon-16x16.png`}
           />
-          <meta property="og:type" content="website" />
-          <meta property="og:title" content={this.metaTitle} />
-          <meta property="og:description" content={this.metaDescription} />
-          <meta property="og:image" content={this.metaPreviewImgUrl} />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={this.metaTitle} />
-          <meta name="twitter:description" content={this.metaDescription} />
-          <meta name="twitter:image:src" content={this.metaPreviewImgUrl} />
-          <meta name="twitter:site" content="@lidofinance" />
-          <meta name="twitter:creator" content="@lomashuk" />
-          <meta name="description" content={this.metaDescription} />
+          {!hasPageMeta && (
+            <>
+              <meta property="og:type" content="website" />
+              <meta property="og:title" content={this.metaTitle} />
+              <meta property="og:description" content={this.metaDescription} />
+              <meta property="og:image" content={this.metaPreviewImgUrl} />
+              <meta name="twitter:card" content="summary_large_image" />
+              <meta name="twitter:title" content={this.metaTitle} />
+              <meta name="twitter:description" content={this.metaDescription} />
+              <meta name="twitter:image" content={this.metaPreviewImgUrl} />
+              <meta name="twitter:site" content="@lidofinance" />
+              <meta name="twitter:creator" content="@lomashuk" />
+              <meta name="description" content={this.metaDescription} />
+            </>
+          )}
           <Fonts />
           <FiraCodeFont />
           <LidoUIHead />

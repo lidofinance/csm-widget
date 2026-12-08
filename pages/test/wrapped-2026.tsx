@@ -1,11 +1,14 @@
-import { WrappedStory } from 'features/wrapped-2026';
+import { WrappedShareView, WrappedStory } from 'features/wrapped-2026';
 import { Wrapped2026BannerCard } from 'features/wrapped-2026/banner/wrapped-2026-banner';
 import { CardExport } from 'features/wrapped-2026/card/card-export';
+import { OgImage } from 'features/wrapped-2026/card/og-image';
 import { CollectibleCard } from 'features/wrapped-2026/card/collectible-card';
 import { renderCardImage } from 'features/wrapped-2026/card/render-card-image';
 import type { OperatorStats } from 'features/wrapped-2026/data/types';
+import { useWrappedStats } from 'features/wrapped-2026/data/use-wrapped-stats';
 import { buildChapters, ChapterId } from 'features/wrapped-2026/logic/chapters';
-import { StoryFrame } from 'features/wrapped-2026/story/styles';
+import { parseModuleSlug } from 'features/wrapped-2026/logic/share';
+import { ScaledStoryFrame } from 'features/wrapped-2026/story/scaled-story-frame';
 import { findScenario, WRAPPED_SCENARIOS } from 'mock/wrapped-2026/scenarios';
 import { useRouter } from 'next/router';
 import { FC, ReactNode, useEffect, useRef, useState } from 'react';
@@ -47,6 +50,23 @@ const CardPngPreview: FC<{ operator: OperatorStats }> = ({ operator }) => {
   );
 };
 
+const OgByOperator: FC<{
+  module?: string;
+  id?: string;
+  variant: 'stats' | 'tagline';
+}> = ({ module, id, variant }) => {
+  const wrappedModule = parseModuleSlug(module);
+  const { data, isPending, isError } = useWrappedStats(
+    wrappedModule ?? undefined,
+    id,
+  );
+  const isLoading = !!wrappedModule && id !== undefined && isPending;
+
+  if (isLoading) return null;
+  if (isError || !data?.operator) return <div data-testid="wrappedOgMissing" />;
+  return <OgImage operator={data.operator} variant={variant} />;
+};
+
 const TestAlert: FC = () => (
   <Alert title="Test alert">
     <p>Checks that the Wrapped banner stacks above active alerts</p>
@@ -70,6 +90,7 @@ const WrappedTestPage: FC = () => {
   const chapter = named >= 0 ? named : Number(chapterParam ?? 0) || 0;
   const state = getFirstParam(query.state);
   const view = getFirstParam(query.view) ?? 'story';
+  const autoplay = getFirstParam(query.autoplay) !== '0';
   const fullLayout = getFirstParam(query.layout) === 'full';
   const { operator } = scenario.data;
   const isBanner = view === 'banner';
@@ -85,18 +106,39 @@ const WrappedTestPage: FC = () => {
         isLoading={state === 'loading'}
         onRetry={() => undefined}
         initialIndex={chapter}
+        autoplay={autoplay}
       />
     ),
     card: operator && (
-      <StoryFrame>
+      <ScaledStoryFrame>
         <Stack center justify="center">
           <CollectibleCard operator={operator} />
         </Stack>
-      </StoryFrame>
+      </ScaledStoryFrame>
     ),
     'card-png': operator && <CardPngPreview operator={operator} />,
     banner: !fullLayout && <Wrapped2026BannerCard />,
   };
+
+  if (view === 'og') {
+    const ogVariant =
+      getFirstParam(query.variant) === 'tagline' ? 'tagline' : 'stats';
+    const ogModule = getFirstParam(query.module);
+    const ogId = getFirstParam(query.id);
+    if (ogModule !== undefined || ogId !== undefined)
+      return <OgByOperator module={ogModule} id={ogId} variant={ogVariant} />;
+    if (operator) return <OgImage operator={operator} variant={ogVariant} />;
+  }
+
+  if (view === 'share' && operator)
+    return (
+      <WrappedShareView
+        module={scenario.module}
+        id={scenario.id}
+        operator={operator}
+        hasOwnStory={getFirstParam(query.own) === '1'}
+      />
+    );
 
   return (
     <Layout
@@ -114,10 +156,20 @@ const WrappedTestPage: FC = () => {
       <Stack direction="column" gap="md">
         <Stack wrap gap="sm">
           {WRAPPED_SCENARIOS.map(({ key, title }) => (
-            <LocalLink key={key} query={{ scenario: key, view }}>
+            <LocalLink
+              key={key}
+              query={{
+                scenario: key,
+                view,
+                ...(autoplay ? {} : { autoplay: '0' }),
+              }}
+            >
               {title}
             </LocalLink>
           ))}
+          <LocalLink query={{ autoplay: autoplay ? '0' : '1' }}>
+            {autoplay ? 'Autoplay off' : 'Autoplay on'}
+          </LocalLink>
           <LocalLink query={{ state: 'loading' }}>Loading</LocalLink>
           <LocalLink query={{ state: 'error' }}>Error</LocalLink>
         </Stack>
