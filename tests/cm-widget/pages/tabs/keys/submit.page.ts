@@ -38,15 +38,13 @@ export class SubmitPage extends BasePage {
     this.base = new BasePage(page);
     this.formBlock = this.page.getByTestId('submitKeysForm');
     this.rawDepositData = this.formBlock.locator('[name="rawDepositData"]');
-    this.confirmKeysReady = this.formBlock
-      .locator('label:has([name="confirmKeysReady"])')
-      .locator('svg');
+    this.confirmKeysReady = this.formBlock.locator(
+      'label:has([name="confirmKeysReady"])',
+    );
     this.confirmKeysReadyInput = this.formBlock.locator(
       '[name="confirmKeysReady"]',
     );
-    this.submitKeysButton = this.formBlock
-      .getByRole('button')
-      .getByText('Submit keys');
+    this.submitKeysButton = this.formBlock.getByTestId('submitKeysButton');
     this.amountInput = this.formBlock.getByTestId('amountInput');
     this.amountInputText = this.amountInput.locator('..').locator('span');
     this.validationInputError = this.formBlock.getByTestId(

@@ -34,6 +34,13 @@ test.describe(
       },
     );
 
+    test.afterAll(async ({ widgetService }) => {
+      await widgetService.setFeatureFlag(
+        'disableDepositDataSignatureValidation',
+        false,
+      );
+    });
+
     test(qase(87, 'Should failed if uploaded duplicate keys'), async () => {
       const duplicatedKey = keysGeneratorService.generateKeys();
       await keysPage.submitPage.fillKeys([...duplicatedKey, ...duplicatedKey]);

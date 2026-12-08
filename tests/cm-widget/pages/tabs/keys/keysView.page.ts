@@ -6,12 +6,14 @@ export class TableRow {
   statusCell: Locator;
   statusCommentCell: Locator;
   strikesCountCell: Locator;
+  strikesDots: Locator;
 
   constructor(tr: Locator) {
     this.pubkeyCell = tr.getByTestId('pubkeyCell');
     this.statusCell = tr.getByTestId('statusCell');
     this.statusCommentCell = tr.getByTestId('statusCommentCell');
     this.strikesCountCell = tr.getByTestId('strikesCountCell');
+    this.strikesDots = this.strikesCountCell.getByRole('img');
   }
 }
 

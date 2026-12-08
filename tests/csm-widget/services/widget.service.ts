@@ -262,7 +262,8 @@ export class WidgetService {
       if (!rowHeader)
         throw new Error('Failed to get text content from node operator header');
 
-      const match = rowHeader.match(/#(\d+)/);
+      // The type tag ("0x01") follows the name with no separator, e.g. "#5020x01"
+      const match = rowHeader.match(/#(\d+)(?!x)/);
       if (!match) throw new Error('Cannot extract ID from header');
       return Number(match[1]);
     });

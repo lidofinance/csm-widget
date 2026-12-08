@@ -114,8 +114,8 @@ test.describe(
         await test.step('Select the active key and eject', async () => {
           await page.goto('/keys/eject');
           await page
-            .locator('label', { hasText: depositedPubkey.slice(0, 14) })
-            .locator('svg')
+            .getByTestId('keyRow')
+            .filter({ hasText: depositedPubkey.slice(0, 14) })
             .click();
           await page.getByRole('button', { name: 'Eject Keys' }).click();
           await page

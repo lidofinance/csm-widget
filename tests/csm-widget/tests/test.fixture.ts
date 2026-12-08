@@ -114,7 +114,6 @@ export const test = base.extend<
         nodeConfig: {
           ...widgetFullConfig.standConfig.nodeConfig,
           useExternalFork: true,
-          warmUpCallback: warmUpForkedNode.bind(null, csmSDK, secretPhrase),
         },
         browserOptions: {
           headless: true,

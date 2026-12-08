@@ -48,7 +48,7 @@ export class OperatorTypePage extends BasePage {
     this.icsApplyButton = this.icsCard.getByTestId('icsApplyButton');
     this.claimIcsAlert = this.page.getByTestId('claimIcsAlert');
     this.claimAlert = this.page.getByTestId('claimIdvtcAlert');
-    this.claimAlertButton = this.claimAlert.getByRole('button', {
+    this.claimAlertButton = this.claimAlert.getByRole('link', {
       name: 'Go to Claim page',
     });
     this.navClaimCounter = this.page
@@ -70,6 +70,12 @@ export class OperatorTypePage extends BasePage {
   async openIcsOverviewPage() {
     await test.step('Open the ICS overview page', async () => {
       await this.openWithRetry('/type/ics-system', this.pageTitle);
+    });
+  }
+
+  async openIdvtcDescriptionPage() {
+    await test.step('Open the IDVTC description page', async () => {
+      await this.openWithRetry('/type/idvtc-description', this.pageTitle);
     });
   }
 

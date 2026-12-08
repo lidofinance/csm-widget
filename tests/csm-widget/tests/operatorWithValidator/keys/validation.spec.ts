@@ -103,7 +103,7 @@ test.describe(
             await expect(keysPage.submitPage.parsedTab).toBeDisabled();
             await expect(keysPage.submitPage.parametersTab).toBeDisabled();
 
-            // await expect(keysPage.submitPage.amountInput).toBeDisabled();
+            await expect(keysPage.submitPage.amountInput).not.toBeEditable();
             await expect(keysPage.submitPage.submitKeysButton).toBeDisabled();
             await expect(
               keysPage.submitPage.confirmKeysReadyInput,
@@ -136,7 +136,7 @@ test.describe(
             await expect(keysPage.submitPage.parsedTab).toBeDisabled();
             await expect(keysPage.submitPage.parametersTab).toBeDisabled();
 
-            await expect(keysPage.submitPage.amountInput).toBeDisabled();
+            await expect(keysPage.submitPage.amountInput).not.toBeEditable();
             await expect(keysPage.submitPage.submitKeysButton).toBeDisabled();
             await expect(
               keysPage.submitPage.confirmKeysReadyInput,
@@ -167,7 +167,7 @@ test.describe(
             await expect(keysPage.submitPage.parsedTab).toBeDisabled();
             await expect(keysPage.submitPage.parametersTab).toBeDisabled();
 
-            await expect(keysPage.submitPage.amountInput).toBeDisabled();
+            await expect(keysPage.submitPage.amountInput).not.toBeEditable();
             await expect(keysPage.submitPage.submitKeysButton).toBeDisabled();
             await expect(
               keysPage.submitPage.confirmKeysReadyInput,
