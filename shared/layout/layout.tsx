@@ -6,7 +6,6 @@ import {
   PageContent,
   SidebarInset,
   SidebarLayout,
-  SkipLink,
   Stack as AppStack,
 } from '@lidofinance/lido-app-ui';
 import { FC, PropsWithChildren, ReactNode, useContext, useEffect } from 'react';
@@ -61,7 +60,6 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
     <PageDisclaimerProvider>
       <FaqProvider>
         <LibLayout>
-          <SkipLink />
           <TestEnvBanner />
           <SidebarLayout>
             <Navigation />
