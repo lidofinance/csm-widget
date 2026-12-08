@@ -8,7 +8,8 @@ export const notifyCopied = () => {
 
 export const useCopyToClipboard = (text: string): (() => void) => {
   return useCallback(() => {
-    copy(text);
-    notifyCopied();
+    void copy(text, { fallbackToPrompt: true }).then((copied) => {
+      if (copied) notifyCopied();
+    });
   }, [text]);
 };

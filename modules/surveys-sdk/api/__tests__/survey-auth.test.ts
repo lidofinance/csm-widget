@@ -12,6 +12,8 @@ vi.mock('config', () => ({
 import { surveysGetNonce, surveysSignin } from '../survey-auth';
 import { installFetch, lastRequest, makeResponse } from './fetch-mock';
 
+const CS = 'cs';
+
 describe('survey-auth', () => {
   afterEach(() => vi.restoreAllMocks());
 
@@ -47,5 +49,42 @@ describe('survey-auth', () => {
     expect(req.url).toBe('https://surveys.test/auth/signin');
     expect(req.method).toBe('POST');
     expect(req.headers.get('Authorization')).toBeNull();
+  });
+
+  it('surveysGetNonce returns clientSecret from the response', async () => {
+    installFetch(
+      makeResponse(
+        { status: 200, body: { nonce: 'n', clientSecret: CS } },
+        'https://surveys.test/auth/nonce',
+      ),
+    );
+
+    expect(await surveysGetNonce()).toEqual({
+      nonce: 'n',
+      clientSecret: CS,
+    });
+  });
+
+  it('surveysSignin forwards clientSecret only when given', async () => {
+    const signinResponse = () =>
+      makeResponse(
+        { status: 200, body: { access_token: 'a', token_type: 'Bearer' } },
+        'https://surveys.test/auth/signin',
+      );
+
+    let fetchMock = installFetch(signinResponse());
+    await surveysSignin({ message: 'm', signature: 's', clientSecret: CS });
+    expect(JSON.parse(await lastRequest(fetchMock).text())).toEqual({
+      message: 'm',
+      signature: 's',
+      clientSecret: CS,
+    });
+
+    fetchMock = installFetch(signinResponse());
+    await surveysSignin({ message: 'm', signature: 's' });
+    expect(JSON.parse(await lastRequest(fetchMock).text())).toEqual({
+      message: 'm',
+      signature: 's',
+    });
   });
 });

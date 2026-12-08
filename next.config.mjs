@@ -107,6 +107,8 @@ export default withBundleAnalyzer({
       // Tempo Accounts SDK, optional peer dep of @wagmi/connectors v8 reachable only via
       // @wagmi/core's unused `tempo` export; not installed, webpack still resolves it
       accounts: false,
+      // Optional peer of viem's tempo Gateway, same unused path
+      'mppx/client': false,
     };
 
     // Same unused `ox` tempo path: it builds an import specifier at runtime, which webpack
