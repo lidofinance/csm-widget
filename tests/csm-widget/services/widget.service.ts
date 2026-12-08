@@ -255,6 +255,8 @@ export class WidgetService {
     return test.step('Extract node operator id from header', async () => {
       const rowHeader = await this.page
         .getByTestId('nodeOperatorHeader')
+        .getByText(/#\d+$/)
+        .first()
         .textContent();
 
       if (!rowHeader)

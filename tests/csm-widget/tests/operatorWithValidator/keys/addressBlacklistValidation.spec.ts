@@ -41,10 +41,7 @@ test.describe(
 
           const keys = keysGeneratorService.generateKeys();
 
-          const bondTokenElement = keysPage.submitPage.getBondTokenElement(
-            TokenSymbol.ETH,
-          );
-          await bondTokenElement.click();
+          await keysPage.submitPage.selectBondToken(TokenSymbol.ETH);
           await keysPage.submitPage.fillKeys(keys);
           await keysPage.submitPage.page.waitForTimeout(LOW_TIMEOUT);
           await keysPage.submitPage.confirmKeysReady.click();
@@ -59,8 +56,16 @@ test.describe(
 
     test(
       qase(290, 'Should open access denied modal after remove key'),
-      async ({ widgetService }) => {
+      async ({ widgetService, forkActionService }) => {
         const keysPage = widgetService.keysPage;
+
+        await test.step('Set up: add a non-deposited key to remove', async () => {
+          await forkActionService.addKeys(
+            PRESETS.FULL_OPERATOR.noId as number,
+            1,
+          );
+        });
+
         await keysPage.removePage.open();
 
         await test.step('Select and remove key', async () => {

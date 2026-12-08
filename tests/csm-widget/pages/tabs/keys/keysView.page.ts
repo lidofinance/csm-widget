@@ -6,12 +6,14 @@ export class TableRow {
   statusCell: Locator;
   statusCommentCell: Locator;
   strikesCountCell: Locator;
+  strikesDots: Locator;
 
   constructor(tr: Locator) {
     this.pubkeyCell = tr.getByTestId('pubkeyCell');
     this.statusCell = tr.getByTestId('statusCell');
     this.statusCommentCell = tr.getByTestId('statusCommentCell');
     this.strikesCountCell = tr.getByTestId('strikesCountCell');
+    this.strikesDots = this.strikesCountCell.getByRole('img');
   }
 }
 
@@ -30,8 +32,9 @@ export class KeysViewPage {
     this.viewKeysBlock = this.page.locator('[data-testid="viewKeysBlock"]');
     this.table = this.viewKeysBlock.locator('tbody');
     this.tableRows = this.viewKeysBlock.locator('tbody >> tr');
-    // lido-ui select with no test id: its read-only input shows "<n> rows"
-    this.pageSizeSelect = this.page.locator('input[value$=" rows"]');
+    this.pageSizeSelect = this.viewKeysBlock.getByRole('combobox', {
+      name: 'Records per page',
+    });
     this.loader = this.viewKeysBlock.getByTestId('loader');
   }
 
@@ -71,8 +74,8 @@ export class KeysViewPage {
   async showAllKeys() {
     await test.step('Show 100 keys per page', async () => {
       await this.pageSizeSelect.click();
-      await this.page.getByRole('option', { name: '100 rows' }).click();
-      await expect(this.pageSizeSelect).toHaveValue('100 rows');
+      await this.page.getByRole('option', { name: '100', exact: true }).click();
+      await expect(this.pageSizeSelect).toHaveText('100');
     });
   }
 

@@ -1,6 +1,9 @@
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { Locator, Page, test } from '@playwright/test';
-import { TokenSymbol } from 'tests/shared/consts/common.const';
+import {
+  BOND_TOKEN_OPTION_TEST_ID,
+  TokenSymbol,
+} from 'tests/shared/consts/common.const';
 import { BasePage } from '../../../../shared/pages/base.page';
 import { LOW_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { DepositKey } from 'tests/shared/services/keysGenerator.service';
@@ -75,8 +78,17 @@ export class SubmitPage extends BasePage {
     });
   }
 
-  getBondTokenElement(tokenSymbol: TokenSymbol | TOKENS) {
-    return this.formBlock.locator(`label:has([value="${tokenSymbol}"])`);
+  async selectBondToken(tokenSymbol: TokenSymbol | TOKENS) {
+    await test.step(`Select ${tokenSymbol} bond token`, async () => {
+      await this.formBlock.getByTestId('tokenSelectTrigger').click();
+      // the options panel is portaled to <body>, outside the form
+      await this.page
+        .getByTestId('tokenSelectPanel')
+        .getByTestId(
+          BOND_TOKEN_OPTION_TEST_ID[tokenSymbol.toUpperCase() as TokenSymbol],
+        )
+        .click();
+    });
   }
 
   async fillKeys(keys: DepositKey[] | DepositKey) {
@@ -97,8 +109,7 @@ export class SubmitPage extends BasePage {
     tokenSymbol: TokenSymbol | TOKENS = TokenSymbol.STETH,
   ) {
     await test.step('Fill keys and click Submit', async () => {
-      const bondTokenElement = this.getBondTokenElement(tokenSymbol);
-      await bondTokenElement.click();
+      await this.selectBondToken(tokenSymbol);
       await this.fillKeys(keys);
       await this.page.waitForTimeout(LOW_TIMEOUT);
       await this.confirmKeysReady.click();

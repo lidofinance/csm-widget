@@ -33,7 +33,7 @@ export class BasePage {
     try {
       await this.page.goto(url);
 
-      await test.step('Wait for balance to load', async () => {
+      await test.step('Wait for expected element to load', async () => {
         if (Array.isArray(textLocatorForWaiting)) {
           for (const locator of textLocatorForWaiting) {
             await this.waitForTextContent(locator, 180000);

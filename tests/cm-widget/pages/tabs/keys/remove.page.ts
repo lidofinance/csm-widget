@@ -21,13 +21,13 @@ export class RemovePage extends BasePage {
     super(page);
     this.page = page;
     this.removeKeysForm = this.page.getByTestId('removeKeysForm');
-    this.keyCheckbox = this.removeKeysForm.locator('label >> svg');
+    this.keyCheckbox = this.removeKeysForm.getByTestId('keyRow');
     this.numberOfKeysToRemove = this.removeKeysForm.getByTestId(
       'numbersOfKeysToRemove',
     );
-    this.numberOfKeysToRemoveValue = this.numberOfKeysToRemove
-      .locator('div')
-      .nth(1);
+    this.numberOfKeysToRemoveValue = this.removeKeysForm.getByTestId(
+      'numbersOfKeysToRemoveValue',
+    );
     this.ejectionCostInput = this.removeKeysForm.getByTestId(
       'ejectionCostAmountInput',
     );
@@ -41,9 +41,7 @@ export class RemovePage extends BasePage {
     this.excessBondAfterExecution = this.removeKeysForm.getByTestId(
       'excessBondAfterExecution',
     );
-    this.removeKeysButton = this.removeKeysForm.getByRole('button', {
-      name: 'Remove Keys',
-    });
+    this.removeKeysButton = this.removeKeysForm.getByTestId('removeKeysButton');
   }
 
   async open() {
@@ -54,13 +52,11 @@ export class RemovePage extends BasePage {
 
   getCheckboxByAddress(key: string) {
     const trimmedPubkey = trimAddress(`0x${key}`, 16);
-    return this.page
-      .locator('label', { hasText: trimmedPubkey })
-      .locator('svg');
+    return this.page.getByTestId('keyRow').filter({ hasText: trimmedPubkey });
   }
 
   async getRandomKeys(count = 1) {
-    const checkboxes = this.removeKeysForm.locator('label >> svg');
+    const checkboxes = this.keyCheckbox;
     const elCount = await checkboxes.count();
 
     if (count > elCount) {

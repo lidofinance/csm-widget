@@ -65,9 +65,9 @@ test.describe(
               'Expected that value of status cell wont be empty.',
             ).not.toBeEmpty();
             await expect(
-              key.strikesCountCell,
+              key.strikesDots,
               'Expected that strikes value  wont be empty.',
-            ).not.toBeEmpty();
+            ).toHaveAttribute('aria-label', /^\d+\/\d+ strikes$/);
           }
         });
       },
@@ -88,11 +88,12 @@ test.describe(
             `There is no key with ${statusExpectedCommentData.status} status`,
           );
 
-          const strikesCount = await keyRow?.strikesCountCell.textContent();
+          const strikesCount =
+            await keyRow?.strikesDots.getAttribute('aria-label');
           // @ts-expect-error keyRow is checked by test.skip
           const statusCommentCell = keyRow.statusCommentCell;
 
-          if (strikesCount === '0/3') {
+          if (strikesCount?.startsWith('0/')) {
             await test.step('Check comment for key without strikes', async () => {
               if (statusExpectedCommentData.defaultCommentText) {
                 await expect(statusCommentCell).toContainText(

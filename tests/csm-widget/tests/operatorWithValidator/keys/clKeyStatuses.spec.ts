@@ -58,7 +58,10 @@ test.describe(
 
       await test.step('Check status, strikes and comment', async () => {
         await expect(keyRow.statusCell).toHaveText('Active');
-        await expect(keyRow.strikesCountCell).toHaveText(/^0\/\d+$/);
+        await expect(keyRow.strikesDots).toHaveAttribute(
+          'aria-label',
+          /^0\/\d+ strikes$/,
+        );
         await expect(keyRow.statusCommentCell).toBeEmpty();
       });
     });

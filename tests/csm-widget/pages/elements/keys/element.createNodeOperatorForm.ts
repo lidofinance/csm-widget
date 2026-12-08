@@ -1,6 +1,7 @@
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { Locator, Page, expect, test } from '@playwright/test';
 import {
+  BOND_TOKEN_OPTION_TEST_ID,
   EXTRA_PER_KEY,
   FIRST_BOND,
   TokenSymbol,
@@ -63,14 +64,22 @@ export class CreateNodeOperatorForm {
     this.depositDataRow = this.formBlock.getByTestId('deposit-data-row');
   }
 
-  getBondTokenElement(tokenSymbol: TokenSymbol | TOKENS) {
-    return this.formBlock.locator(`label:has([value="${tokenSymbol}"])`);
+  async selectBondToken(tokenSymbol: TokenSymbol | TOKENS) {
+    await test.step(`Select ${tokenSymbol} bond token`, async () => {
+      await this.formBlock.getByTestId('tokenSelectTrigger').click();
+      // the options panel is portaled to <body>, outside the form
+      await this.page
+        .getByTestId('tokenSelectPanel')
+        .getByTestId(
+          BOND_TOKEN_OPTION_TEST_ID[tokenSymbol.toUpperCase() as TokenSymbol],
+        )
+        .click();
+    });
   }
 
   async selectTab(tabName: 'JSON' | 'Parsed' | 'Parameters') {
     return test.step(`Select "${tabName}" tab`, async () => {
-      const tab = this.formBlock.getByRole('button').getByText(tabName);
-      await tab.click();
+      await this.formBlock.getByTestId(`tab-button-${tabName}`).click();
     });
   }
 
@@ -83,8 +92,7 @@ export class CreateNodeOperatorForm {
 
   async addNewKeys(keys: DepositKey[], tokenSymbol: TokenSymbol) {
     await test.step('Add new keys', async () => {
-      const bondTokenElement = this.getBondTokenElement(tokenSymbol);
-      await bondTokenElement.click();
+      await this.selectBondToken(tokenSymbol);
       await this.fillKeys(keys);
       // This formula follows the Bond Curve model:
       // https://operatorportal.lido.fi/modules/community-staking-module#block-2d1c307d95fc4f8ab7c32b7584f795cf
@@ -102,7 +110,7 @@ export class CreateNodeOperatorForm {
 
   async submitNewKeys(keys: DepositKey[], tokenSymbol: TokenSymbol) {
     await test.step('Create operator with new key(s)', async () => {
-      await this.getBondTokenElement(tokenSymbol).click();
+      await this.selectBondToken(tokenSymbol);
       await this.fillKeys(keys);
       await this.confirmKeysReady.click();
       await this.submitKeysButton.click();
