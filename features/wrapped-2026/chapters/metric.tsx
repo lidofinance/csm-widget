@@ -1,7 +1,9 @@
 import { FC } from 'react';
 import styled from 'styled-components';
 import { NAV_MOBILE_MEDIA } from 'styles/constants';
-import { MetricLabel, MetricValue } from '../story/styles';
+import { countUp } from '../logic/count-up';
+import { MetricLabel, MetricValue, VisuallyHidden } from '../story/styles';
+import { useCountUp } from './use-count-up';
 
 const Pair = styled.div<{ $stacked: boolean }>`
   display: flex;
@@ -19,14 +21,32 @@ const Cell = styled.div`
   min-width: 0;
 `;
 
+const Digits = styled.span`
+  font-variant-numeric: tabular-nums;
+`;
+
 type MetricProps = { value: string; label: string; size?: number };
 
-export const Metric: FC<MetricProps> = ({ value, label, size }) => (
-  <Cell>
-    <MetricValue $size={size}>{value}</MetricValue>
-    <MetricLabel>{label}</MetricLabel>
-  </Cell>
-);
+export const Metric: FC<MetricProps & { order?: number }> = ({
+  value,
+  label,
+  size,
+  order = 0,
+}) => {
+  const ref = useCountUp(value, order);
+
+  return (
+    <Cell>
+      <MetricValue $size={size}>
+        <Digits ref={ref} aria-hidden>
+          {countUp(value, 0)}
+        </Digits>
+        <VisuallyHidden as="span">{value}</VisuallyHidden>
+      </MetricValue>
+      <MetricLabel>{label}</MetricLabel>
+    </Cell>
+  );
+};
 
 export const MetricPair: FC<{
   metrics: (MetricProps | false)[];
@@ -35,8 +55,8 @@ export const MetricPair: FC<{
   <Pair $stacked={stacked}>
     {metrics
       .filter((m): m is MetricProps => !!m)
-      .map((m) => (
-        <Metric key={m.label} {...m} />
+      .map((m, order) => (
+        <Metric key={m.label} order={order} {...m} />
       ))}
   </Pair>
 );

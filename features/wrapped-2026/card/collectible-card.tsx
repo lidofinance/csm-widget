@@ -1,5 +1,5 @@
 import { CSSProperties, forwardRef } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { CARD_DROP, CARD_LAYERS, IDENTITY_ART } from '../assets';
 import { COPY, IDENTITY_COPY } from '../copy';
 import type { OperatorStats } from '../data/types';
@@ -77,13 +77,11 @@ const Summary = styled.div`
   white-space: nowrap;
 `;
 
-const Metrics = styled.div`
+const statsBox = css`
   position: absolute;
   left: 21.27px;
-  top: 380.77px;
   box-sizing: border-box;
   width: 335px;
-  height: 68px;
   border-radius: 16.2px;
   border: 1.08px solid rgba(217, 219, 255, 0.49);
   background: linear-gradient(
@@ -92,8 +90,30 @@ const Metrics = styled.div`
     rgba(37, 39, 93, 0.38) 52%,
     rgba(164, 204, 255, 0.26) 100%
   );
+`;
+
+const Metrics = styled.div`
+  ${statsBox}
+  top: 380.77px;
+  height: 68px;
   display: flex;
   padding: 11.9px 10.8px 0;
+`;
+
+const TaglineBox = styled.div`
+  ${statsBox}
+  /* Metrics ends at top 380.77 + 68 inside the 471.54px padding box */
+  bottom: 22.77px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.4px;
+  text-align: center;
+  text-wrap: balance;
 `;
 
 const Cell = styled.div`
@@ -152,14 +172,19 @@ const place = ([left, top, width, height]: Box): CSSProperties => ({
   height,
 });
 
-type CollectibleCardProps = { operator: OperatorStats; className?: string };
+type CollectibleCardProps = {
+  operator: OperatorStats;
+  variant?: 'stats' | 'tagline';
+  className?: string;
+};
 
 export const CollectibleCard = forwardRef<HTMLDivElement, CollectibleCardProps>(
-  ({ operator, className }, ref) => {
+  ({ operator, variant = 'stats', className }, ref) => {
     const { identity, operatorType } = operator;
     const theme = CARD_THEMES[identity];
     const layers = CARD_LAYERS[identity];
     const { summary, metrics } = cardFields(operator);
+    const { tagline } = IDENTITY_COPY[identity];
     const sizes = CARD_TITLE_SIZES[identity];
     const artBox: Box =
       identity === 'BLOCK_WHISPERER'
@@ -215,24 +240,32 @@ export const CollectibleCard = forwardRef<HTMLDivElement, CollectibleCardProps>(
               ))
             : IDENTITY_COPY[identity].title}
         </Title>
-        {summary.length > 0 && (
-          <Summary>
-            {summary.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </Summary>
+        {variant === 'tagline' ? (
+          <TaglineBox>{tagline}</TaglineBox>
+        ) : (
+          <>
+            {summary.length > 0 && (
+              <Summary>
+                {summary.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </Summary>
+            )}
+            {metrics.length > 0 && (
+              <Metrics>
+                {metrics.map(({ label, value }) => (
+                  <Cell key={label}>
+                    <MetricLabel>{label}</MetricLabel>
+                    <MetricValue>{value}</MetricValue>
+                  </Cell>
+                ))}
+              </Metrics>
+            )}
+            {operatorType && (
+              <Badge src={layers.typeBadge[operatorType]} alt="" />
+            )}
+          </>
         )}
-        {metrics.length > 0 && (
-          <Metrics>
-            {metrics.map(({ label, value }) => (
-              <Cell key={label}>
-                <MetricLabel>{label}</MetricLabel>
-                <MetricValue>{value}</MetricValue>
-              </Cell>
-            ))}
-          </Metrics>
-        )}
-        {operatorType && <Badge src={layers.typeBadge[operatorType]} alt="" />}
       </Root>
     );
   },

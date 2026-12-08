@@ -88,6 +88,9 @@ export const enum MATOMO_CLICK_EVENTS_TYPES {
   wrapped2026Replay = 'wrapped2026Replay',
   wrapped2026Download = 'wrapped2026Download',
   wrapped2026ShareX = 'wrapped2026ShareX',
+  wrapped2026ShareNative = 'wrapped2026ShareNative',
+  wrapped2026CopyLink = 'wrapped2026CopyLink',
+  wrapped2026ShareCta = 'wrapped2026ShareCta',
   wrapped2026BannerClick = 'wrapped2026BannerClick',
   wrapped2026NavClick = 'wrapped2026NavClick',
   // Dashboard
@@ -410,6 +413,18 @@ export const MATOMO_CLICK_EVENTS: Record<
   [MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareX]: createEvent(
     'Click «Share on X» on Wrapped 2026',
     'wrapped_2026_share_x',
+  ),
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareNative]: createEvent(
+    'Share Wrapped 2026 card via system share sheet',
+    'wrapped_2026_share_native',
+  ),
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026CopyLink]: createEvent(
+    'Copy Wrapped 2026 share link',
+    'wrapped_2026_copy_link',
+  ),
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareCta]: createEvent(
+    'Click CTA on Wrapped 2026 share page',
+    'wrapped_2026_share_cta',
   ),
   [MATOMO_CLICK_EVENTS_TYPES.wrapped2026BannerClick]: createEvent(
     'Click Wrapped 2026 dashboard banner',

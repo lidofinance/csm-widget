@@ -14,7 +14,7 @@ export const TypeChapter: FC<ChapterProps> = ({ network, operator }) => {
   const { operators, acceptanceRatePct } = network[type];
 
   return (
-    <ChapterLayout art={TYPE_ART[type]} nav={<StoryNav />}>
+    <ChapterLayout art={TYPE_ART[type]} artEffect="emblem" nav={<StoryNav />}>
       <StoryTitle>{TYPE_COPY[type].title}</StoryTitle>
       <MetricPair
         metrics={[

@@ -8,16 +8,9 @@ export const CardSlot = styled.div`
   align-items: center;
   justify-content: center;
 
-  > * {
-    transform: rotate(-3deg) scale(1.0642);
-  }
-
   ${NAV_MOBILE_MEDIA} {
     width: 336px;
+    max-width: 100%;
     height: 410px;
-
-    > * {
-      transform: rotate(-3deg) scale(0.7629);
-    }
   }
 `;

@@ -16,6 +16,7 @@ export const PerformanceChapter: FC<ChapterProps> = ({ operator }) => {
   return (
     <ChapterLayout
       artNode={<CalendarRing monthly={monthlyPerformanceBp} best={bestMonth} />}
+      artEffect="ring"
       nav={<StoryNav />}
     >
       <StoryTitle>{COPY.performance.title}</StoryTitle>
@@ -28,8 +29,7 @@ export const PerformanceChapter: FC<ChapterProps> = ({ operator }) => {
             label: COPY.performance.avgLabel,
           },
           bestMonth !== null &&
-            bestBp !== null &&
-            bestBp !== undefined && {
+            bestBp !== null && {
               size: 60,
               value: formatBp(bestBp),
               label: COPY.performance.bestLabel(monthName(bestMonth)),

@@ -12,8 +12,9 @@ const moduleName = moduleMode.toLowerCase();
 
 // cache control
 export const CACHE_CONTROL_PAGES = [
-  // documents — statically prerendered, same HTML for every visitor; uncovered
-  // routes get Next's 1-year s-maxage, which outlives build chunk hashes
+  // documents — same HTML for every visitor; uncovered prerendered routes get
+  // Next's 1-year s-maxage, which outlives build chunk hashes, and the one SSR
+  // route (wrapped share) would get no-store
   '/',
   '/group',
   '/monitoring',

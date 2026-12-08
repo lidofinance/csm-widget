@@ -6,7 +6,8 @@ import {
   buildShareUrl,
   buildTweetText,
   buildTweetUrl,
-  parseShareParams,
+  parseModuleSlug,
+  toModuleSlug,
 } from './share';
 
 const op = findScenario('full-ics').data.operator as OperatorStats;
@@ -14,8 +15,23 @@ const op = findScenario('full-ics').data.operator as OperatorStats;
 describe('share helpers', () => {
   it('buildShareUrl points at the public share page', () => {
     expect(buildShareUrl('https://csm.lido.fi', 'CSM_02', '7')).toBe(
-      'https://csm.lido.fi/wrapped-2026/share?module=CSM_02&id=7',
+      'https://csm.lido.fi/wrapped-2026/share/csm_02/7',
     );
+  });
+
+  it.each([
+    ['csm', 'CSM'],
+    ['csm_02', 'CSM_02'],
+    ['CSM', null],
+    ['cm', null],
+    ['', null],
+    [undefined, null],
+  ])('parseModuleSlug(%o)', (slug, expected) => {
+    expect(parseModuleSlug(slug)).toBe(expected);
+  });
+
+  it('toModuleSlug round-trips', () => {
+    expect(parseModuleSlug(toModuleSlug('CSM_02'))).toBe('CSM_02');
   });
 
   it('buildTweetUrl encodes text and url', () => {
@@ -74,25 +90,5 @@ describe('share helpers', () => {
     expect(buildCardFileName('CSM_02', '7')).toBe(
       'csm-wrapped-2026-csm_02-7.png',
     );
-  });
-
-  it.each([
-    [
-      { module: 'CSM', id: '5' },
-      { module: 'CSM', id: '5' },
-    ],
-    [
-      { module: 'CSM_02', id: '0' },
-      { module: 'CSM_02', id: '0' },
-    ],
-    [{ module: 'CM', id: '5' }, null],
-    [{ module: 'CSM', id: '-1' }, null],
-    [{ module: 'CSM', id: '1e3' }, null],
-    [{ module: 'CSM' }, null],
-    [{}, null],
-    [{ module: 'cm', id: '-1' }, null],
-    [{ module: 'CSM', id: ['5'] }, null],
-  ])('parseShareParams(%o)', (query, expected) => {
-    expect(parseShareParams(query)).toEqual(expected);
   });
 });

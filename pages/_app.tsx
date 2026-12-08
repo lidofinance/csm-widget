@@ -18,6 +18,7 @@ import {
 } from 'shared/components';
 import { useIsClient } from 'shared/hooks';
 import { SVGGradientDefs } from 'shared/components/svg-gradient-defs/svg-gradient-defs';
+import type { PageMeta } from 'types';
 import { nprogress } from 'utils';
 import { MaintenancePage } from 'features/welcome/maintenance-page';
 
@@ -35,6 +36,7 @@ const MemoApp = memo(App);
 type AppParams = {
   isError?: boolean;
   dummy?: boolean;
+  meta?: PageMeta;
 };
 
 const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
@@ -53,7 +55,32 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
           name="viewport"
           content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
         />
-        <title>{`${moduleMeta.shortTitle} | Lido`}</title>
+        <title>
+          {pageProps?.meta?.title ?? `${moduleMeta.shortTitle} | Lido`}
+        </title>
+        {pageProps?.meta && (
+          <>
+            <meta name="description" content={pageProps.meta.description} />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content={pageProps.meta.title} />
+            <meta
+              property="og:description"
+              content={pageProps.meta.description}
+            />
+            <meta property="og:image" content={pageProps.meta.image} />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" content={pageProps.meta.title} />
+            <meta
+              name="twitter:description"
+              content={pageProps.meta.description}
+            />
+            <meta name="twitter:image" content={pageProps.meta.image} />
+            <meta name="twitter:site" content="@lidofinance" />
+            {pageProps.meta.noindex && (
+              <meta name="robots" content="noindex, nofollow" />
+            )}
+          </>
+        )}
       </Head>
       {isMounted ? (
         <Providers

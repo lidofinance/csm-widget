@@ -1,17 +1,9 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { NAV_MOBILE_MEDIA } from 'styles/constants';
+import { REWIND_FADE_MS } from '../logic/story-nav';
+import { backgroundDrift, EASE, reducedMotion, rewindOut } from './motion';
 
-export const StoryFrame = styled.div`
-  && {
-    width: min(1000px, calc(100vw - 2 * var(--layout-side-width) - 64px));
-  }
-  aspect-ratio: 4 / 3;
-  align-self: center;
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-  color: #f9faff;
-  font-family: Manrope, sans-serif;
+export const storyBackground = css`
   background:
     radial-gradient(
       51.5% 45.5% at 51% 49%,
@@ -48,6 +40,18 @@ export const StoryFrame = styled.div`
       #29295d 79%,
       #202049 100%
     );
+`;
+
+export const STORY_W = 1000;
+export const STORY_H = 750;
+
+export const StoryViewport = styled.div`
+  && {
+    width: min(${STORY_W}px, calc(100vw - 2 * var(--layout-side-width) - 64px));
+  }
+  aspect-ratio: 4 / 3;
+  align-self: center;
+  min-height: 0;
 
   ${NAV_MOBILE_MEDIA} {
     && {
@@ -55,37 +59,130 @@ export const StoryFrame = styled.div`
     }
     margin-inline: calc(-1 * var(--layout-gutter));
     aspect-ratio: auto;
+  }
+`;
+
+export const StoryFrame = styled.div`
+  width: ${STORY_W}px;
+  height: ${STORY_H}px;
+  transform-origin: 0 0;
+  transform: scale(var(--story-scale, 1));
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #f9faff;
+  font-family: Manrope, sans-serif;
+  touch-action: pan-y;
+  isolation: isolate;
+  ${storyBackground}
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    ${storyBackground}
+    animation: ${backgroundDrift} 24s ease-in-out infinite;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29' opacity='.6'/%3E%3C/svg%3E");
+    opacity: 0.08;
+  }
+
+  &[data-paused='true']::after,
+  &[data-paused='true'],
+  &[data-paused='true'] *,
+  &[data-paused='true'] *::before,
+  &[data-paused='true'] *::after {
+    animation-play-state: paused !important;
+  }
+
+  &[data-rewinding] > :not([data-story-chrome]) {
+    animation: ${rewindOut} ${REWIND_FADE_MS}ms ${EASE} both;
+  }
+
+  ${reducedMotion(css`
+    &,
+    &::after,
+    & *,
+    & *::before,
+    & *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  `)}
+
+  ${NAV_MOBILE_MEDIA} {
+    width: 100%;
+    height: auto;
+    transform: none;
     min-height: max(844px, calc(100dvh - 64px));
     border-radius: 0;
     padding-inline: 27px;
   }
 `;
 
-export const PillButton = styled.button`
+export const VisuallyHidden = styled.div`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+`;
+
+const roundButton = css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 48px;
-  width: 218px;
   padding: 0;
-  border: 0;
+  border: 1px solid #fff;
   border-radius: 24px;
-  background: #fff;
-  color: #000;
-  font:
-    700 14px/20px Manrope,
-    sans-serif;
   cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
 
-  &:disabled {
-    opacity: 0.6;
-    cursor: default;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
   }
 
   svg {
     width: 20px;
     height: 20px;
+  }
+`;
+
+export const PillButton = styled.button`
+  ${roundButton}
+  gap: 8px;
+  height: 48px;
+  width: 218px;
+  background: #fff;
+  color: #000;
+  font:
+    700 14px/20px Manrope,
+    sans-serif;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: #eaf3ff;
+      border-color: #eaf3ff;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
   }
 
   ${NAV_MOBILE_MEDIA} {
@@ -96,22 +193,17 @@ export const PillButton = styled.button`
 `;
 
 export const CircleButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  ${roundButton}
   flex: none;
   width: 48px;
   height: 48px;
-  padding: 0;
-  border: 1px solid #fff;
-  border-radius: 24px;
   background: transparent;
   color: #fff;
-  cursor: pointer;
 
-  svg {
-    width: 20px;
-    height: 20px;
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.125);
+    }
   }
 
   ${NAV_MOBILE_MEDIA} {
@@ -136,11 +228,7 @@ export const StoryTitle = styled.h2<{ $size?: number }>`
   }
 `;
 
-export const MetricValue = styled.div<{ $size?: number }>`
-  font-weight: 800;
-  font-size: ${({ $size = 100 }) => $size}px;
-  line-height: 1;
-  letter-spacing: -5.6px;
+export const gradientText = css`
   background-image: linear-gradient(
     28.04deg,
     #f5fdff 6.53%,
@@ -150,6 +238,14 @@ export const MetricValue = styled.div<{ $size?: number }>`
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+`;
+
+export const MetricValue = styled.div<{ $size?: number }>`
+  font-weight: 800;
+  font-size: ${({ $size = 100 }) => $size}px;
+  line-height: 1;
+  letter-spacing: -5.6px;
+  ${gradientText}
 
   ${NAV_MOBILE_MEDIA} {
     font-size: ${({ $size = 100 }) => Math.round($size * 0.7)}px;
