@@ -1,25 +1,27 @@
-import { CookieThemeProvider } from '@lidofinance/lido-ui';
+import {
+  CookieThemeProvider,
+  LinkProvider,
+  Toaster,
+} from '@lidofinance/lido-app-ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { FC, PropsWithChildren } from 'react';
 
 import { ConfigProvider } from 'config';
-import { GlobalStyle } from 'styles';
 
 import { SurveysAuthProvider } from 'modules/surveys-sdk';
 import { NodeOperatorProvider, Web3Provider } from 'modules/web3';
-import { AlertProvider, AlertsWatcherProvider } from 'shared/alerts';
-import { GateSupported } from 'shared/navigate';
-import { SelectOperatorWatcher } from 'shared/node-operator/switch-modal';
+import { ShowFlagsProvider } from 'shared/hooks';
+import { AppLink, ExternalLink } from 'shared/navigate';
+import { SelectOperatorGate } from 'shared/node-operator/choose-operator-modal';
+import { NotificationsProvider } from 'shared/notifications';
 import { hashKey } from 'utils';
-import { AddressValidationProvider } from './address-validation-provider';
-import { AppFlagProvider } from './app-flag';
-import { InpageNavigationProvider } from './inpage-navigation';
-import { ModalProvider } from './modal-provider';
-import { ModifyProvider } from './modify-provider';
+import { AddressValidationProvider } from 'shared/address-validation';
+import { AppEffects } from './app-effects';
+import { ModalProvider } from 'shared/modal';
+import { SecurityStatusBanner } from 'shared/components/security-status-banner';
 
 type Props = {
-  dummy?: boolean;
-  skipWatcher?: boolean;
+  web3: boolean;
 };
 
 const queryClient = new QueryClient({
@@ -31,48 +33,40 @@ const queryClient = new QueryClient({
   },
 });
 
-export const Providers: FC<PropsWithChildren<Props>> = ({
-  children,
-  dummy,
-  skipWatcher,
-}) => (
+const OperatorProviders: FC<PropsWithChildren> = ({ children }) => (
+  <Web3Provider>
+    <AddressValidationProvider>
+      <NodeOperatorProvider>
+        <ShowFlagsProvider>
+          <ModalProvider>
+            <NotificationsProvider>
+              <SelectOperatorGate />
+              <SurveysAuthProvider>
+                {children}
+                <SecurityStatusBanner />
+              </SurveysAuthProvider>
+            </NotificationsProvider>
+          </ModalProvider>
+        </ShowFlagsProvider>
+      </NodeOperatorProvider>
+    </AddressValidationProvider>
+  </Web3Provider>
+);
+
+export const Providers: FC<PropsWithChildren<Props>> = ({ children, web3 }) => (
   <QueryClientProvider client={queryClient}>
     <ConfigProvider>
-      <AppFlagProvider>
-        <ModifyProvider>
-          <CookieThemeProvider>
-            <GlobalStyle />
-            <InpageNavigationProvider>
-              <AlertProvider>
-                {dummy ? (
-                  <ModalProvider>{children}</ModalProvider>
-                ) : (
-                  <Web3Provider>
-                    <AddressValidationProvider>
-                      <GateSupported>
-                        <NodeOperatorProvider>
-                          <ModalProvider>
-                            <SelectOperatorWatcher />
-                            <SurveysAuthProvider>
-                              {skipWatcher ? (
-                                children
-                              ) : (
-                                <AlertsWatcherProvider>
-                                  {children}
-                                </AlertsWatcherProvider>
-                              )}
-                            </SurveysAuthProvider>
-                          </ModalProvider>
-                        </NodeOperatorProvider>
-                      </GateSupported>
-                    </AddressValidationProvider>
-                  </Web3Provider>
-                )}
-              </AlertProvider>
-            </InpageNavigationProvider>
-          </CookieThemeProvider>
-        </ModifyProvider>
-      </AppFlagProvider>
+      <AppEffects />
+      <CookieThemeProvider>
+        <LinkProvider component={AppLink} externalComponent={ExternalLink}>
+          {web3 ? (
+            <OperatorProviders>{children}</OperatorProviders>
+          ) : (
+            <ModalProvider>{children}</ModalProvider>
+          )}
+          <Toaster position="bottom-center" />
+        </LinkProvider>
+      </CookieThemeProvider>
     </ConfigProvider>
   </QueryClientProvider>
 );

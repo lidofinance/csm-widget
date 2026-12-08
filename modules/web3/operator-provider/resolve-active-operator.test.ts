@@ -67,6 +67,15 @@ describe('resolveActiveOperator', () => {
     expect(result.operator).toBe(freshA);
   });
 
+  it('accepts a bare (id, module) ref as the active pick', () => {
+    expect(
+      resolveActiveOperator([opA, opB], undefined, {
+        nodeOperatorId: 2n,
+        module: CSM,
+      }),
+    ).toEqual({ operator: opB, needsSelection: false });
+  });
+
   it('falls through to the cache when the active operator is no longer in the list', () => {
     expect(resolveActiveOperator([opB, opC], refOf(opC), opA)).toEqual({
       operator: opC,

@@ -1,6 +1,6 @@
 import { useDappStatus } from 'modules/web3';
-import { useAddressValidation } from 'providers/address-validation-provider';
-import { useModalActions } from 'providers/modal-provider';
+import { useAddressValidation } from 'shared/address-validation';
+import { useModalActions } from 'shared/modal';
 import { FC, PropsWithChildren, useCallback, useMemo, useRef } from 'react';
 import { useSessionStorage } from 'shared/hooks';
 import invariant from 'tiny-invariant';
@@ -32,7 +32,7 @@ export const SiweAuthProvider: FC<PropsWithChildren<SiweAuthProviderProps>> = ({
   const { address } = useDappStatus();
   const siwe = useSiwe({ statement: SIWE_STATEMENT });
   const [token, setToken] = useSessionStorage<string | undefined>(
-    `siwe-token-${address}`,
+    address ? `siwe-token-${address}` : undefined,
     undefined,
   );
   // Prevents concurrent signIn() calls when multiple queries expire simultaneously.

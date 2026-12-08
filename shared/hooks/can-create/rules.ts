@@ -1,4 +1,4 @@
-import type { AddressProof } from '@lidofinance/lido-csm-sdk';
+import type { AddressProof, MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 
 export const hasUnconsumedProof = (proof: AddressProof | undefined): boolean =>
   !!proof?.proof && !proof.isConsumed;
@@ -48,3 +48,11 @@ export const resolvePairedOptionKind = (
   if (!applyEnabled || isPaused || proof?.isConsumed) return null;
   return 'apply';
 };
+
+export const hasOperatorOnCurve = (
+  operators: { module: MODULE_NAME; curveId: bigint }[] | undefined,
+  module: MODULE_NAME,
+  curveId: bigint | undefined,
+): boolean =>
+  curveId !== undefined &&
+  !!operators?.some((op) => op.module === module && op.curveId === curveId);

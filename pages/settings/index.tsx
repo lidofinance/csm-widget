@@ -1,10 +1,11 @@
 import { PATH } from 'consts/urls';
-import { GateLoaded, Navigate } from 'shared/navigate';
+import { SettingsPage } from 'features/settings';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <GateLoaded>
-    <Navigate path={PATH.SETTINGS_ROLES} />
-  </GateLoaded>
+  <PageGate path={PATH.SETTINGS}>
+    <SettingsPage />
+  </PageGate>
 );
 
 export default Page;

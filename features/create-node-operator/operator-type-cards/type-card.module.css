@@ -1,0 +1,9 @@
+@media (--lido-app-ui-breakpoint-md-up) {
+  .tagline {
+    min-height: 48px;
+  }
+}
+
+.button.button.button {
+  white-space: nowrap;
+}

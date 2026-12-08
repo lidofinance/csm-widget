@@ -1,13 +1,12 @@
 import { PATH } from 'consts/urls';
-import { RemoveKeysPage } from 'features/remove-keys';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { Navigate, PageGate } from 'shared/navigate';
+
+const QUERY = { mode: 'remove' };
 
 const Page = () => (
-  <GateLoaded>
-    <Gate rule="HAS_MANAGER_ROLE" fallback={<Navigate path={PATH.KEYS} />}>
-      <RemoveKeysPage />
-    </Gate>
-  </GateLoaded>
+  <PageGate>
+    <Navigate replace path={PATH.KEYS_DELETE} query={QUERY} />
+  </PageGate>
 );
 
 export default Page;

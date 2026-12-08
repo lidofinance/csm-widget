@@ -1,4 +1,4 @@
-import { ModalComponentType, useModal } from 'providers/modal-provider';
+import { ModalComponentType, useModal } from 'shared/modal';
 import { useCallback } from 'react';
 
 export type ConfirmModalProps = {
@@ -29,10 +29,4 @@ export const useConfirmModal = <T>(
     },
     [m],
   );
-};
-
-export const getUseConfirmModal = <T>(
-  modal: ModalComponentType<ConfirmModalProps & T>,
-) => {
-  return () => useConfirmModal(modal);
 };

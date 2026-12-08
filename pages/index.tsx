@@ -1,30 +1,15 @@
+import { PATH } from 'consts/urls';
 import { DashboardPage } from 'features/dashboard';
-import { StarterPackPage } from 'features/starter-pack';
-import { WelcomePage } from 'features/welcome';
+import { ValidatePage } from 'features/validate-with-lido';
 import { FC } from 'react';
-import { Gate, GateLoaded } from 'shared/navigate';
-import { CmWelcomePage } from 'features/starter-pack/cm-welcome-page';
+import { Gate, PageGate } from 'shared/navigate';
 
 const Page: FC = () => (
-  <GateLoaded>
-    <Gate rule="IS_CONNECTED_WALLET" fallback={<WelcomePage />}>
-      <Gate
-        rule="HAS_ANY_ROLE"
-        fallback={
-          <>
-            <Gate rule="IS_CM">
-              <CmWelcomePage />
-            </Gate>
-            <Gate rule="IS_CSM_FAMILY">
-              <StarterPackPage />
-            </Gate>
-          </>
-        }
-      >
-        <DashboardPage />
-      </Gate>
+  <PageGate path={PATH.HOME}>
+    <Gate rule="HAS_ANY_ROLE" fallback={<ValidatePage />}>
+      <DashboardPage />
     </Gate>
-  </GateLoaded>
+  </PageGate>
 );
 
 export default Page;

@@ -1,25 +1,30 @@
-import { Button, Modal, Text } from '@lidofinance/lido-ui';
-import type { ModalComponentType } from 'providers/modal-provider';
-import { Stack } from 'shared/components';
-import { ConfirmModalProps, getUseConfirmModal } from 'shared/hooks';
+import { Button } from '@lidofinance/lido-app-ui';
+import type { ModalComponentType } from 'shared/modal';
+import { ConfirmModalProps, useConfirmModal } from 'shared/hooks';
+import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
+import { WarningConfirmContent } from 'shared/transaction-modal/warning-confirm-content';
 
 type DkgDeleteConfirmProps = ConfirmModalProps & { fileName: string };
 
 export const DkgDeleteConfirmModal: ModalComponentType<
   DkgDeleteConfirmProps
-> = ({ fileName, onConfirm, onReject, ...props }) => (
-  <Modal {...props} onClose={onReject} title="Delete file">
-    <Stack direction="column" gap="xxl">
-      <Text size="xs" color="secondary">
-        Delete <b>{fileName}</b>? This cannot be undone.
-      </Text>
-      <Button fullwidth size="sm" onClick={onConfirm}>
-        Delete
-      </Button>
-    </Stack>
-  </Modal>
+> = ({ open, fileName, onConfirm, onReject }) => (
+  <FormModalShell open={open} onClose={onReject}>
+    <WarningConfirmContent
+      title="Delete file"
+      description={
+        <>
+          Delete <b>{fileName}</b>? This cannot be undone.
+        </>
+      }
+      actions={
+        <Button fullWidth onClick={onConfirm}>
+          Delete
+        </Button>
+      }
+    />
+  </FormModalShell>
 );
 
-export const useDkgDeleteConfirm = getUseConfirmModal<{ fileName: string }>(
-  DkgDeleteConfirmModal,
-);
+export const useDkgDeleteConfirm = () =>
+  useConfirmModal<{ fileName: string }>(DkgDeleteConfirmModal);

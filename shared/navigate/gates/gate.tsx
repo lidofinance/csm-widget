@@ -12,7 +12,5 @@ export const Gate: FC<PropsWithChildren<GateProps>> = ({
   rule,
 }) => {
   const check = useShowRule();
-  const canShow = check(rule);
-
-  return <>{canShow ? children : fallback}</>;
+  return <>{check(rule) ? children : fallback}</>;
 };

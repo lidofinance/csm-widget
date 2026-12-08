@@ -1,0 +1,7 @@
+.logo {
+  padding: 3px;
+}
+
+.logo.logo {
+  object-fit: contain;
+}

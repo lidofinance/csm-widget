@@ -1,10 +1,11 @@
 import { PATH } from 'consts/urls';
-import { GateLoaded, Navigate } from 'shared/navigate';
+import { BondRewardsPage } from 'features/bond-rewards';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <GateLoaded>
-    <Navigate path={PATH.BOND} />
-  </GateLoaded>
+  <PageGate path={PATH.BOND}>
+    <BondRewardsPage />
+  </PageGate>
 );
 
 export default Page;
