@@ -2,7 +2,7 @@ import { CONTRACT_NAMES, MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { Copy } from '@lidofinance/lido-app-ui';
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { MODULE_METADATA } from 'consts/module';
-import { useDappStatus, useModule, useSmSDK } from 'modules/web3';
+import { useDappStatus, useSmSDK, useTargetModule } from 'modules/web3';
 import { FC, PropsWithChildren } from 'react';
 import { notifyCopied, useChainName } from 'shared/hooks';
 import { getEtherscanAddressLink } from 'utils';
@@ -41,8 +41,8 @@ export const FaqIfModule: FC<PropsWithChildren<{ module: MODULE_NAME }>> = ({
 };
 
 export const FaqModuleName: FC = () => {
-  const { module } = useModule();
-  return <>{MODULE_METADATA[module ?? MODULE_NAME.CSM].variantName}</>;
+  const targetModule = useTargetModule();
+  return <>{MODULE_METADATA[targetModule ?? MODULE_NAME.CSM].variantName}</>;
 };
 
 const FaqContractAddress: FC<{ name: CONTRACT_NAMES }> = ({ name }) => {

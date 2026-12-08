@@ -107,3 +107,9 @@
     }
   }
 }
+
+.lineValue.lineValue {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: end;
+}

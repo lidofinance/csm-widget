@@ -167,3 +167,88 @@
   width: 14px;
   height: 14px;
 }
+
+.item[data-variant='cards'][data-orientation='vertical'] {
+  padding: 23px;
+
+  .body {
+    gap: 8px;
+  }
+
+  .title {
+    font-size: var(--lido-app-ui-font-size-body);
+    line-height: var(--lido-app-ui-line-height-body);
+  }
+
+  .description {
+    color: var(--lido-app-ui-color-text-secondary);
+    font-size: var(--lido-app-ui-font-size-label);
+    line-height: var(--lido-app-ui-line-height-label);
+  }
+
+  .indicator {
+    width: 24px;
+    height: 24px;
+  }
+
+  .indicator > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &[data-has-tags] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'tags indicator'
+      'body body';
+    gap: 16px;
+    align-items: center;
+
+    .tags {
+      grid-area: tags;
+      justify-self: start;
+    }
+
+    .indicator {
+      grid-area: indicator;
+    }
+
+    .body {
+      grid-area: body;
+    }
+  }
+
+  .extra {
+    @media (--lido-app-ui-breakpoint-md-down) {
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--lido-app-ui-color-border-default);
+    }
+  }
+
+  &[data-has-extra] .body {
+    @media (--lido-app-ui-breakpoint-md-up) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 20px;
+      row-gap: 8px;
+
+      .title {
+        grid-area: 1 / 1;
+      }
+
+      .description {
+        grid-area: 2 / 1;
+        align-self: start;
+      }
+
+      .extra {
+        grid-area: 1 / 2 / span 2;
+        padding-left: 20px;
+        border-left: 1px solid var(--lido-app-ui-color-border-default);
+      }
+    }
+  }
+}

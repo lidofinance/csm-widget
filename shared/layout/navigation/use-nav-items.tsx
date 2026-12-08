@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 
 import {
   IconDashboard,
+  IconGem,
   IconKeyRound,
   IconPlus,
   IconUser,
@@ -11,7 +12,6 @@ import {
 import EthIcon from 'assets/icons/eth.svg?react';
 import FileIcon from 'assets/icons/file.svg?react';
 import GearIcon from 'assets/icons/gear.svg?react';
-import HomeIcon from 'assets/icons/home.svg?react';
 import MeterIcon from 'assets/icons/meter.svg?react';
 import UsersIcon from 'assets/icons/users-round.svg?react';
 import {
@@ -37,7 +37,7 @@ const presentation: Record<
   NavRouteName,
   { icon: JSX.Element; suffix?: ReactNode }
 > = {
-  'Validate with Lido': { icon: <HomeIcon /> },
+  'Validate with Lido': { icon: <IconGem /> },
   Dashboard: { icon: <IconDashboard /> },
   Keys: { icon: <IconKeyRound />, suffix: <CounterInvalidKeys /> },
   'Bond & Rewards': { icon: <IconWallet />, suffix: <CounterLockedBond /> },

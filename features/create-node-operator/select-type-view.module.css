@@ -1,0 +1,98 @@
+/* TODO: replace with app-ui Grid once it supports allowed column counts, a column-count hook or dividers */
+
+.types {
+  container-type: inline-size;
+}
+
+.grid {
+  --cols: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 40px;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+}
+
+.cell::before,
+.cell::after {
+  position: absolute;
+  background: var(--lido-app-ui-color-border-default);
+}
+
+.cell::before {
+  top: 0;
+  bottom: 0;
+  left: -20px;
+  width: 1px;
+}
+
+.cell::after {
+  top: -20px;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+/* Row thresholds = count * 180px (min card) + (count - 1) * 40px (gap); stacked below 560px */
+
+@container (max-width: 559.98px) {
+  .cell:not(:first-child)::after {
+    content: '';
+  }
+}
+
+@container (min-width: 560px) {
+  .grid[data-count='2'] {
+    --cols: 2;
+  }
+
+  .grid[data-count='2'] .cell:not(:first-child)::before {
+    content: '';
+  }
+}
+
+@container (min-width: 560px) and (max-width: 619.98px) {
+  .grid[data-count='3'] {
+    --cols: 2;
+  }
+
+  .grid[data-count='3'] .cell:nth-child(2n)::before,
+  .grid[data-count='3'] .cell:nth-child(n + 3)::after {
+    content: '';
+  }
+}
+
+@container (min-width: 620px) {
+  .grid[data-count='3'] {
+    --cols: 3;
+  }
+
+  .grid[data-count='3'] .cell:not(:first-child)::before {
+    content: '';
+  }
+}
+
+@container (min-width: 560px) and (max-width: 839.98px) {
+  .grid[data-count='4'] {
+    --cols: 2;
+  }
+
+  .grid[data-count='4'] .cell:nth-child(2n)::before,
+  .grid[data-count='4'] .cell:nth-child(n + 3)::after {
+    content: '';
+  }
+}
+
+@container (min-width: 840px) {
+  .grid[data-count='4'] {
+    --cols: 4;
+  }
+
+  .grid[data-count='4'] .cell:not(:first-child)::before {
+    content: '';
+  }
+}

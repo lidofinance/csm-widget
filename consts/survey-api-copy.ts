@@ -10,6 +10,10 @@ export const SURVEY_API_COPY: Record<string, string> = {
     'We could not verify your signature. Please try signing in again.',
   AUTH_SIWE_NONCE_EXPIRED:
     'Signing took too long and the sign-in request expired. Please try again.',
+  AUTH_SIWE_NONCE_USED:
+    'This sign-in request was already used. Please sign in again.',
+  AUTH_SIWE_NONCE_UNBOUND:
+    'This sign-in request was started in another session. Please sign in again.',
   AUTH_CHAIN_ID_MISMATCH:
     'Your wallet is connected to the wrong network for this app',
   AUTH_NOT_AUTHORIZED: 'This address is not authorized',

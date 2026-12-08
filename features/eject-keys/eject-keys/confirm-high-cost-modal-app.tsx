@@ -1,7 +1,8 @@
-import { Button, Grid, Stack, Typography } from '@lidofinance/lido-app-ui';
+import { Button, Grid } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
 import { ConfirmModalProps } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
+import { WarningConfirmContent } from 'shared/transaction-modal/warning-confirm-content';
 
 type ConfirmHighCostModalAppProps = ConfirmModalProps & { open?: boolean };
 
@@ -13,20 +14,28 @@ export const ConfirmHighCostModalApp: FC<ConfirmHighCostModalAppProps> = ({
   <FormModalShell
     open={open}
     onClose={onReject}
-    title="High ejection cost detected"
-    subtitle="The ejection cost per key is unusually high. You may want to wait for ejection fees to decrease."
     dataTestId={{ root: 'confirmHighCostModal' }}
   >
-    <Stack direction="column" gap={24}>
-      <Typography variant="body" weight="semibold" as="p">
-        Are you sure you want to proceed?
-      </Typography>
-      <Grid columns={2} gap={12}>
-        <Button variant="outline" onClick={onReject}>
-          Later
-        </Button>
-        <Button onClick={onConfirm}>Continue anyway</Button>
-      </Grid>
-    </Stack>
+    <WarningConfirmContent
+      title="High ejection cost detected"
+      description={
+        <>
+          The ejection cost per key is unusually high. You may want to wait for
+          ejection fees to decrease.
+          <br />
+          Are you sure you want to proceed?
+        </>
+      }
+      actions={
+        <Grid columns={2} gap={12}>
+          <Button fullWidth variant="outline" onClick={onReject}>
+            Later
+          </Button>
+          <Button fullWidth onClick={onConfirm}>
+            Continue anyway
+          </Button>
+        </Grid>
+      }
+    />
   </FormModalShell>
 );

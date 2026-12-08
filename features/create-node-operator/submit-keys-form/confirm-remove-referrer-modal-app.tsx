@@ -1,9 +1,8 @@
-import { Button, Grid, IconWarning, Stack } from '@lidofinance/lido-app-ui';
+import { Button, Grid } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
 import { ConfirmModalProps } from 'shared/hooks';
 import { FormModalShell } from 'shared/transaction-modal/form-modal-shell';
-
-const WARNING_ICON_STYLE = { color: 'var(--lido-app-ui-color-icons-warning)' };
+import { WarningConfirmContent } from 'shared/transaction-modal/warning-confirm-content';
 
 export const ConfirmRemoveReferrerModalApp: FC<
   ConfirmModalProps & { open?: boolean }
@@ -11,22 +10,21 @@ export const ConfirmRemoveReferrerModalApp: FC<
   <FormModalShell
     open={open}
     onClose={onReject}
-    title="Are you sure?"
-    subtitle="Do you really want to delete referrer address and make your Buddy cry?"
     dataTestId={{ root: 'confirmRemoveReferrerModal' }}
   >
-    <Stack direction="column" gap={24} align="stretch">
-      <Stack justify="center">
-        <IconWarning width={48} height={48} style={WARNING_ICON_STYLE} />
-      </Stack>
-      <Grid columns={2} gap={12}>
-        <Button fullWidth onClick={onReject}>
-          Cancel
-        </Button>
-        <Button fullWidth variant="outline" onClick={onConfirm}>
-          Continue
-        </Button>
-      </Grid>
-    </Stack>
+    <WarningConfirmContent
+      title="Are you sure?"
+      description="Do you really want to delete referrer address and make your Buddy cry?"
+      actions={
+        <Grid columns={2} gap={12}>
+          <Button fullWidth onClick={onReject}>
+            Cancel
+          </Button>
+          <Button fullWidth variant="outline" onClick={onConfirm}>
+            Continue
+          </Button>
+        </Grid>
+      }
+    />
   </FormModalShell>
 );

@@ -7,3 +7,4 @@ export * from './hooks';
 export * from './tx-stages-basic';
 export * from './tx-stages-composed';
 export * from './tx-stages-parts';
+export * from './warning-confirm-content';

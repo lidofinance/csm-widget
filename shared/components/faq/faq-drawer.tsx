@@ -1,4 +1,9 @@
-import { Drawer, Fab, IconQuestion } from '@lidofinance/lido-app-ui';
+import {
+  Drawer,
+  FloatingActions,
+  IconButton,
+  IconQuestion,
+} from '@lidofinance/lido-app-ui';
 import { useInpageNavigation } from 'shared/navigate/use-inpage-navigation';
 import { FC, useCallback, useEffect, useRef } from 'react';
 import { Faq as FaqItem } from 'types';
@@ -11,7 +16,7 @@ export const hasFaqAnchor = (items: FaqItem[] | null, hash?: string) =>
 export const FaqDrawer: FC = () => {
   const { items, open, setOpen } = useFaqState();
   const { hashNav, resetInpageAnchor } = useInpageNavigation();
-  const fabRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Keyed on items too: a page loaded with #anchor registers its FAQ after hashNav is set
   useEffect(() => {
@@ -27,21 +32,26 @@ export const FaqDrawer: FC = () => {
 
   return (
     <>
-      <Fab
-        ref={fabRef}
-        icon={<IconQuestion />}
-        aria-label="Frequently asked questions"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
-        dataTestId={{ root: 'faqButton' }}
+      <FloatingActions
+        button={
+          <IconButton
+            ref={buttonRef}
+            variant="surface"
+            icon={<IconQuestion />}
+            aria-label="Frequently asked questions"
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+            dataTestId={{ root: 'faqButton' }}
+          />
+        }
       />
       <Drawer
         open={open}
         onClose={handleClose}
         title="FAQ"
         width={500}
-        returnFocusTo={fabRef}
+        returnFocusTo={buttonRef}
         dataTestId={{
           body: 'faqSection',
           closeButton: 'faqClose',

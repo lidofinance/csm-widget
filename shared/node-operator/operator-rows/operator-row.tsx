@@ -75,8 +75,8 @@ export const OperatorRow: FC<OperatorRowProps> = ({
         )}
       </RowTextStyle>
       <RowTagsStyle $size={size}>
-        {type && <OperatorTypeTag type={type} tooltip={compact} />}
-        <OperatorRolesTag operator={operator} tooltip={compact} />
+        {type && <OperatorTypeTag type={type} tooltip />}
+        <OperatorRolesTag operator={operator} tooltip />
       </RowTagsStyle>
     </RowStyle>
   );

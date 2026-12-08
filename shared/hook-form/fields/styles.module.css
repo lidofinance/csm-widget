@@ -1,6 +1,7 @@
 /* both trims stay in the DOM so the desktop text the e2e matches is always present */
 .keyPubkey {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--lido-app-ui-font-family-mono);
+  font-weight: 300;
   white-space: nowrap;
 }
 

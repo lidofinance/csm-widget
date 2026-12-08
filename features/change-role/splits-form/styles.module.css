@@ -7,3 +7,12 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* app-ui DataListRow wraps the value below a long label; keep it inline */
+.recipientRow > span {
+  flex-wrap: nowrap;
+}
+
+.recipientRow > span > span:last-child {
+  white-space: nowrap;
+}

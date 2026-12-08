@@ -3,3 +3,7 @@
     min-height: 48px;
   }
 }
+
+.button.button.button {
+  white-space: nowrap;
+}

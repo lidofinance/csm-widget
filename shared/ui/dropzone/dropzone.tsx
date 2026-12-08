@@ -128,6 +128,7 @@ export const Dropzone: FC<DropzoneProps> = ({
       ) : null}
       <div
         className={s.body}
+        data-editable={children == null || undefined}
         role="button"
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : 0}

@@ -93,6 +93,7 @@ export const ConfirmSplitsModalApp: FC<ConfirmSplitsModalAppProps> = ({
             feeSplits.map((row) => (
               <DataListRow
                 key={row.recipient}
+                className={s.recipientRow}
                 label={<RecipientCell address={row.recipient} />}
                 value={formatShare(row.share)}
               />

@@ -61,6 +61,8 @@ export const OptionListItem: FC<OptionListItemProps> = ({
       data-testid={dataTestId}
       data-variant={variant}
       data-orientation={orientation}
+      data-has-tags={tags != null || undefined}
+      data-has-extra={children != null || undefined}
       tabIndex={disabled ? -1 : tabIndex}
       className={cn(s.item, className)}
       onClick={disabled ? undefined : onSelect}
@@ -78,7 +80,7 @@ export const OptionListItem: FC<OptionListItemProps> = ({
             {description}
           </span>
         ) : null}
-        {children}
+        {children != null ? <span className={s.extra}>{children}</span> : null}
       </span>
       {tags != null ? <span className={s.tags}>{tags}</span> : null}
       {action != null ? (

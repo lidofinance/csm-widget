@@ -14,6 +14,7 @@ import { useFormContext, useFormState, useWatch } from 'react-hook-form';
 import invariant from 'tiny-invariant';
 import { useConfirmDeleteKeyModal } from './confirm-delete-key-modal-app';
 import { DepositDataInputType } from './use-parse-deposit-data';
+import s from './deposit-data-table.module.css';
 
 type ParsedRow = {
   pubkey: string;
@@ -166,6 +167,7 @@ export const DepositDataParsed: FC = () => {
 
   return (
     <Table
+      className={s.table}
       variant="dense"
       stickyHeader
       maxHeight={200}

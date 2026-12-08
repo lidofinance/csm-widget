@@ -42,13 +42,30 @@ export const HubRow: FC<HubRowProps> = ({
   external,
   dataTestId,
 }) => {
-  const content = (
-    <>
+  const titleText = <span className={s.titleText}>{title}</span>;
+  const titleNode = !href ? (
+    titleText
+  ) : external ? (
+    <ExternalLink className={s.rowLink} href={href}>
+      {titleText}
+    </ExternalLink>
+  ) : (
+    <LocalLink className={s.rowLink} href={href as PATH}>
+      {titleText}
+    </LocalLink>
+  );
+
+  return (
+    <div
+      className={cn(s.hubRow, href && s.hubRowLink)}
+      data-testid={dataTestId}
+      data-wrap={!!trailing}
+    >
       {media && <div className={s.media}>{media}</div>}
       <div className={s.main}>
         <div className={s.titleRow}>
           <BodyLarge weight="semibold" as="span" color="default">
-            <span className={s.titleText}>{title}</span>
+            {titleNode}
           </BodyLarge>
           {tag}
         </div>
@@ -73,34 +90,6 @@ export const HubRow: FC<HubRowProps> = ({
           <IconChevronRight />
         </span>
       )}
-    </>
-  );
-
-  if (!href) {
-    return (
-      <div className={s.hubRow} data-testid={dataTestId} data-wrap={!!trailing}>
-        {content}
-      </div>
-    );
-  }
-
-  return external ? (
-    <ExternalLink
-      className={cn(s.hubRow, s.hubRowLink)}
-      href={href}
-      data-testid={dataTestId}
-      data-wrap={!!trailing}
-    >
-      {content}
-    </ExternalLink>
-  ) : (
-    <LocalLink
-      className={cn(s.hubRow, s.hubRowLink)}
-      href={href as PATH}
-      data-testid={dataTestId}
-      data-wrap={!!trailing}
-    >
-      {content}
-    </LocalLink>
+    </div>
   );
 };

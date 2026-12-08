@@ -53,8 +53,9 @@ export const SiweAuthProvider: FC<PropsWithChildren<SiweAuthProviderProps>> = ({
     // The backend rejects any SIWE nonce it did not issue, and the nonce is
     // short-lived (TTL-bound), so fetch a fresh one right before signing.
     let nonce: string;
+    let clientSecret: string | undefined;
     try {
-      ({ nonce } = await getNonce());
+      ({ nonce, clientSecret } = await getNonce());
     } catch (err) {
       modalStages.failed(err);
       return;
@@ -65,7 +66,8 @@ export const SiweAuthProvider: FC<PropsWithChildren<SiweAuthProviderProps>> = ({
 
       modalStages.pending();
       try {
-        const data = await signin(payload);
+        // clientSecret stays out of the signed message
+        const data = await signin({ ...payload, clientSecret });
         setToken(`${data.token_type} ${data.access_token}`);
         trackMatomoSiweEvent('success');
         closeModal();
@@ -93,9 +95,9 @@ export const SiweAuthProvider: FC<PropsWithChildren<SiweAuthProviderProps>> = ({
     const result = await validateAddress(address);
     invariant(result, `Address validation failed for ${address}`);
 
-    const { nonce } = await getNonce();
+    const { nonce, clientSecret } = await getNonce();
     const payload = await siwe(nonce);
-    const data = await signin(payload);
+    const data = await signin({ ...payload, clientSecret });
     const newToken = `${data.token_type} ${data.access_token}`;
     setToken(newToken);
     return newToken;
