@@ -5,6 +5,7 @@ import {
   CACHE_MIGALABS_RATE_HEADERS,
   CACHE_CL_HEADERS,
   CACHE_NO_STORE_HEADERS,
+  CACHE_WRAPPED_HEADERS,
 } from './cache';
 import { CACHE_CONTROL_VALUE } from '../../scripts/cache-control.mjs';
 
@@ -60,6 +61,7 @@ describe('cache-control headers', () => {
     ['CACHE_MIGALABS_RATE_HEADERS', CACHE_MIGALABS_RATE_HEADERS],
     ['CACHE_CL_HEADERS', CACHE_CL_HEADERS],
     ['CACHE_NO_STORE_HEADERS', CACHE_NO_STORE_HEADERS],
+    ['CACHE_WRAPPED_HEADERS', CACHE_WRAPPED_HEADERS],
   ])(
     '%s uses only valid directives with well-formed values',
     (_name, header) => {

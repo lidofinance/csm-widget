@@ -15,3 +15,4 @@ export * from './roles';
 export * from './text';
 export * from './tokens';
 export * from './urls';
+export * from './wrapped';
