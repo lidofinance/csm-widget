@@ -1,5 +1,7 @@
 export type StoryAction =
-  { type: 'next'; count: number } | { type: 'back' } | { type: 'replay' };
+  | { type: 'next'; count: number }
+  | { type: 'back'; count: number }
+  | { type: 'replay' };
 
 export const clampIndex = (index: number, count: number): number =>
   Math.max(0, Math.min(index, count - 1));
@@ -7,9 +9,9 @@ export const clampIndex = (index: number, count: number): number =>
 export const storyReducer = (index: number, action: StoryAction): number => {
   switch (action.type) {
     case 'next':
-      return clampIndex(index + 1, action.count);
+      return clampIndex(clampIndex(index, action.count) + 1, action.count);
     case 'back':
-      return Math.max(index - 1, 0);
+      return clampIndex(clampIndex(index, action.count) - 1, action.count);
     case 'replay':
       return 0;
   }

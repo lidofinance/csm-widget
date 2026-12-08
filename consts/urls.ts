@@ -72,8 +72,6 @@ export const PATH = {
   WRAPPED_2026: '/wrapped-2026',
   WRAPPED_2026_SHARE: '/wrapped-2026/share',
 
-  WRAPPED_SHARE: '/wrapped-2025/share',
-
   QA_CONFIG: '/qa-config',
 } as const;
 

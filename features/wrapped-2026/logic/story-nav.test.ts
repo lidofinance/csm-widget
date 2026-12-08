@@ -6,8 +6,11 @@ describe('storyReducer', () => {
     expect(storyReducer(2, { type: 'next', count: 3 })).toBe(2);
   });
   it('back stops at 0', () => {
-    expect(storyReducer(1, { type: 'back' })).toBe(0);
-    expect(storyReducer(0, { type: 'back' })).toBe(0);
+    expect(storyReducer(1, { type: 'back', count: 3 })).toBe(0);
+    expect(storyReducer(0, { type: 'back', count: 3 })).toBe(0);
+  });
+  it('back steps from the clamped index when chapters shrink', () => {
+    expect(storyReducer(10, { type: 'back', count: 5 })).toBe(3);
   });
   it('replay returns to 0', () => {
     expect(storyReducer(5, { type: 'replay' })).toBe(0);

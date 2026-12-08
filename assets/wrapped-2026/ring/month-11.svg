@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="79" height="80.3001" viewBox="0 0 79 80.3001" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="November">
+<path id="November-glass-depth" d="M0.660001 63.55C7.5725 43.8872 19.2674 25.8275 34.91 10.66L78.34 47.21C68.5754 56.5272 61.275 67.6212 56.96 79.7L0.660001 63.55Z" fill="url(#paint0_linear_0_4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_4)"/>
+<path id="November-upper-face" d="M0.660001 53.55C7.5725 33.8872 19.2674 15.8275 34.91 0.660002L78.34 37.21C68.5754 46.5272 61.275 57.6212 56.96 69.7L0.660001 53.55Z" fill="url(#paint2_linear_0_4)" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint3_linear_0_4)"/>
+<path id="November-inner-reflection" d="M7.49 52.35C13.8644 35.6865 23.8749 20.3003 36.95 7.07001L72.29 35.42C63.2847 44.4048 56.3902 54.8537 52 66.17L7.49 52.35Z" fill="url(#paint4_linear_0_4)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="20.2268" y1="24.92" x2="69.2268" y2="75.92" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CBE3D8" stop-opacity="0.95"/>
+<stop offset="0.51" stop-color="#658B98"/>
+<stop offset="0.82" stop-color="#9FBAB6"/>
+<stop offset="1" stop-color="#F5FFF9" stop-opacity="0.78"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="6.22683" y1="12.92" x2="84.2268" y2="76.92" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.93"/>
+<stop offset="0.54" stop-color="#F5FFF9" stop-opacity="0.82"/>
+<stop offset="1" stop-color="#9FBAB6" stop-opacity="0.74"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_4" x1="3.22683" y1="-8.08" x2="87.2268" y2="78.92" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5FFF9"/>
+<stop offset="0.35" stop-color="#CBE3D8"/>
+<stop offset="0.78" stop-color="#9FBAB6"/>
+<stop offset="1" stop-color="#CBE3D8" stop-opacity="0.91"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_4" x1="6.22682" y1="12.92" x2="84.2268" y2="76.92" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.93"/>
+<stop offset="0.54" stop-color="#F5FFF9" stop-opacity="0.82"/>
+<stop offset="1" stop-color="#9FBAB6" stop-opacity="0.74"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_4" x1="1.22683" y1="61.92" x2="66.2268" y2="8.92001" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.18"/>
+<stop offset="0.48" stop-color="white" stop-opacity="0.25"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

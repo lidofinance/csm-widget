@@ -1,0 +1,30 @@
+<svg width="365" height="460" viewBox="0 0 365 460" fill="none" overflow="hidden" xmlns="http://www.w3.org/2000/svg"><svg x="-28.599" y="140.179" width="422.198" height="260.948" viewBox="0 0 422.198 260.948" preserveAspectRatio="none" overflow="visible" >
+<g id="f-Group" filter="url(#f-filter0_f_0_55)">
+<path id="f-Vector" d="M28.5991 121.836C103.258 64.8581 143.699 60.7142 215.247 73.1459C278.5 83.5056 328.272 78.3257 393.599 28.5991V86.6135C329.309 124.944 280.574 131.16 214.21 117.693C142.662 105.261 92.8889 122.872 28.5991 172.599V121.836Z" fill="url(#f-paint0_linear_0_55)"/>
+<path id="f-Vector_2" d="M28.5991 201.779C90.815 169.602 147.846 168.564 222.505 183.096C296.128 197.628 340.716 173.754 393.599 150.919V182.058C338.642 202.817 288.869 227.729 215.247 212.159C150.957 198.666 87.7042 210.083 28.5991 232.919V201.779Z" fill="url(#f-paint1_linear_0_55)"/>
+<path id="f-Vector_3" d="M28.5991 121.599C103.258 64.7658 143.699 60.6324 215.247 73.0324C278.5 83.3658 328.272 78.1991 393.599 28.5991" stroke-width="1.14027" stroke-linecap="round" stroke="url(#f-paint2_linear_0_55)"/>
+</g>
+<defs>
+<filter id="f-filter0_f_0_55" x="2.98023e-07" y="-2.38419e-07" width="422.198" height="260.948" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="14.0145" result="effect1_foregroundBlur_0_55"/>
+</filter>
+<linearGradient id="f-paint0_linear_0_55" x1="50.4991" y1="166.839" x2="142.024" y2="-54.8408" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B18CF2" stop-opacity="0.06"/>
+<stop offset="0.42" stop-color="#D99262" stop-opacity="0.26"/>
+<stop offset="0.68" stop-color="#D99262" stop-opacity="0.33"/>
+<stop offset="1" stop-color="#B18CF2" stop-opacity="0.11"/>
+</linearGradient>
+<linearGradient id="f-paint1_linear_0_55" x1="43.1991" y1="224.719" x2="76.964" y2="88.0868" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D99262" stop-opacity="0.02"/>
+<stop offset="0.57" stop-color="#B18CF2" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#D99262" stop-opacity="0.14"/>
+</linearGradient>
+<linearGradient id="f-paint2_linear_0_55" x1="50.4991" y1="108.579" x2="95.4005" y2="-43.616" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDAA1" stop-opacity="0"/>
+<stop offset="0.52" stop-color="#FFDAA1" stop-opacity="0.37"/>
+<stop offset="1" stop-color="#FFDAA1" stop-opacity="0.19"/>
+</linearGradient>
+</defs>
+</svg></svg>

@@ -22,6 +22,8 @@ type Props = {
   pageName?: string;
   fullwidth?: boolean;
   mainPrefix?: ReactNode;
+  alertsPrefix?: ReactNode;
+  hideAlerts?: boolean;
 };
 
 export const Layout: FC<PropsWithChildren<Props>> = ({
@@ -32,6 +34,8 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
   subtitle,
   pageName,
   mainPrefix,
+  alertsPrefix,
+  hideAlerts,
 }) => {
   const titlesCount = [title, subtitle].filter(Boolean).length;
 
@@ -49,7 +53,9 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
         <>
           <Navigation desktopHidden={fullwidth} />
           <Header />
-          {!fullwidth && <AlertContainer />}
+          {!fullwidth && !hideAlerts && (
+            <AlertContainer prefix={alertsPrefix} />
+          )}
         </>
       )}
 
