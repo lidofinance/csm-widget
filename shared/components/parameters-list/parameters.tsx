@@ -28,9 +28,11 @@ type Parameter = {
   csmOnly?: boolean;
 };
 
+export const REWARD_TITLE = 'Node Operator reward';
+
 const buildAllParameters = (shortName: string): Parameter[] => [
   {
-    title: 'Node Operator reward',
+    title: REWARD_TITLE,
     help: 'A share of the Consensus and Execution layers rewards',
     render: (parameters) =>
       formatPercentKeyIntervals(parameters?.rewardsConfig),

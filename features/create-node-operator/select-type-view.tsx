@@ -1,9 +1,10 @@
-import { Card, Divider, H2, Hidden, Stack } from '@lidofinance/lido-app-ui';
-import { FC, Fragment } from 'react';
+import { Card, H2, Stack } from '@lidofinance/lido-app-ui';
+import { FC } from 'react';
 import { CuratedModuleBanner } from './curated-module-banner';
 import { TypeCard } from './operator-type-cards/type-card';
 import { TypesDocsNote } from './operator-type-cards/types-docs-note';
 import { useVisibleTypes } from './operator-type-cards/use-visible-types';
+import s from './select-type-view.module.css';
 
 export const SelectTypeView: FC = () => {
   const types = useVisibleTypes();
@@ -15,23 +16,15 @@ export const SelectTypeView: FC = () => {
         <TypesDocsNote />
       </Stack>
       <Card align="stretch">
-        <Stack direction={{ base: 'row', mdDown: 'column' }} gap={24}>
-          {types.map((type, index) => (
-            <Fragment key={type.key}>
-              {index > 0 && (
-                <>
-                  <Hidden as="div" below="md">
-                    <Divider orientation="vertical" />
-                  </Hidden>
-                  <Hidden as="div" above="md">
-                    <Divider orientation="horizontal" />
-                  </Hidden>
-                </>
-              )}
-              <TypeCard type={type} />
-            </Fragment>
-          ))}
-        </Stack>
+        <div className={s.types}>
+          <div className={s.grid} data-count={types.length}>
+            {types.map((type) => (
+              <div key={type.key} className={s.cell}>
+                <TypeCard type={type} />
+              </div>
+            ))}
+          </div>
+        </div>
       </Card>
       <CuratedModuleBanner />
     </>

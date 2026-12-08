@@ -46,7 +46,12 @@ export const TypeCard: FC<{ type: VisibleType }> = ({ type }) => {
       {type.disabledReason ? (
         <Tooltip content={type.disabledReason} position="bottom" width={320}>
           <span>
-            <Button fullWidth disabled iconRight={<IconInfo />}>
+            <Button
+              fullWidth
+              className={s.button}
+              disabled
+              iconRight={<IconInfo />}
+            >
               {type.label}
             </Button>
           </span>
@@ -54,6 +59,7 @@ export const TypeCard: FC<{ type: VisibleType }> = ({ type }) => {
       ) : (
         <Button
           fullWidth
+          className={s.button}
           href={type.href}
           variant={type.primary ? 'primary' : 'outline'}
           onClick={() => trackMatomoEvent(type.matomoEvent)}

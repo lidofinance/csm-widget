@@ -1,11 +1,7 @@
-import {
-  Button,
-  IconAdjust,
-  IconBox,
-  IconKeyRound,
-  IconLink,
-  IconWallet,
-} from '@lidofinance/lido-app-ui';
+import { Button, IconKeyRound, IconLink } from '@lidofinance/lido-app-ui';
+import EthIcon from 'assets/icons/eth-outline.svg?react';
+import HardDriveIcon from 'assets/icons/hard-drive.svg?react';
+import WrenchIcon from 'assets/icons/wrench.svg?react';
 import {
   CSM_NODE_SETUP_LINK,
   HOW_TO_GENERATE_DEPOSIT_DATA_LINK,
@@ -30,7 +26,7 @@ type StarterPackStep = {
 
 const STEPS: StarterPackStep[] = [
   {
-    icon: <IconWallet />,
+    icon: <EthIcon />,
     title: 'Prepare tokens for bond',
     description:
       'From 1.5 ETH up to 32 ETH for the first validator, depending on the operator type you choose',
@@ -39,7 +35,7 @@ const STEPS: StarterPackStep[] = [
     matomoEvent: MATOMO_CLICK_EVENTS_TYPES.starterPackBondLink,
   },
   {
-    icon: <IconBox />,
+    icon: <HardDriveIcon />,
     title: 'Prepare hardware',
     description: 'Run your own hardware or use a cloud provider',
     linkLabel: 'Learn more',
@@ -47,7 +43,7 @@ const STEPS: StarterPackStep[] = [
     matomoEvent: MATOMO_CLICK_EVENTS_TYPES.starterPackHardwareLink,
   },
   {
-    icon: <IconAdjust />,
+    icon: <WrenchIcon />,
     title: 'Setup validation tools',
     description: (
       <>
