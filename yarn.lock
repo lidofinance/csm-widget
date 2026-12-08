@@ -2236,10 +2236,10 @@
     multiformats "^13.3.6"
     weald "^1.0.4"
 
-"@lidofinance/analytics-matomo@^0.65.0":
-  version "0.65.0"
-  resolved "https://registry.yarnpkg.com/@lidofinance/analytics-matomo/-/analytics-matomo-0.65.0.tgz#ebe47d0ca3706c83d0a9552dad645a58b4fabcc3"
-  integrity sha512-hAI5ZCrAKwoZ1dtQ23VGMTo/zL1H2pGbyqaApodVlqPb5dPWLQNwA87p3gQKZuUqmSI2hscW/mgQlm95FAzUxA==
+"@lidofinance/analytics-matomo@^0.65.1":
+  version "0.65.1"
+  resolved "https://registry.yarnpkg.com/@lidofinance/analytics-matomo/-/analytics-matomo-0.65.1.tgz#0961995bc450ad9b0ef0c5265aaefcdd46aca8f9"
+  integrity sha512-/0Me9n1XhjlIlkUnehaycDIJXFaXqKT0Ra0LbfvLVcUDb8PD4uS0I7lkNpVtZCW3BiI7ruoNhyuUuUWTF24HBg==
 
 "@lidofinance/api-logger@^0.64.1":
   version "0.64.1"
@@ -2283,10 +2283,10 @@
     axios "^1.10.0"
     reflect-metadata "^0.1.13"
 
-"@lidofinance/eslint-config@^0.63.0":
-  version "0.63.0"
-  resolved "https://registry.yarnpkg.com/@lidofinance/eslint-config/-/eslint-config-0.63.0.tgz#bf5e6d66d1b3cf56aef8e668c3fcd491eb74e4ed"
-  integrity sha512-sAok7CEl2QWFZmPjIF3W8XEEoGKzHFkB3HieC9tLZyw8NPo5UqY1Xui461US4JelSUOiJdAgfsW0kGCM2hEnrA==
+"@lidofinance/eslint-config@^0.63.1":
+  version "0.63.1"
+  resolved "https://registry.yarnpkg.com/@lidofinance/eslint-config/-/eslint-config-0.63.1.tgz#0c2148fcfbbcb2ceb86feccfc2cf8c465b7676f0"
+  integrity sha512-Fp1uu8nyLic7tOydMaEZADCjejYgA5OEcvd+6CPMK1TsfJcUwesyimGwTnjNyuOSIAqrX3r9M459kxbjlQmKng==
   dependencies:
     typescript "^4.7"
 
@@ -2295,10 +2295,10 @@
   resolved "https://registry.yarnpkg.com/@lidofinance/github-summary-reporter/-/github-summary-reporter-1.0.0.tgz#12351a4bb3be8f2f189620e41fe579e5f98c2548"
   integrity sha512-i+OKGONoS8CH9SGAVlz/zmB/VLddldaCE9f8UH7KA5pzVtDQ++8LCHxac1HKwguqPzF5dllq3pTuXkbIH+spiw==
 
-"@lidofinance/lido-app-ui@2.1.0":
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/@lidofinance/lido-app-ui/-/lido-app-ui-2.1.0.tgz#d0a21c336818b53e458b0e94fd348ce6ffc296c1"
-  integrity sha512-PW/mG1osx6W5TbTycqu3KXCtB0VPcTTFrpO8f76yCQLzH2B4dMGT+LZMHUArZc5Pc4vrTWlu4tNkGFF0qErhqQ==
+"@lidofinance/lido-app-ui@2.2.0":
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/@lidofinance/lido-app-ui/-/lido-app-ui-2.2.0.tgz#944539d6e2819190ca8c98c28cc0e4d0361de158"
+  integrity sha512-gRk7jOxuXsVmnlwmwl2380kD041m4cXhAqefj+KBtD1d+UYY4k8xJLLShk7TvZfZHKC5QpI+WxSvyouIZMZRhA==
   dependencies:
     "@lidofinance/lido-shared-ui" "^1.1.6"
     classnames "2.5.1"
@@ -2316,10 +2316,10 @@
     json-with-bigint "^3.5.12"
     zod "^4.6.6"
 
-"@lidofinance/lido-ethereum-sdk@^4.8.0":
-  version "4.8.0"
-  resolved "https://registry.yarnpkg.com/@lidofinance/lido-ethereum-sdk/-/lido-ethereum-sdk-4.8.0.tgz#190ff16c004b08d9618fb96c1507729140bde66c"
-  integrity sha512-KjU0opfkc4D92tUXB8H6bsnBuC5/JEEGydJ418CNf5/ib2H6YzTTzG+MQF3gFNYN1ho21Qa4tyEXY1ipWHfcag==
+"@lidofinance/lido-ethereum-sdk@^4.11.0":
+  version "4.11.0"
+  resolved "https://registry.yarnpkg.com/@lidofinance/lido-ethereum-sdk/-/lido-ethereum-sdk-4.11.0.tgz#282381fd2ac7897c7db3ccf4f7cc9912c293bd43"
+  integrity sha512-WN7d5M3PBoSj+CIrN4u/3kxeqHhiiHf5ABRgfEA1cgBtQxpRNrx3AlMwfdtzQgmC/hCqdF+s5nLaJ2YUeoJ6WQ==
   dependencies:
     "@openzeppelin/merkle-tree" "^1.0.8"
     blockstore-core "^5.0.4"
