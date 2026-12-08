@@ -4,7 +4,8 @@ import { ToastInfo } from '@lidofinance/lido-ui';
 
 export const useCopyToClipboard = (text: string): (() => void) => {
   return useCallback(() => {
-    copy(text);
-    ToastInfo('Copied to clipboard', {});
+    void copy(text, { fallbackToPrompt: true }).then((copied) => {
+      if (copied) ToastInfo('Copied to clipboard', {});
+    });
   }, [text]);
 };

@@ -40,6 +40,10 @@ export type AuthNonceDto = {
      * server-issued SIWE nonce to embed in the message
      */
     nonce: string;
+    /**
+     * keep client-side, send back with signin; never include in the signed message
+     */
+    clientSecret: string;
 };
 
 export type AuthPersonalSignDto = {
@@ -51,6 +55,10 @@ export type AuthPersonalSignDto = {
      * signature of siwe message
      */
     signature: string;
+    /**
+     * clientSecret returned by /auth/nonce for the nonce in the message
+     */
+    clientSecret?: string;
 };
 
 export type AuthSignInDto = {
