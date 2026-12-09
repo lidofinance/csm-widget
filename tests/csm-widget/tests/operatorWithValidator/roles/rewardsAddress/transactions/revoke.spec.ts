@@ -3,10 +3,9 @@ import { test } from '../../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { qase } from 'playwright-qase-reporter/playwright';
 import { LOW_TIMEOUT, STAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
-import { generateAddress } from 'tests/shared/helpers/accountData';
+import { generateAddress, trimAddress } from 'tests/shared/helpers/accountData';
 import { Tags } from 'tests/shared/consts/common.const';
 import { mnemonicToAccount } from 'viem/accounts';
-import { trimAddress } from '@lidofinance/address';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
 test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });

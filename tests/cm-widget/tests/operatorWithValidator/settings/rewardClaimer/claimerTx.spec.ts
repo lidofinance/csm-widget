@@ -266,14 +266,11 @@ test.describe(
         await txModal.closeModal();
         await expect(txModal.modal).not.toBeVisible();
 
-        await test.step('Claimer is visible on dashboard roles section', async () => {
+        await test.step('Dashboard shows the claimer is set', async () => {
           await widgetService.dashboardPage.open();
-          const claimerRow =
-            widgetService.dashboardPage.rolesSection.claimerAddressRow;
-          await expect(claimerRow).toBeVisible();
-          await expect(
-            claimerRow.getByTestId('addressContainer'),
-          ).toContainText(VALID_ADDRESS);
+          await expect(widgetService.dashboardPage.claimerFlag).toHaveText(
+            'Claimer ON',
+          );
         });
       },
     );

@@ -3,8 +3,7 @@ import { test } from '../../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { LOW_TIMEOUT, STAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { qase } from 'playwright-qase-reporter/playwright';
-import { generateAddress } from 'tests/shared/helpers/accountData';
-import { trimAddress } from '@lidofinance/address';
+import { generateAddress, trimAddress } from 'tests/shared/helpers/accountData';
 import { mnemonicToAccount } from 'viem/accounts';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 

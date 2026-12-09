@@ -68,12 +68,12 @@ export class ClusterMemberPage {
     this.unverifiedChip = this.card.getByTestId('unverifiedChip');
     this.clearBtn = this.card.getByTestId('clearBtn');
 
-    this.addressError = this.addressInput
-      .locator('xpath=ancestor::label[1]')
-      .getByTestId('inputMessageError');
-    this.signatureError = this.signatureInput
-      .locator('xpath=ancestor::label[1]')
-      .getByTestId('inputMessageError');
+    const errorOf = (field: string) =>
+      this.page.locator(
+        `xpath=//*[@id=concat(//input[@name="clusterMembers.${index}.${field}"]/@id, "-error")]`,
+      );
+    this.addressError = errorOf('address');
+    this.signatureError = errorOf('signature');
   }
 
   async enterAddress(address: string) {

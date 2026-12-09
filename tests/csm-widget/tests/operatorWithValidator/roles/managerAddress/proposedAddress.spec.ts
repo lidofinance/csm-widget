@@ -1,11 +1,10 @@
-import { trimAddress } from '@lidofinance/address';
 import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { expect } from '@playwright/test';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { mnemonicToAccount } from 'viem/accounts';
 import { PAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
-import { generateAddress } from 'tests/shared/helpers/accountData';
+import { generateAddress, trimAddress } from 'tests/shared/helpers/accountData';
 import { qase } from 'playwright-qase-reporter/playwright';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
@@ -58,20 +57,20 @@ test.describe(
 
         await test.step('Verify that proposal address is visible', async () => {
           await expect(managerAddressPage.proposedAddress).toBeVisible();
-
           await expect(managerAddressPage.pendingTitledAddress).toContainText(
-            'Pending change',
+            'Change pending',
+          );
+          await expect(managerAddressPage.proposedAddress).toContainText(
+            'A new Manager Address has been proposed and is waiting for confirmation',
           );
 
-          await expect(
-            managerAddressPage.proposedAddress.locator('> p').nth(0),
-          ).toContainText('Action required');
-          await expect(
-            managerAddressPage.proposedAddress.locator('> div').nth(1),
-          ).toContainText('Connect to CSM UI with the proposed address');
-          await expect(
-            managerAddressPage.proposedAddress.locator('> div').nth(1),
-          ).toContainText(
+          const actionRequired = managerAddressPage.proposedAddress.getByTestId(
+            'pendingActionRequired',
+          );
+          await expect(actionRequired).toContainText(
+            'Connect to CSM UI with the proposed address',
+          );
+          await expect(actionRequired).toContainText(
             'Go to Settings tab → Inbox requests to confirm the change',
           );
         });

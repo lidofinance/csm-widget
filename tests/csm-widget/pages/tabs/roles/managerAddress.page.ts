@@ -31,31 +31,38 @@ export class ManagerAddressPage extends BasePage {
   ) {
     super(page);
     this.form = this.page.getByTestId('changeRoleForm');
-    this.currentTitledAddress = this.form.getByTestId('titledAddress').nth(0);
-    this.currentAddress = this.currentTitledAddress.locator('> div').nth(1);
-    this.currentAddressEtherscanLink = this.currentAddress.locator('a');
+    this.currentTitledAddress = this.form.getByTestId('currentRoleAddress');
+    this.currentAddress = this.form.getByTestId('currentAddress');
+    this.currentAddressEtherscanLink = this.currentAddress.getByRole('link', {
+      name: 'View on Etherscan',
+    });
 
-    // Proposed address elements
+    // Proposed address elements: the card itself carries the "Change pending" title
     this.proposedAddress = this.form.getByTestId('proposedAddress');
-    this.pendingTitledAddress =
-      this.proposedAddress.getByTestId('titledAddress');
-    this.pendingAddress = this.pendingTitledAddress.locator('> div').nth(1);
-    this.pendingAddressEtherscanLink = this.pendingAddress.locator('a');
+    this.pendingTitledAddress = this.proposedAddress;
+    this.pendingAddress = this.proposedAddress.getByTestId('pendingAddress');
+    this.pendingAddressEtherscanLink = this.pendingAddress.getByRole('link', {
+      name: 'View on Etherscan',
+    });
     this.revokeButton = this.proposedAddress.getByRole('button', {
       name: 'Cancel',
     });
 
     this.addressInput = this.form.locator('input[name="address"]');
+    // the label is a sibling of the input, bound by for=id; it also holds the ENS chips
     this.inputLabel = this.form.locator(
-      'xpath=//input[@name="address"]/ancestor::label',
+      'xpath=.//label[@for=//input[@name="address"]/@id]',
     );
-    this.validationInputTooltip = this.inputLabel.locator('> span').nth(1);
-    this.addressValidIcon = this.inputLabel.locator('svg');
+    this.validationInputTooltip = this.form.getByTestId('inputMessageError');
+    // the identicon of a resolved address; the ENS spinner is the loader
+    this.addressValidIcon = this.addressInput
+      .locator('xpath=ancestor::label[1]')
+      .locator('svg:not([data-testid="loader"]):not([data-testid="loader"] *)');
     this.proposeButton = this.form.getByRole('button', {
       name: 'Propose a new manager address',
     });
     this.resetButton = this.form.getByRole('button', {
-      name: 'Reset Manager Address',
+      name: 'Change Manager Address',
     });
     this.note = this.form.getByTestId('noteText');
   }

@@ -157,8 +157,8 @@ test.describe(
           await inboxRequestsPage.open();
           await inboxRequestsPage
             .getRequestLocator(INVITER_NO_ID, ROLES.REWARDS)
+            .getByRole('button', { name: 'Accept request' })
             .click();
-          await inboxRequestsPage.acceptRequestButton.click();
         });
 
         await test.step('Transaction goes to CuratedModule', async () => {

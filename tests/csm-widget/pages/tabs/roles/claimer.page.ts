@@ -23,29 +23,29 @@ export class ClaimerPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.form = this.page.getByTestId('claimerForm');
-    this.backButton = this.form.getByRole('link', {
-      name: 'Back',
-      exact: true,
+    const breadcrumb = this.page.getByRole('navigation', {
+      name: 'Breadcrumb',
     });
+    this.backButton = breadcrumb.getByRole('link', { name: 'Settings' });
 
-    this.currentClaimerSection = this.form.getByTestId('claimerSectionTitle');
+    // the section title moved into the breadcrumb's last item
+    this.currentClaimerSection = breadcrumb.getByRole('listitem').last();
     this.currentClaimerTitle = this.form.getByTestId('currentClaimerInfo');
     this.currentClaimerTooltipIcon =
       this.currentClaimerTitle.getByTestId('iconTooltip');
     this.unsetButton = this.form.getByTestId('unsetClaimerButton');
 
     this.addressInputTitle = this.form.getByText(
-      'Specify a new Rewards Claimer Address',
+      'Specify a new Rewards claimer address',
     );
     this.addressInput = this.form.locator('input[name="address"]');
     this.addressInputContainer = this.form.locator(
-      'xpath=//input[@name="address"]/ancestor::label/..',
+      'xpath=.//label[@for=//input[@name="address"]/@id]',
     );
-    this.addressInputError =
-      this.addressInputContainer.getByTestId('inputMessageError');
+    this.addressInputError = this.form.getByTestId('inputMessageError');
 
     this.submitButton = this.form.getByRole('button', {
-      name: 'Set new Rewards Claimer Address',
+      name: 'Set new Rewards claimer address',
     });
   }
 

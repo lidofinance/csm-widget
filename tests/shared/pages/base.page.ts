@@ -1,8 +1,7 @@
-import { Locator, Page, test } from '@playwright/test';
+import { expect, Locator, Page, test } from '@playwright/test';
 import { Header } from '../../cm-widget/pages/elements/common/element.header';
 import { RPC_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { ConnectWalletModal } from '../../cm-widget/pages/elements/common/element.connectWalletModal';
-import { waitForCallback } from 'tests/shared/helpers/tests';
 
 export class BasePage {
   page: Page;
@@ -103,19 +102,10 @@ export class BasePage {
   }
 
   async waitForTextContent(locator: Locator, timeout = RPC_WAIT_TIMEOUT) {
-    return waitForCallback(
-      async (locator: Locator) => {
-        return await test.step('Wait for text content to be non-empty', async () => {
-          const text = await locator.evaluate((element) => {
-            const text = element.textContent?.trim();
-            return text && text.length > 0 && text != ' ' ? text : null;
-          }, timeout);
-          return text || null;
-        });
-      },
-      locator,
-      timeout,
-    );
+    return test.step('Wait for text content to be non-empty', async () => {
+      await expect(locator).toHaveText(/\S/, { timeout });
+      return (await locator.textContent())?.trim() ?? '';
+    });
   }
 
   async waitForTextContentToBeEmpty(locator: Locator) {

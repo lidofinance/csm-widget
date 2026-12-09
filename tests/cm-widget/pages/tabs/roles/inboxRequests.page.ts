@@ -1,4 +1,5 @@
 import { WalletPage } from '@lidofinance/wallets-testing-wallets';
+import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { Locator, Page, test } from '@playwright/test';
 import { ROLES, SHORT_ROLES } from 'tests/shared/consts/roles';
 import { STAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
@@ -13,9 +14,9 @@ export class InboxRequestsPage extends BasePage {
   ) {
     super(page);
 
-    this.acceptRequestButton = this.page.getByRole('button', {
-      name: 'Accept request',
-    });
+    this.acceptRequestButton = this.page
+      .getByRole('button', { name: 'Accept request' })
+      .first();
   }
 
   async open() {
@@ -24,18 +25,22 @@ export class InboxRequestsPage extends BasePage {
     });
   }
 
-  getRequestLocator(noNumber: number, role: ROLES) {
+  getRequestLocator(noNumber: number, role: ROLES, module?: MODULE_NAME) {
     const requestId = `${SHORT_ROLES[role]}-${noNumber}`;
-    // value is module-prefixed; leading "-" keeps "-M-5" from matching "-M-50"
-    return this.page
-      .locator(`input[value$="-${requestId}"]`)
-      .locator('xpath=ancestor::label');
+    // leading "-" keeps "-M-5" from matching "-M-50"
+    return this.page.locator(
+      module
+        ? `[data-testid="inviteCard"][data-invite-id="${module}-${requestId}"]`
+        : `[data-testid="inviteCard"][data-invite-id$="-${requestId}"]`,
+    );
   }
 
-  async acceptRequest(noNumber: number, role: ROLES) {
+  async acceptRequest(noNumber: number, role: ROLES, module?: MODULE_NAME) {
     await test.step(`Accept ${role} request for #${noNumber} node operator`, async () => {
       await test.step('Accept request', async () => {
-        await this.acceptRequestButton.click();
+        await this.getRequestLocator(noNumber, role, module)
+          .getByRole('button', { name: 'Accept request' })
+          .click();
 
         await this.page.waitForSelector(
           `text=You are accepting address change`,

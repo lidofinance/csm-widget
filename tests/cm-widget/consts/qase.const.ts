@@ -35,7 +35,7 @@ export const EPIC = {
   },
   settings: {
     name: 'Settings',
-    features: ['Metadata', 'Rewards claimer', 'Splits'],
+    features: ['Metadata', 'Rewards claimer', 'Splits', 'Inbox requests'],
   },
   common: {
     name: 'Common',

@@ -7,9 +7,10 @@ export class StarterPackSection {
 
   constructor(page: Page) {
     this.page = page;
-    this.section = this.page.getByTestId('starterPackSection');
-    this.createNodeOperatorBtn = this.section
-      .locator('button')
-      .getByText('Create Node Operator');
+    // the hero is shown only to a wallet without Node Operators
+    this.section = this.page.getByTestId('heroJoinCsmBtn');
+    this.createNodeOperatorBtn = this.page
+      .getByTestId('navItem')
+      .filter({ hasText: 'Create Operator' });
   }
 }

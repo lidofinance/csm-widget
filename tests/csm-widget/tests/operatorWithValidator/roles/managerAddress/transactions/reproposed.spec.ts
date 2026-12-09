@@ -1,10 +1,9 @@
 import { expect } from '@playwright/test';
 import { test } from '../../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
-import { trimAddress } from '@lidofinance/address';
 import { LOW_TIMEOUT, STAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { qase } from 'playwright-qase-reporter/playwright';
-import { generateAddress } from 'tests/shared/helpers/accountData';
+import { generateAddress, trimAddress } from 'tests/shared/helpers/accountData';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
 test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });

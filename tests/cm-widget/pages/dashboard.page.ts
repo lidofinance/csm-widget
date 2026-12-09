@@ -13,6 +13,7 @@ export class DashboardPage extends BasePage {
   operatorName: Locator;
   operatorGroupLink: Locator;
   editMetadataLink: Locator;
+  claimerFlag: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -24,13 +25,12 @@ export class DashboardPage extends BasePage {
     this.operatorName = this.page.getByTestId('operatorName');
     this.operatorGroupLink = this.page.getByTestId('operatorGroupLink');
     this.editMetadataLink = this.page.getByTestId('editMetadataLink');
+    this.claimerFlag = this.page.getByTestId('claimerFlag');
   }
 
   async open() {
     await test.step('Open the Dasboard page', async () => {
-      await this.openWithRetry('/', [
-        this.bondRewards.bondBalance.commonBalance_Text,
-      ]);
+      await this.openWithRetry('/', [this.operatorName]);
     });
   }
 }

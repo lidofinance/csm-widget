@@ -35,9 +35,7 @@ export class CreateNodeOperatorForm {
     this.confirmKeysReady = this.formBlock.locator(
       'label:has([name="confirmKeysReady"])',
     );
-    this.submitKeysButton = this.formBlock
-      .getByRole('button')
-      .getByText('Create Node Operator');
+    this.submitKeysButton = this.formBlock.getByTestId('submitKeysButton');
     this.amountInput = this.formBlock.getByTestId('amountInput');
     this.amountInputText = this.amountInput.locator('..').locator('span');
     this.validationInputError = this.formBlock.getByTestId(

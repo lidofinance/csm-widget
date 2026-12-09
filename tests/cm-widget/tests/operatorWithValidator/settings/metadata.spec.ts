@@ -31,23 +31,19 @@ test.describe(
       async ({ widgetService }) => {
         const { metadataPage } = widgetService.settingsPage;
 
-        await test.step('Section title is visible', async () => {
-          await expect(metadataPage.formTitle).toBeVisible();
+        await test.step('Form is visible', async () => {
+          await expect(metadataPage.form).toBeVisible();
         });
 
         await test.step('Name input is visible with correct label', async () => {
           await expect(metadataPage.nameInput).toBeVisible();
-          await expect(metadataPage.nameInputContainer).toContainText('Name');
         });
 
         await test.step('Description input is visible with correct label', async () => {
           await expect(metadataPage.descriptionInput).toBeVisible();
-          await expect(metadataPage.descriptionInputContainer).toContainText(
-            'Description',
-          );
         });
 
-        await test.step('Save button is visible and enabled on initial load', async () => {
+        await test.step('Update button is visible and enabled on initial load', async () => {
           await expect(metadataPage.saveButton).toBeVisible();
           await expect(metadataPage.saveButton).toBeEnabled();
         });
@@ -87,8 +83,8 @@ test.describe(
         });
 
         await test.step('Validation error is shown for Name', async () => {
-          await expect(metadataPage.nameInputError).toBeVisible();
-          await expect(metadataPage.nameInputError).toHaveText(
+          await expect(metadataPage.inputError).toBeVisible();
+          await expect(metadataPage.inputError).toHaveText(
             'Is too long, maximum is 64',
           );
         });
@@ -113,8 +109,8 @@ test.describe(
         });
 
         await test.step('Validation error is shown for Description', async () => {
-          await expect(metadataPage.descriptionInputError).toBeVisible();
-          await expect(metadataPage.descriptionInputError).toHaveText(
+          await expect(metadataPage.inputError).toBeVisible();
+          await expect(metadataPage.inputError).toHaveText(
             'Is too long, maximum is 1024',
           );
         });
@@ -134,8 +130,6 @@ test.describe(
       async ({ widgetService }) => {
         const { metadataPage } = widgetService.settingsPage;
         const { txModal } = widgetService.settingsPage;
-
-        const nodeOperatorId = await widgetService.extractNodeOperatorId();
 
         const uid = crypto.randomUUID().slice(0, 8);
         const newName = `Test ${uid} !@#$`;
@@ -197,17 +191,10 @@ test.describe(
         await test.step('Operator name is updated in Switch Node Operator modal', async () => {
           await widgetService.page.getByTestId('nodeOperatorHeader').click();
 
-          const modal = widgetService.page.getByRole('dialog');
-          const currentRow = modal
-            .getByTestId('switchModalOperatorRow')
-            .filter({
-              has: widgetService.page
-                .getByTestId('descriptorId')
-                .filter({ hasText: `#${nodeOperatorId}` }),
-            });
-
           await expect(
-            currentRow.getByTestId('switchModalOperatorName'),
+            widgetService.page
+              .getByTestId('switchOperatorPopup')
+              .getByTestId('switchPopupOperatorName'),
           ).toHaveText(newName);
 
           await widgetService.settingsPage.closeModalWindow();

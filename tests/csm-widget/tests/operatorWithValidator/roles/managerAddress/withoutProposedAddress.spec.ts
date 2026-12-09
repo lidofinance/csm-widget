@@ -1,4 +1,3 @@
-import { trimAddress } from '@lidofinance/address';
 import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { expect } from '@playwright/test';
@@ -6,7 +5,7 @@ import { qase } from 'playwright-qase-reporter/playwright';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { mnemonicToAccount } from 'viem/accounts';
 import { PAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
-import { generateAddress } from 'tests/shared/helpers/accountData';
+import { generateAddress, trimAddress } from 'tests/shared/helpers/accountData';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
 test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });

@@ -59,10 +59,11 @@ test.describe(
             );
 
             await widgetService.walletPage.confirmTx();
-            await widgetService.page.waitForSelector(
-              'text=Node Operator has been created',
-              { timeout: STAGE_WAIT_TIMEOUT },
-            );
+            await expect(
+              widgetService.keysPage.createSuccessScreen,
+            ).toContainText('Congratulations!', {
+              timeout: STAGE_WAIT_TIMEOUT,
+            });
           });
         });
 
@@ -137,28 +138,29 @@ test.describe(
       qase(510, 'Should offer a switch to the new operator on success'),
       async ({ widgetService, keysGeneratorService }) => {
         const form = widgetService.keysPage.createNodeOperatorForm;
-        const txModal = widgetService.operatorType.txModal;
         const keys = keysGeneratorService.generateKeys(1);
         const idvtcOperatorId = await widgetService.extractNodeOperatorId();
 
         await test.step('Create a new ICS operator on the create page', async () => {
           await widgetService.keysPage.goto('ics');
-          await form.getBondTokenElement(TokenSymbol.ETH).click();
+          await form.selectBondToken(TokenSymbol.ETH);
           await form.fillKeys(keys);
           await form.confirmKeysReady.click();
           await form.submitKeysButton.click();
           await widgetService.walletPage.confirmTx();
-          await widgetService.page.waitForSelector(
-            'text=Node Operator has been created',
-            { timeout: STAGE_WAIT_TIMEOUT },
-          );
+          await expect(
+            widgetService.keysPage.createSuccessScreen,
+          ).toContainText('Congratulations!', {
+            timeout: STAGE_WAIT_TIMEOUT,
+          });
         });
 
-        const description = await txModal.description.innerText();
-        const idMatch = description.match(/Node Operator ID is (\d+)/);
+        const createdId =
+          await widgetService.keysPage.createdOperatorId.innerText();
+        const idMatch = createdId.match(/#(\d+)/);
         expect(
           idMatch,
-          `success description must name the new operator, got: ${description}`,
+          `success screen must name the new operator, got: ${createdId}`,
         ).not.toBeNull();
         const icsOperatorId = Number(idMatch?.[1]);
 
@@ -167,9 +169,9 @@ test.describe(
         });
 
         await test.step('Success screen offers a switch to it', async () => {
-          await expect(txModal.switchToOperatorBtn).toHaveText(
-            `Switch to Node Operator #${icsOperatorId}`,
-          );
+          await expect(
+            widgetService.keysPage.createSuccessSwitchBtn,
+          ).toHaveText('Switch to this NO');
         });
 
         await test.step('The IDVTC operator stays active until the switch', async () => {
@@ -189,20 +191,21 @@ test.describe(
 
         await test.step('Create a new ICS operator on the create page', async () => {
           await widgetService.keysPage.goto('ics');
-          await form.getBondTokenElement(TokenSymbol.ETH).click();
+          await form.selectBondToken(TokenSymbol.ETH);
           await form.fillKeys(keys);
           await expect(form.amountInput).toHaveValue('1.5');
           await form.confirmKeysReady.click();
           await form.submitKeysButton.click();
           await widgetService.walletPage.confirmTx();
-          await widgetService.page.waitForSelector(
-            'text=Node Operator has been created',
-            { timeout: STAGE_WAIT_TIMEOUT },
-          );
+          await expect(
+            widgetService.keysPage.createSuccessScreen,
+          ).toContainText('Congratulations!', {
+            timeout: STAGE_WAIT_TIMEOUT,
+          });
         });
 
         await test.step('Switch to the created ICS operator', async () => {
-          await widgetService.operatorType.txModal.switchToOperatorBtn.click();
+          await widgetService.keysPage.createSuccessSwitchBtn.click();
         });
 
         await test.step('Header switch panel shows two operators', async () => {

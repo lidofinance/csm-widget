@@ -3,11 +3,12 @@ import {
   createWalletClient,
   formatEther,
   http,
+  isAddressEqual,
   publicActions,
   toHex,
   type Address,
 } from 'viem';
-import { BaseModuleAbi } from '@lidofinance/lido-csm-sdk/abi';
+import { AccountingAbi, BaseModuleAbi } from '@lidofinance/lido-csm-sdk/abi';
 import {
   addBond,
   addKeys,
@@ -104,6 +105,7 @@ const createForkClient = (rpcUrl: string) =>
 export interface ForkActionsService extends Commands {}
 
 export class ForkActionsService {
+  readonly rpcUrl: string;
   readonly client: ReturnType<typeof createForkClient>;
   readonly addresses: Addresses;
   readonly chain: ChainName;
@@ -117,6 +119,7 @@ export class ForkActionsService {
     }
 
     this.addresses = addresses;
+    this.rpcUrl = rpcUrl;
     this.chain = chain;
     this.module = module;
     this.step = step ?? test.step;
@@ -125,6 +128,73 @@ export class ForkActionsService {
     for (const [name, command] of Object.entries(commands)) {
       Object.assign(this, { [name]: command.bind(this) });
     }
+  }
+
+  /** Same fork, another module: e.g. CSM_02 operators from a CSM test */
+  forModule(module: ModuleName): ForkActionsService {
+    return new ForkActionsService({
+      rpcUrl: this.rpcUrl,
+      chain: this.chain,
+      module,
+      step: this.step,
+    });
+  }
+
+  /** First `count` operators where `address` has no role, optionally on `curveId` only */
+  async pickOperators(
+    count: number,
+    address: Hex,
+    curveId?: bigint,
+  ): Promise<number[]> {
+    return this.step(`Pick ${count} ${this.module} operator(s)`, async () => {
+      const { module, accounting } = this.addresses;
+      const total = await this.client.readContract({
+        address: module,
+        abi: BaseModuleAbi,
+        functionName: 'getNodeOperatorsCount',
+      });
+      const picked: number[] = [];
+      for (let id = 0n; id < total && picked.length < count; id++) {
+        const onCurve =
+          curveId === undefined ||
+          (await this.client.readContract({
+            address: accounting,
+            abi: AccountingAbi,
+            functionName: 'getBondCurveId',
+            args: [id],
+          })) === curveId;
+        const { managerAddress, rewardAddress } =
+          await this.client.readContract({
+            address: module,
+            abi: BaseModuleAbi,
+            functionName: 'getNodeOperatorManagementProperties',
+            args: [id],
+          });
+        if (
+          onCurve &&
+          !isAddressEqual(managerAddress, address) &&
+          !isAddressEqual(rewardAddress, address)
+        ) {
+          picked.push(Number(id));
+        }
+      }
+      if (picked.length < count) {
+        throw new Error(`Only ${picked.length} of ${count} operators found`);
+      }
+      return picked;
+    });
+  }
+
+  /** Moves a default-curve operator to ICS/IDVTC with its owner's proof */
+  async setOperatorCurve(selector: 'ics' | 'idvtc', noId: number) {
+    const owner = await this.client.readContract({
+      address: this.addresses.module,
+      abi: BaseModuleAbi,
+      functionName: 'getNodeOperatorOwner',
+      args: [BigInt(noId)],
+    });
+    await this.setGateAddrs(selector, owner);
+    await this.claimGateCurve(selector, noId, owner);
   }
 
   async manager(noId: number): Promise<Hex> {

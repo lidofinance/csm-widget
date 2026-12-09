@@ -1,9 +1,8 @@
-import { trimAddress } from '@lidofinance/address';
 import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { expect } from '@playwright/test';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
-import { generateAddress } from 'tests/shared/helpers/accountData';
+import { generateAddress, trimAddress } from 'tests/shared/helpers/accountData';
 import { mockEns } from 'tests/shared/helpers/mockEns';
 import { qase } from 'playwright-qase-reporter/playwright';
 

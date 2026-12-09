@@ -52,8 +52,26 @@ export class DvtApplicationFormStatus {
     return this.applicationSection.getByTestId(`clusterMemberInfo-${index}`);
   }
 
+  getClusterMemberTitle(index: number) {
+    return this.getClusterMemberInfo(index).getByText(/^Cluster member #\d+$/);
+  }
+
   getClusterMemberAddress(index: number) {
-    return this.getClusterMemberInfo(index).getByTestId('addressText');
+    return this.getClusterMemberInfo(index).locator(
+      `input[name="clusterMembers.${index}.address"]`,
+    );
+  }
+
+  getClusterMemberDiscord(index: number) {
+    return this.getClusterMemberInfo(index).locator(
+      `input[name="clusterMembers.${index}.discordHandle"]`,
+    );
+  }
+
+  getClusterMemberTelegram(index: number) {
+    return this.getClusterMemberInfo(index).locator(
+      `input[name="clusterMembers.${index}.telegramUsername"]`,
+    );
   }
 
   async expand() {

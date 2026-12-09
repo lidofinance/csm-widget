@@ -15,6 +15,14 @@ export class KeysPage extends BasePage {
   headerSubTitle: Locator;
   typeBadge: Locator;
 
+  // "Congratulations!" page shown after a Node Operator is created
+  createSuccessScreen: Locator;
+  createdOperatorId: Locator;
+  createdOperatorType: Locator;
+  // "Switch to this NO" when another operator is active, else "View keys"
+  createSuccessSwitchBtn: Locator;
+  createSuccessViewKeysBtn: Locator;
+
   // Tabs
   removePage: RemovePage;
   submitPage: SubmitPage;
@@ -30,6 +38,11 @@ export class KeysPage extends BasePage {
     this.headerTitle = this.pageTitle;
     this.headerSubTitle = this.page.getByTestId('pageSubtitle');
     this.typeBadge = this.page.getByTestId('createTypeBadge');
+    this.createSuccessScreen = this.page.getByTestId('successScreen');
+    this.createdOperatorId = this.page.getByTestId('createdOperatorId');
+    this.createdOperatorType = this.page.getByTestId('createdOperatorType');
+    this.createSuccessSwitchBtn = this.page.getByTestId('switchToOperatorBtn');
+    this.createSuccessViewKeysBtn = this.page.getByTestId('viewKeysBtn');
   }
 
   // `/create` is the type-selection page for wallets with 2+ creatable
