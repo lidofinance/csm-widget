@@ -37,9 +37,9 @@ export class DelayedPenaltyReportPage extends BasePage {
   }
 
   fieldError(name: string) {
-    return this.form
-      .locator(`xpath=//input[@name="${name}"]/ancestor::label/..`)
-      .getByTestId('inputMessageError');
+    return this.page.locator(
+      `xpath=//*[@id=//*[@name="${name}"]/@aria-describedby]`,
+    );
   }
 
   async fill({

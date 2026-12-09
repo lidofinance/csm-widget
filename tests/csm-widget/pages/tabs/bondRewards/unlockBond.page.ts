@@ -8,7 +8,7 @@ export class UnlockBondPage extends BasePage {
 
   constructor(public page: Page) {
     super(page);
-    this.lockedBondAmount = this.page.getByTestId('lockedBondAmount');
+    this.lockedBondAmount = this.page.getByTestId('lockedBondRow');
     this.penaltyHistory = this.page.getByTestId('penaltyHistory');
     this.penaltyHistoryRows =
       this.penaltyHistory.getByTestId('penaltyHistoryRow');
