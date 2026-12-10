@@ -206,7 +206,9 @@ describe('getProtocolStatistics', () => {
     const withNulls = {
       ...body,
       oracleReport: null,
-      modules: [{ moduleId: 1, activeStake: '5', tvl: null }],
+      modules: [
+        { moduleId: 1, activeStake: '5', tvl: null, bondCoverage: null },
+      ],
     };
     vi.stubGlobal('fetch', respond(JSON.stringify(withNulls)));
     await expect(getProtocolStatistics()).resolves.toMatchObject(withNulls);
@@ -225,6 +227,11 @@ describe('getProtocolStatistics', () => {
       { oracleReport: { refSlot: 1, timestamp: 0 } },
     ],
     ['an oracle report as an array', { oracleReport: [1, 2] }],
+    ['a number bond total', { totalBondCoverage: 1 }],
+    [
+      'a number module bond',
+      { modules: [{ moduleId: 1, activeStake: '5', bondCoverage: 5 }] },
+    ],
     [
       'a number module TVL',
       { modules: [{ moduleId: 1, activeStake: '5', tvl: 5 }] },

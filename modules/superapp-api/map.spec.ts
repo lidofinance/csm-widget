@@ -1,5 +1,5 @@
 import { SuperappApiError } from './client';
-import { apiModule, apiProtocol, apiStats } from './fixtures';
+import { apiModule, apiProtocol, apiStats, wei } from './fixtures';
 import {
   activeKeysOf,
   daoFeeOf,
@@ -13,6 +13,9 @@ import {
   moduleTvlOf,
   protocolTvlOf,
   tvlAsOfOf,
+  NO_BOND,
+  bondCoverageOf,
+  protocolBondCoverageOf,
 } from './map';
 import { getModuleId, getOverviewModuleKey } from './module-keys';
 
@@ -129,6 +132,27 @@ describe('TVL figures', () => {
     expect(moduleTvlOf(old, 1)).toBeNull();
     expect(protocolTvlOf(old)).toBeNull();
     expect(tvlAsOfOf(old)).toBeNull();
+  });
+});
+
+describe('bond coverage', () => {
+  const protocol = apiProtocol();
+
+  it('reads a bonded module and the protocol total in ETH', () => {
+    expect(bondCoverageOf(protocol, 6)).toBe(8_521);
+    expect(protocolBondCoverageOf(protocol)).toBe(8_521);
+  });
+
+  it('tells a module without bonds from a missing figure', () => {
+    expect(bondCoverageOf(protocol, 1)).toBe(NO_BOND);
+    expect(bondCoverageOf(protocol, 99)).toBeNull();
+    expect(bondCoverageOf(null, 6)).toBeNull();
+    const old = apiProtocol({
+      totalBondCoverage: undefined,
+      modules: [{ moduleId: 6, activeStake: wei(1) }],
+    });
+    expect(bondCoverageOf(old, 6)).toBeNull();
+    expect(protocolBondCoverageOf(old)).toBeNull();
   });
 });
 

@@ -61,6 +61,14 @@ export const NotAvailable: FC = () => (
   </span>
 );
 
+/** A module that has no such figure by design, e.g. no bond in Curated v1 */
+export const NotApplicable: FC<{ reason: string }> = ({ reason }) => (
+  <span>
+    <span aria-hidden>{NO_VALUE}</span>
+    <VisuallyHidden>{reason}</VisuallyHidden>
+  </span>
+);
+
 /** Renders a value, or "not available yet" when it is `null` */
 export const orNotAvailable = <T,>(
   value: T | null,

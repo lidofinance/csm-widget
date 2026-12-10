@@ -80,7 +80,8 @@ export type ModuleStats = {
   module: OverviewModuleKey;
   operators: number;
   activeKeys: number;
-  bondCoverage: number | null;
+  /** ETH; `'no-bond'` for a module without bonds (Curated v1, SDVT) */
+  bondCoverage: number | 'no-bond' | null;
   /** 0..1 */
   performance: number | null;
   activeStake: number | null;

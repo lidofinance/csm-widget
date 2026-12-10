@@ -174,6 +174,7 @@ const isProtocolStatistics = (
     isWei(p.totalStake) &&
     isOptional(p.totalPooledEther, isWei) &&
     isOptional(p.totalModulesTvl, isWei) &&
+    isOptional(p.totalBondCoverage, isWei) &&
     isOptional(p.oracleReport, isOracleReport) &&
     (p.nextDepositModuleId === null ||
       Number.isInteger(p.nextDepositModuleId)) &&
@@ -182,7 +183,8 @@ const isProtocolStatistics = (
       (row) =>
         Number.isInteger(row?.moduleId) &&
         isWei(row?.activeStake) &&
-        isOptional(row?.tvl, isWeiOrNull),
+        isOptional(row?.tvl, isWeiOrNull) &&
+        isOptional(row?.bondCoverage, isWeiOrNull),
     )
   );
 };

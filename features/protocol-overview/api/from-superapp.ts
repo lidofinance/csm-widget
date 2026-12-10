@@ -6,6 +6,8 @@ import {
   stakeShareLimitOf,
   toNumber,
   activeStakeOf,
+  bondCoverageOf,
+  protocolBondCoverageOf,
   moduleTvlOf,
   protocolTvlOf,
   tvlAsOfOf,
@@ -77,7 +79,7 @@ const toModuleStats = (
     stats,
     activeStakeOf(protocol, module.id),
   ).availableCapacity,
-  bondCoverage: null,
+  bondCoverage: bondCoverageOf(protocol, module.id),
   performance: null,
   activeStake: activeStakeOf(protocol, module.id),
 });
@@ -197,7 +199,8 @@ export const overviewFromSuperapp = (
       countries: null,
     },
     general: {
-      bondCoverage: null,
+      // Every bonded module, Sandbox included if it has bonds
+      bondCoverage: protocolBondCoverageOf(protocol),
       availableCapacity: capacity,
       lastDeposit: latestDeposit(known),
       bufferedEther: ether((p) => p.bufferedEther),
