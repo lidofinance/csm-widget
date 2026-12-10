@@ -2,6 +2,7 @@ import { Stack } from '@lidofinance/lido-app-ui';
 import { useScrollToHash } from 'features/protocol-overview/hooks/use-scroll-to-hash';
 import type { OverviewModuleKey } from 'features/protocol-overview/types';
 import { FC } from 'react';
+import { LiveStatus } from 'shared/components/live-status';
 import { SuperappErrorBanner } from 'features/protocol-overview/components';
 import { MODULE_PAGES } from './consts';
 import { useModuleQueryState } from './hooks/use-module-overview';
@@ -25,7 +26,8 @@ export const ModuleOverview: FC<{ module: OverviewModuleKey }> = ({
 
   // Blocks follow the page config, so nothing appears or disappears as data loads
   return (
-    <Stack direction="column" gap={52} align="stretch">
+    <Stack direction="column" gap={52} align="stretch" aria-busy={isPending}>
+      <LiveStatus message={isPending ? 'Loading module data' : ''} />
       <HeroCard module={module} />
       <SuperappErrorBanner
         error={error}

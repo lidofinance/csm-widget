@@ -8,15 +8,12 @@ import {
   StatItem,
 } from '@lidofinance/lido-app-ui';
 import { FC, ReactNode } from 'react';
-import {
-  ChartPlaceholder,
-  NotAvailable,
-  OverviewSection,
-  ValueSkeleton,
-} from '../components';
+import { ChartPlaceholder, OverviewSection } from '../components';
 import { SECTION_IDS } from '../consts';
 import { useOverviewQueues } from '../hooks/use-protocol-overview';
-import { formatDuration, NO_VALUE } from 'utils/formatters';
+import { EmptyValue } from 'shared/components/empty-value';
+import { ValueWithLoader } from 'shared/components/value-with-loader';
+import { formatDuration } from 'utils/formatters';
 
 // TODO: confirm targets with product — design has no link targets for these rows
 const STAKE_HREF = 'https://stake.lido.fi/';
@@ -46,7 +43,7 @@ const QueueCard: FC<QueueCardProps> = ({
       <StatItem
         align="left"
         label={label}
-        value={isPending ? <ValueSkeleton /> : (value ?? NO_VALUE)}
+        value={<ValueWithLoader isLoading={isPending}>{value}</ValueWithLoader>}
       />
       {/* TODO: AreaChart from lido-app-ui */}
       <ChartPlaceholder label={chartLabel} height={200} />
@@ -76,7 +73,7 @@ export const QueuesSection: FC = () => {
           label="Entry queue size"
           value={
             data === null ? (
-              <NotAvailable />
+              <EmptyValue reason="not-available-yet" />
             ) : (
               data && formatDuration(data.entryQueueDays, 'day')
             )
@@ -91,7 +88,7 @@ export const QueuesSection: FC = () => {
           label="Withdrawal time"
           value={
             data === null ? (
-              <NotAvailable />
+              <EmptyValue reason="not-available-yet" />
             ) : (
               data && formatDuration(data.withdrawalHours, 'hour')
             )

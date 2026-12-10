@@ -11,6 +11,7 @@ import {
   PropsWithChildren,
   ReactNode,
   useCallback,
+  useId,
   useRef,
   useState,
 } from 'react';
@@ -52,6 +53,7 @@ export const FilterPopover: FC<FilterPopoverProps> = ({
 }) => {
   const anchorRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const titleId = useId();
   const close = useCallback(() => setOpen(false), []);
 
   const toggle = useCallback(() => {
@@ -104,10 +106,15 @@ export const FilterPopover: FC<FilterPopoverProps> = ({
         placement="bottom"
         align="start"
         width={320}
-        aria-label={title}
+        aria-labelledby={titleId}
       >
         <div className={s.panel}>
-          <Typography variant="bodyLarge" weight="semibold" as="h3">
+          <Typography
+            id={titleId}
+            variant="bodyLarge"
+            weight="semibold"
+            as="h3"
+          >
             {title}
           </Typography>
           {children}

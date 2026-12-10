@@ -4,15 +4,14 @@ import {
   IconCloudDownload,
   IconSearch,
   Input,
-  Pagination,
   Skeleton,
-  Table,
   toast,
   Typography,
   type TableSort,
 } from '@lidofinance/lido-app-ui';
 import { SuperappErrorBanner } from 'features/protocol-overview/components';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { PaginationNav } from 'shared/components/pagination-nav';
 import { exportToCsv } from 'utils/export-csv';
 import { COLUMNS_BY_TAB } from './columns';
 import {
@@ -39,9 +38,11 @@ import {
   type OperatorsTab,
 } from './types';
 import { CSV_HEADERS, toCsvRows } from './utils/operators-csv';
+import { DataTable, tableStatus } from 'shared/components/data-table';
 
 const SEARCH_DEBOUNCE_MS = 300;
-const LOADING_HEIGHT = 480;
+/** Height of one operator row (avatar and two text lines), for the loading skeleton */
+const ROW_HEIGHT = 77;
 
 const rowKey = (row: OperatorRow) => `${row.module}-${row.operatorIndex}`;
 
@@ -125,7 +126,13 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
 
   const emptyState = useMemo(() => {
     if (isPending) {
-      return <Skeleton variant="block" style={{ height: LOADING_HEIGHT }} />;
+      // As tall as the page of rows it stands for, so nothing moves on load
+      return (
+        <Skeleton
+          variant="block"
+          style={{ height: query.pageSize * ROW_HEIGHT }}
+        />
+      );
     }
     if (error && !shown) {
       return (
@@ -139,14 +146,30 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
         No operators match the filters
       </Typography>
     );
-  }, [isPending, error, shown]);
+  }, [isPending, error, shown, query.pageSize]);
+
+  const status = tableStatus({
+    isLoading: isPending || isPlaceholderData,
+    total: shown?.total ?? null,
+    page: Math.min(query.page, pageCount),
+    pageSize: query.pageSize,
+    sort,
+    columns: COLUMNS_BY_TAB[tab],
+    noun: 'operators',
+  });
 
   const toolbar = (
     <div className={s.toolbar}>
-      <div className={s.filters}>
+      <search className={s.filters}>
         <Input
           className={s.search}
           size="small"
+          type="search"
+          // Names, 0x addresses and ids: no autocorrect or capitalisation
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="none"
+          autoComplete="off"
           icon={<IconSearch />}
           placeholder="Search"
           aria-label="Search operators by name, address or ID"
@@ -184,7 +207,7 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
           applied={query.issues}
           onApply={(issues) => update({ issues })}
         />
-      </div>
+      </search>
       <Button
         size="small"
         variant="outline"
@@ -208,10 +231,10 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
         onRetry={refetch}
       />
       <Card padding={0} clip align="stretch">
-        <Table
+        <DataTable
+          label="Node operators"
+          status={status}
           className={isStale ? s.stale : undefined}
-          aria-busy={isPending || isPlaceholderData}
-          aria-label="Node operators"
           minWidth={880}
           columns={COLUMNS_BY_TAB[tab]}
           rows={shown?.rows ?? []}
@@ -221,7 +244,8 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
           toolbar={toolbar}
           emptyState={emptyState}
           footer={
-            <Pagination
+            <PaginationNav
+              label="Operators pages"
               page={Math.min(query.page, pageCount)}
               pageCount={pageCount}
               onPageChange={(page) => setQuery((q) => ({ ...q, page }))}
