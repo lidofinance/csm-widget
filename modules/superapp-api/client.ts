@@ -7,11 +7,13 @@ import type {
   ApiKeysPageParams,
   ApiKeysSummaryResponse,
   ApiModulesResponse,
+  ApiModuleQueueResponse,
   ApiModulesStatisticsResponse,
   ApiOperatorResponse,
   ApiOperatorsResponse,
   ApiOracleReport,
   ApiProtocolStatisticsResponse,
+  ApiQueueOperator,
   ApiStatusResponse,
 } from './types';
 
@@ -231,6 +233,74 @@ export const getProtocolStatisticsOrNull = () =>
 /** Invalid and duplicate key counts per module and in total */
 export const getKeysSummary = () =>
   withDataList<ApiKeysSummaryResponse>('/v1/modules/keys/summary');
+
+const isQueueOperator = (value: unknown) => {
+  if (value === null) return true;
+  if (typeof value !== 'object' || Array.isArray(value)) return false;
+  const { operatorIndex, name } = value as Partial<ApiQueueOperator>;
+  return isWei(operatorIndex) && (name === null || typeof name === 'string');
+};
+
+const isDepositQueue = (value: unknown) => {
+  if (value === null) return true;
+  if (typeof value !== 'object' || Array.isArray(value)) return false;
+  const { keys, eth } = value as Partial<{ keys: unknown; eth: unknown }>;
+  return isWei(keys) && isWei(eth);
+};
+
+const isModuleQueue = (body: unknown): body is ApiModuleQueueResponse => {
+  if (typeof body !== 'object' || body === null) return false;
+  const q = body as Partial<ApiModuleQueueResponse>;
+  return (
+    Number.isInteger(q.moduleId) &&
+    isQueueOperator(q.nextOperator) &&
+    isDepositQueue(q.depositQueue)
+  );
+};
+
+/**
+ * The deposit queue head and total of one module (CSM, CSM 0x02);
+ * `depositQueue: null` for a module without a queue. 404 `module_not_found`,
+ * 503 `queue_unavailable` before the first operators snapshot.
+ */
+export const getModuleQueue = async (moduleId: number) => {
+  const path = `/v1/modules/${moduleId}/queue`;
+  const body = await getJson<unknown>(path);
+  if (!isModuleQueue(body) || body.moduleId !== moduleId) {
+    throw new SuperappApiError(
+      path,
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    );
+  }
+  return body;
+};
+
+const QUEUE_RETRY_DELAY_MS = 1_000;
+
+/**
+ * The queue, or null when the route fails: the page keeps the total from
+ * the module counters (depositable keys × 32) and shows the next operator as
+ * unavailable. The failure does not fail the page query, so its retry does
+ * not run: retryable errors (network, 429, 5xx) are retried here, as
+ * `retrySuperappQuery` would.
+ */
+export const getModuleQueueOrNull = async (
+  moduleId: number,
+  retryDelayMs = QUEUE_RETRY_DELAY_MS,
+) => {
+  for (let failureCount = 0; ; failureCount++) {
+    try {
+      return await getModuleQueue(moduleId);
+    } catch (error: unknown) {
+      if (!retrySuperappQuery(failureCount, error)) {
+        console.warn('superapp API: module queue unavailable', error);
+        return null;
+      }
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    }
+  }
+};
 
 /** One operator; 404 `operator_not_found` or `module_not_found` */
 export const getModuleOperator = (moduleId: number, operatorIndex: number) =>

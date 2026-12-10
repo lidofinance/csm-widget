@@ -5,13 +5,15 @@ import {
   getModuleId,
   getModules,
   getModulesStatistics,
+  getModuleQueueOrNull,
   getProtocolStatisticsOrNull,
   SUPERAPP_ERROR_CODES,
   SuperappApiError,
 } from 'modules/superapp-api';
 
+import { MODULE_PAGES } from '../consts';
 import type { ModuleOverview, ValMartPeriod, ValMartRanking } from '../types';
-import { moduleFromSuperapp } from './from-superapp';
+import { moduleFromSuperapp, QUEUE_ROUTE_FAILED } from './from-superapp';
 
 /**
  * Reads a module page from node-operators-superapp-backend. Fails when
@@ -23,14 +25,20 @@ export const fetchModuleOverview = async (
 ): Promise<ModuleOverview> => {
   const chainId = config.defaultChain;
   // Both answers are cached by the backend and shared with the overview screen
-  const [modules, statistics, protocol] = await Promise.all([
+  const moduleId = getModuleId(chainId, module);
+  const [modules, statistics, protocol, queue] = await Promise.all([
     getModules(),
     getModulesStatistics(),
     // Needs the backend's EL RPC; without it the KAPI figures still show
     getProtocolStatisticsOrNull(),
+    // Only the modules with the block; without it the counters give the total
+    MODULE_PAGES[module].blocks.depositQueue && moduleId !== undefined
+      ? getModuleQueueOrNull(moduleId).then(
+          (queue) => queue ?? QUEUE_ROUTE_FAILED,
+        )
+      : null,
     assertSuperappChain(chainId),
   ]);
-  const moduleId = getModuleId(chainId, module);
   const apiModule = modules.data.find(({ id }) => id === moduleId);
   const stats = statistics.data.find((row) => row.moduleId === moduleId)?.stats;
   if (!apiModule || !stats) {
@@ -40,7 +48,7 @@ export const fetchModuleOverview = async (
       SUPERAPP_ERROR_CODES.moduleNotFound,
     );
   }
-  return moduleFromSuperapp(module, apiModule, stats, protocol);
+  return moduleFromSuperapp(module, apiModule, stats, protocol, queue);
 };
 
 /** The API has no ValMart ranking yet: `null` is "not available yet" */

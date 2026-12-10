@@ -31,14 +31,26 @@ export type ModuleKpi = {
   daoFee: number | null;
 };
 
+/** `name` is null when the operator has no name, shown by id */
+export type NextOperator = { id: number; name: string | null };
+
+/** The deposit queue is empty: there is no next operator */
+export const QUEUE_EMPTY = 'queue-empty';
+/** The module has a queue, but the queue route failed */
+export const QUEUE_UNAVAILABLE = 'queue-unavailable';
+
 export type ModuleStake = {
   activeKeys: number;
   /** Change of active keys; the window is not decided yet */
   activeKeysDelta: number | null;
   /** Unix seconds; null before the first deposit */
   lastDepositAt: number | null;
-  /** `name` is null for permissionless operators, shown by id */
-  nextOperator: { id: number; name: string | null } | null;
+  /**
+   * `QUEUE_EMPTY` when nobody is waiting for a deposit, `QUEUE_UNAVAILABLE`
+   * when the queue route failed, `null` when the module has no queue source
+   */
+  nextOperator:
+    NextOperator | typeof QUEUE_EMPTY | typeof QUEUE_UNAVAILABLE | null;
   activeStakeHistory: TimePoint[];
   activeStakeSource: DataSource | null;
   activeStake: number | null;
