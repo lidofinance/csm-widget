@@ -28,6 +28,7 @@ import {
 } from '../logic/story-nav';
 import { PlaybackClockContext, usePrefersReducedMotion } from './motion';
 import { PlaybackClock } from './playback-clock';
+import { usePreloadStoryArt } from './preload-art';
 import { ProgressBar } from './progress-bar';
 import { StoryActionsContext } from './story-actions';
 import { ScaledStoryFrame } from './scaled-story-frame';
@@ -70,6 +71,7 @@ export const WrappedStory: FC<WrappedStoryProps> = ({
   initialIndex = 0,
   autoplay = true,
 }) => {
+  usePreloadStoryArt(data);
   const chapters = useMemo(
     () => (data ? buildChapters(data) : ['cover' as const]),
     [data],

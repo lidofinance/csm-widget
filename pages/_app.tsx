@@ -37,6 +37,7 @@ type AppParams = {
   isError?: boolean;
   dummy?: boolean;
   meta?: PageMeta;
+  preloadImages?: string[];
 };
 
 const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
@@ -81,6 +82,9 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
             )}
           </>
         )}
+        {pageProps?.preloadImages?.map((href) => (
+          <link key={href} rel="preload" as="image" href={href} />
+        ))}
       </Head>
       {isMounted ? (
         <Providers

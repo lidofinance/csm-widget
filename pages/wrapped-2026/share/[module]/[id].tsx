@@ -1,5 +1,6 @@
 import { isModuleCM, moduleMeta } from 'consts/module';
 import { WrappedShareView } from 'features/wrapped-2026';
+import { cardArtUrls } from 'features/wrapped-2026/story/preload-art';
 import type { GetServerSideProps } from 'next';
 import type { FC } from 'react';
 import { useShowRule } from 'shared/hooks';
@@ -28,10 +29,14 @@ const Page: FC<SharePageProps> = ({ module, id, operator }) => {
 export default Page;
 
 export const getServerSideProps: GetServerSideProps<
-  SharePageProps,
+  SharePageProps & { preloadImages: string[] },
   ShareParams
 > = async ({ params }) => {
   if (isModuleCM) return { notFound: true };
   const props = buildShareProps(wrappedStats, params ?? {}, moduleMeta.host);
-  return props ? { props } : { notFound: true };
+  if (!props) return { notFound: true };
+  const { identity, operatorType } = props.operator;
+  return {
+    props: { ...props, preloadImages: cardArtUrls(identity, operatorType) },
+  };
 };
