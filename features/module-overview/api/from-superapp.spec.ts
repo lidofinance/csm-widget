@@ -18,6 +18,7 @@ describe('moduleFromSuperapp', () => {
     expect(result.module).toBe('curated-v1');
     expect(result.kpi).toEqual({
       tvl: null,
+      tvlAsOf: null,
       tvlHistory: [],
       performance: null,
       activeOperators: 8,
@@ -65,6 +66,9 @@ describe('moduleFromSuperapp', () => {
     );
     expect(result.stake.activeStake).toBe(76_288);
     expect(result.stake.protocolStake).toBe(2_324_907);
+    // TVL is the CL balance from the oracle report, not active stake
+    expect(result.kpi.tvl).toBe(76_233);
+    expect(result.kpi.tvlAsOf).toBe(1_796_558_604);
     // no history source yet
     expect(result.stake.activeStakeHistory).toEqual([]);
     expect(result.stake.activeStakeSource).toBeNull();

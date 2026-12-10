@@ -4,6 +4,7 @@ import { FC, ReactNode } from 'react';
 import styles from '../overview.module.css';
 import { DeltaTag, orNotAvailable, renderValue } from '../components';
 import { useOverviewKpi } from '../hooks/use-protocol-overview';
+import { tvlAsOfLabel } from '../utils/tvl-as-of';
 import { formatGini, formatInteger, formatShare } from 'utils/formatters';
 
 export const KpiSection: FC = () => {
@@ -18,6 +19,7 @@ export const KpiSection: FC = () => {
       <StatCard
         title="TVL, ETH"
         value={value(({ tvl }) => orNotAvailable(tvl, formatInteger))}
+        description={tvlAsOfLabel(data?.tvl == null ? null : data.tvlAsOf)}
       />
       <Grid columns={2} gap={8}>
         <StatCard

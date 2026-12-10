@@ -82,12 +82,38 @@ export type ApiProtocolStatisticsResponse = {
   /** Every module, including ones the UI does not show */
   totalStake: Wei;
   /**
+   * `Lido.getTotalPooledEther()`: the protocol TVL, as stake.lido.fi shows it;
+   * includes buffered and pending ether. Optional: older backends lack it.
+   */
+  totalPooledEther?: Wei;
+  /** Sum of `modules[].tvl` over every module */
+  totalModulesTvl?: Wei;
+  /** The accounting oracle report the TVL figures come from; null before the first one */
+  oracleReport?: ApiOracleReport | null;
+  modules: ApiProtocolModule[];
+  /** Execution-layer block of the reads; not the KAPI block of /v1/modules */
+  block: ApiBlock;
+};
+
+export type ApiOracleReport = {
+  refSlot: number;
+  /** Unix seconds of the reference slot */
+  timestamp: number;
+};
+
+export type ApiProtocolModule = {
+  moduleId: number;
+  /**
    * 0x02 modules: getTotalModuleStake. Others: (used − stopped keys) × 32 ETH
    * from KAPI — an approximation, not a consensus-layer balance.
    */
-  modules: { moduleId: number; activeStake: Wei }[];
-  /** Execution-layer block of the reads; not the KAPI block of /v1/modules */
-  block: ApiBlock;
+  activeStake: Wei;
+  /**
+   * The module's CL validator balance at the last oracle report
+   * (`StakingRouter.getModuleValidatorsBalance`), without pending deposits.
+   * Optional: older backends lack it.
+   */
+  tvl?: Wei | null;
 };
 
 /** State of the backend's keys index for one module */

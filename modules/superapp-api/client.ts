@@ -9,6 +9,7 @@ import type {
   ApiModulesResponse,
   ApiModulesStatisticsResponse,
   ApiOperatorResponse,
+  ApiOracleReport,
   ApiProtocolStatisticsResponse,
   ApiStatusResponse,
 } from './types';
@@ -144,6 +145,21 @@ export const getModulesStatistics = () =>
 const WEI = /^\d+$/;
 const isWei = (value: unknown): value is string =>
   typeof value === 'string' && WEI.test(value);
+/** A field older backends do not send: absent is fine, present must be valid */
+const isOptional = (value: unknown, check: (value: unknown) => boolean) =>
+  value === undefined || check(value);
+const isWeiOrNull = (value: unknown) => value === null || isWei(value);
+const isOracleReport = (value: unknown) => {
+  if (value === null) return true;
+  if (typeof value !== 'object' || Array.isArray(value)) return false;
+  const { refSlot, timestamp } = value as Partial<ApiOracleReport>;
+  return (
+    Number.isInteger(refSlot) &&
+    (refSlot as number) >= 0 &&
+    Number.isInteger(timestamp) &&
+    (timestamp as number) > 0
+  );
+};
 
 /** Every figure the mappers convert, so a bad body fails here and not mid-mapping */
 const isProtocolStatistics = (
@@ -156,18 +172,25 @@ const isProtocolStatistics = (
     isWei(p.depositableEther) &&
     isWei(p.withdrawalQueue) &&
     isWei(p.totalStake) &&
+    isOptional(p.totalPooledEther, isWei) &&
+    isOptional(p.totalModulesTvl, isWei) &&
+    isOptional(p.oracleReport, isOracleReport) &&
     (p.nextDepositModuleId === null ||
       Number.isInteger(p.nextDepositModuleId)) &&
     Array.isArray(p.modules) &&
     p.modules.every(
-      (row) => Number.isInteger(row?.moduleId) && isWei(row?.activeStake),
+      (row) =>
+        Number.isInteger(row?.moduleId) &&
+        isWei(row?.activeStake) &&
+        isOptional(row?.tvl, isWeiOrNull),
     )
   );
 };
 
 /**
  * Buffered and depositable ether, the withdrawal queue, the next deposit
- * module and active stake, read from the execution layer. The route needs the
+ * module, active stake and TVL (oracle-reported), read from the execution
+ * layer. The route needs the
  * backend's EL RPC and can fail (502/503) while the others work.
  */
 export const getProtocolStatistics = async () => {

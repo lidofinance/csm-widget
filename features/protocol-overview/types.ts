@@ -23,7 +23,10 @@ export const OVERVIEW_MODULE_KEYS = [
 export type OverviewModuleKey = (typeof OVERVIEW_MODULE_KEYS)[number];
 
 export type ProtocolKpi = {
+  /** Total pooled ether, as stake.lido.fi shows it */
   tvl: number | null;
+  /** Unix seconds of the oracle report the TVL comes from; null when unknown */
+  tvlAsOf: number | null;
   tvlHistory: TimePoint[];
   performance: {
     /** 0..1 */
@@ -53,12 +56,23 @@ export type GeneralStats = {
   withdrawalQueue: number | null;
 };
 
+/** The chart: protocol TVL split by module, from the last oracle report */
+export type TvlDistribution = {
+  /** Total pooled ether: 100 % of the chart */
+  total: number;
+  /** Each module's CL validator balance */
+  modules: { module: OverviewModuleKey; tvl: number }[];
+  /** `total` minus the modules above: buffered and pending ether, modules the UI does not show; never negative */
+  other: number;
+  /** Unix seconds of the oracle report; null when unknown */
+  asOf: number | null;
+};
+
 export type StakeDistribution = {
-  /** Sum over the modules below, so their shares add up to 100 % */
-  totalStake: number;
-  /** Whole protocol, including modules the UI does not show; for limits and shares of the protocol */
+  /** null when the API does not serve TVL yet */
+  tvl: TvlDistribution | null;
+  /** Active stake of the whole protocol, including modules the UI does not show; for stake share limits */
   protocolStake: number;
-  modules: { module: OverviewModuleKey; stake: number }[];
   nextDepositModule: OverviewModuleKey | null;
 };
 

@@ -87,6 +87,28 @@ export const activeStakeOf = (
   return row ? weiToEth(row.activeStake) : null;
 };
 
+/** TVL of a module in ETH (its CL balance at the last oracle report); null when not served */
+export const moduleTvlOf = (
+  protocol: ApiProtocolStatisticsResponse | null,
+  moduleId: number,
+): number | null => {
+  const tvl = protocol?.modules.find((item) => item.moduleId === moduleId)?.tvl;
+  return tvl == null ? null : weiToEth(tvl);
+};
+
+/** Protocol TVL in ETH (total pooled ether); null when not served */
+export const protocolTvlOf = (
+  protocol: ApiProtocolStatisticsResponse | null,
+): number | null =>
+  protocol?.totalPooledEther == null
+    ? null
+    : weiToEth(protocol.totalPooledEther);
+
+/** Unix seconds of the oracle report behind the TVL figures; null when unknown */
+export const tvlAsOfOf = (
+  protocol: ApiProtocolStatisticsResponse | null,
+): number | null => protocol?.oracleReport?.timestamp ?? null;
+
 export type ModuleCapacityFigures = {
   /** ETH the module can still take; null when a needed figure is missing */
   availableCapacity: number | null;

@@ -164,6 +164,7 @@ const buildModule = (module: OverviewModuleKey): ModuleOverview => {
     module,
     kpi: {
       tvl: stats.activeStake,
+      tvlAsOf: 1_796_558_604,
       tvlHistory: makeGrowth(120, stats.activeStake, extra.seed),
       performance: {
         value: 0.9883,
@@ -186,7 +187,7 @@ const buildModule = (module: OverviewModuleKey): ModuleOverview => {
       topUpCapacity: extra.topUpCapacity,
       depositableKeys: extra.depositableKeys,
       stakeShareLimit: stats.stakeShareLimit,
-      protocolStake: PROTOCOL_OVERVIEW_STUB.stake.totalStake,
+      protocolStake: PROTOCOL_OVERVIEW_STUB.stake.protocolStake,
     },
     operatorTypes: extra.operatorTypes,
     depositQueue: extra.depositQueue,

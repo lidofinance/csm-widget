@@ -14,7 +14,9 @@ describe('module overview stub', () => {
       expect(stake.activeStake).toBe(overview?.activeStake);
       expect(stake.stakeShareLimit).toBe(overview?.stakeShareLimit);
       expect(kpi.activeOperators).toBe(overview?.operators);
-      expect(stake.protocolStake).toBe(PROTOCOL_OVERVIEW_STUB.stake.totalStake);
+      expect(stake.protocolStake).toBe(
+        PROTOCOL_OVERVIEW_STUB.stake.protocolStake,
+      );
     },
   );
 
