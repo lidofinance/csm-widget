@@ -16,6 +16,26 @@ export const escapeCsvField = (raw: string): string => {
   return value;
 };
 
+/** CSV text of the rows, with a header row from `headers` */
+export const toCsv = <T extends Record<string, unknown>>(
+  data: T[],
+  headers: Record<keyof T, string>,
+): string => {
+  const keys = Object.keys(headers) as (keyof T)[];
+  const headerRow = keys.map((key) => escapeCsvField(headers[key])).join(',');
+  const rows = data.map((row) =>
+    keys
+      .map((key) => {
+        const value = row[key];
+        return escapeCsvField(
+          value === null || value === undefined ? '' : String(value),
+        );
+      })
+      .join(','),
+  );
+  return [headerRow, ...rows].join('\n');
+};
+
 /**
  * Converts an array of objects to CSV format and triggers download
  * @param data Array of data objects to export
@@ -32,21 +52,7 @@ export const exportToCsv = <T extends Record<string, unknown>>(
     return;
   }
 
-  const keys = Object.keys(headers) as (keyof T)[];
-  const headerRow = keys.map((key) => escapeCsvField(headers[key])).join(',');
-
-  const rows = data.map((row) =>
-    keys
-      .map((key) => {
-        const value = row[key];
-        const stringValue =
-          value === null || value === undefined ? '' : String(value);
-        return escapeCsvField(stringValue);
-      })
-      .join(','),
-  );
-
-  const csv = [headerRow, ...rows].join('\n');
+  const csv = toCsv(data, headers);
 
   downloadBlob(
     `${filename}.csv`,

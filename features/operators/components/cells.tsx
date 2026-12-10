@@ -3,6 +3,7 @@ import { getNodeOperatorPath } from 'consts/urls';
 import { OVERVIEW_MODULES } from 'features/protocol-overview/consts';
 import type { OverviewModuleKey } from 'features/protocol-overview/types';
 import { FC } from 'react';
+import { EmptyValue } from 'shared/components/empty-value';
 import { AppLink } from 'shared/navigate';
 import { OperatorTypeTag } from 'shared/node-operator/operator-type-tag';
 import { pluralKeys } from 'utils';
@@ -70,9 +71,16 @@ export const AmountCell: FC<{ amount: KeysAmount }> = ({ amount }) => (
   </span>
 );
 
-/** Strikes and issues: grey at 0, red above */
-export const CountCell: FC<{ value: number }> = ({ value }) => (
-  <span className={cn(s.count, value > 0 && s.countAlert)}>
-    {formatInteger(value)}
+/** Strikes and issues: grey at 0, red above, a dash when not known */
+export const CountCell: FC<{ value: number | null; emptyLabel: string }> = ({
+  value,
+  emptyLabel,
+}) => (
+  <span className={cn(s.count, value !== null && value > 0 && s.countAlert)}>
+    {value === null ? (
+      <EmptyValue reason="not-available-yet" label={emptyLabel} />
+    ) : (
+      formatInteger(value)
+    )}
   </span>
 );

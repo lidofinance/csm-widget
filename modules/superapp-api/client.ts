@@ -9,6 +9,7 @@ import type {
   ApiModulesResponse,
   ApiModulesStatisticsResponse,
   ApiOperatorResponse,
+  ApiOperatorsResponse,
   ApiOracleReport,
   ApiProtocolStatisticsResponse,
   ApiStatusResponse,
@@ -78,15 +79,19 @@ const readProblemCode = async (res: Response): Promise<string | null> => {
   }
 };
 
-const getJson = async <T>(path: string): Promise<T> => {
+const request = async (
+  path: string,
+  accept: string,
+  timeoutMs = TIMEOUT_MS,
+): Promise<Response> => {
   if (!SUPERAPP_API_BASE_URL) {
     throw new SuperappApiError(path, null, SUPERAPP_ERROR_CODES.notConfigured);
   }
   let res: Response;
   try {
     res = await fetch(`${SUPERAPP_API_BASE_URL}${path}`, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers: { Accept: accept },
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (cause) {
     // Network, CORS or timeout: a retry may help
@@ -95,6 +100,11 @@ const getJson = async <T>(path: string): Promise<T> => {
   if (!res.ok) {
     throw new SuperappApiError(path, res.status, await readProblemCode(res));
   }
+  return res;
+};
+
+const getJson = async <T>(path: string): Promise<T> => {
+  const res = await request(path, 'application/json');
   try {
     return (await res.json()) as T;
   } catch (cause) {
@@ -300,5 +310,76 @@ export const assertSuperappChain = async (chainId: number): Promise<void> => {
       null,
       SUPERAPP_ERROR_CODES.chainMismatch,
     );
+  }
+};
+
+const isOperatorsResponse = (body: unknown): body is ApiOperatorsResponse => {
+  if (typeof body !== 'object' || body === null) return false;
+  const p = body as Partial<ApiOperatorsResponse>;
+  return (
+    Array.isArray(p.data) &&
+    Number.isInteger(p.total) &&
+    Number.isInteger(p.page) &&
+    Number.isInteger(p.pages) &&
+    p.data.every(
+      (row) =>
+        Number.isInteger(row?.moduleId) &&
+        /^\d+$/.test(String(row?.operatorIndex)) &&
+        typeof row?.name === 'string' &&
+        typeof row?.rewardAddress === 'string' &&
+        [
+          row.activeKeys,
+          row.activeStake,
+          row.depositableKeys,
+          row.depositableStake,
+          row.exitedKeys,
+          row.exitedStake,
+        ].every(isWei) &&
+        (row.issues === null ||
+          (Number.isInteger(row.issues?.invalidKeys) &&
+            Number.isInteger(row.issues?.duplicateKeys) &&
+            Number.isInteger(row.issues?.total))),
+    )
+  );
+};
+
+/**
+ * One page of the operators list. `params` carries pagination, filters,
+ * search and sort as the API names them (repeatable `moduleId`, `type`,
+ * `issueType`). A page past the end is an empty page, not an error.
+ */
+export const getOperators = async (params: URLSearchParams) => {
+  const path = `/v1/operators?${params}`;
+  const body = await getJson<unknown>(path);
+  if (!isOperatorsResponse(body)) {
+    throw new SuperappApiError(
+      '/v1/operators',
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    );
+  }
+  return body;
+};
+
+const CSV_TIMEOUT_MS = 60_000;
+
+/**
+ * The same filtered and sorted set as CSV, without pagination (up to 50,000
+ * rows; more is `413 csv_too_large`). The API neutralises formula-like cells.
+ */
+export const getOperatorsCsv = async (params: URLSearchParams) => {
+  const csvParams = new URLSearchParams(params);
+  csvParams.delete('page');
+  csvParams.delete('pageSize');
+  csvParams.set('format', 'csv');
+  const res = await request(
+    `/v1/operators?${csvParams}`,
+    'text/csv',
+    CSV_TIMEOUT_MS,
+  );
+  try {
+    return await res.blob();
+  } catch (cause) {
+    throw new SuperappApiError('/v1/operators', null, null, { cause });
   }
 };

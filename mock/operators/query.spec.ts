@@ -35,9 +35,11 @@ describe('queryOperators (mock of GET /v1/operators)', () => {
 
   it('filters by issue type', () => {
     const invalid = run({ issues: { mode: 'any', types: ['invalid_keys'] } });
-    expect(invalid.rows.every((row) => row.issues.invalidKeys > 0)).toBe(true);
+    expect(
+      invalid.rows.every((row) => (row.issues?.invalidKeys ?? 0) > 0),
+    ).toBe(true);
     const none = run({ issues: { mode: 'none' } });
-    expect(none.rows.every((row) => row.issues.total === 0)).toBe(true);
+    expect(none.rows.every((row) => row.issues?.total === 0)).toBe(true);
     expect(invalid.total + none.total).toBeLessThanOrEqual(
       MOCK_OPERATORS.length,
     );
