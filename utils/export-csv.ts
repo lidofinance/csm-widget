@@ -1,9 +1,15 @@
 import { downloadBlob } from './download-blob';
 
+const FORMULA_START = /^[=+\-@\t\r]/;
+const PLAIN_NUMBER = /^-?\d+(\.\d+)?$/;
+
 /**
- * Escapes a CSV field value by wrapping it in quotes if needed
+ * Escapes a CSV field value: a leading `'` keeps spreadsheet apps from running
+ * text that starts like a formula (user-set names), then quotes when needed
  */
-const escapeCsvField = (value: string): string => {
+export const escapeCsvField = (raw: string): string => {
+  const value =
+    FORMULA_START.test(raw) && !PLAIN_NUMBER.test(raw) ? `'${raw}` : raw;
   if (value.includes(',') || value.includes('"') || value.includes('\n')) {
     return `"${value.replace(/"/g, '""')}"`;
   }
