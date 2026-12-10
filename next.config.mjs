@@ -12,14 +12,15 @@ const moduleName = moduleMode.toLowerCase();
 
 // cache control
 export const CACHE_CONTROL_PAGES = [
-  // documents — statically prerendered, same HTML for every visitor; uncovered
-  // routes get Next's 1-year s-maxage, which outlives build chunk hashes
+  // documents — same HTML for every visitor; uncovered prerendered routes get
+  // Next's 1-year s-maxage, which outlives build chunk hashes, and the one SSR
+  // route (wrapped share) would get no-store
   '/',
   '/group',
   '/monitoring',
   '/operators',
   '/qa-config',
-  '/wrapped-2025/:path*',
+  '/wrapped-2026/:path*',
   '/bond/:path*',
   '/create/:path*',
   '/delayed-penalty/:path*',
@@ -209,6 +210,15 @@ export default withBundleAnalyzer({
       {
         source: '/apple-touch-icon.png',
         destination: `/apple-touch-icon-${moduleName}.png`,
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: '/wrapped-2025/:path*',
+        destination: '/wrapped-2026',
+        permanent: false,
       },
     ];
   },

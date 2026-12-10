@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="380" height="475" viewBox="0 0 380 475" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Engraved inner keyline">
+<path id="Vector" d="M26.9771 11.8746L354.929 11.8746L367.874 25.896V450.853L354.929 464.875H26.9771L11.8741 450.853L11.8741 26.9746L26.9771 11.8746Z" stroke-width="1.07955" stroke-linejoin="round" stroke="url(#paint0_linear_0_5)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_5" x1="11.8741" y1="11.8746" x2="452.034" y2="357.784" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C7EEFF" stop-opacity="0.9"/>
+<stop offset="0.29" stop-color="#A1BEFF" stop-opacity="0.43"/>
+<stop offset="0.55" stop-color="#F5C8FF" stop-opacity="0.42"/>
+<stop offset="0.73" stop-color="#DDFBFF" stop-opacity="0.92"/>
+<stop offset="1" stop-color="#E8B5FF" stop-opacity="0.65"/>
+</linearGradient>
+</defs>
+</svg>

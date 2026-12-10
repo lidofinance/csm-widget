@@ -1,5 +1,5 @@
 export type PluralProps = {
-  variants: [string, string];
+  variants: readonly [string, string];
   value?: number;
   showValue?: boolean;
 };

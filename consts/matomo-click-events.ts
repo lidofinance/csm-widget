@@ -83,15 +83,16 @@ export const enum MATOMO_CLICK_EVENTS_TYPES {
   claimIdvtcLinkAlert = 'claimIdvtcLinkAlert',
   feeRecipientDocsLink = 'feeRecipientDocsLink',
   feeRecipientDismissButton = 'feeRecipientDismissButton',
-  wrappedAlertClose = 'wrappedAlertClose',
-  wrappedAlertLink = 'wrappedAlertLink',
-  wrappedLetsGo = 'wrappedLetsGo',
-  wrappedRepeat = 'wrappedRepeat',
-  wrappedShareOpen = 'wrappedShareOpen',
-  wrappedShareCopy = 'wrappedShareCopy',
-  wrappedShareNative = 'wrappedShareNative',
-  wrappedShareDownload = 'wrappedShareDownload',
-  wrappedShareX = 'wrappedShareX',
+  wrapped2026Start = 'wrapped2026Start',
+  wrapped2026Next = 'wrapped2026Next',
+  wrapped2026Replay = 'wrapped2026Replay',
+  wrapped2026Download = 'wrapped2026Download',
+  wrapped2026ShareX = 'wrapped2026ShareX',
+  wrapped2026ShareNative = 'wrapped2026ShareNative',
+  wrapped2026CopyLink = 'wrapped2026CopyLink',
+  wrapped2026ShareCta = 'wrapped2026ShareCta',
+  wrapped2026BannerClick = 'wrapped2026BannerClick',
+  wrapped2026NavClick = 'wrapped2026NavClick',
   // Dashboard
   dashboardKeysLink = 'dashboardKeysLink',
   dashboardBondLink = 'dashboardBondLink',
@@ -393,41 +394,45 @@ export const MATOMO_CLICK_EVENTS: Record<
     "Click «I've changed the feeRecipient» button on Wrong Fee Recipient alert",
     'fee_recipient_dismiss_button_alert',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedAlertClose]: createEvent(
-    'Click close button on Wrapped alert',
-    'wrapped_alert_close',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026Start]: createEvent(
+    'Click «Start your story» on Wrapped 2026',
+    'wrapped_2026_start',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedAlertLink]: createEvent(
-    'Click «See my 2025 wrapped» link on Wrapped alert',
-    'wrapped_alert_link',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026Next]: createEvent(
+    'Click «Next» on Wrapped 2026',
+    'wrapped_2026_next',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedLetsGo]: createEvent(
-    "Click «Let's go» button on Wrapped intro",
-    'wrapped_lets_go',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026Replay]: createEvent(
+    'Click replay on Wrapped 2026',
+    'wrapped_2026_replay',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedRepeat]: createEvent(
-    'Click «Repeat» button on Wrapped summary',
-    'wrapped_repeat',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026Download]: createEvent(
+    'Download Wrapped 2026 card',
+    'wrapped_2026_download',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedShareOpen]: createEvent(
-    'Open share modal on Wrapped summary',
-    'wrapped_share_open',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareX]: createEvent(
+    'Click «Share on X» on Wrapped 2026',
+    'wrapped_2026_share_x',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedShareCopy]: createEvent(
-    'Copy image to clipboard in share modal',
-    'wrapped_share_copy',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareNative]: createEvent(
+    'Share Wrapped 2026 card via system share sheet',
+    'wrapped_2026_share_native',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedShareNative]: createEvent(
-    'Share via native share API in share modal',
-    'wrapped_share_native',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026CopyLink]: createEvent(
+    'Copy Wrapped 2026 share link',
+    'wrapped_2026_copy_link',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedShareDownload]: createEvent(
-    'Download image in share modal',
-    'wrapped_share_download',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareCta]: createEvent(
+    'Click CTA on Wrapped 2026 share page',
+    'wrapped_2026_share_cta',
   ),
-  [MATOMO_CLICK_EVENTS_TYPES.wrappedShareX]: createEvent(
-    'Click «Share on X» button on Wrapped summary',
-    'wrapped_share_x',
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026BannerClick]: createEvent(
+    'Click Wrapped 2026 dashboard banner',
+    'wrapped_2026_banner_click',
+  ),
+  [MATOMO_CLICK_EVENTS_TYPES.wrapped2026NavClick]: createEvent(
+    'Click Wrapped nav item',
+    'wrapped_2026_nav_click',
   ),
   // Dashboard
   [MATOMO_CLICK_EVENTS_TYPES.dashboardKeysLink]: createEvent(

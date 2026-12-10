@@ -1,0 +1,31 @@
+import type { NextApiRequest, NextApiResponse } from 'next';
+import {
+  WRAPPED_MODULES,
+  type WrappedApiResponse,
+  type WrappedFile,
+  type WrappedModule,
+} from 'features/wrapped-2026/data/types';
+import { findOperator, wrappedStats } from './stats-file';
+
+const ID_REGEX = /^\d{1,9}$/;
+
+const isModule = (value: unknown): value is WrappedModule =>
+  typeof value === 'string' &&
+  (WRAPPED_MODULES as readonly string[]).includes(value);
+
+export const createWrappedHandler =
+  (file: WrappedFile) => async (req: NextApiRequest, res: NextApiResponse) => {
+    const { module, id } = req.query;
+
+    if (!isModule(module) || typeof id !== 'string' || !ID_REGEX.test(id)) {
+      res.status(400).json({ error: 'Invalid module or id' });
+      return;
+    }
+
+    const operator = findOperator(file, module, String(Number(id)));
+
+    const body: WrappedApiResponse = { network: file.network, operator };
+    res.status(200).json(body);
+  };
+
+export const wrappedHandler = createWrappedHandler(wrappedStats);
