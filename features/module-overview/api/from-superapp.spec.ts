@@ -40,7 +40,7 @@ describe('moduleFromSuperapp', () => {
       protocolStake: null,
     });
     expect(result.operatorTypes).toBeNull();
-    expect(result.depositQueue).toBeNull();
+    expect(result.depositQueue).toEqual({ keys: 7, eth: 224, history: [] });
   });
 
   it('leaves the capacity of a 0x02 module not available', () => {
@@ -55,6 +55,18 @@ describe('moduleFromSuperapp', () => {
     // a 0x02 key holds up to 2048 ETH
     expect(result.stake.depositableKeys).toEqual({ keys: 7, eth: 14_336 });
     expect(result.stake.stakeShareLimit).toBe(0.02);
+    // the queue holds initial deposits: 32 ETH per key, not 2048
+    expect(result.depositQueue).toEqual({ keys: 7, eth: 224, history: [] });
+  });
+
+  it('shows an empty deposit queue as zero keys, not as missing', () => {
+    const result = moduleFromSuperapp(
+      'csm',
+      apiModule(),
+      apiStats({ depositableValidatorsCount: '0' }),
+      null,
+    );
+    expect(result.depositQueue).toEqual({ keys: 0, eth: 0, history: [] });
   });
 
   it('takes active stake and the protocol total from the protocol figures', () => {
