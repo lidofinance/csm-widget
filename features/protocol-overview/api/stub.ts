@@ -1,3 +1,4 @@
+import { parseEther } from 'viem';
 import type { ProtocolOverview, TimePoint } from '../types';
 
 // Placeholder data until the overview API exists. Values follow the Figma frame.
@@ -44,9 +45,9 @@ export const PROTOCOL_OVERVIEW_STUB = {
       timestamp: Date.UTC(2026, 6, 2, 10, 19) / 1000,
       module: 'curated-v1',
     },
-    bufferedEther: 3_455.6,
-    depositableEther: 0,
-    withdrawalQueue: 14_460.8,
+    bufferedEther: parseEther('3455.6'),
+    depositableEther: 0n,
+    withdrawalQueue: parseEther('14460.8'),
   },
   stake: {
     tvl: {

@@ -51,9 +51,12 @@ export type GeneralStats = {
   };
   /** null before the first deposit */
   lastDeposit: { timestamp: number; module: OverviewModuleKey } | null;
-  bufferedEther: number | null;
-  depositableEther: number | null;
-  withdrawalQueue: number | null;
+  /** Wei: shown with FormatToken, which keeps small amounts (0.0367, not 0.0) */
+  bufferedEther: bigint | null;
+  /** Wei */
+  depositableEther: bigint | null;
+  /** Wei */
+  withdrawalQueue: bigint | null;
 };
 
 /** The chart: protocol TVL split by module, from the last oracle report */

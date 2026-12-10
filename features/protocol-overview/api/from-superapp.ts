@@ -184,8 +184,9 @@ export const overviewFromSuperapp = (
 ): ProtocolOverview => {
   const known = knownModules(chainId, modules, statistics);
   const rows = known.map((item) => toModuleStats(item, protocol));
+  // Kept in wei: the validator has checked these are decimal wei strings
   const ether = (pick: (p: ApiProtocolStatisticsResponse) => string) =>
-    protocol ? weiToEth(pick(protocol)) : null;
+    protocol ? BigInt(pick(protocol)) : null;
   const capacity = totalCapacityOf(known, protocol);
 
   return {

@@ -6,6 +6,14 @@ export type FormatBalanceArgs = {
   adaptiveDecimals?: boolean;
   maxTotalLength?: number;
   trimTrailingZeros?: boolean;
+  /** "3,455.6" instead of "3455.6"; applied after trimming, so lengths count digits only */
+  groupThousands?: boolean;
+};
+
+const groupInteger = (value: string) => {
+  const [integer, decimal] = value.split('.');
+  const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return decimal === undefined ? grouped : `${grouped}.${decimal}`;
 };
 
 export const formatBalance = (
@@ -15,6 +23,7 @@ export const formatBalance = (
     maxTotalLength,
     adaptiveDecimals,
     trimTrailingZeros,
+    groupThousands,
   }: FormatBalanceArgs = {},
 ) => {
   const actual = formatEther(balance);
@@ -54,6 +63,15 @@ export const formatBalance = (
     }
   }
 
+  if (groupThousands) {
+    return {
+      actual: groupInteger(actual),
+      // A length-cut value ends in "..." and is not a number to group
+      trimmed: trimmed.endsWith('...') ? trimmed : groupInteger(trimmed),
+      isTrimmed,
+    };
+  }
+
   return {
     actual,
     trimmed,
@@ -68,6 +86,7 @@ export const useFormattedBalance: typeof formatBalance = (
     maxTotalLength,
     adaptiveDecimals,
     trimTrailingZeros,
+    groupThousands,
   } = {},
 ) => {
   return useMemo(
@@ -77,6 +96,7 @@ export const useFormattedBalance: typeof formatBalance = (
         maxTotalLength,
         adaptiveDecimals,
         trimTrailingZeros,
+        groupThousands,
       }),
     [
       adaptiveDecimals,
@@ -84,6 +104,7 @@ export const useFormattedBalance: typeof formatBalance = (
       maxDecimalDigits,
       maxTotalLength,
       trimTrailingZeros,
+      groupThousands,
     ],
   );
 };

@@ -7,7 +7,8 @@ import { ValueWithLoader } from 'shared/components/value-with-loader';
 import { OverviewSection, orNotAvailable } from '../components';
 import { OVERVIEW_MODULES, SECTION_IDS } from '../consts';
 import { useOverviewGeneral } from '../hooks/use-protocol-overview';
-import { formatEther, formatInteger } from 'utils/formatters';
+import { FormatToken } from 'shared/formatters';
+import { formatInteger } from 'utils/formatters';
 
 // "≥" when 0x02 top-ups are missing from the sum (the protocol figures failed)
 const CapacityEth: FC<{ eth: number; isLowerBound?: boolean }> = ({
@@ -23,6 +24,16 @@ const CapacityEth: FC<{ eth: number; isLowerBound?: boolean }> = ({
   ) : (
     <>{formatInteger(eth)} ETH</>
   );
+
+/** ETH in wei; the title carries the unit, the tooltip the full amount */
+const ether = (wei: bigint) => (
+  <FormatToken
+    amount={wei}
+    maxDecimalDigits={4}
+    trimTrailingZeros
+    groupThousands
+  />
+);
 
 type Item = { title: string; value?: ReactNode; secondary?: ReactNode };
 
@@ -53,15 +64,15 @@ export const GeneralStatsSection: FC = () => {
     },
     {
       title: 'Buffered ether, ETH',
-      value: data && orNotAvailable(data.bufferedEther, formatEther),
+      value: data && orNotAvailable(data.bufferedEther, ether),
     },
     {
       title: 'Depositable ether, ETH',
-      value: data && orNotAvailable(data.depositableEther, formatEther),
+      value: data && orNotAvailable(data.depositableEther, ether),
     },
     {
       title: 'Withdrawal queue, ETH',
-      value: data && orNotAvailable(data.withdrawalQueue, formatEther),
+      value: data && orNotAvailable(data.withdrawalQueue, ether),
     },
   ];
 

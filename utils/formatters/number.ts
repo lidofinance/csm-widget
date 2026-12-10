@@ -72,17 +72,6 @@ export const formatInteger = guard((value) => integerFormat.format(value));
 /** 3455.6 → "3,455.6", 0 → "0.0" */
 export const formatDecimal = guard((value) => decimalFormat.format(value));
 
-const smallEtherFormat = new Intl.NumberFormat('en-US', {
-  maximumSignificantDigits: 3,
-});
-
-/** ETH amount: 18.1036 → "18.1", 0.03677 → "0.0368", 0 → "0.0" */
-export const formatEther = guard((value) =>
-  value > 0 && value < 1
-    ? smallEtherFormat.format(value)
-    : decimalFormat.format(value),
-);
-
 /** 845000 → "845k" */
 export const formatCompact = guard((value) =>
   compactFormat.format(value).toLowerCase(),
