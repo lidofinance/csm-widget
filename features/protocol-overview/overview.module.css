@@ -12,10 +12,6 @@
   gap: var(--lido-app-ui-space-12) var(--lido-app-ui-space-16);
 }
 
-.valueSkeleton {
-  width: 120px;
-}
-
 .titleRow {
   display: flex;
   align-items: center;

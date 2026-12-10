@@ -1,5 +1,6 @@
 import { Stack } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
+import { LiveStatus } from 'shared/components/live-status';
 import { SuperappErrorBanner } from './components';
 import { useOverviewQueryState } from './hooks/use-protocol-overview';
 import { useScrollToHash } from './hooks/use-scroll-to-hash';
@@ -22,7 +23,8 @@ export const ProtocolOverview: FC = () => {
   useScrollToHash(!isPending);
 
   return (
-    <Stack direction="column" gap={52} align="stretch">
+    <Stack direction="column" gap={52} align="stretch" aria-busy={isPending}>
+      <LiveStatus message={isPending ? 'Loading overview data' : ''} />
       <SuperappErrorBanner
         error={error}
         hasData={dataUpdatedAt > 0}

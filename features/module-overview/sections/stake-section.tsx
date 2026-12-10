@@ -25,8 +25,8 @@ import {
   formatInteger,
   formatSignedInteger,
   getDeltaTone,
-  NO_VALUE,
 } from 'utils/formatters';
+import { EmptyValue } from 'shared/components/empty-value';
 import { MODULE_PAGES, MODULE_SECTION_IDS } from '../consts';
 import { useModuleStake } from '../hooks/use-module-overview';
 import styles from '../module-overview.module.css';
@@ -68,9 +68,11 @@ const SummaryCards: FC<Props> = ({ module }) => {
       <StatCard
         title="Last deposit"
         value={value(({ lastDepositAt }) =>
-          lastDepositAt === null
-            ? NO_VALUE
-            : formatDate(lastDepositAt, 'd MMM'),
+          lastDepositAt === null ? (
+            <EmptyValue reason="not-applicable" label="No deposits yet" />
+          ) : (
+            formatDate(lastDepositAt, 'd MMM')
+          ),
         )}
         subValue={
           data?.lastDepositAt != null

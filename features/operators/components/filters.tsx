@@ -127,6 +127,7 @@ export const IssuesFilterControl: FC<{
   onApply: (value: IssuesFilter) => void;
 }> = ({ applied, onApply }) => {
   const name = useId();
+  const typesLabelId = useId();
   const [mode, setMode] = useState<IssuesFilter['mode']>(applied.mode);
   const [types, setTypes] = useState<IssueType[]>(
     applied.mode === 'any' ? applied.types : ALL_ISSUE_TYPES,
@@ -160,18 +161,18 @@ export const IssuesFilterControl: FC<{
         onChange={setMode}
       />
       {mode === 'any' && (
-        <fieldset className={s.subOptions}>
-          <legend>
-            <VisuallyHidden>Issue types</VisuallyHidden>
-          </legend>
+        // Named by the visible label: a <legend> must be the fieldset's first
+        // child and cannot share a row with "Select all"
+        <fieldset className={s.subOptions} aria-labelledby={typesLabelId}>
           <div className={s.subHeader}>
             <Typography
+              id={typesLabelId}
+              className={s.caps}
               as="span"
               variant="description"
               color="tertiary"
-              aria-hidden
             >
-              ISSUE TYPES
+              Issue types
             </Typography>
             <TextLink size="body" onClick={() => setTypes(ALL_ISSUE_TYPES)}>
               Select all

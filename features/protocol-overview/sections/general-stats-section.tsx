@@ -2,10 +2,12 @@ import { Grid, VisuallyHidden } from '@lidofinance/lido-app-ui';
 import { StatCard } from 'features/dashboard/cards/stat-card';
 import { FC, ReactNode } from 'react';
 import { formatDate } from 'utils';
-import { OverviewSection, orNotAvailable, ValueSkeleton } from '../components';
+import { EmptyValue } from 'shared/components/empty-value';
+import { ValueWithLoader } from 'shared/components/value-with-loader';
+import { OverviewSection, orNotAvailable } from '../components';
 import { OVERVIEW_MODULES, SECTION_IDS } from '../consts';
 import { useOverviewGeneral } from '../hooks/use-protocol-overview';
-import { formatEther, formatInteger, NO_VALUE } from 'utils/formatters';
+import { formatEther, formatInteger } from 'utils/formatters';
 
 // "≥" when 0x02 top-ups are missing from the sum (the protocol figures failed)
 const CapacityEth: FC<{ eth: number; isLowerBound?: boolean }> = ({
@@ -40,9 +42,11 @@ export const GeneralStatsSection: FC = () => {
     },
     {
       title: 'Last deposit',
-      value: lastDeposit
-        ? formatDate(lastDeposit.timestamp, 'd MMM')
-        : undefined,
+      value: lastDeposit ? (
+        formatDate(lastDeposit.timestamp, 'd MMM')
+      ) : data ? (
+        <EmptyValue reason="not-applicable" label="No deposits yet" />
+      ) : undefined,
       secondary: lastDeposit
         ? `${formatDate(lastDeposit.timestamp, 'h:mm a')} · ${OVERVIEW_MODULES[lastDeposit.module].shortName}`
         : undefined,
@@ -68,7 +72,9 @@ export const GeneralStatsSection: FC = () => {
           <StatCard
             key={title}
             title={title}
-            value={isPending ? <ValueSkeleton /> : (value ?? NO_VALUE)}
+            value={
+              <ValueWithLoader isLoading={isPending}>{value}</ValueWithLoader>
+            }
             subValue={secondary}
           />
         ))}

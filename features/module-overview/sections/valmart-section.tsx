@@ -1,11 +1,11 @@
 import {
-  Pagination,
   RankCell,
   SegmentedControl,
   Skeleton,
-  Table,
   type TableColumn,
 } from '@lidofinance/lido-app-ui';
+import { DataTable, tableStatus } from 'shared/components/data-table';
+import { PaginationNav } from 'shared/components/pagination-nav';
 import {
   ComingSoon,
   DataUnavailable,
@@ -168,10 +168,19 @@ export const ValMartSection: FC = () => {
       ) : data === null ? (
         <ComingSoon height={560} />
       ) : (
-        <Table
+        <DataTable
+          label="ValMart node operators rankings"
+          status={tableStatus({
+            isLoading: isPlaceholderData,
+            total: data.rows.length,
+            page: Math.min(page, pageCount),
+            pageSize,
+            sort: undefined,
+            columns: COLUMNS,
+            noun: 'operators',
+            emptyMessage: 'No operators yet',
+          })}
           className={isPlaceholderData ? styles.stale : undefined}
-          aria-busy={isPlaceholderData}
-          aria-label="ValMart node operators rankings"
           variant="dense"
           minWidth={880}
           columns={COLUMNS}
@@ -179,7 +188,8 @@ export const ValMartSection: FC = () => {
           rowKey={getRowKey}
           emptyState="No operators yet"
           footer={
-            <Pagination
+            <PaginationNav
+              label="ValMart rankings pages"
               className={styles.tableFooter}
               page={Math.min(page, pageCount)}
               pageCount={pageCount}

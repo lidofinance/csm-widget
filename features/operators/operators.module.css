@@ -181,3 +181,15 @@
   flex-direction: column;
   gap: var(--lido-app-ui-space-4);
 }
+
+/* Upper case by style, so screen readers read words, not letters */
+.caps {
+  text-transform: uppercase;
+}
+
+/* type="search" for semantics and keyboards; keep the design's look, no
+   browser clear button */
+.search input[type='search']::-webkit-search-cancel-button,
+.search input[type='search']::-webkit-search-decoration {
+  appearance: none;
+}
