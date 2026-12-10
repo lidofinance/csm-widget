@@ -8,7 +8,12 @@ import {
   Typography,
 } from '@lidofinance/lido-app-ui';
 import { FC } from 'react';
-import { CapacityBreakdown, orNotAvailable } from '../components';
+import { NO_BOND } from 'modules/superapp-api';
+import {
+  CapacityBreakdown,
+  NotApplicable,
+  orNotAvailable,
+} from '../components';
 import { getModulePath, OVERVIEW_MODULES } from '../consts';
 import styles from '../overview.module.css';
 import type { ModuleStats } from '../types';
@@ -65,7 +70,13 @@ export const ModuleStatCard: FC<ModuleStatCardProps> = ({
           <StatItem
             size="small"
             label="Bond coverage, ETH"
-            value={orNotAvailable(stats.bondCoverage, formatInteger)}
+            value={orNotAvailable(stats.bondCoverage, (bond) =>
+              bond === NO_BOND ? (
+                <NotApplicable reason="No bond in this module" />
+              ) : (
+                formatInteger(bond)
+              ),
+            )}
           />
           <StatItem
             size="small"

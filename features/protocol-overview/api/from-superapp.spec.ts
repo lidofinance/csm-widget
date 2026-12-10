@@ -166,6 +166,16 @@ describe('overviewFromSuperapp', () => {
       });
     });
 
+    it('fills bond coverage: the total, a bonded module and a module without bonds', () => {
+      expect(full.general.bondCoverage).toBe(8_521);
+      expect(
+        full.modules.map(({ module, bondCoverage }) => [module, bondCoverage]),
+      ).toEqual([
+        ['curated-v1', 'no-bond'],
+        ['csm-0x02', 8_521],
+      ]);
+    });
+
     it('shows total pooled ether as the protocol TVL, with the report time', () => {
       expect(full.kpi.tvl).toBe(2_385_073);
       expect(full.kpi.tvlAsOf).toBe(1_796_558_604);

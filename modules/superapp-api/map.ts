@@ -109,6 +109,30 @@ export const tvlAsOfOf = (
   protocol: ApiProtocolStatisticsResponse | null,
 ): number | null => protocol?.oracleReport?.timestamp ?? null;
 
+/** Marks a module that holds no operator bond (Curated v1, SDVT) */
+export const NO_BOND = 'no-bond' as const;
+
+/**
+ * Operator bond of a module in ETH; `NO_BOND` for a module without bonds;
+ * null when not served (no figures, no row, or an older backend).
+ */
+export const bondCoverageOf = (
+  protocol: ApiProtocolStatisticsResponse | null,
+  moduleId: number,
+): number | typeof NO_BOND | null => {
+  const row = protocol?.modules.find((item) => item.moduleId === moduleId);
+  if (row?.bondCoverage === undefined) return null;
+  return row.bondCoverage === null ? NO_BOND : weiToEth(row.bondCoverage);
+};
+
+/** Operator bond of the whole protocol in ETH; null when not served */
+export const protocolBondCoverageOf = (
+  protocol: ApiProtocolStatisticsResponse | null,
+): number | null =>
+  protocol?.totalBondCoverage == null
+    ? null
+    : weiToEth(protocol.totalBondCoverage);
+
 export type ModuleCapacityFigures = {
   /** ETH the module can still take; null when a needed figure is missing */
   availableCapacity: number | null;

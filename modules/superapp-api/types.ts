@@ -86,6 +86,12 @@ export type ApiProtocolStatisticsResponse = {
    * includes buffered and pending ether. Optional: older backends lack it.
    */
   totalPooledEther?: Wei;
+  /**
+   * Operator bond of every bonded module, in wei (stETH valued at the
+   * response block); the sum of `modules[].bondCoverage`. Optional: older
+   * backends lack it.
+   */
+  totalBondCoverage?: Wei;
   /** Sum of `modules[].tvl` over every module */
   totalModulesTvl?: Wei;
   /** The accounting oracle report the TVL figures come from; null before the first one */
@@ -114,6 +120,11 @@ export type ApiProtocolModule = {
    * Optional: older backends lack it.
    */
   tvl?: Wei | null;
+  /**
+   * Operator bond held by the module's accounting, in wei; null for a module
+   * without bonds (Curated v1, SDVT). Optional: older backends lack it.
+   */
+  bondCoverage?: Wei | null;
 };
 
 /** State of the backend's keys index for one module */
