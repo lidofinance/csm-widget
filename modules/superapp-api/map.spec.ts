@@ -10,6 +10,9 @@ import {
   weiToEth,
   activeStakeOf,
   moduleCapacityOf,
+  moduleTvlOf,
+  protocolTvlOf,
+  tvlAsOfOf,
 } from './map';
 import { getModuleId, getOverviewModuleKey } from './module-keys';
 
@@ -101,6 +104,31 @@ describe('activeStakeOf', () => {
   it('is null without the figures or without a row', () => {
     expect(activeStakeOf(null, 1)).toBeNull();
     expect(activeStakeOf(protocol, 99)).toBeNull();
+  });
+});
+
+describe('TVL figures', () => {
+  const protocol = apiProtocol();
+
+  it('reads module TVL, protocol TVL and the report time', () => {
+    expect(moduleTvlOf(protocol, 1)).toBe(76_233);
+    expect(protocolTvlOf(protocol)).toBe(2_385_073);
+    expect(tvlAsOfOf(protocol)).toBe(1_796_558_604);
+  });
+
+  it('is null without the figures, a row, or the fields', () => {
+    expect(moduleTvlOf(null, 1)).toBeNull();
+    expect(moduleTvlOf(protocol, 99)).toBeNull();
+    expect(protocolTvlOf(null)).toBeNull();
+    expect(tvlAsOfOf(null)).toBeNull();
+    const old = apiProtocol({
+      totalPooledEther: undefined,
+      oracleReport: null,
+      modules: [{ moduleId: 1, activeStake: '1', tvl: null }],
+    });
+    expect(moduleTvlOf(old, 1)).toBeNull();
+    expect(protocolTvlOf(old)).toBeNull();
+    expect(tvlAsOfOf(old)).toBeNull();
   });
 });
 

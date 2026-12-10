@@ -149,16 +149,73 @@ describe('overviewFromSuperapp', () => {
       ]);
     });
 
-    it('splits the chart over known modules and keeps the protocol total apart', () => {
+    it('splits total pooled ether by module TVL, the rest is "other"', () => {
       expect(full.stake).toEqual({
-        totalStake: 76_288 + 135_246,
+        tvl: {
+          total: 2_385_073,
+          modules: [
+            { module: 'curated-v1', tvl: 76_233 },
+            { module: 'csm-0x02', tvl: 135_300 },
+          ],
+          // buffered and pending ether, plus Sandbox (module 3)
+          other: 2_385_073 - 76_233 - 135_300,
+          asOf: 1_796_558_604,
+        },
         protocolStake: 76_288 + 64 + 135_246,
-        modules: [
-          { module: 'curated-v1', stake: 76_288 },
-          { module: 'csm-0x02', stake: 135_246 },
-        ],
         nextDepositModule: 'csm',
       });
+    });
+
+    it('shows total pooled ether as the protocol TVL, with the report time', () => {
+      expect(full.kpi.tvl).toBe(2_385_073);
+      expect(full.kpi.tvlAsOf).toBe(1_796_558_604);
+    });
+
+    it('clamps "other" at zero when the modules exceed the pool', () => {
+      const result = overviewFromSuperapp(
+        HOODI,
+        modules,
+        statistics,
+        apiProtocol({ totalPooledEther: wei(1000) }),
+      );
+      expect(result.stake?.tvl?.other).toBe(0);
+    });
+
+    it('has no TVL from a backend that does not serve it', () => {
+      const result = overviewFromSuperapp(
+        HOODI,
+        modules,
+        statistics,
+        apiProtocol({
+          totalPooledEther: undefined,
+          oracleReport: undefined,
+          modules: [
+            { moduleId: 1, activeStake: wei(76_288) },
+            { moduleId: 6, activeStake: wei(135_246) },
+          ],
+        }),
+      );
+      expect(result.kpi.tvl).toBeNull();
+      expect(result.kpi.tvlAsOf).toBeNull();
+      expect(result.stake?.tvl).toBeNull();
+      // active stake and the limits base do not depend on TVL
+      expect(result.stake?.protocolStake).toBe(2_324_907);
+    });
+
+    it('drops the chart when a shown module has no TVL', () => {
+      const result = overviewFromSuperapp(
+        HOODI,
+        modules,
+        statistics,
+        apiProtocol({
+          modules: [
+            { moduleId: 1, activeStake: wei(76_288), tvl: wei(76_233) },
+            { moduleId: 6, activeStake: wei(135_246), tvl: null },
+          ],
+        }),
+      );
+      expect(result.stake?.tvl).toBeNull();
+      expect(result.kpi.tvl).toBe(2_385_073);
     });
 
     it.each([
@@ -175,16 +232,13 @@ describe('overviewFromSuperapp', () => {
       expect(result.stake?.nextDepositModule).toBe(expected);
     });
 
-    it('leaves a module without a stake row out of the chart', () => {
+    it('has no active stake for a module without a row', () => {
       const result = overviewFromSuperapp(
         HOODI,
         modules,
         statistics,
         apiProtocol({ modules: [{ moduleId: 1, activeStake: wei(10) }] }),
       );
-      expect(result.stake?.modules).toEqual([
-        { module: 'curated-v1', stake: 10 },
-      ]);
       expect(
         result.modules.find((row) => row.module === 'csm-0x02')?.activeStake,
       ).toBeNull();
@@ -195,7 +249,7 @@ describe('overviewFromSuperapp', () => {
       expect(full.general.availableCapacity.keys).toBe(
         result.general.availableCapacity.keys,
       );
-      expect(full.kpi.tvl).toBeNull();
+      expect(result.kpi.tvl).toBeNull();
     });
 
     it('adds 0x02 top-ups to the capacity once active stake is known', () => {

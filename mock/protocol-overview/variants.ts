@@ -23,9 +23,8 @@ const EMPTY: ProtocolOverview = {
   kpi: { ...base.kpi, tvlHistory: [] },
   general: { ...base.general, lastDeposit: null },
   stake: {
-    totalStake: 0,
+    tvl: { total: 0, modules: [], other: 0, asOf: null },
     protocolStake: 0,
-    modules: [],
     nextDepositModule: null,
   },
   modules: [],
@@ -46,8 +45,8 @@ const OVER_LIMIT: ProtocolOverview = {
       ? module
       : {
           ...module,
-          activeStake: base.stake.totalStake * 0.14,
-          availableCapacity: base.stake.totalStake * 0.05,
+          activeStake: base.stake.protocolStake * 0.14,
+          availableCapacity: base.stake.protocolStake * 0.05,
         },
   ),
 };

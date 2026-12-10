@@ -25,6 +25,7 @@ const makeSeries = (
 export const PROTOCOL_OVERVIEW_STUB = {
   kpi: {
     tvl: 9_087_872,
+    tvlAsOf: 1_796_558_604,
     tvlHistory: makeSeries(120, 8_200_000, 9_087_872, 90_000),
     performance: {
       value: 0.9883,
@@ -48,15 +49,19 @@ export const PROTOCOL_OVERVIEW_STUB = {
     withdrawalQueue: 14_460.8,
   },
   stake: {
-    totalStake: 9_087_872,
+    tvl: {
+      total: 9_087_872,
+      modules: [
+        { module: 'curated-v1', tvl: 3_442_023 },
+        { module: 'curated-v2', tvl: 3_074_845 },
+        { module: 'csm', tvl: 1_553_620 },
+        { module: 'csm-0x02', tvl: 390_143 },
+        { module: 'sdvt', tvl: 52_130 },
+      ],
+      other: 9_087_872 - 8_512_761,
+      asOf: 1_796_558_604,
+    },
     protocolStake: 9_087_872,
-    modules: [
-      { module: 'curated-v1', stake: 3_442_023 },
-      { module: 'curated-v2', stake: 3_074_845 },
-      { module: 'csm', stake: 1_553_620 },
-      { module: 'csm-0x02', stake: 390_143 },
-      { module: 'sdvt', stake: 52_130 },
-    ],
     nextDepositModule: 'csm',
   },
   modules: [

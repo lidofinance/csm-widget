@@ -190,12 +190,45 @@ describe('getProtocolStatistics', () => {
     await expect(getProtocolStatistics()).resolves.toMatchObject(body);
   });
 
+  it('accepts the TVL fields', async () => {
+    const withTvl = {
+      ...body,
+      totalPooledEther: '6',
+      totalModulesTvl: '5',
+      oracleReport: { refSlot: 10, timestamp: 20 },
+      modules: [{ moduleId: 1, activeStake: '5', tvl: '5' }],
+    };
+    vi.stubGlobal('fetch', respond(JSON.stringify(withTvl)));
+    await expect(getProtocolStatistics()).resolves.toMatchObject(withTvl);
+  });
+
+  it('accepts a null module TVL and a null oracle report', async () => {
+    const withNulls = {
+      ...body,
+      oracleReport: null,
+      modules: [{ moduleId: 1, activeStake: '5', tvl: null }],
+    };
+    vi.stubGlobal('fetch', respond(JSON.stringify(withNulls)));
+    await expect(getProtocolStatistics()).resolves.toMatchObject(withNulls);
+  });
+
   it.each([
     ['a number instead of a wei string', { totalStake: 4 }],
     ['a negative wei string', { bufferedEther: '-1' }],
     ['a bad module row', { modules: [{ moduleId: 1, activeStake: 5 }] }],
     ['no modules', { modules: undefined }],
     ['a string next module id', { nextDepositModuleId: '4' }],
+    ['a number total pooled ether', { totalPooledEther: 6 }],
+    ['an oracle report without a timestamp', { oracleReport: { refSlot: 1 } }],
+    [
+      'an oracle report with a zero timestamp',
+      { oracleReport: { refSlot: 1, timestamp: 0 } },
+    ],
+    ['an oracle report as an array', { oracleReport: [1, 2] }],
+    [
+      'a number module TVL',
+      { modules: [{ moduleId: 1, activeStake: '5', tvl: 5 }] },
+    ],
   ])('rejects %s', async (_, patch) => {
     vi.stubGlobal('fetch', respond(JSON.stringify({ ...body, ...patch })));
     expect(await codeOf(getProtocolStatistics())).toEqual([

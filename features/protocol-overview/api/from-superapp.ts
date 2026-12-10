@@ -6,6 +6,9 @@ import {
   stakeShareLimitOf,
   toNumber,
   activeStakeOf,
+  moduleTvlOf,
+  protocolTvlOf,
+  tvlAsOfOf,
   weiToEth,
   type ApiModule,
   type ApiModulesResponse,
@@ -22,6 +25,7 @@ import {
   type OverviewModuleKey,
   type ProtocolOverview,
   type StakeDistribution,
+  type TvlDistribution,
 } from '../types';
 
 type KnownModule = {
@@ -78,22 +82,43 @@ const toModuleStats = (
   activeStake: activeStakeOf(protocol, module.id),
 });
 
+/**
+ * Total pooled ether split by module TVL; what the modules the UI shows do
+ * not cover (buffered and pending ether, Sandbox on Hoodi) is "other". null
+ * when the API does not serve TVL, or misses it for a shown module: a chart
+ * without that module would read as a smaller share for the others.
+ */
+const toTvlDistribution = (
+  known: KnownModule[],
+  protocol: ApiProtocolStatisticsResponse,
+): TvlDistribution | null => {
+  const total = protocolTvlOf(protocol);
+  if (total === null) return null;
+  const modules: TvlDistribution['modules'] = [];
+  for (const { key, module } of known) {
+    const tvl = moduleTvlOf(protocol, module.id);
+    if (tvl === null) return null;
+    modules.push({ module: key, tvl });
+  }
+  const covered = modules.reduce((sum, { tvl }) => sum + tvl, 0);
+  return {
+    total,
+    modules,
+    // Reports and the pool can disagree for a moment: no negative slice
+    other: Math.max(0, total - covered),
+    asOf: tvlAsOfOf(protocol),
+  };
+};
+
 const toStakeDistribution = (
   chainId: number,
   known: KnownModule[],
   protocol: ApiProtocolStatisticsResponse,
 ): StakeDistribution => {
-  const modules = known.flatMap(({ key, module }) => {
-    const stake = activeStakeOf(protocol, module.id);
-    return stake === null ? [] : [{ module: key, stake }];
-  });
   const nextId = protocol.nextDepositModuleId;
   return {
-    // The chart shows the modules the UI knows, so their shares add up to
-    // 100 %; the API total also counts the others (Sandbox on Hoodi)
-    totalStake: modules.reduce((sum, { stake }) => sum + stake, 0),
+    tvl: toTvlDistribution(known, protocol),
     protocolStake: weiToEth(protocol.totalStake),
-    modules,
     // An id the UI does not know cannot be shown as the next module
     nextDepositModule:
       nextId === null ? null : (getOverviewModuleKey(chainId, nextId) ?? null),
@@ -144,8 +169,8 @@ const latestDeposit = (known: KnownModule[]) =>
 /**
  * The Protocol Overview from node-operators-superapp-backend: operator counts,
  * active keys, deposit capacity, the last deposit and stake share limits from
- * KAPI; buffered and depositable ether, the withdrawal queue and stake from
- * the protocol figures, which are `null` when that route failed. Everything
+ * KAPI; buffered and depositable ether, the withdrawal queue, stake and TVL
+ * from the protocol figures, which are `null` when that route failed. Everything
  * the API has no source for yet is `null` (atlas: csm-widget research,
  * superapp API coverage).
  */
@@ -163,7 +188,8 @@ export const overviewFromSuperapp = (
 
   return {
     kpi: {
-      tvl: null,
+      tvl: protocolTvlOf(protocol),
+      tvlAsOf: tvlAsOfOf(protocol),
       tvlHistory: [],
       performance: null,
       activeOperators: rows.reduce((sum, row) => sum + row.operators, 0),

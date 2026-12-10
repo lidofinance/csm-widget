@@ -15,7 +15,10 @@ import type {
 export type DataSource = { name: string; href: string };
 
 export type ModuleKpi = {
+  /** The module's CL validator balance at the last oracle report */
   tvl: number | null;
+  /** Unix seconds of that report; null when unknown */
+  tvlAsOf: number | null;
   tvlHistory: TimePoint[];
   performance: {
     value: number;

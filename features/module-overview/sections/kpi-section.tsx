@@ -6,6 +6,7 @@ import {
   renderValue,
 } from 'features/protocol-overview/components';
 import type { OverviewModuleKey } from 'features/protocol-overview/types';
+import { tvlAsOfLabel } from 'features/protocol-overview/utils/tvl-as-of';
 import { formatGini, formatInteger, formatShare } from 'utils/formatters';
 import { FC, ReactNode } from 'react';
 import styles from '../module-overview.module.css';
@@ -27,6 +28,7 @@ export const ModuleKpiSection: FC<{ module: OverviewModuleKey }> = ({
       <StatCard
         title="Module TVL, ETH"
         value={value(({ tvl }) => orNotAvailable(tvl, formatInteger))}
+        description={tvlAsOfLabel(data?.tvl == null ? null : data.tvlAsOf)}
       />
       <Grid columns={2} gap={8}>
         <StatCard

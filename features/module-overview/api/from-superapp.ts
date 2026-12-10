@@ -6,6 +6,8 @@ import {
   moduleCapacityOf,
   stakeShareLimitOf,
   activeStakeOf,
+  moduleTvlOf,
+  tvlAsOfOf,
   toNumber,
   weiToEth,
   type ApiModule,
@@ -18,7 +20,7 @@ import type { ModuleOverview } from '../types';
 /**
  * A module page from node-operators-superapp-backend: active operators, the
  * DAO fee, active and depositable keys, the last deposit and the stake share
- * limit from KAPI; active stake and the protocol total from the protocol
+ * limit from KAPI; TVL, active stake and the protocol total from the protocol
  * figures, `null` when that route failed. Everything the API has no source
  * for yet is `null` (atlas: csm-widget research, superapp API coverage).
  */
@@ -33,7 +35,8 @@ export const moduleFromSuperapp = (
   return {
     module: key,
     kpi: {
-      tvl: null,
+      tvl: moduleTvlOf(protocol, module.id),
+      tvlAsOf: tvlAsOfOf(protocol),
       tvlHistory: [],
       performance: null,
       activeOperators: toNumber(stats.activeNodeOperatorsCount),
