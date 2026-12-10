@@ -21,18 +21,14 @@ const matchesSearch = (row: OperatorRow, search: string) => {
 };
 
 const matchesIssues = (row: OperatorRow, issues: OperatorsQuery['issues']) => {
-  switch (issues.mode) {
-    case 'all':
-      return true;
-    case 'none':
-      return row.issues.total === 0;
-    case 'any':
-      return issues.types.some((type) =>
-        type === 'invalid_keys'
-          ? row.issues.invalidKeys > 0
-          : row.issues.duplicateKeys > 0,
-      );
-  }
+  if (issues.mode === 'all') return true;
+  // Rows whose keys are not checked yet match neither "none" nor "any"
+  const counts = row.issues;
+  if (counts === null) return false;
+  if (issues.mode === 'none') return counts.total === 0;
+  return issues.types.some((type) =>
+    type === 'invalid_keys' ? counts.invalidKeys > 0 : counts.duplicateKeys > 0,
+  );
 };
 
 const matches = (row: OperatorRow, query: OperatorsQuery) => {
@@ -73,7 +69,7 @@ const sortValue = (
     case 'strikes':
       return row.strikes ?? -1;
     case 'issues':
-      return row.issues.total;
+      return row.issues?.total ?? -1;
   }
 };
 

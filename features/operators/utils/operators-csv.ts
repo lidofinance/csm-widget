@@ -18,8 +18,8 @@ export const toCsvRows = (rows: OperatorRow[]) =>
     exitedKeys: String(row.exited.keys),
     exitedEth: String(row.exited.eth),
     strikes: row.strikes === null ? '' : String(row.strikes),
-    invalidKeys: String(row.issues.invalidKeys),
-    duplicateKeys: String(row.issues.duplicateKeys),
+    invalidKeys: row.issues === null ? '' : String(row.issues.invalidKeys),
+    duplicateKeys: row.issues === null ? '' : String(row.issues.duplicateKeys),
   }));
 
 export const CSV_HEADERS: Record<

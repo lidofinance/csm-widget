@@ -1,13 +1,27 @@
+import { config } from 'config';
 import { PATH } from 'consts/urls';
-import { FC } from 'react';
+import {
+  createSuperappOperatorsSource,
+  Operators,
+  OperatorsSourceProvider,
+} from 'features/operators';
+import { FC, useState } from 'react';
 import { Layout } from 'shared/layout';
 import { ComingSoon } from './coming-soon';
 
-export const NodeOperatorsPage: FC = () => (
-  <Layout wide title="Operators" pageName="NodeOperators">
-    <ComingSoon description="The list of Lido node operators will appear here" />
-  </Layout>
-);
+export const NodeOperatorsPage: FC = () => {
+  // Read at render: the runtime config is not there when the module loads
+  const [source] = useState(() =>
+    createSuperappOperatorsSource(config.defaultChain),
+  );
+  return (
+    <Layout wide title="Operators" pageName="NodeOperators">
+      <OperatorsSourceProvider source={source}>
+        <Operators />
+      </OperatorsSourceProvider>
+    </Layout>
+  );
+};
 
 type NodeOperatorPageProps = { moduleId: string; operatorId: string };
 

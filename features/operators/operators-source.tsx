@@ -5,8 +5,8 @@ import type { OperatorsSource } from './types';
 const OperatorsSourceContext = createContext<OperatorsSource | null>(null);
 
 /**
- * The page has no data source of its own until `GET /v1/operators` exists:
- * the test stand passes a mock, the production page will pass the API client.
+ * Where the page reads operators from: the production page passes the API
+ * source (`api/superapp-source.ts`), the test stand a mock.
  */
 export const OperatorsSourceProvider: FC<
   PropsWithChildren<{ source: OperatorsSource }>

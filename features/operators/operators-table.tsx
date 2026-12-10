@@ -12,15 +12,15 @@ import {
 import { SuperappErrorBanner } from 'features/protocol-overview/components';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { PaginationNav } from 'shared/components/pagination-nav';
-import { exportToCsv } from 'utils/export-csv';
-import { COLUMNS_BY_TAB } from './columns';
+import { downloadBlob } from 'utils/download-blob';
+import { SuperappApiError } from 'modules/superapp-api';
+import { columnsFor } from './columns';
 import {
   CheckboxFilter,
   IssuesFilterControl,
   StrikesFilterControl,
 } from './components/filters';
 import {
-  CSV_MAX_ROWS,
   defaultOperatorsQuery,
   MODULE_FILTER_OPTIONS,
   PAGE_SIZES,
@@ -37,7 +37,6 @@ import {
   type OperatorsQuery,
   type OperatorsTab,
 } from './types';
-import { CSV_HEADERS, toCsvRows } from './utils/operators-csv';
 import { DataTable, tableStatus } from 'shared/components/data-table';
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -111,14 +110,23 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
     [update],
   );
 
+  const columns = useMemo(
+    () => columnsFor(tab, { supportsStrikes: source.supportsStrikes }),
+    [tab, source.supportsStrikes],
+  );
+
   const exportCsv = useCallback(async () => {
     setIsExporting(true);
     try {
-      const all = await source({ ...query, page: 1, pageSize: CSV_MAX_ROWS });
-      exportToCsv(toCsvRows(all.rows), CSV_HEADERS, `operators-${tab}`);
+      const file = await source.exportCsv(query);
+      downloadBlob(`operators-${tab}.csv`, file);
     } catch (exportError) {
       console.warn('Operators CSV export failed', exportError);
-      toast('CSV export failed. Try again in a moment.');
+      toast(
+        exportError instanceof SuperappApiError && exportError.status === 413
+          ? 'Too many operators for one file. Narrow the filters and try again.'
+          : 'CSV export failed. Try again in a moment.',
+      );
     } finally {
       setIsExporting(false);
     }
@@ -154,7 +162,7 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
     page: Math.min(query.page, pageCount),
     pageSize: query.pageSize,
     sort,
-    columns: COLUMNS_BY_TAB[tab],
+    columns,
     noun: 'operators',
   });
 
@@ -197,10 +205,13 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
               onApply={(types) => update({ types })}
               dataTestId="operatorsTypeFilter"
             />
-            <StrikesFilterControl
-              applied={query.strikes}
-              onApply={(strikes) => update({ strikes })}
-            />
+            {/* No strikes source in the API v1 */}
+            {source.supportsStrikes && (
+              <StrikesFilterControl
+                applied={query.strikes}
+                onApply={(strikes) => update({ strikes })}
+              />
+            )}
           </>
         )}
         <IssuesFilterControl
@@ -236,7 +247,7 @@ export const OperatorsTable: FC<{ tab: OperatorsTab }> = ({ tab }) => {
           status={status}
           className={isStale ? s.stale : undefined}
           minWidth={880}
-          columns={COLUMNS_BY_TAB[tab]}
+          columns={columns}
           rows={shown?.rows ?? []}
           rowKey={rowKey}
           sort={sort}

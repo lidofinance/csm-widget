@@ -62,7 +62,9 @@ const STRIKES: Column = {
   align: 'right',
   width: 100,
   sortable: true,
-  render: (row) => <CountCell value={row.strikes ?? 0} />,
+  render: (row) => (
+    <CountCell value={row.strikes} emptyLabel="Strikes not available yet" />
+  ),
 };
 
 const ISSUES: Column = {
@@ -71,14 +73,30 @@ const ISSUES: Column = {
   align: 'right',
   width: 100,
   sortable: true,
-  render: (row) => <CountCell value={row.issues.total} />,
+  render: (row) => (
+    <CountCell
+      value={row.issues?.total ?? null}
+      emptyLabel="Keys of this module are not checked yet"
+    />
+  ),
 };
 
 /** Columns per tab (Figma 1859:42925 all modules, 1859:38450 CSM) */
-export const COLUMNS_BY_TAB: Record<OperatorsTab, Column[]> = {
+const COLUMNS_BY_TAB: Record<OperatorsTab, Column[]> = {
   all: [OPERATOR, MODULE, ACTIVE, DEPOSITABLE, EXITED, ISSUES],
   csm: [OPERATOR, MODULE_TYPE, ACTIVE, DEPOSITABLE, EXITED, STRIKES, ISSUES],
   'curated-v1': [OPERATOR, ACTIVE, DEPOSITABLE, EXITED, ISSUES],
   'curated-v2': [OPERATOR, ACTIVE, DEPOSITABLE, EXITED, ISSUES],
   sdvt: [OPERATOR, ACTIVE, DEPOSITABLE, EXITED, ISSUES],
 };
+
+/** The tab's columns; without a strikes source the column stays, unsorted */
+export const columnsFor = (
+  tab: OperatorsTab,
+  { supportsStrikes }: { supportsStrikes: boolean },
+): Column[] =>
+  supportsStrikes
+    ? COLUMNS_BY_TAB[tab]
+    : COLUMNS_BY_TAB[tab].map((column) =>
+        column.key === 'strikes' ? { ...column, sortable: false } : column,
+      );

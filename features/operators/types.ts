@@ -1,6 +1,6 @@
-// The Operators page contract. It follows the proposed `GET /v1/operators`
-// (atlas: node-operators-superapp-backend research, operators and overview
-// backlog task); the API is not built yet, so the page runs on a mock source.
+// The Operators page contract. It follows `GET /v1/operators` (atlas:
+// node-operators-superapp-backend ADRs 0001–0004); the production page reads
+// the API, the test stand a mock source.
 
 import type { DisplayOperatorType } from 'consts';
 import type { OverviewModuleKey } from 'features/protocol-overview/types';
@@ -66,9 +66,10 @@ export type OperatorRow = {
   depositable: KeysAmount;
   /** ETH = keys × 32 */
   exited: KeysAmount;
-  /** CSM family only; null elsewhere */
+  /** CSM family only; null elsewhere and wherever the source has no strikes */
   strikes: number | null;
-  issues: { invalidKeys: number; duplicateKeys: number; total: number };
+  /** null when the keys index does not cover the module yet; 0 is a real "no issues" */
+  issues: { invalidKeys: number; duplicateKeys: number; total: number } | null;
 };
 
 export type OperatorsPage = {
@@ -77,5 +78,11 @@ export type OperatorsPage = {
   total: number;
 };
 
-/** Where the page reads operators from: the API once it exists, a mock now */
-export type OperatorsSource = (query: OperatorsQuery) => Promise<OperatorsPage>;
+/** Where the page reads operators from: the API, or a mock on the test stand */
+export type OperatorsSource = {
+  list: (query: OperatorsQuery) => Promise<OperatorsPage>;
+  /** The filtered and sorted set as a CSV file, without pagination */
+  exportCsv: (query: OperatorsQuery) => Promise<Blob>;
+  /** Strikes filter and sort; the API has no strikes source in v1 */
+  supportsStrikes: boolean;
+};

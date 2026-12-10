@@ -1,6 +1,8 @@
 import {
   assertSuperappChain,
   getModuleOperator,
+  getOperators,
+  getOperatorsCsv,
   getProtocolStatistics,
   getProtocolStatisticsOrNull,
   isSuperappNotFound,
@@ -249,5 +251,82 @@ describe('getProtocolStatistics', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     await expect(getProtocolStatisticsOrNull()).resolves.toBeNull();
     expect(warn).toHaveBeenCalledOnce();
+  });
+});
+
+describe('getOperators', () => {
+  const row = {
+    moduleId: 4,
+    operatorIndex: '39',
+    name: 'A',
+    rewardAddress: '0x1',
+    managerAddress: null,
+    type: null,
+    activeKeys: '0',
+    activeStake: '0',
+    depositableKeys: '0',
+    depositableStake: '0',
+    exitedKeys: '1',
+    exitedStake: '32000000000000000000',
+    strikes: null,
+    issues: null,
+  };
+  const body = {
+    data: [row],
+    total: 1,
+    page: 1,
+    pages: 1,
+    block: {},
+    index: null,
+  };
+
+  it('sends the query and accepts the documented shape', async () => {
+    const fetch = respond(JSON.stringify(body));
+    vi.stubGlobal('fetch', fetch);
+    const params = new URLSearchParams([
+      ['moduleId', '4'],
+      ['moduleId', '6'],
+    ]);
+    await expect(getOperators(params)).resolves.toMatchObject(body);
+    expect(fetch.mock.calls[0][0]).toBe(
+      'https://superapp.test/v1/operators?moduleId=4&moduleId=6',
+    );
+  });
+
+  it.each([
+    ['no total', { total: undefined }],
+    ['a number stake', { data: [{ ...row, activeStake: 0 }] }],
+    ['bad issues', { data: [{ ...row, issues: { total: 1 } }] }],
+  ])('rejects %s', async (_, patch) => {
+    vi.stubGlobal('fetch', respond(JSON.stringify({ ...body, ...patch })));
+    expect(await codeOf(getOperators(new URLSearchParams()))).toEqual([
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    ]);
+  });
+});
+
+describe('getOperatorsCsv', () => {
+  it('asks for the whole set as CSV, without pagination', async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(new Response('moduleId,name\n4,A', { status: 200 }));
+    vi.stubGlobal('fetch', fetch);
+    const blob = await getOperatorsCsv(
+      new URLSearchParams({ page: '2', pageSize: '10', moduleId: '4' }),
+    );
+    expect(await blob.text()).toBe('moduleId,name\n4,A');
+    expect(fetch.mock.calls[0][0]).toBe(
+      'https://superapp.test/v1/operators?moduleId=4&format=csv',
+    );
+    expect(fetch.mock.calls[0][1].headers).toEqual({ Accept: 'text/csv' });
+  });
+
+  it('keeps the status of a too-large export', async () => {
+    vi.stubGlobal('fetch', respond('{"code":"csv_too_large"}', 413));
+    expect(await codeOf(getOperatorsCsv(new URLSearchParams()))).toEqual([
+      413,
+      'csv_too_large',
+    ]);
   });
 });

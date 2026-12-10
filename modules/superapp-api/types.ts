@@ -216,3 +216,42 @@ export type ApiKeyLookupResponse = {
     moduleIndex: ApiKeysIndexState;
   })[];
 };
+
+/** SDK `OPERATOR_TYPE` machine codes the operators list serves (v1) */
+export type ApiOperatorType =
+  'CSM_DEF' | 'CSM_LEA' | 'CSM_ICS' | 'CSM_IDVTC' | 'CSM2_DEF';
+
+/** One row of `GET /v1/operators` */
+export type ApiOperatorRow = {
+  moduleId: number;
+  /** uint256 as a decimal string */
+  operatorIndex: string;
+  name: string;
+  rewardAddress: string;
+  /** null for curated v1 and SDVT: no separate manager role */
+  managerAddress: string | null;
+  /** null for curated v1, SDVT and (in v1) curated v2 */
+  type: ApiOperatorType | null;
+  activeKeys: string;
+  activeStake: Wei;
+  depositableKeys: string;
+  depositableStake: Wei;
+  exitedKeys: string;
+  exitedStake: Wei;
+  /** Always null in v1: the performance-oracle source is not wired */
+  strikes: number | null;
+  /** null when the keys index does not cover the module; 0 is a real "no issues" */
+  issues: (ApiKeyCounts & { total: number }) | null;
+};
+
+export type ApiOperatorsResponse = {
+  data: ApiOperatorRow[];
+  total: number;
+  /** 1-based */
+  page: number;
+  pages: number;
+  /** The KAPI operators snapshot the rows are as of */
+  block: ApiBlock;
+  /** The keys-index snapshot behind the issue counts; null before the first index */
+  index: ApiKeysIndexState | null;
+};
