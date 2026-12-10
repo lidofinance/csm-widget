@@ -1,0 +1,183 @@
+/* Operators page (Figma: Operators, 1859:42925 / 1859:38450 / 1938:84276) */
+
+.tabsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lido-app-ui-space-20);
+}
+
+.toolbar {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lido-app-ui-space-8);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lido-app-ui-space-8);
+}
+
+.search {
+  width: 240px;
+}
+
+/* Operator cell: avatar, name and short address */
+.operator {
+  display: flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-8);
+  min-width: 0;
+}
+
+.operatorText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Beats the global link colour: the name is default text in Figma */
+.operator .operatorName {
+  color: var(--lido-app-ui-color-text-default);
+  font-size: var(--lido-app-ui-font-size-label);
+  line-height: var(--lido-app-ui-line-height-label);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--lido-app-ui-color-border-default);
+  border-radius: 50%;
+  background: var(--lido-app-ui-color-background-secondary);
+  color: var(--lido-app-ui-color-text-secondary);
+  font-size: var(--lido-app-ui-font-size-label);
+  font-weight: var(--lido-app-ui-font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.module {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-6);
+  white-space: nowrap;
+}
+
+.moduleIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--lido-app-ui-space-4);
+}
+
+.operator .operatorName:hover,
+.operator .operatorName:focus-visible {
+  text-decoration: underline;
+}
+
+/* Amount cell: ETH over keys, right-aligned */
+.amount {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.count {
+  color: var(--lido-app-ui-color-text-tertiary);
+}
+
+.countAlert {
+  color: var(--lido-app-ui-color-text-error);
+}
+
+.stale {
+  opacity: 0.6;
+  transition: opacity var(--lido-app-ui-duration-fast)
+    var(--lido-app-ui-easing-standard);
+}
+
+/* Filter trigger, like the library's small Select */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-6);
+  height: 36px;
+  padding: var(--lido-app-ui-space-4) var(--lido-app-ui-space-12);
+  border: 1px solid var(--lido-app-ui-color-border-default);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--lido-app-ui-color-text-default);
+  font-family: var(--lido-app-ui-font-family);
+  font-size: var(--lido-app-ui-font-size-label);
+  line-height: var(--lido-app-ui-line-height-label);
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--lido-app-ui-color-border-active);
+  outline-offset: 2px;
+}
+
+.triggerPlaceholder {
+  color: var(--lido-app-ui-color-text-tertiary);
+}
+
+.triggerIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lido-app-ui-space-20);
+  padding: var(--lido-app-ui-space-12);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lido-app-ui-space-16);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.subOptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lido-app-ui-space-16);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--lido-app-ui-space-20) 0 0;
+  border: 0;
+  border-top: 1px solid var(--lido-app-ui-color-border-default);
+}
+
+.subHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lido-app-ui-space-4);
+}
