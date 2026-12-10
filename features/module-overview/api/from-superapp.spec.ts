@@ -5,7 +5,10 @@ import {
   wei,
 } from 'modules/superapp-api/fixtures';
 
-import { moduleFromSuperapp } from './from-superapp';
+import type { ApiModuleQueueResponse } from 'modules/superapp-api';
+
+import { QUEUE_EMPTY, QUEUE_UNAVAILABLE } from '../types';
+import { moduleFromSuperapp, QUEUE_ROUTE_FAILED } from './from-superapp';
 
 describe('moduleFromSuperapp', () => {
   it('maps a 0x01 module and derives its capacity from depositable keys', () => {
@@ -163,5 +166,71 @@ describe('moduleFromSuperapp', () => {
     expect(result.stake.availableCapacity).toBe(0);
     expect(result.stake.topUpCapacity).toBeNull();
     expect(result.stake.depositableKeys).toEqual({ keys: 7, eth: 224 });
+  });
+
+  describe('with the queue route', () => {
+    const queue = (
+      patch: Partial<ApiModuleQueueResponse>,
+    ): ApiModuleQueueResponse => ({
+      moduleId: 4,
+      nextOperator: { operatorIndex: '39', name: 'Operator 39' },
+      depositQueue: { keys: '3', eth: wei(96) },
+      block: { number: 1, hash: '0x1', timestamp: 2 },
+      sampledAt: '2026-12-10T16:22:20Z',
+      ...patch,
+    });
+    const map = (q: ApiModuleQueueResponse) =>
+      moduleFromSuperapp('csm', apiModule(), apiStats(), null, q);
+
+    it('takes the total and the next operator from the route', () => {
+      const result = map(queue({}));
+      expect(result.depositQueue).toEqual({ keys: 3, eth: 96, history: [] });
+      expect(result.stake.nextOperator).toEqual({
+        id: 39,
+        name: 'Operator 39',
+      });
+    });
+
+    it.each([null, ''])(
+      'leaves the name %j for the page to show the id',
+      (name) => {
+        const result = map(
+          queue({ nextOperator: { operatorIndex: '7', name } }),
+        );
+        expect(result.stake.nextOperator).toEqual({ id: 7, name: null });
+      },
+    );
+
+    it('shows an empty queue as zero with no next operator', () => {
+      const result = map(
+        queue({ nextOperator: null, depositQueue: { keys: '0', eth: '0' } }),
+      );
+      expect(result.depositQueue).toEqual({ keys: 0, eth: 0, history: [] });
+      expect(result.stake.nextOperator).toBe(QUEUE_EMPTY);
+    });
+
+    it('has no queue for a module the route has none for', () => {
+      const result = map(queue({ nextOperator: null, depositQueue: null }));
+      expect(result.depositQueue).toBeNull();
+      expect(result.stake.nextOperator).toBeNull();
+    });
+
+    it('falls back to depositable keys at 32 ETH when the route fails', () => {
+      const result = moduleFromSuperapp(
+        'csm',
+        apiModule(),
+        apiStats(),
+        null,
+        QUEUE_ROUTE_FAILED,
+      );
+      expect(result.depositQueue).toEqual({ keys: 7, eth: 224, history: [] });
+      expect(result.stake.nextOperator).toBe(QUEUE_UNAVAILABLE);
+    });
+
+    it('uses the counters and no next operator for a module without the route', () => {
+      const result = moduleFromSuperapp('csm', apiModule(), apiStats(), null);
+      expect(result.depositQueue).toEqual({ keys: 7, eth: 224, history: [] });
+      expect(result.stake.nextOperator).toBeNull();
+    });
   });
 });

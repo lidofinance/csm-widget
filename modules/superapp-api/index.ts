@@ -15,6 +15,8 @@ export {
   getProtocolStatisticsOrNull,
   getKeysSummary,
   getModuleOperator,
+  getModuleQueue,
+  getModuleQueueOrNull,
   getOperators,
   getOperatorsCsv,
   getInvalidKeys,

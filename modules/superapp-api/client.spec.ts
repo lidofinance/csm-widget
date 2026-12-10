@@ -1,6 +1,8 @@
 import {
   assertSuperappChain,
   getModuleOperator,
+  getModuleQueue,
+  getModuleQueueOrNull,
   getOperators,
   getOperatorsCsv,
   getProtocolStatistics,
@@ -251,6 +253,83 @@ describe('getProtocolStatistics', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     await expect(getProtocolStatisticsOrNull()).resolves.toBeNull();
     expect(warn).toHaveBeenCalledOnce();
+  });
+});
+
+describe('getModuleQueue', () => {
+  const body = {
+    moduleId: 4,
+    nextOperator: { operatorIndex: '39', name: null },
+    depositQueue: { keys: '2', eth: '64000000000000000000' },
+    block: { number: 1, hash: '0x1', timestamp: 2 },
+    sampledAt: '2026-12-10T16:22:20Z',
+  };
+
+  it('reads one module and accepts the documented shape', async () => {
+    const fetch = respond(JSON.stringify(body));
+    vi.stubGlobal('fetch', fetch);
+    await expect(getModuleQueue(4)).resolves.toMatchObject(body);
+    expect(fetch).toHaveBeenCalledWith(
+      'https://superapp.test/v1/modules/4/queue',
+      expect.anything(),
+    );
+  });
+
+  it('accepts a module without a queue', async () => {
+    const none = {
+      ...body,
+      moduleId: 1,
+      nextOperator: null,
+      depositQueue: null,
+    };
+    vi.stubGlobal('fetch', respond(JSON.stringify(none)));
+    await expect(getModuleQueue(1)).resolves.toMatchObject(none);
+  });
+
+  it.each([
+    ['a number key count', { depositQueue: { keys: 2, eth: '64' } }],
+    ['a missing total', { depositQueue: { keys: '2' } }],
+    [
+      'a number operator index',
+      { nextOperator: { operatorIndex: 39, name: null } },
+    ],
+    [
+      'a number operator name',
+      { nextOperator: { operatorIndex: '39', name: 1 } },
+    ],
+    ['another module', { moduleId: 6 }],
+  ])('rejects %s', async (_, patch) => {
+    vi.stubGlobal('fetch', respond(JSON.stringify({ ...body, ...patch })));
+    await expect(codeOf(getModuleQueue(4))).resolves.toEqual([
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    ]);
+  });
+
+  it('retries a 503 twice, then is null with a warning', async () => {
+    const fetch = respond('{"code":"queue_unavailable"}', 503);
+    vi.stubGlobal('fetch', fetch);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(getModuleQueueOrNull(4, 0)).resolves.toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('recovers when a retry succeeds', async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('{"code":"x"}', { status: 503 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(body)));
+    vi.stubGlobal('fetch', fetch);
+    await expect(getModuleQueueOrNull(4, 0)).resolves.toMatchObject(body);
+  });
+
+  it('does not retry a contract error', async () => {
+    const fetch = respond(JSON.stringify({ ...body, moduleId: 6 }));
+    vi.stubGlobal('fetch', fetch);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(getModuleQueueOrNull(4, 0)).resolves.toBeNull();
+    expect(fetch).toHaveBeenCalledOnce();
   });
 });
 

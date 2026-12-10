@@ -255,3 +255,23 @@ export type ApiOperatorsResponse = {
   /** The keys-index snapshot behind the issue counts; null before the first index */
   index: ApiKeysIndexState | null;
 };
+
+/** The operator whose keys get the next deposit */
+export type ApiQueueOperator = {
+  /** uint256 as a decimal string */
+  operatorIndex: string;
+  /** null when the operator has no name in the snapshot */
+  name: string | null;
+};
+
+export type ApiModuleQueueResponse = {
+  moduleId: number;
+  /** null for an empty queue or a module without one */
+  nextOperator: ApiQueueOperator | null;
+  /** null for a module without a queue; an empty queue is `{keys: "0", eth: "0"}` */
+  depositQueue: { keys: string; eth: Wei } | null;
+  /** The EL block the queue head was read at */
+  block: ApiBlock;
+  /** When the operators snapshot behind the total was refreshed; can be older than `block` */
+  sampledAt: string;
+};

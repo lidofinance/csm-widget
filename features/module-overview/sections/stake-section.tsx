@@ -30,7 +30,12 @@ import { EmptyValue } from 'shared/components/empty-value';
 import { MODULE_PAGES, MODULE_SECTION_IDS } from '../consts';
 import { useModuleStake } from '../hooks/use-module-overview';
 import styles from '../module-overview.module.css';
-import type { ModuleStake } from '../types';
+import {
+  QUEUE_EMPTY,
+  QUEUE_UNAVAILABLE,
+  type ModuleStake,
+  type NextOperator,
+} from '../types';
 
 type Props = { module: OverviewModuleKey };
 
@@ -45,8 +50,28 @@ const KeysDelta: FC<{ delta: number }> = ({ delta }) => {
 
 const getNextOperatorLabel = (
   module: OverviewModuleKey,
-  operator: NonNullable<ModuleStake['nextOperator']>,
+  operator: NextOperator,
 ) => operator.name ?? `${MODULE_PAGES[module].operatorIdPrefix}#${operator.id}`;
+
+const renderNextOperator = (
+  module: OverviewModuleKey,
+  nextOperator: ModuleStake['nextOperator'],
+): ReactNode => {
+  if (nextOperator === QUEUE_EMPTY) {
+    return (
+      <EmptyValue
+        reason="not-applicable"
+        label="None, the deposit queue is empty"
+      />
+    );
+  }
+  if (nextOperator === QUEUE_UNAVAILABLE) {
+    return <EmptyValue reason="unavailable" />;
+  }
+  return orNotAvailable(nextOperator, (operator) =>
+    getNextOperatorLabel(module, operator),
+  );
+};
 
 const SummaryCards: FC<Props> = ({ module }) => {
   const query = useModuleStake(module);
@@ -83,9 +108,7 @@ const SummaryCards: FC<Props> = ({ module }) => {
       <StatCard
         title="Next operator to receive deposits"
         value={value(({ nextOperator }) =>
-          orNotAvailable(nextOperator, (operator) =>
-            getNextOperatorLabel(module, operator),
-          ),
+          renderNextOperator(module, nextOperator),
         )}
       />
     </Grid>
