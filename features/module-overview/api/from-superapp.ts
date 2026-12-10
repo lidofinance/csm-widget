@@ -2,6 +2,7 @@ import type { OverviewModuleKey } from 'features/protocol-overview/types';
 import {
   activeKeysOf,
   daoFeeOf,
+  depositableKeysOf,
   lastDepositAtOf,
   moduleCapacityOf,
   stakeShareLimitOf,
@@ -59,6 +60,8 @@ export const moduleFromSuperapp = (
       protocolStake: protocol ? weiToEth(protocol.totalStake) : null,
     },
     operatorTypes: null,
-    depositQueue: null,
+    // Keys waiting for the initial 32 ETH deposit, 0x02 included (team,
+    // 2026-12-06); no history source yet. Shown where the page has the block.
+    depositQueue: { ...depositableKeysOf(stats), history: [] },
   };
 };
