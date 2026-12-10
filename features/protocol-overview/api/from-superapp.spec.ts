@@ -132,12 +132,9 @@ describe('overviewFromSuperapp', () => {
     const full = overviewFromSuperapp(HOODI, modules, statistics, protocol);
 
     it('fills buffered, depositable ether and the withdrawal queue', () => {
-      expect(full.general.bufferedEther).toBeCloseTo(18.103659695991, 10);
-      expect(full.general.depositableEther).toBeCloseTo(18.066885724713, 10);
-      expect(full.general.withdrawalQueue).toBeCloseTo(
-        0.036773971277525463,
-        15,
-      );
+      expect(full.general.bufferedEther).toBe(18103659695990675172n);
+      expect(full.general.depositableEther).toBe(18066885724713149709n);
+      expect(full.general.withdrawalQueue).toBe(36773971277525463n);
     });
 
     it('gives each known module its active stake', () => {

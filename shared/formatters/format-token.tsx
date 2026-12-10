@@ -28,6 +28,7 @@ export const FormatToken: FormatTokenComponent = ({
   fallback = DATA_UNAVAILABLE,
   adaptiveDecimals,
   trimTrailingZeros,
+  groupThousands,
   ...rest
 }) => {
   const { actual, trimmed } = useFormattedBalance(amount, {
@@ -35,6 +36,7 @@ export const FormatToken: FormatTokenComponent = ({
     maxTotalLength,
     adaptiveDecimals,
     trimTrailingZeros,
+    groupThousands,
   });
 
   if (amount === undefined) return <span {...rest}>{fallback}</span>;

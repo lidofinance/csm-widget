@@ -2,7 +2,6 @@ import {
   NO_VALUE,
   formatCompact,
   formatDecimal,
-  formatEther,
   formatDuration,
   formatGini,
   formatInteger,
@@ -86,19 +85,5 @@ describe('module overview formatters', () => {
     expect(getDeltaTone('+1.80pp')).toBe('success');
     expect(getDeltaTone('-20k')).toBe('error');
     expect(getDeltaTone('0.00pp')).toBe('secondary');
-  });
-});
-
-describe('formatEther', () => {
-  it.each([
-    [18.103659695990675, '18.1'],
-    [2_324_844.3, '2,324,844.3'],
-    [1, '1.0'],
-    [0.036773971277525463, '0.0368'],
-    [0.5, '0.5'],
-    [0, '0.0'],
-    [Number.NaN, NO_VALUE],
-  ])('%s → %s', (value, expected) => {
-    expect(formatEther(value)).toBe(expected);
   });
 });
