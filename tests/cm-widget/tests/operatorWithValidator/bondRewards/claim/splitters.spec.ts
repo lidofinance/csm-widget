@@ -4,7 +4,7 @@ import { qase } from 'playwright-qase-reporter/playwright';
 import { PAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { test } from '../../../test.fixture';
 import { mnemonicToAccount } from 'viem/accounts';
-import { CLAIM_OPTION } from './claim.const';
+import { CLAIM_OPTION } from 'tests/shared/consts/claim.const';
 import { EPIC, suite } from 'tests/cm-widget/consts/qase.const';
 import { PRESETS } from 'tests/cm-widget/config/walletSetup';
 
@@ -67,7 +67,7 @@ test.describe(
           await expect(claim.splittersChip).toBeVisible({
             timeout: PAGE_WAIT_TIMEOUT,
           });
-          await expect(claim.splittersChip).toContainText('SPLITTERS ON');
+          await expect(claim.splittersChip).toContainText('Splitters ON');
         });
 
         await test.step('Chip tooltip shows distribution text and correct addresses', async () => {
@@ -103,40 +103,42 @@ test.describe(
 
         await test.step('"Claim All" option', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.ALL_TO_RA),
+            claim.getClaimOption(CLAIM_OPTION.ALL_TO_RA),
           ).toBeEnabled({ timeout: PAGE_WAIT_TIMEOUT });
           await expect(
             claim.getClaimOptionLabel(CLAIM_OPTION.ALL_TO_RA),
-          ).toHaveText(
-            'Rewards → Splitter addresses, Excess Bond → Rewards Address',
-          );
+          ).toHaveText('Cash out');
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.ALL_TO_RA),
-          ).toHaveText('Split rewards and claim Excess bond');
+          ).toHaveText(
+            'Split Rewards and claim Excess Bond to Rewards Address',
+          );
         });
 
         await test.step('"Excess Bond" option', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.BOND_TO_RA),
+            claim.getClaimOption(CLAIM_OPTION.BOND_TO_RA),
           ).toBeEnabled();
           await expect(
             claim.getClaimOptionLabel(CLAIM_OPTION.BOND_TO_RA),
-          ).toHaveText('Excess Bond → Rewards Address');
+          ).toHaveText('Excess bond only');
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.BOND_TO_RA),
-          ).toHaveText('Claim only Excess Bond. Rewards remain unclaimed.');
+          ).toHaveText(
+            'Claim only Excess Bond. Rewards remain unclaimed to Rewards Address.',
+          );
         });
 
         await test.step('"Rewards to Bond" option', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.REWARDS_TO_BOND),
+            claim.getClaimOption(CLAIM_OPTION.REWARDS_TO_BOND),
           ).toBeEnabled();
           await expect(
             claim.getClaimOptionLabel(CLAIM_OPTION.REWARDS_TO_BOND),
-          ).toHaveText('Rewards → Splitter addresses → Excess bond');
+          ).toHaveText('Compound');
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.REWARDS_TO_BOND),
-          ).toHaveText('Split rewards, send remaining to Excess bond');
+          ).toHaveText('Split Rewards and send the rest to Bond');
         });
       },
     );
@@ -160,7 +162,7 @@ test.describe(
             timeout: PAGE_WAIT_TIMEOUT,
           });
           await expect(claim.splittersSummary).toContainText(
-            'Splitter addresses (3) will receive',
+            'To splitters (3)',
           );
         });
 

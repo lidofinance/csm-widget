@@ -149,9 +149,10 @@ export class WidgetService {
     await this.walletPage.confirmTx();
 
     if (isNewOperator) {
-      await this.page.waitForSelector(`text=Node Operator has been created`, {
-        timeout: STAGE_WAIT_TIMEOUT,
-      });
+      await expect(this.keysPage.createSuccessScreen).toContainText(
+        'Congratulations!',
+        { timeout: STAGE_WAIT_TIMEOUT },
+      );
     } else {
       await this.page.waitForSelector(
         `text=Uploading operation was successful.`,
@@ -179,11 +180,7 @@ export class WidgetService {
 
   async addBond(tokenName: TOKENS, amount: string) {
     await test.step(`Add ${amount} ${tokenName} as bond`, async () => {
-      await test.step(`Choose ${tokenName} symbol for bond`, async () => {
-        const bondToken =
-          this.bondRewardsPage.addBond.selectBondToken(tokenName);
-        await bondToken.click();
-      });
+      await this.bondRewardsPage.addBond.selectBondToken(tokenName);
       await this.bondRewardsPage.addBond.amountInput.fill(amount);
       await this.bondRewardsPage.addBond.addBondButton.click();
       await this.confirmOperatorModal.confirm();

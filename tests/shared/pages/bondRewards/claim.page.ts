@@ -1,53 +1,53 @@
 import { Locator, Page, test } from '@playwright/test';
-import { BasePage } from '../../../../shared/pages/base.page';
+import { BasePage } from '../base.page';
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 
 export class ClaimPage extends BasePage {
   form: Locator;
 
-  // Sources info balance cards (rendered OUTSIDE claimBondForm, scoped to page)
+  // Bond stats card above the form
   rewardsBalanceCard: Locator;
+  rewardsBalanceValue: Locator;
   bondBalanceCard: Locator;
+  bondBalanceValue: Locator;
   lockedBondRow: Locator;
   pendingToSplitRow: Locator;
   debtBondRow: Locator;
 
-  // Info icons (tooltip triggers)
   rewardsBalanceCardInfoIcon: Locator;
   bondBalanceCardInfoIcon: Locator;
   lockedBondRowInfoIcon: Locator;
   splittersChipInfoIcon: Locator;
 
-  // Claim option select
+  // Claim option
   claimOptionSection: Locator;
   splittersChip: Locator;
 
-  // Token buttons
+  // Token select
   tokenButtons: Locator;
+  tokenSelectPanel: Locator;
   ethNote: Locator;
 
   // Enter token amount
   amountInput: Locator;
-  amountLabel: Locator;
   validationInputTooltip: Locator;
   maxBtn: Locator;
 
-  // Submit buttons (text varies by option/token)
+  // Submit buttons (text depends on option and token)
   claimButton: Locator;
   requestWithdrawalButton: Locator;
   claimRewardsToBondButton: Locator;
   compensateButton: Locator;
 
-  // Empty state (shown when nothing to claim)
+  // Shown instead of the form when there is nothing to claim
   claimEmptyState: Locator;
 
-  // Claim info
+  // Aside
   claimBondFormInfo: Locator;
   claimBondFormInfoTitle: Locator;
   willReceiveAmount: Locator;
   bondDecreaseRow: Locator;
 
-  // Splitters accordion
   splittersAccordion: Locator;
   splittersSummary: Locator;
   splittersTotalAmount: Locator;
@@ -57,20 +57,16 @@ export class ClaimPage extends BasePage {
     super(page);
     this.form = this.page.getByTestId('claimBondForm');
 
-    // Sources info balance cards — rendered outside claimBondForm
-    this.rewardsBalanceCard = this.page.getByTestId('rewardsBalanceCard');
-    this.bondBalanceCard = this.page.getByTestId('bondBalanceCard');
+    this.rewardsBalanceCard = this.page.getByTestId('rewardsStat');
+    this.rewardsBalanceValue =
+      this.rewardsBalanceCard.getByTestId('tokenAmount');
+    this.bondBalanceCard = this.page.getByTestId('excessBondStat');
+    this.bondBalanceValue = this.bondBalanceCard.getByTestId('tokenAmount');
     this.lockedBondRow = this.page.getByTestId('lockedBondRow');
     this.pendingToSplitRow = this.page.getByTestId('pendingToSplitBondRow');
     this.debtBondRow = this.page.getByTestId('debtBondRow');
 
-    // Claim option select
-    this.claimOptionSection = this.form
-      .getByText('Select claiming option')
-      .locator('..');
     this.splittersChip = this.page.getByTestId('splittersChip');
-
-    // Info icons (tooltip triggers)
     this.rewardsBalanceCardInfoIcon =
       this.rewardsBalanceCard.getByTestId('iconTooltip');
     this.bondBalanceCardInfoIcon =
@@ -78,19 +74,19 @@ export class ClaimPage extends BasePage {
     this.lockedBondRowInfoIcon = this.lockedBondRow.getByTestId('iconTooltip');
     this.splittersChipInfoIcon = this.splittersChip.getByTestId('iconTooltip');
 
-    // Token buttons
-    this.tokenButtons = this.form.getByTestId('tokenButtons');
+    this.claimOptionSection = this.form.getByRole('tablist', {
+      name: 'Select claiming option',
+    });
+
+    this.tokenButtons = this.form.getByTestId('tokenSelectTrigger');
+    // the options panel is portaled to <body>, outside the form
+    this.tokenSelectPanel = this.page.getByTestId('tokenSelectPanel');
     this.ethNote = this.form.getByTestId('ethNote');
 
-    // Enter token amount
-    this.amountInput = this.form.locator('input[name="amount"]');
-    this.amountLabel = this.form.locator(
-      'xpath=//input[@name="amount"]/ancestor::label',
-    );
-    this.validationInputTooltip = this.amountLabel.locator('> span').nth(1);
-    this.maxBtn = this.amountLabel.getByTestId('maxBtn');
+    this.amountInput = this.form.getByTestId('amountInput');
+    this.validationInputTooltip = this.form.getByTestId('inputMessageError');
+    this.maxBtn = this.form.getByTestId('maxBtn');
 
-    // Submit buttons — text depends on selected option and token
     this.claimButton = this.form.getByRole('button', {
       name: 'Claim',
       exact: true,
@@ -108,10 +104,8 @@ export class ClaimPage extends BasePage {
       exact: true,
     });
 
-    // Empty state
-    this.claimEmptyState = this.form.getByTestId('claimEmptyState');
+    this.claimEmptyState = this.page.getByTestId('claimEmptyState');
 
-    // Claim info
     this.claimBondFormInfo = this.form.getByTestId('claimBondFormInfo');
     this.claimBondFormInfoTitle = this.claimBondFormInfo.getByTestId(
       'claimBondFormInfoTitle',
@@ -120,7 +114,6 @@ export class ClaimPage extends BasePage {
       this.claimBondFormInfoTitle.getByTestId('tokenAmount');
     this.bondDecreaseRow = this.form.getByTestId('bondDecreaseRow');
 
-    // Splitters accordion
     this.splittersAccordion =
       this.claimBondFormInfo.getByTestId('splittersAccordion');
     this.splittersSummary =
@@ -133,58 +126,57 @@ export class ClaimPage extends BasePage {
   }
 
   async open() {
-    await test.step('Open the Bond & Rewards page', async () => {
-      await this.openWithRetry('/bond/claim', this.rewardsBalanceCard);
+    await test.step('Open the Claim page', async () => {
+      await this.openWithRetry('/bond/claim', this.rewardsBalanceValue);
     });
   }
 
+  /** Option in the token dropdown; open it first with `openTokenSelect` */
   getTokenCardBySymbol(symbol: TOKENS) {
-    return this.tokenButtons.locator(`input[value="${symbol}"]`).locator('..');
+    return this.tokenSelectPanel.getByTestId(`tokenOption-${symbol}`);
+  }
+
+  async openTokenSelect() {
+    if (!(await this.tokenSelectPanel.isVisible())) {
+      await this.tokenButtons.click();
+    }
+    await this.tokenSelectPanel.waitFor({ state: 'visible' });
   }
 
   async selectBondToken(symbol: TOKENS) {
-    return test.step(`Choose ${symbol} symbol for claim`, async () => {
-      const token = this.getTokenCardBySymbol(symbol);
-      await token.dispatchEvent('click');
-      return token;
+    return test.step(`Choose ${symbol} token for claim`, async () => {
+      await this.openTokenSelect();
+      await this.getTokenCardBySymbol(symbol).click();
     });
   }
 
+  /** Option label is "<amount> <token>", parseFloat reads the amount */
   async getBalanceByToken(symbol: TOKENS) {
-    return this.waitForTextContent(
-      this.tokenButtons
-        .locator(`input[value="${symbol}"]`)
-        .locator('..')
-        .getByTestId('tokenAmount'),
-    );
+    return test.step(`Read ${symbol} amount available to claim`, async () => {
+      await this.openTokenSelect();
+      const label =
+        this.getTokenCardBySymbol(symbol).getByTestId('tokenOptionLabel');
+      const text = await this.waitForTextContent(label);
+      await this.page.keyboard.press('Escape');
+      return text;
+    });
   }
 
-  getClaimOptionRadio(option: string) {
-    return this.form.locator(`input[name="claimOption"][value="${option}"]`);
+  getClaimOption(option: string) {
+    return this.form.getByTestId(`claimOption-${option}`);
   }
 
   getClaimOptionLabel(option: string) {
-    return this.getClaimOptionRadio(option)
-      .locator('..')
-      .getByTestId('claimOptionLabel');
+    return this.getClaimOption(option).getByTestId('claimOptionLabel');
   }
 
   getClaimOptionDescription(option: string) {
-    return this.getClaimOptionRadio(option)
-      .locator('..')
-      .getByTestId('claimOptionDescription');
+    return this.getClaimOption(option).getByTestId('claimOptionDescription');
   }
 
   async selectClaimOption(option: string) {
     return test.step(`Select claim option: ${option}`, async () => {
-      await this.getClaimOptionRadio(option).locator('..').click();
+      await this.getClaimOption(option).click();
     });
-  }
-
-  getActiveSubmitButton() {
-    return this.form
-      .getByRole('button')
-      .filter({ has: this.page.locator(':not([disabled])') })
-      .last();
   }
 }

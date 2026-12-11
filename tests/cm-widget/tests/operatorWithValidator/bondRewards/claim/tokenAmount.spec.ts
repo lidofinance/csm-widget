@@ -76,15 +76,28 @@ test.describe(
           );
           const token = claim.getTokenCardBySymbol(tokenName);
 
-          await test.step('Select token — radio is checked', async () => {
-            await claim.selectBondToken(tokenName);
-            await expect(token.getByRole('radio')).toBeChecked({
-              timeout: PAGE_WAIT_TIMEOUT,
-            });
+          await test.step('Token option shows token name and waiting time', async () => {
+            await claim.openTokenSelect();
+            await expect(token.getByTestId('tokenOptionLabel')).toContainText(
+              TOKEN_DISPLAY_NAMES[tokenName],
+            );
+            if (tokenName === TOKENS.eth) {
+              await expect(token.getByTestId('waitingTime')).toContainText(
+                'via withdrawal NFT',
+              );
+              await expect(token).toContainText(
+                'You will need to manually claim the withdrawal NFT after the time period',
+              );
+            } else {
+              await expect(token.getByTestId('waitingTime')).toHaveText(
+                '~ 1 min',
+              );
+            }
           });
 
-          await test.step('Token name is correct', async () => {
-            await expect(token.getByTestId('tokenAmount')).toContainText(
+          await test.step('Select token — option is selected', async () => {
+            await token.click();
+            await expect(claim.tokenButtons).toContainText(
               TOKEN_DISPLAY_NAMES[tokenName],
             );
           });
@@ -105,15 +118,15 @@ test.describe(
           });
 
           await test.step('Input label shows correct token name', async () => {
-            await expect(claim.amountLabel).toContainText(
-              `${TOKEN_DISPLAY_NAMES[tokenName]} amount`,
-            );
+            await expect(
+              claim.form.getByLabel(`${TOKEN_DISPLAY_NAMES[tokenName]} amount`),
+            ).toBeVisible();
           });
 
           if (tokenName === TOKENS.eth) {
             await test.step('Note about manual ETH claim is shown with FAQ link and Matomo event', async () => {
               await expect(claim.ethNote).toContainText(
-                'note: After receiving NFT you will need to claim ETH manually. Follow FAQ for more details.',
+                'Note: After receiving NFT you will need to claim ETH manually. Follow FAQ for more details.',
               );
               const faqLink = claim.ethNote.getByRole('link', { name: 'FAQ' });
               await expect(faqLink).toBeVisible();
@@ -126,24 +139,6 @@ test.describe(
               ]);
             });
           }
-
-          await test.step('Hint shows correct waiting time and receive info', async () => {
-            if (tokenName === TOKENS.eth) {
-              await expect(token.getByTestId('waitingTime')).toContainText(
-                'Waiting time:',
-              );
-              await expect(token.getByTestId('receive')).toContainText(
-                'withdrawal NFT',
-              );
-            } else {
-              await expect(token.getByTestId('waitingTime')).toContainText(
-                '~ 1 min',
-              );
-              await expect(token.getByTestId('receive')).toContainText(
-                TOKEN_DISPLAY_NAMES[tokenName],
-              );
-            }
-          });
         },
       );
     });
@@ -185,21 +180,21 @@ test.describe(
             await expect(btn).toBeEnabled({ timeout: PAGE_WAIT_TIMEOUT });
           });
 
-          await test.step('"Rewards Address will receive" row is shown', async () => {
+          await test.step('"Rewards Address to receive" row is shown', async () => {
             await expect(claim.claimBondFormInfoTitle).toContainText(
-              'will receive',
+              'Rewards Address to receive',
               { timeout: PAGE_WAIT_TIMEOUT },
             );
           });
 
-          await test.step('"will receive" amount shows selected token', async () => {
+          await test.step('"Rewards Address to receive" amount shows selected token', async () => {
             await expect(claim.willReceiveAmount).toContainText(
               TOKEN_DISPLAY_NAMES[tokenName],
               { timeout: PAGE_WAIT_TIMEOUT },
             );
           });
 
-          await test.step('"Excess bond will decrease by" shows correct stETH amount', async () => {
+          await test.step('"Bond balance will decrease by" shows correct stETH amount', async () => {
             const text = await claim.bondDecreaseRow
               .getByTestId('tokenAmount')
               .textContent();
@@ -265,7 +260,7 @@ test.describe(
     test(
       qase(
         348,
-        'Should show reward address, Etherscan link and tooltip in "will receive" row',
+        'Should show reward address, Etherscan link and tooltip in "Rewards Address to receive" row',
       ),
       async ({ widgetService }) => {
         const { claim } = widgetService.bondRewardsPage;
@@ -294,8 +289,8 @@ test.describe(
           // DataTableRow renders help icon as an SVG (Question) without data-testid;
           // it is the last SVG in the row (after the External icon inside etherscanLink).
           // lido-ui Tooltip renders content into #lido-ui-modal-root (not tooltipWrapper)
-          await claim.claimBondFormInfoTitle.locator('svg').last().hover();
-          await expect(claim.page.locator('#lido-ui-modal-root')).toContainText(
+          await claim.claimBondFormInfoTitle.getByTestId('iconTooltip').hover();
+          await expect(claim.tooltipWrapper).toContainText(
             'The recipient of the claim is the Rewards Address. You can change the Rewards Address on the Settings tab',
             { timeout: PAGE_WAIT_TIMEOUT },
           );

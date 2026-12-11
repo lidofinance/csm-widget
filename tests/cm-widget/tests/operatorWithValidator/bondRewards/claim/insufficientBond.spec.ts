@@ -1,9 +1,9 @@
-import { expect } from '@playwright/test';
+import { expect } from 'tests/shared/helpers/expect';
 import { qase } from 'playwright-qase-reporter/playwright';
 import { PAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { test } from '../../../test.fixture';
 import { formatEther } from 'viem';
-import { CLAIM_OPTION } from './claim.const';
+import { CLAIM_OPTION } from 'tests/shared/consts/claim.const';
 import { EPIC, suite } from 'tests/cm-widget/consts/qase.const';
 import { PRESETS } from 'tests/cm-widget/config/walletSetup';
 
@@ -60,7 +60,7 @@ test.describe(
 
         await test.step('Tooltip describes missing bond requirement', async () => {
           await expect(claim.tooltipWrapper).toContainText(
-            "Insufficient bond is the missing amount of stETH required to cover all operator's keys",
+            'Insufficient bond is the missing amount of stETH required to cover all operator’s keys',
           );
         });
       },
@@ -75,32 +75,34 @@ test.describe(
         // Rewards Address and "Claim All" stays disabled.
         await test.step('"Claim All" option is disabled', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.ALL_TO_RA),
+            claim.getClaimOption(CLAIM_OPTION.ALL_TO_RA),
           ).toBeDisabled({ timeout: PAGE_WAIT_TIMEOUT });
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.ALL_TO_RA),
-          ).toHaveText('Claim both Excess Bond and Rewards');
+          ).toHaveText('Claim both Excess Bond and Rewards to Rewards Address');
         });
 
         await test.step('"Excess Bond" option is disabled (no excess to claim)', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.BOND_TO_RA),
+            claim.getClaimOption(CLAIM_OPTION.BOND_TO_RA),
           ).toBeDisabled();
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.BOND_TO_RA),
-          ).toHaveText('Claim only Excess Bond. Rewards remain unclaimed.');
+          ).toHaveText(
+            'Claim only Excess Bond. Rewards remain unclaimed to Rewards Address.',
+          );
         });
 
         await test.step('"Rewards to Bond" is enabled and selected by default', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.REWARDS_TO_BOND),
+            claim.getClaimOption(CLAIM_OPTION.REWARDS_TO_BOND),
           ).toBeEnabled();
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.REWARDS_TO_BOND),
-          ).toBeChecked();
+            claim.getClaimOption(CLAIM_OPTION.REWARDS_TO_BOND),
+          ).toBeSelected();
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.REWARDS_TO_BOND),
-          ).toHaveText('Compensate the Insufficient Bond');
+          ).toHaveText('Compensate the Insufficient Bond with Rewards');
         });
       },
     );
@@ -114,8 +116,8 @@ test.describe(
 
         await test.step('"Claim All" option is selected by default', async () => {
           await expect(
-            claim.getClaimOptionRadio(CLAIM_OPTION.ALL_TO_RA),
-          ).toBeChecked({ timeout: PAGE_WAIT_TIMEOUT });
+            claim.getClaimOption(CLAIM_OPTION.ALL_TO_RA),
+          ).toBeSelected();
         });
 
         await test.step('Token selector and amount input are not visible', async () => {
@@ -128,9 +130,9 @@ test.describe(
           await expect(claim.compensateButton).toBeEnabled();
         });
 
-        await test.step('"Compensation for the Insufficient Bond" row shows rewards amount', async () => {
+        await test.step('"Insufficient Bond compensation" row shows rewards amount', async () => {
           await expect(claim.claimBondFormInfo).toContainText(
-            'Compensation for the Insufficient Bond',
+            'Insufficient Bond compensation',
           );
           const infoText = await claim.claimBondFormInfo
             .getByTestId('tokenAmount')
