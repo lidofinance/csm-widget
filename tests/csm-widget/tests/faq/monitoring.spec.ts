@@ -9,7 +9,6 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(...suite({ epic: EPIC.faq, story: 'Monitoring' }), () => {
   test.beforeAll(async ({ widgetService }) => {
-    // the Monitoring page is gone, its FAQ moved to the dashboard
     await widgetService.dashboardPage.open();
     await widgetService.faq.open();
   });

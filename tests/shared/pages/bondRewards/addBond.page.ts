@@ -26,7 +26,6 @@ export class AddBondPage extends BasePage {
     this.form = this.page.getByTestId('addBondForm');
 
     this.excessBond = this.page.getByTestId('excessBondStat');
-    // FormatToken of the amount; the USD line is FormatPrice without this testid
     this.excessBondValue = this.excessBond.getByTestId('tokenAmount');
     this.formInfoText = this.page.getByTestId('formInfoText');
 
@@ -49,7 +48,6 @@ export class AddBondPage extends BasePage {
   async selectBondToken(symbol: TOKENS) {
     await test.step(`Select ${symbol} bond token`, async () => {
       await this.form.getByTestId('tokenSelectTrigger').click();
-      // the options panel is portaled to <body>, outside the form
       await this.page
         .getByTestId('tokenSelectPanel')
         .getByTestId(`tokenOption-${symbol}`)

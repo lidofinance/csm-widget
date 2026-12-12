@@ -121,9 +121,9 @@ test.describe(
 
         await test.step('Check next step is displayed', async () => {
           await expect(
-            widgetService.createNodeOperatorPage.curatedOperatorForm,
-            'Next step should display "Specify addresses" form',
-          ).toContainText('Specify addresses');
+            widgetService.createNodeOperatorPage.step2.stepTitle,
+            'Next step should display "Specify addresses" title',
+          ).toHaveText('Specify addresses');
         });
       },
     );

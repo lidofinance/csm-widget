@@ -9,8 +9,6 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(...suite({ epic: EPIC.faq, story: 'Operator types' }), () => {
   test.beforeAll(async ({ widgetService }) => {
-    // /type redirects home while ICS apply is off; this page always shows the
-    // Operator Type FAQ
     await widgetService.operatorType.openIdvtcDescriptionPage();
     await widgetService.faq.open();
   });

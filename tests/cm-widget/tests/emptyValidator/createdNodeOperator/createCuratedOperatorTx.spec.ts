@@ -88,8 +88,8 @@ test.describe(
 
         await test.step('Success message is shown', async () => {
           await expect(
-            widgetService.page.getByText('Node Operator has been created'),
-          ).toBeVisible({ timeout: STAGE_WAIT_TIMEOUT });
+            widgetService.page.getByTestId('successScreen'),
+          ).toContainText('Congratulations!', { timeout: STAGE_WAIT_TIMEOUT });
         });
       },
     );

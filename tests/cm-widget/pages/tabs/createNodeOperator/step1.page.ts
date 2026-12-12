@@ -14,17 +14,16 @@ export class GateCard {
     public form: Locator,
     public shortName: string,
   ) {
-    // Keep in sync with gate-card.tsx: testids replace '+' in
-    // metadata.short with 'Plus' (e.g. 'IODC+' -> 'gateCardIODCPlus')
-    this.input = this.form.getByTestId(
+    // Keep in sync with getGateCardTestId: testids replace '+' in
+    // metadata.short with 'Plus' (e.g. 'IODC+' -> 'gateCardIODCPlus').
+    this.card = this.form.getByTestId(
       `gateCard${this.shortName.replace(/\+/g, 'Plus')}`,
     );
-
-    this.card = this.input.locator('..');
+    this.input = this.card;
 
     this.title = this.card.getByTestId('gateCardTitle');
     this.description = this.card.getByTestId('gateCardDescription');
-    this.checkIcon = this.card.getByTestId('gateCardCheckIcon');
+    this.checkIcon = this.card.locator('[data-selected] svg');
   }
 
   async click() {
@@ -43,9 +42,15 @@ export class CreateOperatorStep1Page extends BasePage {
     public form: Locator,
   ) {
     super(page);
-    this.stepTrackText = this.form.getByTestId('stepTrackText');
-    this.stepTitle = this.form.getByTestId('stepTitle');
-    this.stepDescription = this.form.getByTestId('stepDescription');
+    this.stepTrackText = this.page
+      .getByTestId('curatedOperatorHeader')
+      .getByTestId('stepTrackText');
+    this.stepTitle = this.page
+      .getByTestId('curatedOperatorHeader')
+      .getByTestId('stepTitle');
+    this.stepDescription = this.page
+      .getByTestId('curatedOperatorHeader')
+      .getByTestId('stepDescription');
     this.continueButton = this.form.getByRole('button', { name: 'Continue' });
   }
 

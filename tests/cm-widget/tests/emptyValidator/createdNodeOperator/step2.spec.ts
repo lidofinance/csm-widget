@@ -104,20 +104,27 @@ test.describe(
 
       await test.step('Check form warning texts', async () => {
         await expect(
-          step2.form,
-          'Form should display "Rewards Address cannot reset the Manager Address" warning',
+          step2.stepHeader,
+          'Heading should display "Rewards Address cannot reset the Manager Address" note',
         ).toContainText('Rewards Address cannot reset the Manager Address');
 
         await expect(
-          step2.form,
-          'Form should display "Manager Address can change the Rewards Address" warning',
+          step2.stepHeader,
+          'Heading should display "Manager Address can change the Rewards Address" note',
         ).toContainText('Manager Address can change the Rewards Address');
 
         await expect(
           step2.form,
-          'Form should display risk warning about setting addresses',
+          'Form should display risk warning headline',
         ).toContainText(
-          'warning: Setting addresses for the Node Operator is at your own risk. If you specify an incorrect or incompatible address, you may permanently lose access to your Node Operator, bond, and potential rewards.',
+          'Setting addresses for the Node Operator is at your own risk.',
+        );
+
+        await expect(
+          step2.form,
+          'Form should display risk warning text',
+        ).toContainText(
+          'If you specify an incorrect or incompatible address, you may permanently lose access to your Node Operator, bond, and potential rewards',
         );
       });
     });
@@ -179,7 +186,7 @@ test.describe(
 
             await test.step(`Check "${label}" input label`, async () => {
               await expect(
-                getContainer(step2).locator('label'),
+                getContainer(step2).locator('label').first(),
                 `"${label}" input should have correct label`,
               ).toContainText(label);
             });
@@ -200,23 +207,23 @@ test.describe(
           qase(45, `${label}: Should show tooltip content on hover`),
           async ({}) => {
             qase.parameters({ label });
+            const tooltip = step2.page.getByRole('tooltip');
+
             await test.step(`Hover over "${label}" tooltip icon`, async () => {
-              const tooltipText = await step2.hoverElement(
-                getTooltipIcon(step2),
-              );
+              await getTooltipIcon(step2).hover();
 
               for (const item of tooltipContent) {
-                expect(
-                  tooltipText,
+                await expect(
+                  tooltip,
                   `Tooltip should contain "${item}"`,
-                ).toContain(item);
+                ).toContainText(item);
               }
             });
 
             await test.step('Tooltip should hide after unhover', async () => {
               await step2.closeTooltip();
               await expect(
-                await step2.getHoveredContent(),
+                tooltip,
                 'Tooltip should be hidden after unhover',
               ).toBeHidden();
             });
@@ -296,7 +303,7 @@ test.describe(
             qase.parameters({ label });
             const currentAddress = mnemonicToAccount(secretPhrase).address;
 
-            await test.step('Click "Connected address" button', async () => {
+            await test.step('Click "Use connected" button', async () => {
               await getConnectedButton(step2).click();
             });
 

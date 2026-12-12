@@ -5,6 +5,7 @@ export class CreateOperatorStep2Page extends BasePage {
   stepTrackText: Locator;
   stepTitle: Locator;
   stepDescription: Locator;
+  stepHeader: Locator;
   backButton: Locator;
   continueButton: Locator;
 
@@ -26,9 +27,10 @@ export class CreateOperatorStep2Page extends BasePage {
     public form: Locator,
   ) {
     super(page);
-    this.stepTrackText = this.form.getByTestId('stepTrackText');
-    this.stepTitle = this.form.getByTestId('stepTitle');
-    this.stepDescription = this.form.getByTestId('stepDescription');
+    this.stepHeader = this.page.getByTestId('curatedOperatorHeader');
+    this.stepTrackText = this.stepHeader.getByTestId('stepTrackText');
+    this.stepTitle = this.stepHeader.getByTestId('stepTitle');
+    this.stepDescription = this.stepHeader.getByTestId('stepDescription');
     this.backButton = this.form.getByRole('button', { name: 'Back' });
     this.continueButton = this.form.getByRole('button', { name: 'Continue' });
 
@@ -36,31 +38,39 @@ export class CreateOperatorStep2Page extends BasePage {
       'input[name="managerAddress"]',
     );
     this.managerAddressContainer = this.form.locator(
-      'xpath=//input[@name="managerAddress"]/ancestor::label/..',
+      'xpath=.//input[@name="managerAddress"]/ancestor::div[.//label[@for=//input[@name="managerAddress"]/@id]][1]',
     );
     this.managerAddressError =
       this.managerAddressContainer.getByTestId('inputMessageError');
     this.managerAddressConnectedButton = this.managerAddressContainer.getByRole(
       'button',
-      { name: 'Connected address' },
+      { name: 'Use connected' },
     );
-    this.managerAddressTooltipIcon =
-      this.managerAddressContainer.getByTestId('iconTooltip');
+    this.managerAddressTooltipIcon = this.managerAddressContainer.getByRole(
+      'img',
+      {
+        name: 'More info',
+      },
+    );
     this.managerAddressOwnerChip =
       this.managerAddressContainer.getByTestId('ownerChip');
 
     this.rewardAddressInput = this.form.locator('input[name="rewardAddress"]');
     this.rewardAddressContainer = this.form.locator(
-      'xpath=//input[@name="rewardAddress"]/ancestor::label/..',
+      'xpath=.//input[@name="rewardAddress"]/ancestor::div[.//label[@for=//input[@name="rewardAddress"]/@id]][1]',
     );
     this.rewardAddressError =
       this.rewardAddressContainer.getByTestId('inputMessageError');
     this.rewardAddressConnectedButton = this.rewardAddressContainer.getByRole(
       'button',
-      { name: 'Connected address' },
+      { name: 'Use connected' },
     );
-    this.rewardAddressTooltipIcon =
-      this.rewardAddressContainer.getByTestId('iconTooltip');
+    this.rewardAddressTooltipIcon = this.rewardAddressContainer.getByRole(
+      'img',
+      {
+        name: 'More info',
+      },
+    );
   }
 
   async fillForm(managerAddress: string, rewardAddress: string) {

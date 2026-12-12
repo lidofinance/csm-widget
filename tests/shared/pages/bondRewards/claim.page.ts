@@ -79,7 +79,6 @@ export class ClaimPage extends BasePage {
     });
 
     this.tokenButtons = this.form.getByTestId('tokenSelectTrigger');
-    // the options panel is portaled to <body>, outside the form
     this.tokenSelectPanel = this.page.getByTestId('tokenSelectPanel');
     this.ethNote = this.form.getByTestId('ethNote');
 

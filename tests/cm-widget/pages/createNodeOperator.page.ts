@@ -26,7 +26,7 @@ export class CreateNodeOperatorPage extends BasePage {
 
   async open() {
     await test.step('Open the Create Node Operator page', async () => {
-      await this.openWithRetry('/create', this.curatedOperatorForm);
+      await this.openWithRetry('/create/cm', this.curatedOperatorForm);
     });
   }
 }

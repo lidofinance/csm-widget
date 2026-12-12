@@ -4,8 +4,6 @@ import { COMMON_ACTION_TIMEOUT } from 'tests/shared/consts/timeouts';
 export class FaqItemElement {
   root: Locator;
   title: Locator;
-  // app-ui Accordion renders no testids: the summary button carries
-  // aria-expanded, the answer is the accordion's only child div
   toggle: Locator;
   content: Locator;
 
@@ -39,7 +37,6 @@ export class FaqItemElement {
 
 export class FaqElement {
   page: Page;
-  // FAQ lives in a drawer behind the floating "?" button
   button: Locator;
   root: Locator;
   items: Locator;

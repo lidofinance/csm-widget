@@ -9,7 +9,6 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(...suite({ epic: EPIC.faq, story: 'Locked bond' }), () => {
   test.beforeAll(async ({ widgetService }) => {
-    // no locked bond on the preset, so the page shows no lockedBondRow to wait on
     await widgetService.page.goto('/bond/unlock');
     await widgetService.faq.open();
   });
