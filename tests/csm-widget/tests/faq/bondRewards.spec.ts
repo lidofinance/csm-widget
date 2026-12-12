@@ -10,7 +10,7 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 test.describe(...suite({ epic: EPIC.faq, story: 'Bond & rewards' }), () => {
   test.beforeAll(async ({ widgetService }) => {
     await widgetService.bondRewardsPage.addBond.open();
-    await widgetService.faq.waitForVisible();
+    await widgetService.faq.open();
   });
 
   test(
@@ -25,12 +25,12 @@ test.describe(...suite({ epic: EPIC.faq, story: 'Bond & rewards' }), () => {
         );
       });
 
-      await test.step('Check only the first section is expanded', async () => {
-        for (const [index, section] of FAQ_BOND_REWARDS.entries()) {
+      await test.step('Check all sections are collapsed', async () => {
+        for (const section of FAQ_BOND_REWARDS) {
           await expect(
             faq.getItem(section.title).toggle,
             `"${section.title}" expanded state`,
-          ).toHaveAttribute('aria-expanded', String(index === 0));
+          ).toHaveAttribute('aria-expanded', 'false');
         }
       });
     },

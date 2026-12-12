@@ -69,7 +69,7 @@ Use `beforeAll`/`afterAll` (one snapshot per describe), not `beforeEach`/`afterE
 Always import from the shared file — never inline raw strings:
 
 ```typescript
-import { CLAIM_OPTION } from './claim.const';
+import { CLAIM_OPTION } from 'tests/shared/consts/claim.const';
 // CLAIM_OPTION.ALL_TO_RA | CLAIM_OPTION.BOND_TO_RA | CLAIM_OPTION.REWARDS_TO_BOND
 ```
 

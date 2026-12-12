@@ -120,7 +120,7 @@ test.describe(
           await page.getByRole('button', { name: 'Eject Keys' }).click();
           await page
             .getByRole('dialog')
-            .getByRole('button', { name: 'Continue', exact: true })
+            .getByRole('button', { name: 'Continue and eject keys' })
             .click({ timeout: STAGE_WAIT_TIMEOUT });
         });
 

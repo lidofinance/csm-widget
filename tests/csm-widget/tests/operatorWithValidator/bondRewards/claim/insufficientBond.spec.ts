@@ -1,0 +1,145 @@
+import { expect } from 'tests/shared/helpers/expect';
+import { PAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
+import { test } from '../../../test.fixture';
+import { formatEther } from 'viem';
+import { CLAIM_OPTION } from 'tests/shared/consts/claim.const';
+import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
+import { PRESETS } from 'tests/csm-widget/config/walletSetup';
+
+test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
+
+const ONE_ETH = 1_000_000_000_000_000_000n;
+
+test.describe(
+  ...suite({
+    epic: EPIC.bondRewards,
+    feature: 'Claim',
+    story: 'Insufficient bond',
+  }),
+  () => {
+    let snapshotId: string;
+    let noId: number;
+
+    test.beforeAll(async ({ csmSDK, forkActionService, widgetService }) => {
+      snapshotId = await csmSDK.evmSnapshot();
+
+      await test.step('Set up: report rewards, then make bond insufficient via penalty + settle', async () => {
+        await widgetService.bondRewardsPage.claim.open();
+        noId = await widgetService.extractNodeOperatorId();
+        await forkActionService.reportRewards();
+        const bondBalance = await csmSDK.operator.getBondBalance(BigInt(noId));
+        // delta + 1 ETH ensures bond drops below required after settlement
+        const penaltyAmount = formatEther(bondBalance.delta + ONE_ETH);
+        await forkActionService.reportPenalty(noId, penaltyAmount);
+        await forkActionService.settlePenalty(noId);
+      });
+
+      await widgetService.bondRewardsPage.claim.open();
+    });
+
+    test.afterAll(async ({ csmSDK }) => {
+      if (snapshotId) await csmSDK.evmRevert(snapshotId);
+    });
+
+    test('Should show tooltip on Bond balance card', async ({
+      widgetService,
+    }) => {
+      const { claim } = widgetService.bondRewardsPage;
+
+      await test.step('Tooltip appears on hover', async () => {
+        await expect(claim.bondBalanceCard).toBeVisible({
+          timeout: PAGE_WAIT_TIMEOUT,
+        });
+        await claim.bondBalanceCardInfoIcon.hover();
+        await expect(claim.tooltipWrapper).toHaveCount(1);
+        await expect(claim.tooltipWrapper).toBeVisible({
+          timeout: PAGE_WAIT_TIMEOUT,
+        });
+      });
+
+      await test.step('Tooltip describes missing bond requirement', async () => {
+        await expect(claim.tooltipWrapper).toContainText(
+          'Insufficient bond is the missing amount of stETH required to cover all operator’s keys',
+        );
+      });
+    });
+
+    test('Should show correct option descriptions', async ({
+      widgetService,
+    }) => {
+      const { claim } = widgetService.bondRewardsPage;
+
+      // The deficit exceeds the reported rewards, so nothing reaches the
+      // Rewards Address and "Claim All" stays disabled.
+      await test.step('"Claim All" option is disabled', async () => {
+        await expect(claim.getClaimOption(CLAIM_OPTION.ALL_TO_RA)).toBeDisabled(
+          { timeout: PAGE_WAIT_TIMEOUT },
+        );
+        await expect(
+          claim.getClaimOptionDescription(CLAIM_OPTION.ALL_TO_RA),
+        ).toHaveText('Claim both Excess Bond and Rewards to Rewards Address');
+      });
+
+      await test.step('"Excess Bond" option is disabled (no excess to claim)', async () => {
+        await expect(
+          claim.getClaimOption(CLAIM_OPTION.BOND_TO_RA),
+        ).toBeDisabled();
+        await expect(
+          claim.getClaimOptionDescription(CLAIM_OPTION.BOND_TO_RA),
+        ).toHaveText(
+          'Claim only Excess Bond. Rewards remain unclaimed to Rewards Address.',
+        );
+      });
+
+      await test.step('"Rewards to Bond" is enabled and selected by default', async () => {
+        await expect(
+          claim.getClaimOption(CLAIM_OPTION.REWARDS_TO_BOND),
+        ).toBeEnabled();
+        await expect(
+          claim.getClaimOption(CLAIM_OPTION.REWARDS_TO_BOND),
+        ).toBeSelected();
+        await expect(
+          claim.getClaimOptionDescription(CLAIM_OPTION.REWARDS_TO_BOND),
+        ).toHaveText('Compensate the Insufficient Bond with Rewards');
+      });
+    });
+    // CS-1180: [CM] Claim: not shown compensation view for insufficient bond
+    test.skip('Should show "Compensate" button with compensation amount', async ({
+      widgetService,
+      csmSDK,
+    }) => {
+      const { claim } = widgetService.bondRewardsPage;
+      const rewards = await csmSDK.getRewards(noId);
+      const expected = parseFloat(rewards.available);
+
+      await test.step('"Claim All" option is selected by default', async () => {
+        await expect(
+          claim.getClaimOption(CLAIM_OPTION.ALL_TO_RA),
+        ).toBeSelected();
+      });
+
+      await test.step('Token selector and amount input are not visible', async () => {
+        await expect(claim.tokenButtons).not.toBeVisible();
+        await expect(claim.amountInput).not.toBeVisible();
+      });
+
+      await test.step('"Compensate" button is visible and enabled', async () => {
+        await expect(claim.compensateButton).toBeVisible();
+        await expect(claim.compensateButton).toBeEnabled();
+      });
+
+      await test.step('"Insufficient Bond compensation" row shows rewards amount', async () => {
+        await expect(claim.claimBondFormInfo).toContainText(
+          'Insufficient Bond compensation',
+        );
+        const infoText = await claim.claimBondFormInfo
+          .getByTestId('tokenAmount')
+          .first()
+          .textContent();
+        expect(Math.abs(parseFloat(infoText ?? '0') - expected)).toBeLessThan(
+          0.0002,
+        );
+      });
+    });
+  },
+);

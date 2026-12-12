@@ -10,7 +10,7 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 test.describe(...suite({ epic: EPIC.faq, story: 'Keys' }), () => {
   test.beforeAll(async ({ widgetService }) => {
     await widgetService.keysPage.submitPage.open();
-    await widgetService.faq.waitForVisible();
+    await widgetService.faq.open();
   });
 
   test(
@@ -23,12 +23,12 @@ test.describe(...suite({ epic: EPIC.faq, story: 'Keys' }), () => {
         await expect(faq.titles).toContainText(FAQ_KEYS.map((s) => s.title));
       });
 
-      await test.step('Check only the first section is expanded', async () => {
-        for (const [index, section] of FAQ_KEYS.entries()) {
+      await test.step('Check all sections are collapsed', async () => {
+        for (const section of FAQ_KEYS) {
           await expect(
             faq.getItem(section.title).toggle,
             `"${section.title}" expanded state`,
-          ).toHaveAttribute('aria-expanded', String(index === 0));
+          ).toHaveAttribute('aria-expanded', 'false');
         }
       });
     },

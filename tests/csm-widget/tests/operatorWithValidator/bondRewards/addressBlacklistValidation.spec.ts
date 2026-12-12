@@ -9,7 +9,7 @@ import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
 test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
-test.describe.skip(
+test.describe(
   ...suite({
     epic: EPIC.bondRewards,
     // spans Add bond and Claim, so it belongs to the epic itself
@@ -17,17 +17,25 @@ test.describe.skip(
     story: 'Address blacklist',
   }),
   async () => {
+    let snapshotId: string;
     let txModal: TxModal;
 
-    test.beforeAll(async ({ widgetService }) => {
+    test.beforeAll(async ({ csmSDK, forkActionService, widgetService }) => {
+      snapshotId = await csmSDK.evmSnapshot();
       await widgetService.page.goto('/?survey-setup=1&ics-apply=1');
       txModal = new TxModal(widgetService.page);
+
+      await test.step('Set up: add excess bond to have something to claim', async () => {
+        const noId = await widgetService.extractNodeOperatorId();
+        await forkActionService.addBond(noId, '1');
+      });
 
       await widgetService.mockValidationAddressRequest();
     });
 
-    test.afterAll(async ({ widgetService }) => {
+    test.afterAll(async ({ csmSDK, widgetService }) => {
       await widgetService.page.unrouteAll();
+      if (snapshotId) await csmSDK.evmRevert(snapshotId);
     });
 
     test(
@@ -38,8 +46,7 @@ test.describe.skip(
 
         const tokenName = TOKENS.eth;
         await test.step(`Choose ${tokenName} symbol for bond`, async () => {
-          const bondToken = bondRewardsPage.addBond.selectBondToken(tokenName);
-          await bondToken.click();
+          await bondRewardsPage.addBond.selectBondToken(tokenName);
         });
 
         await test.step('Fill bond amount and submit', async () => {

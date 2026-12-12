@@ -9,8 +9,10 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(...suite({ epic: EPIC.faq, story: 'Operator types' }), () => {
   test.beforeAll(async ({ widgetService }) => {
-    await widgetService.operatorType.openParametersPage();
-    await widgetService.faq.waitForVisible();
+    // /type redirects home while ICS apply is off; this page always shows the
+    // Operator Type FAQ
+    await widgetService.operatorType.openIdvtcDescriptionPage();
+    await widgetService.faq.open();
   });
 
   test(
@@ -25,12 +27,12 @@ test.describe(...suite({ epic: EPIC.faq, story: 'Operator types' }), () => {
         );
       });
 
-      await test.step('Check only the first section is expanded', async () => {
-        for (const [index, section] of FAQ_OPERATOR_TYPES.entries()) {
+      await test.step('Check all sections are collapsed', async () => {
+        for (const section of FAQ_OPERATOR_TYPES) {
           await expect(
             faq.getItem(section.title).toggle,
             `"${section.title}" expanded state`,
-          ).toHaveAttribute('aria-expanded', String(index === 0));
+          ).toHaveAttribute('aria-expanded', 'false');
         }
       });
     },

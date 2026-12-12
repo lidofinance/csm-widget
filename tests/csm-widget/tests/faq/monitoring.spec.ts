@@ -9,8 +9,9 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(...suite({ epic: EPIC.faq, story: 'Monitoring' }), () => {
   test.beforeAll(async ({ widgetService }) => {
-    await widgetService.monitoringPage.open();
-    await widgetService.faq.waitForVisible();
+    // the Monitoring page is gone, its FAQ moved to the dashboard
+    await widgetService.dashboardPage.open();
+    await widgetService.faq.open();
   });
 
   test(
@@ -25,12 +26,12 @@ test.describe(...suite({ epic: EPIC.faq, story: 'Monitoring' }), () => {
         );
       });
 
-      await test.step('Check only the first section is expanded', async () => {
-        for (const [index, section] of FAQ_MONITORING.entries()) {
+      await test.step('Check all sections are collapsed', async () => {
+        for (const section of FAQ_MONITORING) {
           await expect(
             faq.getItem(section.title).toggle,
             `"${section.title}" expanded state`,
-          ).toHaveAttribute('aria-expanded', String(index === 0));
+          ).toHaveAttribute('aria-expanded', 'false');
         }
       });
     },

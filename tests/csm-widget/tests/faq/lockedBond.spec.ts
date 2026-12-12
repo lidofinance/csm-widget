@@ -9,8 +9,9 @@ test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(...suite({ epic: EPIC.faq, story: 'Locked bond' }), () => {
   test.beforeAll(async ({ widgetService }) => {
-    await widgetService.bondRewardsPage.unlockBond.open();
-    await widgetService.faq.waitForVisible();
+    // no locked bond on the preset, so the page shows no lockedBondRow to wait on
+    await widgetService.page.goto('/bond/unlock');
+    await widgetService.faq.open();
   });
 
   test(
@@ -25,12 +26,12 @@ test.describe(...suite({ epic: EPIC.faq, story: 'Locked bond' }), () => {
         );
       });
 
-      await test.step('Check only the first section is expanded', async () => {
-        for (const [index, section] of FAQ_LOCKED_BOND.entries()) {
+      await test.step('Check all sections are collapsed', async () => {
+        for (const section of FAQ_LOCKED_BOND) {
           await expect(
             faq.getItem(section.title).toggle,
             `"${section.title}" expanded state`,
-          ).toHaveAttribute('aria-expanded', String(index === 0));
+          ).toHaveAttribute('aria-expanded', 'false');
         }
       });
     },

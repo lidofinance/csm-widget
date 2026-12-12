@@ -15,6 +15,16 @@ test.describe(
     story: 'Transaction',
   }),
   async () => {
+    let snapshotId: string;
+
+    test.beforeAll(async ({ csmSDK }) => {
+      snapshotId = await csmSDK.evmSnapshot();
+    });
+
+    test.afterAll(async ({ csmSDK }) => {
+      if (snapshotId) await csmSDK.evmRevert(snapshotId);
+    });
+
     test.beforeEach(async ({ widgetService }) => {
       await widgetService.bondRewardsPage.addBond.open();
     });
@@ -41,7 +51,7 @@ test.describe(
             const expectedBalance =
               parseFloat(bondSummary.excess) + parseFloat(bondAmount);
             const actualBalance =
-              await bondRewardsPage.addBond.titledAmountBalance.textContent();
+              await bondRewardsPage.addBond.excessBondValue.textContent();
 
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             expect(parseFloat(actualBalance!)).toBeCloseTo(expectedBalance);

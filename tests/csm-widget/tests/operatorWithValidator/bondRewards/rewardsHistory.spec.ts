@@ -21,7 +21,7 @@ test.describe(
       snapshotId = await csmSDK.evmSnapshot();
 
       await test.step('Set up: report rewards', async () => {
-        await widgetService.page.goto('/bond/rewards-history');
+        await widgetService.page.goto('/bond');
         await forkActionService.reportRewards();
       });
     });
@@ -34,9 +34,9 @@ test.describe(
 
     test.beforeEach(async ({ widgetService, widgetConfig }) => {
       matomoEventService = new MatomoService(widgetService.page, widgetConfig);
-      await widgetService.page.goto('/bond/rewards-history');
+      await widgetService.page.goto('/bond');
       await widgetService.page
-        .getByRole('button', { name: 'Export all to CSV' })
+        .getByTestId('exportRewardsHistoryButton')
         .waitFor({ state: 'visible', timeout: RPC_WAIT_TIMEOUT });
     });
 
@@ -51,9 +51,7 @@ test.describe(
             'e_n',
             'csm_widget_rewards_history_export',
           ),
-          widgetService.page
-            .getByRole('button', { name: 'Export all to CSV' })
-            .click(),
+          widgetService.page.getByTestId('exportRewardsHistoryButton').click(),
         ]);
       },
     );

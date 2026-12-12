@@ -10,6 +10,7 @@ export class DashboardPage extends BasePage {
   rolesSection: RolesSection;
 
   whyModal: Locator;
+  operatorName: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -18,14 +19,12 @@ export class DashboardPage extends BasePage {
     this.rolesSection = new RolesSection(this.page);
 
     this.whyModal = this.page.getByTestId('whyModal');
+    this.operatorName = this.page.getByTestId('operatorName');
   }
 
   async open() {
     await test.step('Open the Dasboard page', async () => {
-      await this.openWithRetry('/', [
-        this.bondRewards.bondBalance.commonBalance_Text,
-        this.keysSection.keysDepositableCountValue,
-      ]);
+      await this.openWithRetry('/', [this.operatorName]);
     });
   }
 }

@@ -1,19 +1,19 @@
 import { Locator, Page, test } from '@playwright/test';
-import { RPC_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
+import { COMMON_ACTION_TIMEOUT } from 'tests/shared/consts/timeouts';
 
 export class FaqItemElement {
   root: Locator;
   title: Locator;
-  // lido-ui Accordion renders no testids: the summary is the element that
-  // controls the collapsible region, the region holds the answer
+  // app-ui Accordion renders no testids: the summary button carries
+  // aria-expanded, the answer is the accordion's only child div
   toggle: Locator;
   content: Locator;
 
   constructor(root: Locator) {
     this.root = root;
     this.title = this.root.getByTestId('faqItemTitle');
-    this.toggle = this.root.locator('[aria-controls]').first();
-    this.content = this.root.locator('[role="region"]').first();
+    this.toggle = this.root.locator('[aria-expanded]').first();
+    this.content = this.root.locator('xpath=./div');
   }
 
   getLink(name: string) {
@@ -39,12 +39,15 @@ export class FaqItemElement {
 
 export class FaqElement {
   page: Page;
+  // FAQ lives in a drawer behind the floating "?" button
+  button: Locator;
   root: Locator;
   items: Locator;
   titles: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.button = this.page.getByTestId('faqButton');
     this.root = this.page.getByTestId('faqSection');
     this.items = this.root.getByTestId('faqItem');
     this.titles = this.items.getByTestId('faqItemTitle');
@@ -58,9 +61,15 @@ export class FaqElement {
     );
   }
 
-  async waitForVisible() {
-    await test.step('Wait for FAQ', async () => {
-      await this.root.waitFor({ state: 'visible', timeout: RPC_WAIT_TIMEOUT });
+  async open() {
+    await test.step('Open FAQ', async () => {
+      if (await this.root.isVisible()) return;
+      await this.button.waitFor({
+        state: 'visible',
+        timeout: COMMON_ACTION_TIMEOUT,
+      });
+      await this.button.click();
+      await this.root.waitFor({ state: 'visible' });
     });
   }
 }

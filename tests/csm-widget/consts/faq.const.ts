@@ -62,89 +62,6 @@ const MEV_BOOST_LINE = IS_MAINNET
 
 const TECHNICAL_HELP = `For community assistance, join the "${NETWORK.discordChannel}" channel on the Lido Discord server to seek advice and guidance.`;
 
-export const FAQ_GENERAL: FaqSection[] = [
-  {
-    qaseId: 590,
-    title: 'Why run an Ethereum validator?',
-    text: `Running an Ethereum validator allows one to:
-Receive Staking Rewards: Validators get network rewards for performing their duties on the Ethereum blockchain (note: incorrectly or not performing duties incurs penalties).
-Support the Network: By running a validator, you actively contribute to the decentralization and security of the Ethereum network. Validators play a crucial role in reaching consensus and validating transactions, which enhances the network's reliability and resilience.
-Learn and Engage with the community: Operating a validator node provides valuable insights into blockchain technology and consensus mechanisms. Through hands-on experience, individuals can deepen their understanding of Ethereum's inner workings. Moreover, it provides an opportunity to engage with the Ethereum community, share knowledge, and contribute to the network's development.`,
-    links: [],
-  },
-  {
-    qaseId: 591,
-    title: 'What is required to be a Node Operator in CSM?',
-    text: `Node operation in CSM involves a long-term commitment to Ethereum's decentralization. Responsibilities include:
-Hardware Setup: Setting up a computer that meets the system requirements for running validator nodes.
-Configuration: Properly configuring nodes and validators, ensuring they are in sync with the Ethereum blockchain and other network participants.
-Security Measures: Implementing robust security measures to safeguard against external threats and internal vulnerabilities.
-Maintenance: Sustaining ongoing maintenance throughout the validator's lifespan, which involves monitoring performance, troubleshooting issues, and applying necessary updates.`,
-    links: [],
-  },
-  {
-    qaseId: 592,
-    title: 'What do node operators receive in CSM?',
-    text: `Node operators benefit from:
-Daily Bond Rebase: The collateral for CSM NOs is eligible for rewards through stETH's rebase, even before validator activation.
-Socialized Rewards: Rewards are smoothed across the largest validator set, mitigating volatility. This means that even in the event of small outages or disruptions, node operators can still receive rewards, reducing the risk of rewards loss.`,
-    links: [
-      {
-        name: "rewards through stETH's rebase",
-        url: 'https://help.lido.fi/en/articles/5230610-what-is-steth',
-      },
-    ],
-  },
-  {
-    qaseId: 593,
-    title: 'What are the risks of running a validator?',
-    text: `Node operators face several risks, including:
-Technical Risk: Maintaining reliable and secure hardware and software setups is essential. Any technical failure or vulnerability in the validator setup could lead to penalties.
-Penalties for Misbehavior: Validators can be penalized for various reasons, such as going offline or attempting to manipulate the network.
-Market Risk: The value of ETH can fluctuate significantly, impacting the value of the validator's staked ETH.
-Network Risk: Validators are part of a decentralized network, and the security and stability of the Ethereum network as a whole can affect individual validators. Events such as network attacks or protocol upgrades may impact validator operations, leading to potential disruptions or losses.
-Operational Risk: Validators require ongoing maintenance and monitoring to ensure smooth operation. Any operational issues, such as hardware failures or connectivity issues, could disrupt validator performance and result in rewards losses.
-Slashing Risk: Validators can be slashed, meaning they lose a portion of their staked ETH, for violating network rules or behaving maliciously. Slashing can occur due to actions such as double signing or failing to validate correctly, resulting in significant penalties.`,
-    links: [],
-  },
-  {
-    qaseId: 594,
-    title: 'How does CSM work?',
-    text: `CSM consists of two permissionless modules: 0x01 CSM, for validators with a balance of 32 ETH, and 0x02 CSM, for validators with a balance of up to 2,048 ETH.
-Refer to the CSM page for a more detailed explanation of its mechanics and functionalities.`,
-    links: [{ name: 'the CSM page', url: CSM_PORTAL }],
-  },
-  {
-    qaseId: 595,
-    title: 'What makes CSM unique?',
-    text: `CSM provides several unique features to attract and benefit community stakers:
-Rewards Smoothing: Rewards, including Execution Layer (EL) rewards and MEV, are smoothed with other modules to provide more stable rewards comparable to operating validators solo.
-Low Bond Requirement: A low bond for node operators makes participation more accessible to a broader range of prospective operators.
-Exclusive Use of ETH (stETH): CSM exclusively uses ETH ((w)stETH) for bond and rewards, eliminating the need for other assets and simplifying the process for node operators. The bond can be submitted as ETH, wstETH, or stETH, and both bond and rewards can be withdrawn in any of the three forms (withdrawals in the form of ETH follow the normal Lido on Ethereum unstaking process).
-Enhanced User Experience: Accessible through a multitude of options -- from a web UI to integrations with Dappnode, Stereum, Eth-Docker, Sedge, EthPillar, etc., CSM offers a leading user-friendly experience, with reduced gas fees for on-chain operations and simplified transactions for joining and claiming rewards.
-Higher Reward Potential: Node operators are potentially able to earn more rewards compared to vanilla solo staking, making CSM an attractive option for operators looking to run more validators to earn rewards.`,
-    links: [
-      {
-        name: 'normal Lido on Ethereum unstaking process',
-        url: 'https://help.lido.fi/en/articles/7858323-how-do-i-unstake-my-steth',
-      },
-    ],
-  },
-  {
-    qaseId: 596,
-    title: 'How much bond is needed?',
-    text: `In 0x01 CSM, the bond is ${BOND.first} for the first validator (${BOND.firstIcs} for Identified Community Stakers) and ${BOND.second} for subsequent validators. In 0x02 CSM, it is ${BOND.first0x02} for the first validator and ${BOND.second0x02} for subsequent validators.
-For the ${NETWORK.name}, the values for the bond curve are the following:`,
-    links: [],
-  },
-  {
-    qaseId: 597,
-    title: 'How can I get help?',
-    text: TECHNICAL_HELP,
-    links: [{ name: 'Lido Discord server', url: DISCORD }],
-  },
-];
-
 export const FAQ_KEYS: FaqSection[] = [
   {
     // the title ends with the network name
@@ -292,7 +209,7 @@ ${EJECTION_CASES}`,
     text: `On the Ethereum network, a validator can be withdrawn after successfully exiting from the consensus layer, but the exact timing of withdrawal depends on several factors related to Ethereum protocol mechanics:
 Exit Queue: When a validator initiates an exit, it enters an exit queue. The time required to exit depends on the number of validators exiting and the churn limit (the number of validators allowed to exit or enter per epoch).
 Withdrawal Process: After exiting the active validator set, the validator enters a withdrawable state. This state is determined by the withdrawable epoch, which is set to the exit epoch + a minimum delay of 256 epochs (~27 hours).
-Finalization of Withdrawal: Once the withdrawable epoch is reached, the validator balance will be transferred to the validator's withdrawal credentials (in the case of the Lido protocol, the Lido Withdrawal Vault) within the next iteration of the Consensus Layer withdrawal sweep cycle. How long this takes depends on the validator's position in the overall sweep cycle, and time difference between the withdrawable epoch and when its turn will come to be swept. Once the withdrawal has occurred, the fact of the withdrawal can be reported to CSM permissionlessly. Once that occurs, the part of the Node Operator's bond used for this validator is released. At this point, the Node Operator can claim the bond on the Bond & Rewards Claim tab.`,
+Finalization of Withdrawal: Once the withdrawable epoch is reached, the validator balance will be transferred to the validator's withdrawal credentials (in the case of the Lido protocol, the Lido Withdrawal Vault) within the next iteration of the Consensus Layer withdrawal sweep cycle. How long this takes depends on the validator's position in the overall sweep cycle, and time difference between the withdrawable epoch and when its turn will come to be swept. Once the withdrawal has occurred, the fact of the withdrawal can be reported to CSM permissionlessly. Once that occurs, the part of the Node Operator's bond used for this validator is released. At this point, the Node Operator can claim the bond on the Claim page via the Bond & Rewards buttons.`,
     links: [],
   },
   {
@@ -395,7 +312,7 @@ export const FAQ_LOCKED_BOND: FaqSection[] = [
   {
     qaseId: 622,
     title: 'How to unlock the bond?',
-    text: `To unlock the bond, the penalty amount, which includes the stolen amount and a fixed stealing fine, must be compensated on the "Locked bond" tab. This action can be performed from the Manager Address of the Node Operator.
+    text: `To unlock the bond, the penalty amount, which includes the stolen amount and a fixed stealing fine, must be compensated on the Compensate locked bond page. This action can be performed from the Manager Address of the Node Operator.
 If there are disputes regarding the penalty, node operators can start a public discussion about the penalty applied on the Lido research forum under the CSM Support category.`,
     links: [
       { name: 'CSM Support', url: 'https://research.lido.fi/c/csm-support/21' },
@@ -412,7 +329,7 @@ If there are disputes regarding the penalty, node operators can start a public d
 export const FAQ_ROLES: FaqSection[] = [
   {
     qaseId: 634,
-    title: 'What are rewards and manager addresses?',
+    title: 'What are rewards and Manager Addresses?',
     text: `There are two addresses associated with your Node Operator that have different scope of responsibilities for managing your Node Operator.
 The Rewards Address is used for:
 Claiming bond and rewards
