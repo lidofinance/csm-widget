@@ -2,7 +2,7 @@ import { Grid } from '@lidofinance/lido-app-ui';
 import { StatCard } from 'features/dashboard/cards/stat-card';
 import { FC, ReactNode } from 'react';
 import styles from '../overview.module.css';
-import { DeltaTag, orNotAvailable, renderValue } from '../components';
+import { DeltaTag, orNotAvailable, renderValue, TvlChart } from '../components';
 import { useOverviewKpi } from '../hooks/use-protocol-overview';
 import { tvlAsOfLabel } from '../utils/tvl-as-of';
 import { formatGini, formatInteger, formatShare } from 'utils/formatters';
@@ -15,11 +15,12 @@ export const KpiSection: FC = () => {
 
   return (
     <Grid columns={{ base: 2, mdDown: 1 }} gap={8}>
-      {/* TODO: hero size and TVL sparkline — not in lido-app-ui 2.2.0 (StatItem has no hero size, no AreaChart) */}
+      {/* TODO: hero size — not in lido-app-ui 2.2.0 (StatItem has no hero size) */}
       <StatCard
         title="TVL, ETH"
         value={value(({ tvl }) => orNotAvailable(tvl, formatInteger))}
         description={tvlAsOfLabel(data?.tvl == null ? null : data.tvlAsOf)}
+        chart={<TvlChart title="Lido TVL" />}
       />
       <Grid columns={2} gap={8}>
         <StatCard

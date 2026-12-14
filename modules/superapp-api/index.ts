@@ -17,6 +17,8 @@ export {
   getModuleOperator,
   getModuleQueue,
   getModuleQueueOrNull,
+  getProtocolTvlHistory,
+  getModuleTvlHistory,
   getOperators,
   getOperatorsCsv,
   getInvalidKeys,

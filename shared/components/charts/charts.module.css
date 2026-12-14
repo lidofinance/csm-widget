@@ -1,0 +1,34 @@
+.sparkline {
+  display: block;
+  width: 100%;
+}
+
+.donut {
+  position: relative;
+  flex-shrink: 0;
+  margin-inline: auto;
+}
+
+.donut svg {
+  display: block;
+}
+
+/* White gaps between slices, as in Figma */
+.donutSlice {
+  stroke: var(--lido-app-ui-color-background-surface);
+  stroke-width: 2;
+}
+
+.donutEmpty {
+  stroke: var(--lido-app-ui-palette-gray-200);
+}
+
+.donutCentre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

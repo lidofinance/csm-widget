@@ -15,6 +15,9 @@ import type {
   ApiProtocolStatisticsResponse,
   ApiQueueOperator,
   ApiStatusResponse,
+  ApiTvlHistoryResponse,
+  ApiTvlHistoryWindow,
+  ApiTvlPoint,
 } from './types';
 
 const TIMEOUT_MS = 10_000;
@@ -301,6 +304,50 @@ export const getModuleQueueOrNull = async (
     }
   }
 };
+
+const isTvlHistory = (body: unknown): body is ApiTvlHistoryResponse => {
+  if (typeof body !== 'object' || body === null) return false;
+  const { points } = body as Partial<ApiTvlHistoryResponse>;
+  return (
+    Array.isArray(points) &&
+    points.every(
+      (point: Partial<ApiTvlPoint> | null) =>
+        typeof point === 'object' &&
+        point !== null &&
+        Number.isInteger(point.timestamp) &&
+        (point.timestamp as number) > 0 &&
+        isWei(point.tvl),
+    )
+  );
+};
+
+const tvlHistoryQuery = ({ from, to }: ApiTvlHistoryWindow) =>
+  `?${new URLSearchParams({ from: String(from), to: String(to) })}`;
+
+const getTvlHistory = async (path: string, window: ApiTvlHistoryWindow) => {
+  const body = await getJson<unknown>(`${path}${tvlHistoryQuery(window)}`);
+  if (!isTvlHistory(body)) {
+    throw new SuperappApiError(
+      path,
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    );
+  }
+  return body;
+};
+
+/**
+ * Lido `totalPooledEther` after each oracle report, one point per UTC day.
+ * 503 `tvl_history_unavailable` when the API has no database.
+ */
+export const getProtocolTvlHistory = (window: ApiTvlHistoryWindow) =>
+  getTvlHistory('/v1/protocol/tvl/history', window);
+
+/** A module's CL validator balance per oracle report; starts with StakingRouter v3 */
+export const getModuleTvlHistory = (
+  moduleId: number,
+  window: ApiTvlHistoryWindow,
+) => getTvlHistory(`/v1/modules/${moduleId}/tvl/history`, window);
 
 /** One operator; 404 `operator_not_found` or `module_not_found` */
 export const getModuleOperator = (moduleId: number, operatorIndex: number) =>
