@@ -1,3 +1,4 @@
+import { RPC_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
 import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { qase } from 'playwright-qase-reporter/playwright';
@@ -47,9 +48,9 @@ test.describe(
       qase(468, 'Should show the claim notification, badge and claim button'),
       async ({ widgetService }) => {
         const operatorType = widgetService.operatorType;
-        await operatorType.openTypePage();
+        await operatorType.openIdvtcDescriptionPage();
 
-        await test.step('IDVTC card is issued and claimable', async () => {
+        await test.step('IDVTC banner is issued and claimable', async () => {
           await expect(operatorType.idvtcIssuedChip).toBeVisible();
           await expect(operatorType.idvtcApplyButton).toContainText(
             'Claim IDVTC type',
@@ -62,7 +63,7 @@ test.describe(
             'You have a new operator type to be claimed',
           );
           await expect(operatorType.claimAlert).toContainText(
-            'The Identified DVT Cluster type is now available to be claimed for your node operator.',
+            'The Identified DVT Cluster type is now available to be claimed for your node operator',
           );
           await expect(operatorType.claimAlertButton).toBeVisible();
         });
@@ -77,13 +78,28 @@ test.describe(
       qase(438, 'Should open the claim page from the claim button'),
       async ({ widgetService }) => {
         const operatorType = widgetService.operatorType;
-        await operatorType.openTypePage();
+        await operatorType.openIdvtcDescriptionPage();
+
+        await test.step('Dismiss the claim toast covering the button', async () => {
+          await expect(operatorType.idvtcApplyButton).toBeEnabled({
+            timeout: RPC_WAIT_TIMEOUT,
+          });
+          await operatorType.claimAlert
+            .waitFor({ state: 'visible', timeout: 5000 })
+            .catch(() => {});
+          if (await operatorType.claimAlert.isVisible()) {
+            await operatorType.claimAlert
+              .getByRole('button', { name: 'Dismiss' })
+              .click();
+            await expect(operatorType.claimAlert).toBeHidden();
+          }
+        });
 
         await operatorType.idvtcApplyButton.click();
 
         await widgetService.page.waitForURL(/\/type\/idvtc-claim/);
-        await expect(operatorType.claimPageTitle).toHaveText(
-          'Apply for Identified DVT Cluster',
+        await expect(operatorType.claimIdvtc.formTitle).toContainText(
+          'Claim Identified DVT Cluster operator type',
         );
       },
     );
@@ -94,11 +110,12 @@ test.describe(
         const operatorType = widgetService.operatorType;
         await operatorType.openTypePage();
 
-        await operatorType.claimAlertButton.click();
+        await operatorType.notificationsBell.click();
+        await operatorType.claimNotificationButton.click();
 
         await widgetService.page.waitForURL(/\/type\/idvtc-claim/);
-        await expect(operatorType.claimPageTitle).toHaveText(
-          'Apply for Identified DVT Cluster',
+        await expect(operatorType.claimIdvtc.formTitle).toContainText(
+          'Claim Identified DVT Cluster operator type',
         );
       },
     );
@@ -108,15 +125,6 @@ test.describe(
       async ({ widgetService }) => {
         const claim = widgetService.operatorType.claimIdvtc;
         await claim.open();
-
-        await test.step('Page header', async () => {
-          await expect(claim.title).toHaveText(
-            'Apply for Identified DVT Cluster',
-          );
-          await expect(claim.subtitle).toHaveText(
-            'Get verified as an Independent DVT Cluster',
-          );
-        });
 
         await test.step('Claim card', async () => {
           await expect(claim.formTitle).toContainText(

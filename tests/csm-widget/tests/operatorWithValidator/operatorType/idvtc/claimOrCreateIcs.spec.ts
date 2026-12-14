@@ -115,16 +115,12 @@ test.describe(
         });
 
         await test.step('Claim transaction succeeds', async () => {
-          await expect(txModal.title).toContainText(
-            'ICS type has been successfully claimed',
-            { timeout: STAGE_WAIT_TIMEOUT },
-          );
-          await txModal.closeModal();
           await expect(
             widgetService.page.getByText(
               'You have claimed the Identified Community Staker operator type',
             ),
-          ).toBeVisible();
+          ).toBeVisible({ timeout: STAGE_WAIT_TIMEOUT });
+          await expect(txModal.modal).toBeHidden();
         });
 
         await test.step('Header shows only ICS, IDVTC overwritten', async () => {
@@ -208,21 +204,20 @@ test.describe(
           await widgetService.keysPage.createSuccessSwitchBtn.click();
         });
 
-        await test.step('Header switch panel shows two operators', async () => {
+        await test.step('Header switch panel shows both operators', async () => {
           await widgetService.operatorType.openTypePage();
           await expect(header.switchOperatorButton).toBeVisible();
           await header.switchOperatorButton.click();
           await expect(header.operatorSwitchModal).toBeVisible();
-          await expect(header.switchModalRows).toHaveCount(2);
         });
 
-        await test.step('Both IDVTC and ICS operators are listed', async () => {
+        await test.step('Active ICS on top, IDVTC among the other operators', async () => {
+          // the popup header shows the active operator; rows are the others only
           await expect(
-            header.switchModalRows.filter({ hasText: 'IDVTC' }),
-          ).toBeVisible();
-          await expect(
-            header.switchModalRows.filter({ hasText: 'ICS' }),
-          ).toBeVisible();
+            header.operatorSwitchModal.getByTestId('switchPopupTypeTag'),
+          ).toContainText('Identified Community Staker');
+          await expect(header.switchModalRows).toHaveCount(1);
+          await expect(header.switchModalRows).toContainText('IDVTC');
         });
       },
     );

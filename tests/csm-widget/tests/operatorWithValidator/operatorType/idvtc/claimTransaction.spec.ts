@@ -43,8 +43,6 @@ test.describe(
 
         await test.step('Claim the IDVTC operator type', async () => {
           const claim = widgetService.operatorType.claimIdvtc;
-          const txModal = widgetService.operatorType.txModal;
-
           await claim.open();
           await claim.claimButton.click();
           await claim.confirmContinueButton.click();
@@ -61,16 +59,9 @@ test.describe(
           );
           await widgetService.walletPage.confirmTx();
 
-          await expect(txModal.title).toContainText(
-            'IDVTC type has been successfully claimed',
-            { timeout: STAGE_WAIT_TIMEOUT },
-          );
-          await expect(txModal.etherscanLink).toHaveAttribute(
-            'href',
-            /\/tx\/0x[0-9a-fA-F]+$/,
-          );
-
-          await txModal.closeModal();
+          await expect(
+            widgetService.page.getByText('Congratulations!'),
+          ).toBeVisible({ timeout: STAGE_WAIT_TIMEOUT });
         });
       },
     );
@@ -105,7 +96,7 @@ test.describe(
           ).toBeVisible();
         });
 
-        await test.step('Operator type is now IDVTC in the header', async () => {
+        await test.step('Operator type is now IDVTC in the operator switcher', async () => {
           await expect(widgetService.header.operatorTypeCurve).toContainText(
             'IDVTC',
           );
@@ -136,36 +127,15 @@ test.describe(
 
         await test.step('DKG page is opened', async () => {
           await expect(widgetService.page).toHaveURL(/\/idvtc\/dkg$/);
-          await expect(widgetService.page.getByTestId('pageTitle')).toHaveText(
-            'DKG',
-          );
         });
 
-        await test.step('DKG files section is loaded', async () => {
-          const page = widgetService.page;
-
-          await expect(page.getByTestId('dkgFilesCounter')).toHaveText('0', {
-            timeout: PAGE_WAIT_TIMEOUT,
-          });
-          await expect(page.getByTestId('sectionHeader')).toContainText(
-            'Your DKG files',
+        // Keys without DKG files: the page asks for an upload instead of a list
+        await test.step('DKG page asks to upload files', async () => {
+          await expect(claim.dkgRequiredCard).toContainText(
+            'Upload DKG Files Required',
+            { timeout: PAGE_WAIT_TIMEOUT },
           );
-          await expect(page.getByTestId('dkgAddFileButton')).toBeVisible();
-          await expect(page.getByTestId('switcherTab')).toHaveText([
-            'DKG files',
-            'Cluster members',
-          ]);
-        });
-
-        await test.step('Empty state is shown', async () => {
-          await expect(
-            widgetService.page.getByText('No DKG files at the moment'),
-          ).toBeVisible();
-          await expect(
-            widgetService.page.getByText(
-              'Upload your first distributed key generation file',
-            ),
-          ).toBeVisible();
+          await expect(claim.dkgUploadFilesButton).toBeVisible();
         });
       },
     );

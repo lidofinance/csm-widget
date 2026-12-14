@@ -23,6 +23,8 @@ export class OperatorTypePage extends BasePage {
   claimIcsAlert: Locator;
   claimAlert: Locator;
   claimAlertButton: Locator;
+  notificationsBell: Locator;
+  claimNotificationButton: Locator;
   navClaimCounter: Locator;
   claimPageTitle: Locator;
 
@@ -51,6 +53,10 @@ export class OperatorTypePage extends BasePage {
     this.claimAlertButton = this.claimAlert.getByRole('link', {
       name: 'Go to Claim page',
     });
+    this.notificationsBell = this.page.getByTestId('notificationsBell');
+    this.claimNotificationButton = this.page
+      .getByTestId('notificationItem-claim-idvtc')
+      .getByRole('link', { name: 'Go to Claim page' });
     this.navClaimCounter = this.page
       .getByTestId('navItem')
       .filter({ hasText: 'Operator Type' })
@@ -76,12 +82,6 @@ export class OperatorTypePage extends BasePage {
   async openIdvtcDescriptionPage() {
     await test.step('Open the IDVTC description page', async () => {
       await this.openWithRetry('/type/idvtc-description', this.pageTitle);
-    });
-  }
-
-  async openParametersPage() {
-    await test.step('Open the Operator Type Parameters page', async () => {
-      await this.openWithRetry('/type/parameters', this.pageTitle);
     });
   }
 }

@@ -48,7 +48,7 @@ test.describe(
           await expect(cards.icsCard).toBeVisible();
           await expect(cards.idvtcCard).toBeVisible();
           await expect(cards.getCardButton('idvtc')).toContainText(
-            'Create IDVTC operator',
+            'Select IDVTC',
           );
         });
 

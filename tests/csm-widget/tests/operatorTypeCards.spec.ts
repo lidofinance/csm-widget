@@ -61,16 +61,16 @@ test.describe(
           await expect(cards.csm01Card).toBeVisible();
           await expect(cards.csm01Card).toContainText(CSM01.short);
           await expect(cards.csm01Card).toContainText(CSM01.name);
-          await expect(cards.getCardButton('0x01')).toContainText('Join now');
+          await expect(cards.getCardButton('0x01')).toContainText(
+            `Select ${CSM01.short}`,
+          );
         });
 
         await test.step('Verify ICS card', async () => {
           await expect(cards.icsCard).toBeVisible();
           await expect(cards.icsCard).toContainText(ICS.short);
           await expect(cards.icsCard).toContainText(ICS.name);
-          await expect(cards.getCardButton('ics')).toContainText(
-            `Apply for ${ICS.short}`,
-          );
+          await expect(cards.getCardButton('ics')).toContainText('Learn more');
         });
 
         await test.step('Verify IDVTC card', async () => {
@@ -78,7 +78,7 @@ test.describe(
           await expect(cards.idvtcCard).toContainText(IDVTC.short);
           await expect(cards.idvtcCard).toContainText(IDVTC.name);
           await expect(cards.getCardButton('idvtc')).toContainText(
-            `Apply for ${IDVTC.short}`,
+            'Learn more',
           );
         });
       },

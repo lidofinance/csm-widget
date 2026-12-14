@@ -4,6 +4,7 @@ export class StarterPackSection {
   page: Page;
   section: Locator;
   createNodeOperatorBtn: Locator;
+  getStartedBtn: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -12,5 +13,6 @@ export class StarterPackSection {
     this.createNodeOperatorBtn = this.page
       .getByTestId('navItem')
       .filter({ hasText: 'Create Operator' });
+    this.getStartedBtn = this.page.getByTestId('starterPackGetStarted');
   }
 }

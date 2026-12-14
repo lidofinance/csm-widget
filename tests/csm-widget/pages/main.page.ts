@@ -1,4 +1,4 @@
-import { Page, test } from '@playwright/test';
+import { Locator, Page, test } from '@playwright/test';
 import { BasePage } from '../../shared/pages/base.page';
 import { StarterPackSection } from './elements/main/element.starterPackSection';
 import {
@@ -33,6 +33,7 @@ export class MainPage extends BasePage {
     await test.step('Open the create operator page', async () => {
       await this.goto();
       await this.starterPackSection.createNodeOperatorBtn.click();
+      await this.passAcknowledgement(this.operatorTypeCards.anyCard.first());
       await this.operatorTypeCards.anyCard
         .first()
         .waitFor({ state: 'visible' });
@@ -46,6 +47,7 @@ export class MainPage extends BasePage {
       await this.starterPackSection.createNodeOperatorBtn.click();
       const cardButton = this.operatorTypeCards.getCardButton(type);
       const form = this.createNodeOperatorForm.formBlock;
+      await this.passAcknowledgement(cardButton.or(form));
       await cardButton
         .or(form)
         .first()
@@ -53,6 +55,15 @@ export class MainPage extends BasePage {
       if (await cardButton.isVisible()) await cardButton.click();
       await form.waitFor({ state: 'visible', timeout: RPC_WAIT_TIMEOUT });
     });
+  }
+
+  async passAcknowledgement(next: Locator) {
+    const { getStartedBtn } = this.starterPackSection;
+    await getStartedBtn
+      .or(next)
+      .first()
+      .waitFor({ state: 'visible', timeout: RPC_WAIT_TIMEOUT });
+    if (await getStartedBtn.isVisible()) await getStartedBtn.click();
   }
 
   async isNewOperator() {
