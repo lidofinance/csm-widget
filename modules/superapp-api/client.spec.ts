@@ -3,6 +3,8 @@ import {
   getModuleOperator,
   getModuleQueue,
   getModuleQueueOrNull,
+  getModuleTvlHistory,
+  getProtocolTvlHistory,
   getOperators,
   getOperatorsCsv,
   getProtocolStatistics,
@@ -330,6 +332,57 @@ describe('getModuleQueue', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     await expect(getModuleQueueOrNull(4, 0)).resolves.toBeNull();
     expect(fetch).toHaveBeenCalledOnce();
+  });
+});
+
+describe('TVL history', () => {
+  const window = { from: 100, to: 200 };
+  const body = {
+    ...window,
+    points: [{ timestamp: 150, tvl: '1000' }],
+  };
+
+  it('sends the window and accepts the documented shape', async () => {
+    const fetch = respond(JSON.stringify(body));
+    vi.stubGlobal('fetch', fetch);
+    await expect(getProtocolTvlHistory(window)).resolves.toEqual(body);
+    expect(fetch).toHaveBeenCalledWith(
+      'https://superapp.test/v1/protocol/tvl/history?from=100&to=200',
+      expect.anything(),
+    );
+  });
+
+  it('reads one module', async () => {
+    const fetch = respond(JSON.stringify({ ...body, points: [] }));
+    vi.stubGlobal('fetch', fetch);
+    await expect(getModuleTvlHistory(4, window)).resolves.toMatchObject({
+      points: [],
+    });
+    expect(fetch).toHaveBeenCalledWith(
+      'https://superapp.test/v1/modules/4/tvl/history?from=100&to=200',
+      expect.anything(),
+    );
+  });
+
+  it.each([
+    ['no points', { points: undefined }],
+    ['a number TVL', { points: [{ timestamp: 1, tvl: 5 }] }],
+    ['a string timestamp', { points: [{ timestamp: '1', tvl: '5' }] }],
+    ['a null point', { points: [null] }],
+  ])('rejects %s', async (_, patch) => {
+    vi.stubGlobal('fetch', respond(JSON.stringify({ ...body, ...patch })));
+    await expect(codeOf(getProtocolTvlHistory(window))).resolves.toEqual([
+      null,
+      SUPERAPP_ERROR_CODES.invalidResponse,
+    ]);
+  });
+
+  it('surfaces 503 tvl_history_unavailable', async () => {
+    vi.stubGlobal('fetch', respond('{"code":"tvl_history_unavailable"}', 503));
+    await expect(codeOf(getProtocolTvlHistory(window))).resolves.toEqual([
+      503,
+      'tvl_history_unavailable',
+    ]);
   });
 });
 

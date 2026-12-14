@@ -4,10 +4,11 @@ import {
   Grid,
   Stack,
   TextLink,
+  Typography,
 } from '@lidofinance/lido-app-ui';
+import { Donut, type DonutSlice } from 'shared/components/charts';
 import { FC } from 'react';
 import {
-  ChartPlaceholder,
   ComingSoon,
   LegendTable,
   OverviewSection,
@@ -65,6 +66,16 @@ const NextModule: FC<{ module: OverviewModuleKey | null }> = ({ module }) =>
     </Description>
   ) : null;
 
+// The ring repeats the legend table, in the same order and colours
+const donutSlices = ({ modules, other }: TvlDistribution): DonutSlice[] => [
+  ...modules.map(({ module, tvl }) => ({
+    key: module,
+    value: tvl,
+    color: OVERVIEW_MODULES[module].color,
+  })),
+  { key: 'other', value: other, color: OTHER_COLOR },
+];
+
 export const StakeDistributionSection: FC = () => {
   const { data, isPending } = useOverviewStake();
 
@@ -79,11 +90,14 @@ export const StakeDistributionSection: FC = () => {
                 gap={40}
                 align="center"
               >
-                {/* TODO: Donut from lido-app-ui, centre "{total} / Total stake, ETH" */}
-                <ChartPlaceholder
-                  label={`Total stake: ${formatInteger(tvl.total)} ETH`}
-                  height={256}
-                />
+                <Donut slices={donutSlices(tvl)} size={256}>
+                  <Typography as="span" variant="h2" weight="medium">
+                    {formatInteger(tvl.total)}
+                  </Typography>
+                  <Typography as="span" variant="description" color="secondary">
+                    Total stake, ETH
+                  </Typography>
+                </Donut>
                 <Stack direction="column" gap={16} align="stretch">
                   <LegendTable
                     aria-label="Stake distribution by module"

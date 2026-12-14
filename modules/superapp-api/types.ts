@@ -275,3 +275,24 @@ export type ApiModuleQueueResponse = {
   /** When the operators snapshot behind the total was refreshed; can be older than `block` */
   sampledAt: string;
 };
+
+/** One point per UTC day: the last oracle report of that day */
+export type ApiTvlPoint = {
+  /** Unix seconds of the oracle report */
+  timestamp: number;
+  tvl: Wei;
+};
+
+/** A day without an oracle report has no point: gaps are real */
+export type ApiTvlHistoryResponse = {
+  /** Unix seconds; the window the points were read for */
+  from: number;
+  to: number;
+  points: ApiTvlPoint[];
+};
+
+export type ApiTvlHistoryWindow = {
+  /** Unix seconds */
+  from: number;
+  to: number;
+};

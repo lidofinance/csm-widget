@@ -6,3 +6,4 @@ export * from './overview-section';
 export * from './section-state';
 export * from './see-more-button';
 export * from './superapp-error-banner';
+export * from './tvl-chart';

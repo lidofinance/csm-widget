@@ -4,7 +4,9 @@ import {
   DeltaTag,
   orNotAvailable,
   renderValue,
+  TvlChart,
 } from 'features/protocol-overview/components';
+import { OVERVIEW_MODULES } from 'features/protocol-overview/consts';
 import type { OverviewModuleKey } from 'features/protocol-overview/types';
 import { tvlAsOfLabel } from 'features/protocol-overview/utils/tvl-as-of';
 import { formatGini, formatInteger, formatShare } from 'utils/formatters';
@@ -24,11 +26,17 @@ export const ModuleKpiSection: FC<{ module: OverviewModuleKey }> = ({
 
   return (
     <Grid columns={{ base: 2, mdDown: 1 }} gap={8}>
-      {/* TODO: hero size and TVL sparkline — not in lido-app-ui 2.2.0 (StatItem has no hero size, no AreaChart) */}
+      {/* TODO: hero size — not in lido-app-ui 2.2.0 (StatItem has no hero size) */}
       <StatCard
         title="Module TVL, ETH"
         value={value(({ tvl }) => orNotAvailable(tvl, formatInteger))}
         description={tvlAsOfLabel(data?.tvl == null ? null : data.tvlAsOf)}
+        chart={
+          <TvlChart
+            title={`${OVERVIEW_MODULES[module].fullName} TVL`}
+            module={module}
+          />
+        }
       />
       <Grid columns={2} gap={8}>
         <StatCard
