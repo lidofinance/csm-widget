@@ -1,5 +1,12 @@
 import { useDappStatus } from 'modules/web3';
-import { FC, PropsWithChildren, useCallback, useEffect, useMemo } from 'react';
+import {
+  FC,
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
 import { FieldValues, useFormContext } from 'react-hook-form';
 import { useAddressValidation } from 'shared/address-validation';
 import { EventSubsciption } from 'utils';
@@ -75,20 +82,27 @@ export const Form: FC<PropsWithChildren<FormControllerProps>> = ({
     validateAddress,
   ]);
 
+  const lastIntent = useRef<unknown>(undefined);
+
   const doSubmit = useCallback(
     (...args: Parameters<typeof baseSubmit>) => {
       trackMatomoFormEvent(formName);
+      lastIntent.current = getValues('intent');
       void baseSubmit(...args);
     },
-    [formName, baseSubmit],
+    [formName, baseSubmit, getValues],
   );
 
+  // baseSubmit clears the intent after a run, so retry must restore it
   const doRetry = useCallback(
     (...args: Parameters<typeof baseSubmit>) => {
       trackMatomoFormEvent(formName, 'retry');
+      if (getValues('intent') !== lastIntent.current) {
+        setValue('intent', lastIntent.current);
+      }
       return baseSubmit(...args);
     },
-    [formName, baseSubmit],
+    [formName, baseSubmit, getValues, setValue],
   );
 
   // Bind retry callback
