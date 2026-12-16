@@ -16,6 +16,13 @@ import {
   ChangeRoleFormNetworkData,
 } from '../context/types';
 
+// A disabled submit button can't take focus back, and the next tabbable is the gas-cost tooltip trigger.
+const addressInputRef = {
+  get current() {
+    return document.querySelector<HTMLElement>('input[name="address"]');
+  },
+};
+
 const getTexts = (
   input: ChangeRoleFormInputType,
   data: ChangeRoleFormNetworkData,
@@ -105,6 +112,7 @@ export const useTxModalStagesChangeRole = (role: ROLES) => {
               txHash={txHash}
               {...getTexts(input, data, mode).success}
             />,
+            { returnFocusTo: addressInputRef },
           ),
       };
     },

@@ -34,27 +34,29 @@ const AddressItem: FC<AddressItemProps> = ({
     align="center"
     dataTestId={{ root: dataTestId }}
   >
-    {proposed && (
-      <Tooltip
-        content={
-          <Stack direction="row" gap={4} align="center" inline>
-            Pending change: <Address address={proposed} symbols={4} />
-          </Stack>
-        }
+    <Stack direction="row" gap={4} align="center">
+      {proposed && (
+        <Tooltip
+          content={
+            <Stack direction="row" gap={4} align="center" inline>
+              Pending change: <Address address={proposed} symbols={4} />
+            </Stack>
+          }
+        >
+          <span className={s.pendingIcon} data-testid="pendingChangeIcon">
+            <IconWarning />
+          </span>
+        </Tooltip>
+      )}
+      <Typography
+        variant="description"
+        color="tertiary"
+        className={s.text}
+        data-size={size}
       >
-        <span className={s.pendingIcon} data-testid="pendingChangeIcon">
-          <IconWarning />
-        </span>
-      </Tooltip>
-    )}
-    <Typography
-      variant="description"
-      color="tertiary"
-      className={s.text}
-      data-size={size}
-    >
-      {label}
-    </Typography>
+        {label}
+      </Typography>
+    </Stack>
     <Address
       address={address}
       symbols={4}

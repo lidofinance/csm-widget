@@ -16,3 +16,7 @@
 .recipientRow > span > span:last-child {
   white-space: nowrap;
 }
+
+.table.table {
+  gap: 8px;
+}

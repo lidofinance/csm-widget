@@ -1,8 +1,6 @@
 import {
-  DataList,
-  DataListRow,
   Grid,
-  IconLockKeyhole,
+  InfoTooltip,
   Stack,
   StatItem,
   Typography,
@@ -22,11 +20,16 @@ import { UsdValue } from './usd-value';
 import { useBondStats } from './use-bond-stats';
 
 import BondIcon from 'assets/balance/bond.svg?react';
+import RequiredIcon from 'assets/balance/required.svg?react';
 import RewardsIcon from 'assets/balance/rewards.svg?react';
 
 export const INFO_TEST_ID = {
   info: 'iconTooltip',
   infoContent: 'tooltipWrapper',
+};
+const TOOLTIP_TEST_ID = {
+  root: INFO_TEST_ID.info,
+  content: INFO_TEST_ID.infoContent,
 };
 const STATS_COLUMNS = { base: 3, mdDown: 1 };
 
@@ -51,6 +54,30 @@ const Amount: FC<AmountProps> = ({ amount, error, symbol = '' }) => {
   );
 };
 
+type InlineRowProps = {
+  label: ReactNode;
+  info: ReactNode;
+  value: ReactNode;
+  dataTestId: string;
+};
+
+const InlineRow: FC<InlineRowProps> = ({ label, info, value, dataTestId }) => (
+  <Stack
+    direction="row"
+    align="center"
+    gap={4}
+    dataTestId={{ root: dataTestId }}
+  >
+    <Typography as="span" color="secondary">
+      {label}
+    </Typography>
+    <Typography as="span" weight="semibold">
+      {value}
+    </Typography>
+    <InfoTooltip content={info} dataTestId={TOOLTIP_TEST_ID} />
+  </Stack>
+);
+
 export const BondStatsCard: FC<Props> = ({ header, actions }) => {
   const { bond, rewards, splittable, isPending } = useBondStats();
   const { data: nextDistribution } = useFrameInfo(getNextDistribution);
@@ -67,7 +94,7 @@ export const BondStatsCard: FC<Props> = ({ header, actions }) => {
       dataTestId="bondStatsCard"
     >
       <Grid columns={STATS_COLUMNS} gap={24}>
-        <Stack gap={16}>
+        <Stack gap={8}>
           <StatItem
             align="left"
             label="Rewards, stETH"
@@ -79,17 +106,15 @@ export const BondStatsCard: FC<Props> = ({ header, actions }) => {
             subValue={rewards && <UsdValue amount={rewards.available} />}
           />
           {splittable > 0n && (
-            <DataList>
-              <DataListRow
-                label="To splitters:"
-                info="Portion of rewards routed to splitters."
-                value={<Amount amount={splittable} symbol="stETH" />}
-                dataTestId={{ ...INFO_TEST_ID, root: 'toSplittersRow' }}
-              />
-            </DataList>
+            <InlineRow
+              label="To splitters:"
+              info="Portion of rewards routed to splitters"
+              value={<Amount amount={splittable} symbol="stETH" />}
+              dataTestId="toSplittersRow"
+            />
           )}
         </Stack>
-        <Stack gap={16}>
+        <Stack gap={8}>
           <StatItem
             align="left"
             label={`${isInsufficient ? BOND_INSUFFICIENT : BOND_EXCESS}, stETH`}
@@ -109,9 +134,9 @@ export const BondStatsCard: FC<Props> = ({ header, actions }) => {
             subValue={bond && <UsdValue amount={bondAmount} />}
           />
           {bond && negative.length > 0 && (
-            <DataList divided>
+            <Stack gap={4}>
               {negative.map((field) => (
-                <DataListRow
+                <InlineRow
                   key={field}
                   label={negativeMetadata[field].title}
                   info={negativeMetadata[field].tooltip}
@@ -122,16 +147,16 @@ export const BondStatsCard: FC<Props> = ({ header, actions }) => {
                       symbol={field === 'locked' ? 'ETH' : 'stETH'}
                     />
                   }
-                  dataTestId={{ ...INFO_TEST_ID, root: `${field}BondRow` }}
+                  dataTestId={`${field}BondRow`}
                 />
               ))}
-            </DataList>
+            </Stack>
           )}
         </Stack>
         <StatItem
           align="left"
           label="Required bond, stETH"
-          titleIcon={<IconLockKeyhole />}
+          titleIcon={<RequiredIcon />}
           info="The amount of bond required for all submitted keys of the Node Operator"
           dataTestId={{ ...INFO_TEST_ID, root: 'requiredBondStat' }}
           loading={isPending || !bond}

@@ -1,4 +1,5 @@
 import {
+  IconArrowRight,
   InfoTooltip,
   ProgressBar,
   Stack,
@@ -13,7 +14,7 @@ import {
   useOperatorRewards,
 } from 'modules/web3';
 import { FC } from 'react';
-import { MessageBoxLink } from 'shared/components';
+import { AppLink } from 'shared/navigate/app-link';
 import { useModuleMeta, useShowRule } from 'shared/hooks';
 import s from './new-validator-header.module.css';
 import { getNewValidatorProgress } from './new-validator-progress';
@@ -39,16 +40,17 @@ const NewValidatorStrip: FC = () => {
 
   if (progress >= 100) {
     return (
-      <div className={s.readyBand}>
-        <MessageBoxLink
-          variant="info"
-          href={PATH.KEYS_SUBMIT}
-          dataTestId={{ root: 'newValidatorReady' }}
-        >
+      <AppLink
+        className={s.readyBand}
+        href={PATH.KEYS_SUBMIT}
+        data-testid="newValidatorReady"
+      >
+        <Typography as="span" weight="medium" color="info">
           You&apos;re ready to submit a new {moduleMeta?.shortName} validator
           with your Rewards &amp; Excess bond
-        </MessageBoxLink>
-      </div>
+        </Typography>
+        <IconArrowRight />
+      </AppLink>
     );
   }
 
@@ -64,7 +66,7 @@ const NewValidatorStrip: FC = () => {
         <Typography
           as="span"
           weight="semibold"
-          color="active"
+          color="info"
           style={{ whiteSpace: 'nowrap' }}
         >
           New Validator
@@ -73,16 +75,15 @@ const NewValidatorStrip: FC = () => {
       </Stack>
       <div className={s.bar}>
         <ProgressBar
-          value={progress}
+          segments={[{ value: progress, color: 'info' }]}
           max={100}
-          size="small"
           aria-label="New Validator progress"
         />
       </div>
       <Typography
         as="span"
         weight="semibold"
-        color="active"
+        color="info"
         style={{ whiteSpace: 'nowrap' }}
       >
         {progress}%

@@ -81,7 +81,7 @@ describe('describeClaimOption', () => {
       ),
     ).toEqual({
       label: 'Cash out',
-      description: 'Split Rewards and claim Excess Bond to Rewards Address',
+      description: 'Split rewards, send remaining to Rewards Address',
       submitLabel: 'Claim',
     });
   });
@@ -127,7 +127,7 @@ describe('describeClaimOption', () => {
       label: 'Compound',
       description:
         'Move all rewards to the bond. Best for uploading more keys.',
-      submitLabel: 'Claim rewards to the Bond balance',
+      submitLabel: 'Claim',
     });
     expect(
       describeClaimOption(
@@ -137,8 +137,8 @@ describe('describeClaimOption', () => {
       ),
     ).toEqual({
       label: 'Compound',
-      description: 'Split Rewards and send the rest to Bond',
-      submitLabel: 'Claim rewards to the Bond balance',
+      description: 'Split rewards, send remaining to Excess bond',
+      submitLabel: 'Claim',
     });
   });
 });

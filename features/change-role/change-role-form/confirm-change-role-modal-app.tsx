@@ -40,27 +40,35 @@ export const ConfirmChangeRoleModalApp: FC<ConfirmChangeRoleModalAppProps> = ({
       open={open}
       onClose={onReject}
       title={copy.title}
-      subtitle={copy.body}
       dataTestId={{
         root: 'confirmChangeRoleModal',
         title: 'changeRoleModalTitle',
-        subtitle: 'changeRoleModalText',
       }}
     >
-      <Stack direction="column" gap={12}>
-        <Button fullWidth onClick={onContinue}>
-          Continue
-        </Button>
-        {copy.hint && (
+      <Stack direction="column" gap={32}>
+        <Stack direction="column" gap={16}>
           <Typography
             color="secondary"
-            variant="description"
+            variant="body"
             as="p"
             dataTestId={{ root: 'changeRoleModalText' }}
           >
-            {copy.hint}
+            {copy.body}
           </Typography>
-        )}
+          {copy.hint && (
+            <Typography
+              color="tertiary"
+              variant="description"
+              as="p"
+              dataTestId={{ root: 'changeRoleModalText' }}
+            >
+              {copy.hint}
+            </Typography>
+          )}
+        </Stack>
+        <Button fullWidth onClick={onContinue}>
+          Continue
+        </Button>
       </Stack>
     </FormModalShell>
   );

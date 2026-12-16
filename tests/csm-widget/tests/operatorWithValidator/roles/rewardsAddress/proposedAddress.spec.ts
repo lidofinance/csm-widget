@@ -63,7 +63,7 @@ test.describe(
           );
 
           await expect(rewardsAddressPage.actionRequired).toContainText(
-            'Connect to CSM UI with the proposed address',
+            'Connect your wallet with the proposed address',
           );
           await expect(rewardsAddressPage.actionRequired).toContainText(
             'Go to Settings tab → Inbox requests to confirm the change',

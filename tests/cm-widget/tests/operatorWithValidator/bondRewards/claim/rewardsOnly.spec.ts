@@ -150,9 +150,9 @@ test.describe(
           await expect(claim.amountInput).not.toBeVisible();
         });
 
-        await test.step('"Claim rewards to the Bond balance" button is visible and enabled', async () => {
-          await expect(claim.claimRewardsToBondButton).toBeVisible();
-          await expect(claim.claimRewardsToBondButton).toBeEnabled();
+        await test.step('"Claim" button is visible and enabled', async () => {
+          await expect(claim.claimButton).toBeVisible();
+          await expect(claim.claimButton).toBeEnabled();
         });
 
         await test.step('"Bond balance will increase by" row shows correct rewards amount', async () => {
