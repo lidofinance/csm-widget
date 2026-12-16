@@ -8,10 +8,10 @@ export const Roles4: Faq = {
     <div>
       <p>
         If a role change was submitted to the wrong address, the change can be
-        revoked. For Rewards Address changes, navigate to &quot;Roles&quot;
-        &rarr; &quot;Rewards Address&quot; &rarr; &quot;Cancel&quot;. For
-        Manager Address changes, go to &quot;Roles&quot; &rarr; &quot;Manager
-        address&quot; &rarr; &quot;Cancel&quot;
+        revoked. For Rewards Address changes, navigate to &quot;Settings&quot;
+        &rarr; &quot;Rewards Address&quot; &rarr; &quot;Cancel change&quot;. For
+        Manager Address changes, go to &quot;Settings&quot; &rarr; &quot;Manager
+        Address&quot; &rarr; &quot;Cancel change&quot;
       </p>
     </div>
   ),

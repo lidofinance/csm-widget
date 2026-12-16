@@ -19,7 +19,7 @@
 }
 
 .pendingIcon {
-  display: inline-flex;
+  display: flex;
   color: var(--lido-app-ui-color-icons-warning);
 
   svg {

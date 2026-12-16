@@ -18,16 +18,20 @@ const SplittersTooltip: FC<{
   feeSplits: FeeSplit[];
   rewardsAddress?: string;
 }> = ({ feeSplits, rewardsAddress }) => (
-  <Stack direction="column" gap={12}>
-    <b>Splitters ON</b>
-    <span>
-      When you claim rewards, they will be distributed according to the
-      proportions below
-    </span>
-    <Stack direction="column" gap={4}>
+  <Stack direction="column" gap={24}>
+    <Stack direction="column" gap={8}>
+      <b>Splitters ON</b>
+      <span>
+        When you claim rewards, they will be distributed according to the
+        proportions below
+      </span>
+    </Stack>
+    <Stack direction="column" gap={8}>
       {feeSplits.map((split) => (
         <Stack
           key={split.recipient}
+          direction="row"
+          align="center"
           gap={8}
           justify="between"
           data-testid="splittersTooltipRow"

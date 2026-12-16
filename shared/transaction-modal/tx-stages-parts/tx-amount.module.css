@@ -1,0 +1,7 @@
+.amount.amount {
+  align-items: baseline;
+}
+
+.amount.amount > svg {
+  align-self: center;
+}

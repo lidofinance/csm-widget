@@ -1,6 +1,6 @@
 import { useDappStatus } from 'modules/web3';
 import { FC, PropsWithChildren, useCallback, useEffect, useMemo } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { FieldValues, useFormContext } from 'react-hook-form';
 import { useAddressValidation } from 'shared/address-validation';
 import { EventSubsciption } from 'utils';
 import { trackMatomoFormEvent } from 'utils/track-matomo-event';
@@ -29,6 +29,8 @@ export const Form: FC<PropsWithChildren<FormControllerProps>> = ({
   const onRetry = useCallback(() => retryEvent.fire(), [retryEvent]);
 
   const baseSubmit = useMemo(() => {
+    let submitted: FieldValues | undefined;
+
     const submit = handleSubmit(async (args) => {
       // @note Validate address before submit - if address is not valid, don't submit
       const result = await validateAddress(address);
@@ -40,14 +42,20 @@ export const Form: FC<PropsWithChildren<FormControllerProps>> = ({
       });
       if (success) {
         trackMatomoFormEvent(formName, 'success');
-        onReset ? onReset(args) : resetDefault();
+        submitted = args;
       }
     });
 
     // A button intent must not outlive its submit, or a cancelled/failed run leaves it stuck
     return async (...args: Parameters<typeof submit>) => {
+      submitted = undefined;
       try {
         await submit(...args);
+        // Reset after handleSubmit settles, or its post-submit state update overwrites the reset
+        if (submitted) {
+          if (onReset) onReset(submitted);
+          else resetDefault();
+        }
       } finally {
         if (getValues('intent') !== undefined) setValue('intent', undefined);
       }

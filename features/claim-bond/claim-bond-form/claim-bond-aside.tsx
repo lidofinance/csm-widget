@@ -15,7 +15,6 @@ const InfoRows: FC = () => {
     coverAmount,
     splittableGross,
     splittable,
-    toRA,
     toRAToken,
     token,
     bondDelta,
@@ -23,6 +22,7 @@ const InfoRows: FC = () => {
     debtRemain,
     includesRewards,
     hasSplits,
+    isRewardsToBond,
   } = useClaimBreakdown();
 
   return (
@@ -47,10 +47,7 @@ const InfoRows: FC = () => {
           value={<FormatToken amount={debtRemain} token={TOKENS.steth} />}
         />
       )}
-      {hasSplits && splittable > 0n && (
-        <SplittersRow feeSplits={feeSplits} amount={splittableGross} />
-      )}
-      {toRA > 0n && (
+      {!isRewardsToBond && (
         <DataListRow
           label="Rewards Address to receive"
           description={
@@ -70,7 +67,8 @@ const InfoRows: FC = () => {
           }}
         />
       )}
-      {bondDelta > 0n && (
+      {(bondDelta > 0n ||
+        (bondDelta === 0n && (isRewardsToBond || hasSplits))) && (
         <DataListRow
           label="Bond balance will increase by"
           value={<FormatToken amount={bondDelta} token={TOKENS.steth} />}
@@ -82,6 +80,9 @@ const InfoRows: FC = () => {
           value={<FormatToken amount={-bondDelta} token={TOKENS.steth} />}
           dataTestId={{ root: 'bondDecreaseRow' }}
         />
+      )}
+      {hasSplits && splittable > 0n && (
+        <SplittersRow feeSplits={feeSplits} amount={splittableGross} />
       )}
       <GasCostRow />
     </>

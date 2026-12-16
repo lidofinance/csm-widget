@@ -7,11 +7,10 @@ export const Roles3: Faq = {
   content: (
     <div>
       <p>
-        To accept a change in address request, connect to the CSM widget with
-        the new address, navigate to the &quot;Roles&quot; &rarr; &quot;Inbox
-        requests&quot; tab, select and accept the request, and confirm the
-        transaction in your wallet. Changes are made once the transaction is
-        processed.
+        To accept a change in address request, connect with the new address,
+        navigate to &quot;Settings&quot; &rarr; &quot;Inbox requests&quot;,
+        select and accept the request, and confirm the transaction in your
+        wallet. Changes are made once the transaction is processed.
       </p>
     </div>
   ),

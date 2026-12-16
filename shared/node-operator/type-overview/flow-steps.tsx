@@ -21,7 +21,7 @@ const SHARED_STEPS: Step[] = [
   {
     title: 'Operator type claim',
     description:
-      'Once the operator type is issued, it can be claimed via the CSM UI (for existing operators), or it will be assigned automatically upon operator creation (for new operators)',
+      'Once the operator type is issued, it can be claimed in the Operator Type section (for existing operators), or it will be assigned automatically upon operator creation (for new operators)',
   },
 ];
 

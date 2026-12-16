@@ -5,14 +5,18 @@ import {
   ProgressBar,
   Stack,
 } from '@lidofinance/lido-app-ui';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { SignOwnershipFields } from '../controls/sign-ownership-fields';
+import {
+  useInitDraftKey,
+  useInitDraftPersist,
+} from '../hooks/use-init-draft-persist';
 import { useMemberVerification } from '../hooks/use-member-verification';
 import { useMembersModalStages } from '../hooks/use-members-modal-stages';
 import { useSubmitRotation } from '../hooks/use-submit-rotation';
+import { fromStoredDraft } from '../utils/init-draft';
 import {
   buildInitBody,
-  emptySlotDraft,
   MEMBERS_COUNT,
   validateInitDraft,
   type SlotDraft,
@@ -43,6 +47,12 @@ const InitMemberCard: FC<InitMemberCardProps> = ({
     });
     if (ok) onChange({ verified: true });
   };
+
+  // a restored draft carries no verified flag, so re-verify it on mount
+  useEffect(() => {
+    if (draft.newAddress && draft.signature) void onVerify();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <Card data-testid={`initMemberCard${index}`}>
@@ -82,12 +92,23 @@ type InitEditorProps = {
   onDone: () => void;
 };
 
-export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
+type InitEditorBodyProps = InitEditorProps & { storageKey: string };
+
+const InitEditorBody: FC<InitEditorBodyProps> = ({
+  storageKey,
+  cancelable,
+  onDone,
+}) => {
   const stages = useMembersModalStages();
   const submit = useSubmitRotation();
+  const { stored, save, clear } = useInitDraftPersist(storageKey);
   const [slots, setSlots] = useState<SlotDraft[]>(() =>
-    Array.from({ length: MEMBERS_COUNT }, emptySlotDraft),
+    fromStoredDraft(stored),
   );
+
+  useEffect(() => {
+    save(slots);
+  }, [slots, save]);
 
   const patchSlot = (index: number, patch: Partial<SlotDraft>) =>
     setSlots((prev) =>
@@ -101,11 +122,17 @@ export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
     try {
       stages.pending();
       await submit.mutateAsync(buildInitBody(slots));
+      clear();
       stages.success();
       onDone();
     } catch (error) {
       stages.failed(error);
     }
+  };
+
+  const onCancel = () => {
+    clear();
+    onDone();
   };
 
   return (
@@ -153,7 +180,7 @@ export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
           <Button
             fullWidth
             variant="outline"
-            onClick={onDone}
+            onClick={onCancel}
             dataTestId={{ root: 'cancelInitEditorButton' }}
           >
             Cancel
@@ -162,4 +189,11 @@ export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
       </Stack>
     </Stack>
   );
+};
+
+// The draft is seeded once, so mount the body only with a resolved key and remount per key.
+export const InitEditor: FC<InitEditorProps> = (props) => {
+  const storageKey = useInitDraftKey();
+  if (!storageKey) return null;
+  return <InitEditorBody key={storageKey} storageKey={storageKey} {...props} />;
 };

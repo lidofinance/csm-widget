@@ -1,8 +1,6 @@
 import { IconWarning, Tag, Typography } from '@lidofinance/lido-app-ui';
-import { WIDGET_TITLE } from 'consts';
 import { FC } from 'react';
 import { GasCostList, SubmitButton } from 'shared/form-page';
-import { useModuleMeta } from 'shared/hooks';
 import { isAddressEqual } from 'viem';
 import { RoleAddress } from '../../shared/role-address';
 import { RoleCard } from '../../shared/role-card';
@@ -15,7 +13,6 @@ const WARNING_ICON_STYLE = { color: 'var(--lido-app-ui-color-icons-warning)' };
 
 export const PendingChangeCard: FC = () => {
   const roleTitle = useRole();
-  const meta = useModuleMeta();
   const flow = useChangeRoleFlow();
   const { proposedAddress, address, invite } = useChangeRoleFormData(true);
 
@@ -64,10 +61,7 @@ export const PendingChangeCard: FC = () => {
         dataTestId={{ root: 'pendingActionRequired' }}
       >
         <ol className={s.stepsList}>
-          <li>
-            Connect to {meta?.shortTitle ?? WIDGET_TITLE} UI with the proposed
-            address
-          </li>
+          <li>Connect your wallet with the proposed address</li>
           <li>Go to Settings tab → Inbox requests to confirm the change</li>
         </ol>
       </Typography>

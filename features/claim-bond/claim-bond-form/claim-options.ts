@@ -48,7 +48,7 @@ const SPLIT_REWARDS_ONLY: Meta = {
 
 const SPLIT_AND_CLAIM_BOND: Meta = {
   label: CASH_OUT,
-  description: 'Split Rewards and claim Excess Bond to Rewards Address',
+  description: 'Split rewards, send remaining to Rewards Address',
 };
 
 const SPLIT_AND_COMPENSATE_TO_RA: Meta = {
@@ -59,7 +59,7 @@ const SPLIT_AND_COMPENSATE_TO_RA: Meta = {
 
 const SPLIT_REWARDS_TO_BOND: Meta = {
   label: COMPOUND,
-  description: 'Split Rewards and send the rest to Bond',
+  description: 'Split rewards, send remaining to Excess bond',
 };
 
 export type ClaimOptionContext = {
@@ -95,7 +95,7 @@ const claimSubmit = (token: TOKENS) =>
   token === TOKENS.eth ? 'Request withdrawal' : 'Claim';
 
 const rewardsToBondSubmit = (rewardsRemainder: bigint) =>
-  rewardsRemainder === 0n ? 'Compensate' : 'Claim rewards to the Bond balance';
+  rewardsRemainder === 0n ? 'Compensate' : 'Claim';
 
 export const describeClaimOption = (
   option: CLAIM_OPTION,
@@ -162,7 +162,7 @@ export const describeClaimOption = (
       }
       return {
         ...REWARDS_TO_EXCESS_BOND,
-        submitLabel: 'Claim rewards to the Bond balance',
+        submitLabel: 'Claim',
       };
     }
   }

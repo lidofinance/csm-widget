@@ -1,6 +1,7 @@
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { TokenAmount, TokenIconSymbol } from '@lidofinance/lido-app-ui';
 import { FormatToken } from 'shared/formatters';
+import s from './tx-amount.module.css';
 
 type TxAmountProps = {
   amount: bigint;
@@ -23,5 +24,11 @@ export const TxAmount = ({ amount, token }: TxAmountProps) => {
     />
   );
 
-  return <TokenAmount symbol={TOKEN_ICON[token]} amount={formatted} />;
+  return (
+    <TokenAmount
+      className={s.amount}
+      symbol={TOKEN_ICON[token]}
+      amount={formatted}
+    />
+  );
 };
