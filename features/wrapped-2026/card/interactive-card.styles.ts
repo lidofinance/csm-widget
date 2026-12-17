@@ -378,7 +378,7 @@ export const HomeSlot = styled.div<{ $hidden: boolean; $width?: string }>`
           width: 404.4px;
 
           ${NAV_MOBILE_MEDIA} {
-            width: 289.9px;
+            width: min(289.9px, calc(var(--story-h, 722px) * 0.41));
             max-width: 100%;
           }
         `}

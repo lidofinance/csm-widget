@@ -13,7 +13,7 @@ const Pair = styled.div<{ $stacked: boolean }>`
   ${NAV_MOBILE_MEDIA} {
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: clamp(10px, calc(var(--story-h) * 0.03), 24px);
   }
 `;
 

@@ -44,10 +44,19 @@ export const storyBackground = css`
 
 export const STORY_W = 1000;
 export const STORY_H = 750;
+const STORY_MIN_W = 640;
+// header 82 + main margin 8 + empty heading margin 32
+const STORY_TOP_CHROME = 122;
+const STORY_BOTTOM_GAP = 28;
+const STORY_CHROME = STORY_TOP_CHROME + STORY_BOTTOM_GAP;
 
 export const StoryViewport = styled.div`
   && {
-    width: min(${STORY_W}px, calc(100vw - 2 * var(--layout-side-width) - 64px));
+    width: min(
+      ${STORY_W}px,
+      calc(100vw - 2 * var(--layout-side-width) - 64px),
+      max(${STORY_MIN_W}px, calc((100dvh - ${STORY_CHROME}px) * 4 / 3))
+    );
   }
   aspect-ratio: 4 / 3;
   align-self: center;
@@ -121,9 +130,9 @@ export const StoryFrame = styled.div`
 
   ${NAV_MOBILE_MEDIA} {
     width: 100%;
-    height: auto;
     transform: none;
-    min-height: max(844px, calc(100dvh - 64px));
+    --story-h: max(480px, calc(100dvh - ${STORY_TOP_CHROME}px));
+    height: var(--story-h);
     border-radius: 0;
     padding-inline: 27px;
   }
@@ -248,8 +257,13 @@ export const MetricValue = styled.div<{ $size?: number }>`
   ${gradientText}
 
   ${NAV_MOBILE_MEDIA} {
-    font-size: ${({ $size = 100 }) => Math.round($size * 0.7)}px;
-    letter-spacing: -3.5px;
+    font-size: min(
+      ${({ $size = 100 }) => Math.round($size * 0.7)}px,
+      calc(
+        var(--story-h) * ${({ $size = 100 }) => +($size * 0.000993).toFixed(4)}
+      )
+    );
+    letter-spacing: -0.036em;
     text-align: center;
   }
 `;
@@ -262,6 +276,7 @@ export const MetricLabel = styled.div`
   letter-spacing: -1px;
 
   ${NAV_MOBILE_MEDIA} {
+    margin-top: clamp(8px, calc(var(--story-h) * 0.02), 20px);
     font-size: 17px;
     line-height: 20px;
     letter-spacing: -0.34px;

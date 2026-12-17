@@ -48,9 +48,23 @@ const Art = styled.div<{ $variant: LayoutVariant }>`
   }
 
   ${NAV_MOBILE_MEDIA} {
-    width: 336px;
-    height: ${({ $variant }) => ($variant === 'tall' ? 410 : 336)}px;
-    max-width: 100%;
+    ${({ $variant }) =>
+      $variant === 'tall'
+        ? css`
+            width: auto;
+            height: min(410px, calc(var(--story-h) * 0.52));
+            aspect-ratio: 336 / 410;
+            max-width: 100%;
+          `
+        : css`
+            flex: 0 1 336px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: auto;
+            min-height: 88px;
+          `}
   }
 `;
 
@@ -82,7 +96,7 @@ const Body = styled.div`
   gap: 40px;
 
   ${NAV_MOBILE_MEDIA} {
-    gap: 14px;
+    gap: clamp(8px, calc(var(--story-h) * 0.02), 14px);
     align-items: center;
   }
 `;
@@ -151,11 +165,12 @@ const Row = styled.div<{
     box-sizing: border-box;
     inset: 0;
     height: auto;
-    padding: 44px 27px 92px;
+    padding: clamp(34px, calc(var(--story-h) * 0.06), 44px) 27px
+      calc(58px + clamp(14px, calc(var(--story-h) * 0.035), 25px));
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: clamp(8px, calc(var(--story-h) * 0.033), 24px);
   }
 `;
 
