@@ -3,6 +3,7 @@ import type {
   OperatorStats,
   WrappedFile,
 } from 'features/wrapped-2026/data/types';
+import { buildShareToken } from '../wrapped-2026/share-token';
 import { createWrappedHandler } from '../wrapped-2026/wrapped-handler';
 
 const OP = { activeDays: 10 } as OperatorStats;
@@ -18,9 +19,14 @@ const FILE: WrappedFile = {
   operators: { CSM: { '5': OP }, CSM_02: {} },
 };
 
-const run = async (query: Record<string, unknown>) => {
+const SECRET = 'test-secret';
+
+const run = async (
+  query: Record<string, unknown>,
+  secret: string | null = SECRET,
+) => {
   const res = { status: vi.fn(() => res), json: vi.fn() };
-  await createWrappedHandler(FILE)(
+  await createWrappedHandler(FILE, () => secret ?? undefined)(
     { query } as unknown as NextApiRequest,
     res as unknown as NextApiResponse,
   );
@@ -34,6 +40,7 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: OP,
+      shareToken: buildShareToken(SECRET, 'CSM', '5'),
     });
   });
 
@@ -42,6 +49,7 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: OP,
+      shareToken: buildShareToken(SECRET, 'CSM', '5'),
     });
   });
 
@@ -51,6 +59,16 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: null,
+      shareToken: null,
+    });
+  });
+
+  it('returns shareToken null when the secret is missing', async () => {
+    const res = await run({ module: 'CSM', id: '5' }, null);
+    expect(res.json).toHaveBeenCalledWith({
+      network: FILE.network,
+      operator: OP,
+      shareToken: null,
     });
   });
 

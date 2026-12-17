@@ -1,7 +1,7 @@
 import type { PageMeta } from 'types';
 import { IDENTITY_COPY } from '../copy';
-import type { Identity, OperatorStats, WrappedModule } from '../data/types';
-import { toModuleSlug, topShareStats } from './share';
+import type { Identity, OperatorStats } from '../data/types';
+import { topShareStats } from './share';
 
 export const OG_IMAGES: Record<Identity, string> = {
   PROOF_OF_COOL: 'wrapped-2026/og/proof-of-cool.png',
@@ -18,18 +18,17 @@ export const OG_IMAGE_VERSION = 1;
 
 type ShareMetaTarget = {
   host: string;
-  module: WrappedModule;
-  id: string;
+  token: string;
   ogBase: string | null;
 };
 
 const ogImageUrl = (
   operator: OperatorStats,
-  { host, module, id, ogBase }: ShareMetaTarget,
+  { host, token, ogBase }: ShareMetaTarget,
 ): string =>
   ogBase
-    ? `${ogBase}/${toModuleSlug(module)}/${id}.png`
-    : `${host}/${OG_IMAGES[operator.identity]}`;
+    ? `${ogBase}/${token}.png`
+    : `${host}${process.env.BASE_PATH ?? ''}/${OG_IMAGES[operator.identity]}`;
 
 export const buildShareMeta = (
   operator: OperatorStats,

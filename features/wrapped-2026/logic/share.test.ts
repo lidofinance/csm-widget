@@ -14,8 +14,8 @@ const op = findScenario('full-ics').data.operator as OperatorStats;
 
 describe('share helpers', () => {
   it('buildShareUrl points at the public share page', () => {
-    expect(buildShareUrl('https://csm.lido.fi', 'CSM_02', '7')).toBe(
-      'https://csm.lido.fi/wrapped-2026/share/csm_02/7',
+    expect(buildShareUrl('https://csm.lido.fi', 'AbC_-123AbC_-123')).toBe(
+      'https://csm.lido.fi/wrapped-2026/share/AbC_-123AbC_-123',
     );
   });
 
@@ -82,13 +82,17 @@ describe('share helpers', () => {
   it('IDVTC type copy shares the ICS title and rate label, with its own operators label', () => {
     expect(TYPE_COPY.IDVTC).toEqual({
       ...TYPE_COPY.ICS,
-      operatorsLabel: 'operators received IDVTC',
+      operatorsLabel: 'operators received IDVTC this year',
     });
   });
 
-  it('buildCardFileName is lowercase', () => {
-    expect(buildCardFileName('CSM_02', '7')).toBe(
-      'csm-wrapped-2026-csm_02-7.png',
+  it('buildTweetUrl omits url when absent', () => {
+    expect(buildTweetUrl('a b')).toBe('https://x.com/intent/tweet?text=a%20b');
+  });
+
+  it('buildCardFileName is the kebab-case identity, no operator id', () => {
+    expect(buildCardFileName('PROOF_OF_COOL')).toBe(
+      'csm-wrapped-2026-proof-of-cool.png',
     );
   });
 });

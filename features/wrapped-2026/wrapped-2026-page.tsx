@@ -15,8 +15,6 @@ export const Wrapped2026Page: FC = () => {
     <Layout pageName="Wrapped 2026" hideAlerts>
       <WrappedStory
         key={`${wrappedModule}-${id}`}
-        module={wrappedModule}
-        id={id}
         data={data}
         isLoading={isPending}
         onRetry={() => void refetch()}

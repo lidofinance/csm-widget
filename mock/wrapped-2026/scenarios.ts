@@ -101,7 +101,11 @@ const scenario = (
   title,
   module,
   id: '5',
-  data: { network, operator },
+  data: {
+    network,
+    operator,
+    shareToken: operator ? 'mock-share-token' : null,
+  },
 });
 
 const IDENTITIES = Object.keys(IDENTITY_PATCH) as Identity[];
