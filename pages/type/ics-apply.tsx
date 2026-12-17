@@ -1,18 +1,11 @@
-import { PATH } from 'consts';
+import { PATH } from 'consts/urls';
 import { IcsApplyPage } from 'features/ics';
-import { FC } from 'react';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
-const ScoresPage: FC = () => {
-  return (
-    <GateLoaded>
-      <Gate rule="IS_CSM_FAMILY" fallback={<Navigate path={PATH.HOME} />}>
-        <Gate rule="ICS_APPLY_ENABLED" fallback={<Navigate path={PATH.HOME} />}>
-          <IcsApplyPage />
-        </Gate>
-      </Gate>
-    </GateLoaded>
-  );
-};
+const Page = () => (
+  <PageGate path={PATH.TYPE_ICS_APPLY}>
+    <IcsApplyPage />
+  </PageGate>
+);
 
-export default ScoresPage;
+export default Page;

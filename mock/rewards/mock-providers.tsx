@@ -1,13 +1,10 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
 import { FC, PropsWithChildren } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createMockRewardsHistory, type MockScenarioData } from './mock-data';
-import {
-  NodeOperatorContext,
-  NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { STRATEGY_IMMUTABLE } from 'consts';
-import { KEY_OPERATOR_REWARDS_HISTORY } from 'modules/web3';
+import { KEY_OPERATOR_REWARDS_HISTORY, ModuleNodeOperator } from 'modules/web3';
 import { hashKey } from 'utils';
 
 export const MockRewardsHistoryProvider: FC<
@@ -35,23 +32,16 @@ export const MockRewardsHistoryProvider: FC<
     mockRewardsHistory,
   );
 
-  // Mock node operator context value
-  const mockNodeOperatorContextValue: NodeOperatorContextValue = {
-    isPending: false,
-    needsSelection: false,
-    nodeOperator: {
-      nodeOperatorId: BigInt(scenario.nodeOperatorId),
-      module,
-    } as any,
-    activeModule: module,
-    switchNodeOperator: () => {},
-  };
+  const mockNodeOperator = {
+    nodeOperatorId: BigInt(scenario.nodeOperatorId),
+    module,
+  } as ModuleNodeOperator;
 
   return (
     <QueryClientProvider client={queryClient}>
-      <NodeOperatorContext.Provider value={mockNodeOperatorContextValue}>
+      <MockNodeOperator nodeOperator={mockNodeOperator}>
         {children}
-      </NodeOperatorContext.Provider>
+      </MockNodeOperator>
     </QueryClientProvider>
   );
 };

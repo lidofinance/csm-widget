@@ -2,14 +2,16 @@ import {
   getNodeOperatorRoles,
   NodeOperatorShortInfo,
 } from '@lidofinance/lido-csm-sdk';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useDappStatus, useOperatorShortInfo } from '../hooks';
-import { useCachedId } from './use-cached-id';
-import { ModuleNodeOperator } from './types';
+import { CachedOperatorRef, ModuleNodeOperator } from './types';
 
-export const useCachedNodeOperator = () => {
+/** Boot-time placeholder list: the cached operator, once its short info confirms the wallet still has a role. */
+export const useCachedNodeOperator = (
+  cachedRef: CachedOperatorRef | undefined,
+  setCachedRef: (ref: CachedOperatorRef | undefined) => void,
+) => {
   const { address } = useDappStatus();
-  const [cachedRef, setCachedRef] = useCachedId();
 
   const select = useCallback(
     (data: NodeOperatorShortInfo): ModuleNodeOperator | undefined => {
@@ -20,7 +22,9 @@ export const useCachedNodeOperator = () => {
     [address, cachedRef],
   );
 
-  const result = useOperatorShortInfo<ModuleNodeOperator | undefined>({
+  const { data, isSuccess } = useOperatorShortInfo<
+    ModuleNodeOperator | undefined
+  >({
     nodeOperatorId: cachedRef?.id,
     select,
     module: cachedRef?.module,
@@ -28,10 +32,10 @@ export const useCachedNodeOperator = () => {
 
   // react-query runs `select` during render, so the cached ref can only be
   // evicted afterwards.
-  const isStale = !!cachedRef && result.isSuccess && !result.data;
+  const isStale = !!cachedRef && isSuccess && !data;
   useEffect(() => {
     if (isStale) setCachedRef(undefined);
   }, [isStale, setCachedRef]);
 
-  return result;
+  return useMemo(() => (data ? [data] : undefined), [data]);
 };

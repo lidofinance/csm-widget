@@ -1,5 +1,5 @@
 import { OperatorWithLockedBond } from '@lidofinance/lido-csm-sdk';
-import { SortCriteria, SortFunctions } from 'providers/table-provider';
+import { SortCriteria, SortFunctions } from 'shared/table';
 
 const sortByNodeOperatorId: SortCriteria<OperatorWithLockedBond> = (item) => [
   item.nodeOperatorId,

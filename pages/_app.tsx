@@ -1,49 +1,66 @@
 import 'utils/zod-jitless';
+import 'nprogress/nprogress.css';
+import '@lidofinance/lido-app-ui/index.css';
+import '@reef-knot/ui-lido/styles.css';
+import 'styles/global.css';
 
 import { config } from 'config';
-import { moduleMeta } from 'consts/module';
+import { WIDGET_TITLE } from 'consts/module';
 import { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import 'nprogress/nprogress.css';
-import '@lidofinance/lido-shared-ui/index.css';
 import { Providers } from 'providers';
-import { memo } from 'react';
-import {
-  AppShellLoader,
-  BackgroundGradient,
-  SecurityStatusBanner,
-  TestEnvBanner,
-  ToastContainer,
-} from 'shared/components';
+import { FC, PropsWithChildren, memo } from 'react';
+import { AppShellLoader, ErrorBoundary } from 'shared/components';
 import { useIsClient } from 'shared/hooks';
-import { SVGGradientDefs } from 'shared/components/svg-gradient-defs/svg-gradient-defs';
+import { InternalErrorPage } from 'shared/layout';
+import { GateSupported } from 'shared/navigate';
+import { ActiveOperatorAlertsWatcher } from 'shared/notifications';
 import { nprogress } from 'utils';
 import { MaintenancePage } from 'features/welcome/maintenance-page';
 
 // Visualize route changes
 nprogress();
 
-const App = (props: AppProps) => {
-  const { Component, pageProps } = props;
-
-  return <Component {...pageProps} />;
-};
-
-const MemoApp = memo(App);
+const Page = memo(({ Component, pageProps }: AppProps) => (
+  <Component {...pageProps} />
+));
 
 type AppParams = {
   isError?: boolean;
   dummy?: boolean;
 };
 
-const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
-  const { pageProps } = props;
-  const { isReady } = useRouter();
+const useAppReady = (isError: boolean) => {
+  const router = useRouter();
   const isClient = useIsClient();
   // Next never marks the router ready on /404
-  const isMounted = isClient && (isReady || !!pageProps?.isError);
+  return isClient && (router.isReady || isError);
+};
+
+const SupportedGate: FC<PropsWithChildren<{ enabled: boolean }>> = ({
+  enabled,
+  children,
+}) =>
+  enabled ? (
+    <GateSupported failed={<InternalErrorPage />}>
+      <ActiveOperatorAlertsWatcher />
+      {children}
+    </GateSupported>
+  ) : (
+    <>{children}</>
+  );
+
+const App = (props: AppProps<AppParams>): JSX.Element => {
+  const { isError = false, dummy = false } = props.pageProps ?? {};
+  const { asPath } = useRouter();
+  const isReady = useAppReady(isError);
   const isMaintenance = config.maintenance;
+  const web3 = !isMaintenance && !dummy;
+
+  const page = isMaintenance ? <MaintenancePage /> : <Page {...props} />;
+  // error pages must still render if the wallet/SDK tree is what's failing
+  const fallbackPage = isError || isMaintenance ? page : <InternalErrorPage />;
 
   return (
     <>
@@ -53,26 +70,17 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
           name="viewport"
           content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
         />
-        <title>{`${moduleMeta.shortTitle} | Lido`}</title>
+        <title>{WIDGET_TITLE} | Lido</title>
       </Head>
-      {isMounted ? (
-        <Providers
-          dummy={isMaintenance || pageProps?.isError || pageProps?.dummy}
-          skipWatcher={pageProps?.isError}
+      {isReady ? (
+        <ErrorBoundary
+          resetKey={asPath}
+          fallback={<Providers web3={false}>{fallbackPage}</Providers>}
         >
-          <BackgroundGradient
-            width={1560}
-            height={784}
-            style={{
-              opacity: 'var(--lido-color-darkThemeOpacity)',
-            }}
-          />
-          <SVGGradientDefs />
-          <ToastContainer />
-          <TestEnvBanner />
-          {isMaintenance ? <MaintenancePage /> : <MemoApp {...props} />}
-          <SecurityStatusBanner />
-        </Providers>
+          <Providers web3={web3}>
+            <SupportedGate enabled={web3 && !isError}>{page}</SupportedGate>
+          </Providers>
+        </ErrorBoundary>
       ) : (
         <AppShellLoader />
       )}
@@ -80,4 +88,4 @@ const AppWrapper = (props: AppProps<AppParams>): JSX.Element => {
   );
 };
 
-export default AppWrapper;
+export default App;

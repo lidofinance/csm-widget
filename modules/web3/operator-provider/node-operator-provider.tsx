@@ -5,29 +5,56 @@ import {
   PropsWithChildren,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
 } from 'react';
+import { useConnectionEffect } from 'wagmi';
 import invariant from 'tiny-invariant';
-import { useRegisterForgetCachedOperator } from './forget-cached-operator';
+import { useDappStatus } from '../hooks';
+import { isSameOperator } from './is-same-operator';
 import { useActiveNodeOperator } from './use-active-node-operator';
-import { useAvailableOperators } from './use-available-operators';
+import { useCachedId } from './use-cached-id';
+import { useCachedNodeOperator } from './use-cached-node-operator';
+import { useOperatorsQuery } from './use-operators-query';
 import { ModuleNodeOperator, OperatorRef } from './types';
 
 export type NodeOperatorContextValue = {
   isPending: boolean;
   nodeOperator: ModuleNodeOperator | undefined;
   activeModule: MODULE_NAME | undefined;
+};
+
+export type OperatorSelectionContextValue = {
   needsSelection: boolean;
+  isDiscovering: boolean;
+  operators: ModuleNodeOperator[] | undefined;
+  dismissSelection: () => void;
+  selectionFilter: MODULE_NAME[] | undefined;
+  requestSelection: (modules?: MODULE_NAME[]) => void;
   switchNodeOperator: (operator: OperatorRef) => void;
 };
 
-export type NodeOperatorDefinedContextValue = NodeOperatorContextValue & {
+type NodeOperatorDefinedContextValue = NodeOperatorContextValue & {
   nodeOperator: ModuleNodeOperator;
   activeModule: MODULE_NAME;
 };
 
 export const NodeOperatorContext =
   createContext<NodeOperatorContextValue | null>(null);
+
+/** Chooser state, kept apart so its changes do not re-render identity readers. */
+export const OperatorSelectionContext =
+  createContext<OperatorSelectionContextValue | null>(null);
+
+export const useOperatorSelection = (): OperatorSelectionContextValue => {
+  const value = useContext(OperatorSelectionContext);
+  invariant(
+    value,
+    'useOperatorSelection was used outside the OperatorSelectionContext provider',
+  );
+  return value;
+};
 
 export const useNodeOperator = <
   TDefined extends boolean = false,
@@ -44,51 +71,86 @@ export const useNodeOperator = <
 
 export const useNodeOperatorId = <
   TDefined extends boolean = false,
->(): TDefined extends true ? NodeOperatorId : NodeOperatorId | undefined => {
-  const value = useContext(NodeOperatorContext);
-  invariant(
-    value,
-    'useNodeOperatorId was used outside the NodeOperatorContext provider',
-  );
-  return value.nodeOperator?.nodeOperatorId as any;
-};
+>(): TDefined extends true ? NodeOperatorId : NodeOperatorId | undefined =>
+  useNodeOperator().nodeOperator?.nodeOperatorId as any;
 
 export const NodeOperatorProvider: FC<PropsWithChildren> = ({ children }) => {
-  useRegisterForgetCachedOperator();
-  const { data: list, isPending } = useAvailableOperators();
+  const [cachedRef, setCachedRef] = useCachedId();
+  const placeholderData = useCachedNodeOperator(cachedRef, setCachedRef);
+  const {
+    data: list,
+    isPending,
+    isPlaceholderData,
+  } = useOperatorsQuery(placeholderData);
   const {
     nodeOperator: active,
     setActive,
     needsSelection,
-  } = useActiveNodeOperator(list);
+    selectionFilter,
+    dismissSelection,
+    requestSelection,
+  } = useActiveNodeOperator(list, cachedRef, setCachedRef);
+  const { isAccountActive } = useDappStatus();
+  const [isBooting, setBooting] = useState(true);
+
+  useConnectionEffect({
+    onConnect: useCallback(({ isReconnected }: { isReconnected: boolean }) => {
+      if (!isReconnected) setBooting(false);
+    }, []),
+  });
+
+  useEffect(() => {
+    if (isAccountActive && !isPending && !isPlaceholderData) setBooting(false);
+  }, [isAccountActive, isPending, isPlaceholderData]);
+
+  const isDiscovering =
+    !isBooting && isAccountActive && isPending && !cachedRef;
 
   const switchNodeOperator = useCallback(
     ({ nodeOperatorId, module }: OperatorRef) => {
-      const newActive = list?.find(
-        (item) =>
-          item.nodeOperatorId === nodeOperatorId && item.module === module,
+      const newActive = list?.find((item) =>
+        isSameOperator(item, { nodeOperatorId, module }),
       );
       if (newActive) setActive(newActive);
     },
     [list, setActive],
   );
 
-  const value = useMemo(
-    // needsSelection folds into isPending so GateLoaded keeps a SplashPage under the modal
-    // instead of flashing StarterPackPage/CmWelcomePage and redirecting via NOT_NODE_OPERATOR
+  const identity = useMemo(
     () => ({
-      isPending: isPending || needsSelection,
+      isPending,
       nodeOperator: active,
       activeModule: active?.module,
+    }),
+    [active, isPending],
+  );
+
+  const selection = useMemo(
+    () => ({
       needsSelection,
+      selectionFilter,
+      isDiscovering,
+      operators: list,
+      dismissSelection,
+      requestSelection,
       switchNodeOperator,
     }),
-    [active, isPending, needsSelection, switchNodeOperator],
+    [
+      needsSelection,
+      selectionFilter,
+      isDiscovering,
+      list,
+      dismissSelection,
+      requestSelection,
+      switchNodeOperator,
+    ],
   );
 
   return (
-    <NodeOperatorContext.Provider value={value}>
-      {children}
+    <NodeOperatorContext.Provider value={identity}>
+      <OperatorSelectionContext.Provider value={selection}>
+        {children}
+      </OperatorSelectionContext.Provider>
     </NodeOperatorContext.Provider>
   );
 };

@@ -1,0 +1,8 @@
+.table.table {
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.table.table thead {
+  background-color: var(--lido-app-ui-color-background-default);
+}

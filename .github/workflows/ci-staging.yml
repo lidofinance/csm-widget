@@ -12,7 +12,7 @@ permissions: {}
 
 jobs:
   deploy:
-    if: ${{ github.repository != 'lidofinance/lido-frontend-template' }}
+    if: ${{ (github.repository == 'lidofinance/csm-widget') && (github.repository != 'lidofinance/lido-frontend-template') }}
     runs-on: ubuntu-latest
     name: Build and deploy
     steps:

@@ -14,8 +14,8 @@ export const Keys8: Faq = {
           exit the validator on the Consensus Layer (CL)
         </FaqLink>{' '}
         or use the triggerable withdrawals mechanism to eject your validator
-        (can be done on the &quot;Keys&quot; &rarr; &quot;Delete&quot; &rarr;
-        &quot;Eject&quot; tab). Once withdrawn, the node operator can claim the
+        (can be done in &quot;Keys&quot; &rarr; &quot;Delete key&quot; &rarr;
+        &quot;Eject&quot;). Once withdrawn, the node operator can claim the
         excess bond.
       </p>
     </div>

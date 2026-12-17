@@ -1,6 +1,7 @@
+import { MockNodeOperator } from '../shared/mock-node-operator';
+import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { config } from 'config';
-import { useUserConfig } from 'config/user-config';
 import { ClaimBondForm } from 'features/claim-bond/claim-bond-form';
 import { ClaimBondDataProvider } from 'features/claim-bond/claim-bond-form/context';
 import {
@@ -12,10 +13,6 @@ import {
   KEY_STETH_POOL_DATA,
   useDappStatus,
 } from 'modules/web3';
-import {
-  NodeOperatorContext,
-  type NodeOperatorContextValue,
-} from 'modules/web3/operator-provider/node-operator-provider';
 import { FC, PropsWithChildren, useMemo } from 'react';
 import { WagmiProvider } from 'wagmi';
 import { AutoConnect } from '../shared/auto-connect';
@@ -41,46 +38,37 @@ const MockOperatorProvider: FC<
 > = ({ nodeOperatorId, children }) => {
   const { address } = useDappStatus();
 
-  const operatorCtx: NodeOperatorContextValue = useMemo(
+  const nodeOperator = useMemo(
     () => ({
-      isPending: false,
-      needsSelection: false,
-      nodeOperator: {
-        nodeOperatorId,
-        managerAddress: MOCK_MANAGER,
-        rewardsAddress: MOCK_REWARDS_ADDRESS,
-        extendedManagerPermissions: false,
-        curveId: 0n,
-        claimerAddress: address ?? MOCK_CLAIMER,
-        module: config.module,
-      },
-      activeModule: config.module,
-      switchNodeOperator: () => {},
+      nodeOperatorId,
+      managerAddress: MOCK_MANAGER,
+      rewardsAddress: MOCK_REWARDS_ADDRESS,
+      extendedManagerPermissions: false,
+      curveId: 0n,
+      claimerAddress: address ?? MOCK_CLAIMER,
+      module: MODULE_NAME.CSM,
     }),
     [nodeOperatorId, address],
   );
 
   return (
-    <NodeOperatorContext.Provider value={operatorCtx}>
-      {children}
-    </NodeOperatorContext.Provider>
+    <MockNodeOperator nodeOperator={nodeOperator}>{children}</MockNodeOperator>
   );
 };
 
 export const MockClaimBondProvider: FC<
   PropsWithChildren<{ scenario: ClaimBondScenarioData }>
 > = ({ scenario, children }) => {
-  const { defaultChain } = useUserConfig();
   const nodeOperatorId = BigInt(scenario.nodeOperatorId ?? 1);
 
   const wagmiConfig = useMemo(
-    () => createMockWagmiConfig(defaultChain, MOCK_CLAIMER),
-    [defaultChain],
+    () => createMockWagmiConfig(config.defaultChain, MOCK_CLAIMER),
+    [],
   );
 
   const queryClient = useMemo(() => {
     const client = createMockQueryClient();
-    const idKey = { nodeOperatorId, module: config.module };
+    const idKey = { nodeOperatorId, module: MODULE_NAME.CSM };
     client.setQueryData(
       [...KEY_OPERATOR_BALANCE, idKey],
       makeBond(scenario.bond),

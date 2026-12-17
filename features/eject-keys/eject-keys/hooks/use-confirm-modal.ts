@@ -1,6 +1,5 @@
-import { getUseConfirmModal } from 'shared/hooks';
-import { ConfirmEjectKeysModal } from '../confirm-eject-keys-modal';
+import { useConfirmModal } from 'shared/hooks';
+import { ConfirmEjectKeysModalApp } from '../confirm-eject-keys-modal-app';
 
-export const useConfirmEjectKeysModal = getUseConfirmModal(
-  ConfirmEjectKeysModal,
-);
+export const useConfirmEjectKeysModal = () =>
+  useConfirmModal(ConfirmEjectKeysModalApp);

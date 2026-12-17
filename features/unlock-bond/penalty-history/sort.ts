@@ -1,4 +1,4 @@
-import { SortCriteria, SortFunctions } from 'providers/table-provider';
+import { SortCriteria, SortFunctions } from 'shared/table';
 import { EnrichedPenalty } from './types';
 
 const sortByDate: SortCriteria<EnrichedPenalty> = (item) => [item.timestamp];

@@ -1,0 +1,33 @@
+.band.band {
+  padding: 12px 32px;
+  background: var(--lido-app-ui-color-tint-info);
+}
+
+.readyBand.readyBand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px;
+  background: var(--lido-app-ui-color-tint-info);
+  color: var(--lido-app-ui-color-text-info);
+  text-decoration: none;
+}
+
+.readyBand.readyBand:hover {
+  background: var(--lido-app-ui-color-tint-info-hover);
+}
+
+.readyBand:focus-visible {
+  outline: 2px solid var(--lido-app-ui-color-border-active);
+  outline-offset: -2px;
+}
+
+.bar {
+  --lido-app-ui-color-background-progress-track: var(
+    --lido-app-ui-color-tint-info-hover
+  );
+
+  flex: 1;
+  min-width: 0;
+}

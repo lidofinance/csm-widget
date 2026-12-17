@@ -1,13 +1,11 @@
 import { PATH } from 'consts/urls';
 import { ClaimBondPage } from 'features/claim-bond';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
+import { PageGate } from 'shared/navigate';
 
 const Page = () => (
-  <GateLoaded>
-    <Gate rule="HAS_ANY_ROLE" fallback={<Navigate path={PATH.HOME} />}>
-      <ClaimBondPage />
-    </Gate>
-  </GateLoaded>
+  <PageGate path={PATH.BOND_CLAIM}>
+    <ClaimBondPage />
+  </PageGate>
 );
 
 export default Page;

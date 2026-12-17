@@ -1,30 +1,15 @@
 import { OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
-import {
-  useIcsProof,
-  useDappStatus,
-  useModule,
-  useNodeOperator,
-  useOperatorIsOwner,
-  useOperatorType,
-} from 'modules/web3';
+import { useIcsProof } from 'modules/web3';
+import { toConditionState } from 'shared/notifications/condition-state';
+import type { ConditionState } from 'shared/notifications/types';
+import { toClaimFlag, useClaimTypeQuery } from './claim-flag';
 
-export const useCanClaimICS = () => {
-  const { isCSM } = useModule();
-  const { nodeOperator } = useNodeOperator();
-  const nodeOperatorId = nodeOperator?.nodeOperatorId;
-  const { address } = useDappStatus();
-  const { data: proof } = useIcsProof();
-  const { data: isOwner } = useOperatorIsOwner({ nodeOperatorId });
-  const operatorTypeQuery = useOperatorType(isCSM ? nodeOperator : undefined);
+const useCanClaimICSQuery = () =>
+  useClaimTypeQuery(useIcsProof(), OPERATOR_TYPE.CSM_ICS);
 
-  return Boolean(
-    isCSM &&
-    nodeOperatorId !== undefined &&
-    address &&
-    isOwner &&
-    operatorTypeQuery.isSuccess &&
-    operatorTypeQuery.data !== OPERATOR_TYPE.CSM_ICS &&
-    proof?.proof &&
-    !proof.isConsumed,
-  );
-};
+export const useCanClaimICSState = (): ConditionState =>
+  toConditionState(useCanClaimICSQuery());
+
+export const useCanClaimICS = () => useCanClaimICSState() === 'active';
+
+export const useCanClaimICSFlag = () => toClaimFlag(useCanClaimICSQuery());

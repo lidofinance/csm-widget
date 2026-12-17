@@ -48,6 +48,23 @@ test.describe(
       },
     );
 
+    test('Should type into empty field without file chooser', async () => {
+      const { submitPage } = keysPage;
+      const raw = '{ typed';
+      let fileChooserOpened = false;
+      submitPage.page.on('filechooser', () => {
+        fileChooserOpened = true;
+      });
+
+      await submitPage.typeRawKeys(raw);
+
+      await test.step('Verify typed value and no file chooser', async () => {
+        await expect(submitPage.rawDepositData).toHaveValue(raw);
+        await expect(submitPage.rawDepositData).toBeFocused();
+        expect(fileChooserOpened).toBe(false);
+      });
+    });
+
     test(
       qase(308, 'Should display error for empty keys json'),
       { tag: Tags.smoke },
@@ -100,18 +117,10 @@ test.describe(
           );
 
           await test.step('Verify that other tabs and controls are disabled', async () => {
-            await expect(
-              keysPage.submitPage.formBlock
-                .getByRole('button')
-                .getByText('Parsed'),
-            ).toBeDisabled();
-            await expect(
-              keysPage.submitPage.formBlock
-                .getByRole('button')
-                .getByText('Parameters'),
-            ).toBeDisabled();
+            await expect(keysPage.submitPage.parsedTab).toBeDisabled();
+            await expect(keysPage.submitPage.parametersTab).toBeDisabled();
 
-            await expect(keysPage.submitPage.amountInput).toBeDisabled();
+            await expect(keysPage.submitPage.amountInput).not.toBeEditable();
             await expect(keysPage.submitPage.submitKeysButton).toBeDisabled();
             await expect(
               keysPage.submitPage.confirmKeysReadyInput,
@@ -141,18 +150,10 @@ test.describe(
           );
 
           await test.step('Verify that other tabs and controls are disabled', async () => {
-            await expect(
-              keysPage.submitPage.formBlock
-                .getByRole('button')
-                .getByText('Parsed'),
-            ).toBeDisabled();
-            await expect(
-              keysPage.submitPage.formBlock
-                .getByRole('button')
-                .getByText('Parameters'),
-            ).toBeDisabled();
+            await expect(keysPage.submitPage.parsedTab).toBeDisabled();
+            await expect(keysPage.submitPage.parametersTab).toBeDisabled();
 
-            await expect(keysPage.submitPage.amountInput).toBeDisabled();
+            await expect(keysPage.submitPage.amountInput).not.toBeEditable();
             await expect(keysPage.submitPage.submitKeysButton).toBeDisabled();
             await expect(
               keysPage.submitPage.confirmKeysReadyInput,
@@ -180,18 +181,10 @@ test.describe(
           );
 
           await test.step('Verify that other tabs and controls are disabled', async () => {
-            await expect(
-              keysPage.submitPage.formBlock
-                .getByRole('button')
-                .getByText('Parsed'),
-            ).toBeDisabled();
-            await expect(
-              keysPage.submitPage.formBlock
-                .getByRole('button')
-                .getByText('Parameters'),
-            ).toBeDisabled();
+            await expect(keysPage.submitPage.parsedTab).toBeDisabled();
+            await expect(keysPage.submitPage.parametersTab).toBeDisabled();
 
-            await expect(keysPage.submitPage.amountInput).toBeDisabled();
+            await expect(keysPage.submitPage.amountInput).not.toBeEditable();
             await expect(keysPage.submitPage.submitKeysButton).toBeDisabled();
             await expect(
               keysPage.submitPage.confirmKeysReadyInput,

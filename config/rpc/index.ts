@@ -1,29 +1,14 @@
-import { useCallback } from 'react';
-
 import { API_ROUTES } from 'consts/api';
 
 import { SUPPORTED_CHAINS } from '@lidofinance/lido-csm-sdk';
-import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { getApiUrl } from 'utils/get-api-url';
 import { useUserConfig } from '../user-config';
 
-export const useGetRpcUrlByChainId = () => {
-  const userConfig = useUserConfig();
+// Mainnet is always needed (ETH to USD price, ENS lookup) besides the default chain.
+export const useRpcUrl = (chainId: SUPPORTED_CHAINS) => {
+  const { rpcUrls } = useUserConfig().savedUserConfig;
 
-  return useCallback(
-    (chainId: SUPPORTED_CHAINS) => {
-      // We always need Mainnet RPC for some requests, e.g. ETH to USD price, ENS lookup.
-      if (chainId !== CHAINS.Mainnet && chainId !== userConfig.defaultChain) {
-        // Has no effect on functionality. Just a fix.
-        // Return empty string as a stub
-        return '';
-      }
-
-      return (
-        userConfig.savedUserConfig.rpcUrls[chainId] ||
-        getApiUrl(API_ROUTES.RPC, { chainId: String(chainId) })
-      );
-    },
-    [userConfig],
+  return (
+    rpcUrls[chainId] || getApiUrl(API_ROUTES.RPC, { chainId: String(chainId) })
   );
 };

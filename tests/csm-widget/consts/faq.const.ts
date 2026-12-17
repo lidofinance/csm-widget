@@ -257,7 +257,7 @@ The time to fully top up a validator depends on factors such as total stake infl
   {
     qaseId: 613,
     title: "Can't see the key for deletion?",
-    text: `Only keys that have not been deposited yet can be deleted. If a key has already been deposited, you can either exit the validator on the Consensus Layer (CL) or use the triggerable withdrawals mechanism to eject your validator (can be done on the "Keys" → "Delete" → "Eject" tab). Once withdrawn, the node operator can claim the excess bond.`,
+    text: `Only keys that have not been deposited yet can be deleted. If a key has already been deposited, you can either exit the validator on the Consensus Layer (CL) or use the triggerable withdrawals mechanism to eject your validator (can be done in "Keys" → "Delete key" → "Eject"). Once withdrawn, the node operator can claim the excess bond.`,
     links: [
       {
         name: 'exit the validator on the Consensus Layer (CL)',
@@ -412,7 +412,7 @@ If there are disputes regarding the penalty, node operators can start a public d
 export const FAQ_ROLES: FaqSection[] = [
   {
     qaseId: 634,
-    title: 'What are rewards and manager addresses?',
+    title: 'What are rewards and Manager Addresses?',
     text: `There are two addresses associated with your Node Operator that have different scope of responsibilities for managing your Node Operator.
 The Rewards Address is used for:
 Claiming bond and rewards
@@ -441,13 +441,13 @@ Read more about addresses management here.`,
   {
     qaseId: 636,
     title: 'How to accept a change in address request?',
-    text: `To accept a change in address request, connect to the CSM widget with the new address, navigate to the "Roles" → "Inbox requests" tab, select and accept the request, and confirm the transaction in your wallet. Changes are made once the transaction is processed.`,
+    text: `To accept a change in address request, connect with the new address, navigate to "Settings" → "Inbox requests", select and accept the request, and confirm the transaction in your wallet. Changes are made once the transaction is processed.`,
     links: [],
   },
   {
     qaseId: 637,
     title: 'What to do if the change is submitted to a wrong address?',
-    text: `If a role change was submitted to the wrong address, the change can be revoked. For Rewards Address changes, navigate to "Roles" → "Rewards Address" → "Cancel". For Manager Address changes, go to "Roles" → "Manager address" → "Cancel"`,
+    text: `If a role change was submitted to the wrong address, the change can be revoked. For Rewards Address changes, navigate to "Settings" → "Rewards Address" → "Cancel change". For Manager Address changes, go to "Settings" → "Manager Address" → "Cancel change"`,
     links: [],
   },
   {
@@ -502,7 +502,7 @@ CSM 0x02 operator - the Node Operator type assigned to all Node Operators joinin
   },
 ];
 
-export const FAQ_MONITORING: FaqSection[] = [
+export const FAQ_DASHBOARD: FaqSection[] = [
   {
     qaseId: 625,
     title: 'What is the performance threshold?',

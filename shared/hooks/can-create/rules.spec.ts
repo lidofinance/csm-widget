@@ -1,6 +1,7 @@
-import type { AddressProof } from '@lidofinance/lido-csm-sdk';
+import { MODULE_NAME, type AddressProof } from '@lidofinance/lido-csm-sdk';
 import {
   canCreatePairedType,
+  hasOperatorOnCurve,
   hasUnconsumedProof,
   holdsUnconsumedProof,
   PairedOptionState,
@@ -128,5 +129,34 @@ describe('resolvePairedOptionKind', () => {
         true,
       ),
     ).toBe(null);
+  });
+});
+
+describe('hasOperatorOnCurve', () => {
+  const DEF = 0n;
+  const ICS = 1n;
+  const ops = (curveId: bigint, module = MODULE_NAME.CSM) => [
+    { module, curveId },
+  ];
+
+  it('is false for an operator on another curve', () => {
+    expect(hasOperatorOnCurve(ops(ICS), MODULE_NAME.CSM, DEF)).toBe(false);
+  });
+
+  it('is true for an operator on the curve', () => {
+    expect(hasOperatorOnCurve(ops(DEF), MODULE_NAME.CSM, DEF)).toBe(true);
+  });
+
+  it('is false for the same curve id in another module', () => {
+    expect(
+      hasOperatorOnCurve(ops(DEF, MODULE_NAME.CM), MODULE_NAME.CSM, DEF),
+    ).toBe(false);
+  });
+
+  it('is false for undefined curveId or operators', () => {
+    expect(hasOperatorOnCurve(ops(DEF), MODULE_NAME.CSM, undefined)).toBe(
+      false,
+    );
+    expect(hasOperatorOnCurve(undefined, MODULE_NAME.CSM, DEF)).toBe(false);
   });
 });

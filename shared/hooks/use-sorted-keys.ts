@@ -1,5 +1,5 @@
 import { KEY_STATUS, KeyWithStatus } from '@lidofinance/lido-csm-sdk';
-import { sorting } from 'providers/table-provider/utils';
+import { sorting } from 'shared/table/utils';
 import { useMemo } from 'react';
 
 export const ACTIVE_STATUS_ORDER: KEY_STATUS[] = [

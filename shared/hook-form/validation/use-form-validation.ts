@@ -51,7 +51,7 @@ import type { ValidationLogic } from './types';
  * @example With dependencies (captured via closure)
  * ```typescript
  * export const useAddKeysValidation = () => {
- *   const { csm: { depositData: sdk } } = useLidoSDK();
+ *   const sdk = useActiveOperatorSDK().depositData;
  *
  *   return useFormValidation<AddKeysFormInputType, AddKeysFormNetworkData>(
  *     'token',

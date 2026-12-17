@@ -1,6 +1,5 @@
 import { PropsWithChildren, createContext, useMemo } from 'react';
 
-import { getConfig, ConfigType } from './get-config';
 import { useUserConfigContext, UserConfigContextType } from './user-config';
 import {
   useFeatureFlagsContext,
@@ -8,7 +7,6 @@ import {
 } from './feature-flags';
 
 type ConfigProviderType = {
-  config: ConfigType;
   userConfig: UserConfigContextType;
   featureFlags: FeatureFlagsContextType;
 };
@@ -21,7 +19,6 @@ export const ConfigProvider = ({ children }: PropsWithChildren) => {
 
   const contextValue = useMemo(
     () => ({
-      config: getConfig(),
       userConfig: userConfigContextValue,
       featureFlags: featureFlagsContextValue,
     }),

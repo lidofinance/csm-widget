@@ -1,19 +1,22 @@
-import { Button, Text } from '@lidofinance/lido-ui';
-import { FC, useState } from 'react';
-import { FormBlock, Stack } from 'shared/components';
 import {
-  ClusterMemberCard,
+  Button,
+  Card,
+  Description,
   ProgressBar,
-  ProgressBarFill,
-  ProgressBarTrack,
-} from '../../shared';
+  Stack,
+} from '@lidofinance/lido-app-ui';
+import { FC, useEffect, useState } from 'react';
 import { SignOwnershipFields } from '../controls/sign-ownership-fields';
+import {
+  useInitDraftKey,
+  useInitDraftPersist,
+} from '../hooks/use-init-draft-persist';
 import { useMemberVerification } from '../hooks/use-member-verification';
 import { useMembersModalStages } from '../hooks/use-members-modal-stages';
 import { useSubmitRotation } from '../hooks/use-submit-rotation';
+import { fromStoredDraft } from '../utils/init-draft';
 import {
   buildInitBody,
-  emptySlotDraft,
   MEMBERS_COUNT,
   validateInitDraft,
   type SlotDraft,
@@ -45,10 +48,17 @@ const InitMemberCard: FC<InitMemberCardProps> = ({
     if (ok) onChange({ verified: true });
   };
 
+  // a restored draft carries no verified flag, so re-verify it on mount
+  useEffect(() => {
+    if (draft.newAddress && draft.signature) void onVerify();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <ClusterMemberCard data-testid={`initMemberCard${index}`}>
+    <Card data-testid={`initMemberCard${index}`}>
       <SignOwnershipFields
         title={`Cluster member #${index + 1}`}
+        memberNumber={index + 1}
         address={draft.newAddress}
         signature={draft.signature}
         verified={draft.verified}
@@ -72,7 +82,7 @@ const InitMemberCard: FC<InitMemberCardProps> = ({
         }}
         onVerify={() => void onVerify()}
       />
-    </ClusterMemberCard>
+    </Card>
   );
 };
 
@@ -82,12 +92,23 @@ type InitEditorProps = {
   onDone: () => void;
 };
 
-export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
+type InitEditorBodyProps = InitEditorProps & { storageKey: string };
+
+const InitEditorBody: FC<InitEditorBodyProps> = ({
+  storageKey,
+  cancelable,
+  onDone,
+}) => {
   const stages = useMembersModalStages();
   const submit = useSubmitRotation();
+  const { stored, save, clear } = useInitDraftPersist(storageKey);
   const [slots, setSlots] = useState<SlotDraft[]>(() =>
-    Array.from({ length: MEMBERS_COUNT }, emptySlotDraft),
+    fromStoredDraft(stored),
   );
+
+  useEffect(() => {
+    save(slots);
+  }, [slots, save]);
 
   const patchSlot = (index: number, patch: Partial<SlotDraft>) =>
     setSlots((prev) =>
@@ -101,6 +122,7 @@ export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
     try {
       stages.pending();
       await submit.mutateAsync(buildInitBody(slots));
+      clear();
       stages.success();
       onDone();
     } catch (error) {
@@ -108,26 +130,28 @@ export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
     }
   };
 
-  return (
-    <FormBlock $gap="md" data-testid="initEditor">
-      <Stack direction="column" gap="xxs">
-        <Text as="h5" size="sm" weight="bold">
-          Cluster member addresses
-        </Text>
-        <Text size="xs" color="secondary">
-          Verify ownership of {MEMBERS_COUNT} additional Ethereum addresses in
-          your validator cluster.
-        </Text>
-      </Stack>
+  const onCancel = () => {
+    clear();
+    onDone();
+  };
 
-      <ProgressBar data-testid="initProgress">
-        <ProgressBarTrack>
-          <ProgressBarFill $progress={verifiedCount / MEMBERS_COUNT} />
-        </ProgressBarTrack>
-        <Text size="xxs" color="secondary">
+  return (
+    <Stack gap={8} data-testid="initEditor">
+      <Description color="secondary">
+        Verify ownership of {MEMBERS_COUNT} additional Ethereum addresses in
+        your validator cluster
+      </Description>
+
+      <Stack gap={4} data-testid="initProgress">
+        <ProgressBar
+          value={verifiedCount}
+          max={MEMBERS_COUNT}
+          aria-label="Verified cluster members"
+        />
+        <Description color="secondary">
           {verifiedCount} / {MEMBERS_COUNT} verified
-        </Text>
-      </ProgressBar>
+        </Description>
+      </Stack>
 
       {slots.map((draft, index) => (
         <InitMemberCard
@@ -142,26 +166,34 @@ export const InitEditor: FC<InitEditorProps> = ({ cancelable, onDone }) => {
         />
       ))}
 
-      <Stack direction="row" gap="md">
+      <Stack direction={{ base: 'row', smDown: 'column' }} gap={12}>
+        <Button
+          fullWidth
+          disabled={!!validationError || submit.isPending}
+          loading={submit.isPending}
+          onClick={() => void onSubmit()}
+          dataTestId={{ root: 'submitInitButton' }}
+        >
+          Submit for review
+        </Button>
         {cancelable && (
           <Button
-            variant="translucent"
-            onClick={onDone}
-            data-testid="cancelInitEditorButton"
+            fullWidth
+            variant="outline"
+            onClick={onCancel}
+            dataTestId={{ root: 'cancelInitEditorButton' }}
           >
             Cancel
           </Button>
         )}
-        <Button
-          fullwidth
-          disabled={!!validationError || submit.isPending}
-          loading={submit.isPending}
-          onClick={() => void onSubmit()}
-          data-testid="submitInitButton"
-        >
-          Submit for review
-        </Button>
       </Stack>
-    </FormBlock>
+    </Stack>
   );
+};
+
+// The draft is seeded once, so mount the body only with a resolved key and remount per key.
+export const InitEditor: FC<InitEditorProps> = (props) => {
+  const storageKey = useInitDraftKey();
+  if (!storageKey) return null;
+  return <InitEditorBody key={storageKey} storageKey={storageKey} {...props} />;
 };

@@ -1,26 +1,6 @@
 import { PATH } from 'consts/urls';
-import { Gate, GateLoaded, Navigate } from 'shared/navigate';
-import { useHasProtocolRole } from 'modules/web3';
+import { PageGate } from 'shared/navigate';
 
-const Page = () => {
-  const { isPending } = useHasProtocolRole(
-    'REPORT_GENERAL_DELAYED_PENALTY_ROLE',
-  );
-
-  return (
-    <GateLoaded>
-      <Gate rule="IS_CONNECTED_WALLET" fallback={<Navigate path={PATH.HOME} />}>
-        <GateLoaded additional={isPending}>
-          <Gate
-            rule="EL_DELAYED_PENALTY_REPORTER"
-            fallback={<Navigate path={PATH.HOME} />}
-          >
-            <Navigate path={PATH.DELAYED_PENALTY_REPORT} />
-          </Gate>
-        </GateLoaded>
-      </Gate>
-    </GateLoaded>
-  );
-};
+const Page = () => <PageGate path={PATH.DELAYED_PENALTY} />;
 
 export default Page;

@@ -1,0 +1,9 @@
+.icon {
+  color: var(--lido-app-ui-color-icons-warning);
+}
+
+.text.text {
+  width: 100%;
+  text-align: center;
+  word-break: break-word;
+}

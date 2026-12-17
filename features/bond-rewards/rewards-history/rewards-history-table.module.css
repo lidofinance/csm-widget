@@ -1,0 +1,21 @@
+.root {
+  container-type: inline-size;
+  max-width: 100%;
+}
+
+.scroller {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.footer {
+  padding: var(--lido-app-ui-space-16) var(--lido-app-ui-space-32);
+  border-top: 1px solid var(--lido-app-ui-color-border-default);
+}
+
+@container (width <= 600px) {
+  .footer {
+    padding-left: var(--lido-app-ui-space-16);
+    padding-right: var(--lido-app-ui-space-16);
+  }
+}

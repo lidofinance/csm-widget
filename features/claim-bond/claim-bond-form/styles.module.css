@@ -1,0 +1,67 @@
+.claimOptionIcons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+}
+
+.rewardsAddressChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--lido-app-ui-color-background-secondary);
+  color: var(--lido-app-ui-color-text-secondary);
+  font-size: var(--lido-app-ui-font-size-tooltip);
+  font-weight: var(--lido-app-ui-font-weight-semibold);
+}
+
+.splittersToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lido-app-ui-color-text-secondary);
+  font: inherit;
+  font-size: var(--lido-app-ui-font-size-label);
+  font-weight: var(--lido-app-ui-font-weight-regular);
+  line-height: var(--lido-app-ui-line-height-label);
+  letter-spacing: var(--lido-app-ui-letter-spacing-label);
+  text-align: start;
+  cursor: pointer;
+}
+
+.splittersValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--lido-app-ui-color-text-default);
+
+  svg {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  svg[data-open] {
+    transform: rotate(180deg);
+  }
+}
+
+.splittersList.splittersList {
+  gap: 4px;
+  padding-left: 8px;
+
+  --lido-app-ui-font-size-label: var(--lido-app-ui-font-size-tooltip);
+  --lido-app-ui-line-height-label: var(--lido-app-ui-line-height-description);
+}

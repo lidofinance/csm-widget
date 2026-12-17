@@ -1,11 +1,14 @@
-import { useShareLimitPercentage } from 'modules/web3';
+import { MODULE_NAME } from '@lidofinance/lido-csm-sdk';
+import { useShareLimitPercentage, useTargetModule } from 'modules/web3';
 import { FC } from 'react';
 import { formatPercent } from 'utils';
-import { ShortInlineLoader } from './styles';
+import { ShortInlineLoader } from './short-inline-loader';
 
 export const FaqShareLimit: FC = () => {
-  const { data, isPending } = useShareLimitPercentage();
+  const targetModule = useTargetModule();
+  const { data, isPending } = useShareLimitPercentage(
+    targetModule ?? MODULE_NAME.CSM,
+  );
 
-  formatPercent;
   return isPending ? <ShortInlineLoader /> : <>{formatPercent(data)}</>;
 };
