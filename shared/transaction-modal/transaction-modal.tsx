@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext } from 'react';
+import { createContext, ReactNode, RefObject, useContext } from 'react';
 import { useConnectorInfo } from 'reef-knot';
 import { useModal, ModalComponentType } from 'shared/modal';
 import { getFormRetry } from 'shared/hook-form/form-controller/form-retry';
@@ -10,12 +10,14 @@ export const useModalRetry = () => useContext(ModalRetryContext);
 
 type TransactionModalProps = {
   children?: ReactNode;
+  returnFocusTo?: RefObject<HTMLElement | null>;
 };
 
 export const TransactionModal: ModalComponentType<TransactionModalProps> = ({
   open,
   onClose,
   children,
+  returnFocusTo,
 }) => {
   const { isLedger } = useConnectorInfo();
   // Terminal stages (success / fail) mark themselves dismissible; every other
@@ -24,7 +26,12 @@ export const TransactionModal: ModalComponentType<TransactionModalProps> = ({
   const onRetry = getFormRetry();
 
   return (
-    <FormModalShell open={open} onClose={onClose} isClosable={isClosable}>
+    <FormModalShell
+      open={open}
+      onClose={onClose}
+      isClosable={isClosable}
+      returnFocusTo={returnFocusTo}
+    >
       {children ? (
         <ModalRetryContext.Provider value={onRetry}>
           {children}

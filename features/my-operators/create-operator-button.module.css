@@ -1,0 +1,7 @@
+.root.root {
+  min-height: 80px;
+  border-style: dashed;
+  border-radius: var(--lido-app-ui-border-radius-xl);
+
+  --local-color: var(--lido-app-ui-color-text-tertiary);
+}

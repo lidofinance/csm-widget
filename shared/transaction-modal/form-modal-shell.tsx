@@ -3,7 +3,7 @@ import {
   type ModalDataTestId,
   type ModalSize,
 } from '@lidofinance/lido-app-ui';
-import type { FC, ReactNode } from 'react';
+import type { FC, ReactNode, RefObject } from 'react';
 
 export type ModalCloseProps = {
   onClose?: () => void;
@@ -27,6 +27,7 @@ export type FormModalShellProps = {
   children?: ReactNode;
   size?: ModalSize;
   dataTestId?: ModalDataTestId;
+  returnFocusTo?: RefObject<HTMLElement | null>;
 };
 
 export const FormModalShell: FC<FormModalShellProps> = ({

@@ -26,7 +26,7 @@ export const BondRewardsActions: FC = () => {
         <Button
           href={PATH.BOND_UNLOCK}
           variant="outline"
-          counter={<Counter variant="warning">1</Counter>}
+          iconRight={<Counter variant="error">1</Counter>}
           counterLabel="1 locked bond"
           dataTestId={{ root: 'compensateBondButton' }}
         >

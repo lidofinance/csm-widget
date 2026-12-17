@@ -1,9 +1,14 @@
-import { Button, Divider, Stack, Typography } from '@lidofinance/lido-app-ui';
+import {
+  Button,
+  Divider,
+  IconCloudDownload,
+  Stack,
+} from '@lidofinance/lido-app-ui';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
-import { useFrameInfo } from 'modules/web3';
 import { FC, useCallback } from 'react';
 import { trackMatomoEvent } from 'utils';
-import { getDistributionLabel, getFrameRange } from './distribution-label';
+import { useFrameInfo } from 'modules/web3';
+import { NextDistributionRow } from './next-distribution-row';
 import { useRewardsHistoryExport } from './use-rewards-history-export';
 import s from './rewards-history-header.module.css';
 
@@ -18,31 +23,24 @@ export const RewardsHistoryHeader: FC<Props> = ({ showExport }) => {
     void exportToCsv();
   }, [exportToCsv]);
 
-  const range = frame && getFrameRange(frame);
+  if (!showExport && !frame) return null;
 
   return (
     <>
       <Stack
         className={s.header}
-        direction={{ base: 'row', mdDown: 'column' }}
+        direction="row"
         justify="between"
-        align={{ base: 'center', mdDown: 'start' }}
-        gap={12}
+        align="center"
+        gap={16}
+        wrap
       >
-        <Stack direction="row" align="center" gap={8} wrap>
-          <Typography as="span" weight="semibold">
-            {frame ? getDistributionLabel(frame.nextReport) : 'Rewards history'}
-          </Typography>
-          {range && (
-            <Typography as="span" color="secondary">
-              {range}
-            </Typography>
-          )}
-        </Stack>
+        <NextDistributionRow />
         {showExport && (
           <Button
             variant="outline"
             size="small"
+            iconLeft={<IconCloudDownload />}
             loading={isExporting}
             onClick={handleExport}
             dataTestId={{ root: 'exportRewardsHistoryButton' }}

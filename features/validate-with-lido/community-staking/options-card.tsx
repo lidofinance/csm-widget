@@ -18,7 +18,7 @@ type Option = {
 const OPTIONS: Option[] = [
   {
     type: OPERATOR_TYPE.CSM_DEF,
-    name: 'Default',
+    name: '0x01',
     description: 'The simplest way to start validating in CSM',
   },
   {

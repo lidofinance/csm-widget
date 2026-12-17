@@ -1,10 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AfterAddressProposed } from './after-address-proposed';
 
-vi.mock('shared/hooks/use-module-meta', () => ({
-  useModuleMeta: () => ({ shortTitle: 'CSM' }),
-}));
-
 const ADDRESS = '0x81e5ca00000000000000000000000000000a23d7';
 
 const render = () =>
@@ -15,7 +11,7 @@ describe('AfterAddressProposed', () => {
     const html = render();
 
     expect(html).toContain('What is next:');
-    expect(html).toContain('Connect to CSM UI with the proposed address');
+    expect(html).toContain('Connect your wallet with the proposed address');
     expect(html).toContain(
       'Go to Settings tab → Inbox requests to confirm the change',
     );

@@ -195,7 +195,7 @@ test.describe(
 
             await expect(txModal.description).toContainText('What is next:');
             await expect(txModal.description).toContainText(
-              'Connect to CSM UI with the proposed address',
+              'Connect your wallet with the proposed address',
             );
             await expect(txModal.description).toContainText(
               'Go to Settings tab → Inbox requests to confirm the change',

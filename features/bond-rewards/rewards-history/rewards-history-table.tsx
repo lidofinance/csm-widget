@@ -1,4 +1,13 @@
-import { Copy, Table, TableColumn } from '@lidofinance/lido-app-ui';
+import {
+  Copy,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHead,
+  TableHeaderCell,
+  TableRoot,
+  TableRow,
+} from '@lidofinance/lido-app-ui';
 import {
   MODULE_PROFILE,
   TOKENS,
@@ -12,6 +21,7 @@ import { FormatToken } from 'shared/formatters';
 import { notifyCopied } from 'shared/hooks';
 import { formatPercent } from 'utils';
 import { Performance } from './performance';
+import s from './rewards-history-table.module.css';
 
 type Row = ValidatorRewardsEntity;
 
@@ -111,18 +121,58 @@ export const RewardsHistoryTable: FC = () => {
   const columns = useMemo(() => getColumns(showBalance), [showBalance]);
 
   return (
-    <Table
-      columns={columns}
-      rows={data}
-      rowKey={getRowKey}
-      getRowProps={getRowProps}
-      minWidth={showBalance ? 960 : 820}
-      sort={sort && { key: String(sort.column), direction: sort.direction }}
-      onSortChange={({ key, direction }) =>
-        setSort({ column: key as keyof Row, direction })
-      }
-      footer={<TablePagination />}
-      dataTestId={{ root: 'rewardsHistoryTable' }}
-    />
+    <div className={s.root} data-testid="rewardsHistoryTable">
+      <div className={s.scroller}>
+        <TableRoot style={{ minWidth: showBalance ? 960 : 820 }}>
+          <colgroup>
+            {columns.map((column) => (
+              <col key={column.key} />
+            ))}
+          </colgroup>
+          <TableHead>
+            <tr>
+              {columns.map((column) => (
+                <TableHeaderCell
+                  key={column.key}
+                  align={column.align}
+                  info={column.info}
+                  sortable={column.sortable}
+                  sortDirection={
+                    sort?.column === column.key ? sort.direction : false
+                  }
+                  onSort={() =>
+                    setSort({
+                      column: column.key as keyof Row,
+                      direction:
+                        sort?.column === column.key && sort.direction === 'asc'
+                          ? 'desc'
+                          : 'asc',
+                    })
+                  }
+                >
+                  {column.header}
+                </TableHeaderCell>
+              ))}
+            </tr>
+          </TableHead>
+          <TableBody>
+            {data.map((row) => (
+              <TableRow key={getRowKey(row)} {...getRowProps()}>
+                {columns.map((column) => (
+                  <TableCell key={column.key} align={column.align}>
+                    {column.render
+                      ? column.render(row)
+                      : String(row[column.key as keyof Row] ?? '')}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </TableRoot>
+      </div>
+      <div className={s.footer}>
+        <TablePagination />
+      </div>
+    </div>
   );
 };

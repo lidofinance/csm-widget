@@ -71,7 +71,7 @@ export const ConfirmSplitsModalApp: FC<ConfirmSplitsModalAppProps> = ({
           )}
         </Stack>
 
-        <DataList>
+        <DataList flush className={s.table}>
           <DataListRow
             label={
               <Typography color="secondary" variant="description" as="span">

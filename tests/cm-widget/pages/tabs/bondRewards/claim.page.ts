@@ -39,7 +39,6 @@ export class ClaimPage extends BasePage {
   // Submit buttons (text varies by option/token)
   claimButton: Locator;
   requestWithdrawalButton: Locator;
-  claimRewardsToBondButton: Locator;
   compensateButton: Locator;
 
   // Empty state (gate, outside claimBondForm)
@@ -93,10 +92,6 @@ export class ClaimPage extends BasePage {
     });
     this.requestWithdrawalButton = this.form.getByRole('button', {
       name: 'Request withdrawal',
-      exact: true,
-    });
-    this.claimRewardsToBondButton = this.form.getByRole('button', {
-      name: 'Claim rewards to the Bond balance',
       exact: true,
     });
     this.compensateButton = this.form.getByRole('button', {
