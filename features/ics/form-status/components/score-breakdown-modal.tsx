@@ -18,7 +18,7 @@ const CategoryItems: FC<{
   source: ScoreSource;
   scores: IcsResponseDto['scores'];
 }> = ({ source, scores }) => (
-  <ul className={s.items}>
+  <ul className={s.items} data-testid="categoryItemsWrapper">
     {source.items.map(({ id, name, icon }) => {
       const value = scores[id] ?? 0;
       return (

@@ -16,6 +16,7 @@ export const CurrentClaimerCard: FC = () => {
     <RoleCard
       data-testid="currentClaimerInfo"
       title="Current Rewards claimer"
+      titleTestId="claimerSectionTitle"
       tooltip={CLAIMER_TOOLTIP}
     >
       {currentClaimerAddress ? (
@@ -25,7 +26,9 @@ export const CurrentClaimerCard: FC = () => {
           tags={
             <>
               {address && isAddressEqual(currentClaimerAddress, address) && (
-                <Tag variant="neutral">You</Tag>
+                <Tag variant="neutral" dataTestId={{ root: 'youChip' }}>
+                  You
+                </Tag>
               )}
               {canEdit && (
                 <SubmitButton

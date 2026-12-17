@@ -82,6 +82,7 @@ const DkgFilesContent: FC = () => {
   const content = (
     <Stack direction="column" gap={20}>
       <SectionTitle
+        dataTestId={{ root: 'sectionHeader' }}
         title="Uploaded DKG files"
         action={
           canManage && (

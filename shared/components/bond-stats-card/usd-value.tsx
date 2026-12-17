@@ -7,5 +7,9 @@ export const UsdValue: FC<{ amount: bigint; approx?: boolean }> = ({
   approx = true,
 }) => {
   const { usdAmount } = useEthUsd(amount);
-  return <FormatPrice amount={usdAmount} approx={approx} />;
+  return (
+    <span data-testid="usdPrice">
+      <FormatPrice amount={usdAmount} approx={approx} />
+    </span>
+  );
 };

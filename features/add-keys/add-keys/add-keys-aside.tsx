@@ -33,7 +33,11 @@ const AsideRows: FC = () => {
 };
 
 export const AddKeysAside: FC = () => (
-  <SubmitAside confirm={<KeysConfirm />} rows={<AsideRows />}>
+  <SubmitAside
+    confirm={<KeysConfirm />}
+    rows={<AsideRows />}
+    rowsTestId="submitKeysFormInfo"
+  >
     <KeysSubmitButton />
   </SubmitAside>
 );
