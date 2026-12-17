@@ -20,6 +20,7 @@ export const CACHE_CONTROL_PAGES = [
   '/monitoring',
   '/operators',
   '/qa-config',
+  '/wrapped-2025/:path*',
   '/wrapped-2026/:path*',
   '/bond/:path*',
   '/create/:path*',
@@ -216,7 +217,7 @@ export default withBundleAnalyzer({
   async redirects() {
     return [
       {
-        source: '/wrapped-2025/:path*',
+        source: '/wrapped-2025',
         destination: '/wrapped-2026',
         permanent: false,
       },
