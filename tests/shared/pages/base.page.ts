@@ -171,6 +171,18 @@ export class BasePage {
     await this.page.mouse.move(0, 0);
   }
 
+  async openTooltip(icon: Locator) {
+    const tooltip = this.page.getByRole('tooltip');
+    await test.step('Open tooltip', async () => {
+      await expect(async () => {
+        await this.closeTooltip();
+        await icon.hover();
+        await expect(tooltip).toBeVisible({ timeout: 2000 });
+      }).toPass({ timeout: RPC_WAIT_TIMEOUT });
+    });
+    return tooltip;
+  }
+
   async getHoveredContent(timeout = 10000) {
     const start = Date.now();
     while (Date.now() - start < timeout) {

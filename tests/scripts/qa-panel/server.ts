@@ -51,6 +51,7 @@ import {
   readDocker,
   runDocker,
 } from './docker.ts';
+import { wcConnect, wcDisconnect, wcRespond, wcState } from './wcWallet.ts';
 
 // Local QA panel for both networks: docker, warm-up, presets, fork actions,
 // operator keys and the statuses of the CL mock in one page. Every API call
@@ -587,6 +588,33 @@ createServer(async (req, res) => {
         writeClStates(states);
         return json(res, 200, states);
       }
+      case 'GET /api/wc':
+        return json(res, 200, wcState());
+      case 'POST /api/wc/connect': {
+        const { uri, module: name, preset, secretPhrase } = await body(req);
+        const phrase = preset
+          ? readPreset(chain, toModule(name), String(preset)).secretPhrase
+          : String(secretPhrase ?? '');
+        if (!phrase.trim())
+          throw new Error('Pick a preset or paste a mnemonic');
+        return json(
+          res,
+          200,
+          await wcConnect({
+            uri: String(uri ?? '').trim(),
+            secretPhrase: phrase,
+            label: preset ? `${name} ${preset}` : 'custom mnemonic',
+            chainId: CHAIN_ID[chain],
+            rpcUrl,
+          }),
+        );
+      }
+      case 'POST /api/wc/respond': {
+        const { id, approve } = await body(req);
+        return json(res, 200, await wcRespond(Number(id), !!approve));
+      }
+      case 'POST /api/wc/disconnect':
+        return json(res, 200, await wcDisconnect());
       case 'POST /api/cl/reset':
         writeClStates({});
         return json(res, 200, {});

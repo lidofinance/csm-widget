@@ -1,4 +1,3 @@
-/* eslint-disable no-irregular-whitespace */
 import { expect } from '@playwright/test';
 import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
@@ -35,7 +34,7 @@ test.describe(
     });
 
     test(
-      qase(134, 'Should correctly expand and display the balance'),
+      qase(134, 'Should correctly display the balance'),
       async ({ widgetService, csmSDK }) => {
         const availableToClaim =
           widgetService.dashboardPage.bondRewards.availableToClaim;
@@ -48,99 +47,38 @@ test.describe(
           Number(bondSummary.excess) + Number(rewards.available)
         ).toString();
 
-        await test.step('Check "Available to claim" section', async () => {
-          await expect(availableToClaim.rewardsBalance).toBeHidden();
-
-          await availableToClaim.expandedButton.click();
-          await expect(availableToClaim.rewardsBalance).toBeVisible();
-          await expect(availableToClaim.expandedButton).toHaveAttribute(
-            'aria-expanded',
-            'true',
+        await test.step('Verify card title and link', async () => {
+          await expect(availableToClaim.block).toContainText(
+            'Available to claim, stETH',
           );
-        });
-
-        await test.step('Verify "Rewards" stETH value', async () => {
-          const rewardsBalance =
-            await availableToClaim.rewardsBalance_Text.textContent();
-          expect(rewardsBalance).toEqual(`${rewards.available.toCut(4)} stETH`);
-
-          const rewardsUSDBalance =
-            await availableToClaim.rewardsBalance_SubText.textContent();
-          expect(rewardsUSDBalance).toMatch(USD_AMOUNT_REGEX);
-        });
-
-        await test.step('Verify "Excess bond" stETH value', async () => {
-          const excessBondBalance =
-            await availableToClaim.excessBondBalance_Text.textContent();
-          expect(excessBondBalance).toEqual(
-            `${bondSummary.excess.toCut(4)} stETH`,
+          await expect(availableToClaim.sectionHeaderLink).toHaveText('Claim');
+          await expect(availableToClaim.sectionHeaderLink).toHaveAttribute(
+            'href',
+            '/bond/claim',
           );
-
-          const excessBondUSDBalance =
-            await availableToClaim.excessBondBalance_SubText.textContent();
-          expect(excessBondUSDBalance).toMatch(USD_AMOUNT_REGEX);
         });
 
         await test.step('Verify total claimable amount', async () => {
-          const commonBalance =
-            await availableToClaim.commonBalance_Text.textContent();
-          expect(commonBalance).toEqual(`${totalClaimable.toCut(4)} stETH`);
-
-          const commonUSDBalance =
-            await availableToClaim.commonBalance_SubText.textContent();
-          expect(commonUSDBalance).toMatch(USD_AMOUNT_REGEX);
+          await expect(availableToClaim.commonBalance).toHaveText(
+            String(Number(totalClaimable.toCut(4))),
+          );
+          await expect(availableToClaim.usdPrice).toHaveText(USD_AMOUNT_REGEX);
         });
       },
     );
 
     test(
-      qase(183, 'Tooltip verification for "Rewards" field'),
+      qase(183, 'Tooltip verification for "Available to claim" field'),
       async ({ widgetService }) => {
         const availableToClaim =
           widgetService.dashboardPage.bondRewards.availableToClaim;
 
-        await availableToClaim.expand();
-
-        await test.step('Check tooltip for "Rewards"', async () => {
-          const tooltip = await widgetService.dashboardPage.hoverElement(
-            availableToClaim.rewardsBalance_TitleIcon,
-          );
-          expect(tooltip).toContain(
-            'Next rewards distribution is expected on ',
-          );
-        });
-
-        await test.step('Check to hidden tooltip after unhover', async () => {
-          await widgetService.dashboardPage.closeTooltip();
-          const tooltip =
-            await widgetService.dashboardPage.bondRewards.getHoveredContent();
-          await expect(tooltip).toBeHidden();
-        });
-      },
-    );
-
-    test(
-      qase(184, 'Tooltip verification for "Excess bond" field'),
-      async ({ widgetService }) => {
-        const availableToClaim =
-          widgetService.dashboardPage.bondRewards.availableToClaim;
-
-        await availableToClaim.expand();
-
-        await test.step('Check tooltip for "Excess bond"', async () => {
-          const tooltip = await widgetService.dashboardPage.hoverElement(
-            availableToClaim.excessBondBalance_TitleIcon,
-          );
-
-          expect(tooltip).toContain('Increases daily');
-        });
-
-        await test.step('Check to hidden tooltip after unhover', async () => {
-          await widgetService.dashboardPage.closeTooltip();
-          const tooltip =
-            await widgetService.dashboardPage.bondRewards.getHoveredContent();
-          await expect(tooltip).toBeHidden();
-        });
+        const tooltip = await widgetService.dashboardPage.openTooltip(
+          availableToClaim.tooltipIcon,
+        );
+        await expect(tooltip).toHaveText(
+          'The amount you can claim now, including rewards and excess bond',
+        );
       },
     );
   },

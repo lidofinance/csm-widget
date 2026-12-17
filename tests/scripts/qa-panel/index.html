@@ -55,6 +55,13 @@
               hidden
             ></span
           ></a>
+          <a href="#/wallet" data-view="wallet"
+            ><span class="k">05</span>WalletConnect<span
+              class="badge"
+              id="navWallet"
+              hidden
+            ></span
+          ></a>
         </nav>
         <div class="facts">
           <div class="fact">
@@ -267,6 +274,64 @@
               </button>
             </div>
             <div id="presets"><div class="empty">reading presets…</div></div>
+          </div>
+        </section>
+
+        <!-- wallet -->
+        <section data-panel="wallet" hidden>
+          <header class="view-h">
+            <div class="eyebrow">— 05 · walletconnect</div>
+            <h2>WalletConnect wallet</h2>
+            <p>
+              A wallet that lives in the panel: connect the widget to it with a
+              preset's mnemonic, approve its requests here. Transactions go to
+              the fork, so point the widget at the fork in /qa-config first
+            </p>
+          </header>
+          <div class="stack">
+            <div class="card">
+              <div class="card-h">
+                <span class="kicker">— connection</span>
+                <span class="grow"></span>
+                <button class="btn sm danger" id="wcDisconnect" hidden>
+                  disconnect
+                </button>
+              </div>
+              <div id="wcStatus" class="warm-state">
+                <span class="dot idle"></span><span>not connected</span>
+              </div>
+              <form class="wc-form" id="wcForm">
+                <select class="field" id="wcWallet"></select>
+                <textarea
+                  class="field mono"
+                  id="wcPhrase"
+                  rows="2"
+                  placeholder="twelve words of the mnemonic"
+                  autocomplete="off"
+                  hidden
+                ></textarea>
+                <input
+                  class="field mono"
+                  id="wcUri"
+                  placeholder="wc:… — widget: Connect → WalletConnect → copy link"
+                  autocomplete="off"
+                />
+                <button class="btn primary">› connect</button>
+              </form>
+              <p class="note">
+                Reloading the widget page keeps this wallet connected: the
+                widget reconnects over the WalletConnect relay, like with a
+                mobile wallet
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="kicker">— requests</span></div>
+              <div id="wcPending"><div class="empty">no requests</div></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><span class="kicker">— events</span></div>
+              <div id="wcEvents" class="mono wc-events"></div>
+            </div>
           </div>
         </section>
       </main>

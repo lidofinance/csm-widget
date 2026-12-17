@@ -53,3 +53,4 @@ local_fork_config.json
 cl-mock.json
 .qa-panel.state.json
 *.walletPresets.state.json
+.qa-panel.wc.db*

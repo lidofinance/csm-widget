@@ -10,6 +10,8 @@ import {
   isDayInPast,
 } from 'utils/format-date';
 import { PAGE_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
+import { USD_AMOUNT_REGEX } from 'tests/shared/consts/regexp.const';
+import { formatPercent } from 'utils/format-percent';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
 test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
@@ -55,25 +57,29 @@ test.describe(
           'No rewards in the last report for this operator',
         );
 
-        await expect(latestRewardsDistribution.rowHeader).toContainText(
-          'Latest rewards distribution',
+        await expect(latestRewardsDistribution.block).toContainText(
+          'Latest distribution',
         );
 
         await test.step('Verify report frame information', async () => {
           const timestamps = await csmSDK.rewards.getLastReportTimestamps();
           const { lastReport } = await csmSDK.frame.getInfo();
-          const expectedFrame = `Report frame: ${formatDate(timestamps?.start)} — ${formatDate(lastReport)}`;
-          await expect(latestRewardsDistribution.rowHeader).toContainText(
+          const expectedFrame = `${formatDate(timestamps?.start)} — ${formatDate(lastReport)}`;
+          await expect(latestRewardsDistribution.reportFrame).toHaveText(
             expectedFrame,
           );
         });
 
         await test.step('Verify latest reward amount', async () => {
-          // @ts-expect-error lastRewards is checked by test.skip
-          const expectedBalance = `${formatBalance(lastRewards.distributed).trimmed}\u00A0stETH`;
-          const commonBalance =
-            await latestRewardsDistribution.commonBalance_Text.textContent();
-          expect(commonBalance).toEqual(expectedBalance);
+          const distributed = lastRewards?.distributed ?? 0n;
+          await expect(latestRewardsDistribution.value).toHaveText(
+            distributed === 0n
+              ? '0Why?'
+              : `+${formatBalance(distributed).trimmed} stETH`,
+          );
+          await expect(latestRewardsDistribution.usdPrice).toHaveText(
+            USD_AMOUNT_REGEX,
+          );
         });
       },
     );
@@ -94,7 +100,7 @@ test.describe(
         );
 
         await test.step('Verify "Why" link', async () => {
-          await latestRewardsDistribution.commonBalance_SubText.click();
+          await latestRewardsDistribution.whyLink.click();
 
           const whyModal = widgetService.dashboardPage.whyModal;
           await whyModal.waitFor({ state: 'visible' });
@@ -124,12 +130,9 @@ test.describe(
           'Latest rewards distribution transaction hash is not available',
         );
 
-        await latestRewardsDistribution.expand();
         const [etherscanPage] = await Promise.all([
           widgetService.dashboardPage.waitForPage(PAGE_WAIT_TIMEOUT),
-          latestRewardsDistribution.lastRewardsInfo
-            .getByText('View on Etherscan')
-            .click(),
+          latestRewardsDistribution.txLink.click(),
         ]);
         expect(etherscanPage.url()).toContain(
           `${widgetConfig.standConfig.networkConfig.scan}tx/`,
@@ -137,9 +140,49 @@ test.describe(
       },
     );
 
-    test.skip(
-      qase(143, 'Tooltip verification for "Keys over threshold" field'),
-      async () => {},
+    test(
+      qase(143, 'Tooltip verification for "Latest distribution" field'),
+      async ({ widgetService, csmSDK }) => {
+        const latestRewardsDistribution =
+          widgetService.dashboardPage.bondRewards.latestRewardsDistribution;
+
+        const nodeOperatorId = await widgetService.extractNodeOperatorId();
+        const lastRewards = await csmSDK.rewards.getOperatorRewardsInLastReport(
+          BigInt(nodeOperatorId),
+        );
+        const timestamps = await csmSDK.rewards.getLastReportTimestamps();
+        test.skip(
+          !lastRewards || !timestamps,
+          'No rewards in the last report for this operator',
+        );
+        if (!lastRewards) return;
+
+        const { lastReport } = await csmSDK.frame.getInfo();
+        const tooltip = await widgetService.dashboardPage.openTooltip(
+          latestRewardsDistribution.infoIcon,
+        );
+
+        await expect(tooltip).toContainText(
+          `Report frame: ${formatDate(timestamps?.start)} — ${formatDate(lastReport)}`,
+        );
+
+        const { validatorsCount, validatorsOverThresholdCount, threshold } =
+          lastRewards;
+        if (validatorsCount) {
+          await expect(tooltip).toContainText(
+            `Keys over threshold: ${validatorsOverThresholdCount}/${validatorsCount}`,
+          );
+        } else {
+          await expect(tooltip).toContainText(
+            'You had no active keys during the latest rewards frame',
+          );
+        }
+        if (threshold) {
+          await expect(tooltip).toContainText(
+            `Threshold: ${formatPercent(threshold)}`,
+          );
+        }
+      },
     );
     test(
       qase(137, 'Upcoming Rewards Distribution Verification'),
@@ -154,18 +197,14 @@ test.describe(
           'No report yet or oracle report is delayed',
         );
 
-        await latestRewardsDistribution.expand();
-
-        await test.step('Verify "Next rewards distribution" info', async () => {
-          await expect(
-            latestRewardsDistribution.nextRewardsInfo.getByText(
-              'Next rewards distribution',
-            ),
-          ).toBeVisible();
+        await test.step('Verify "Next distribution" info', async () => {
+          await expect(latestRewardsDistribution.nextRewardsInfo).toContainText(
+            'Next distribution',
+          );
 
           await test.step('Verify report frame information', async () => {
-            const expectedFrame = `Report frame: ${formatDate(lastReport)} — ${formatDate(nextReport)}`;
-            await expect(latestRewardsDistribution.reportFrame).toContainText(
+            const expectedFrame = `${formatDate(lastReport)} — ${formatDate(nextReport)}`;
+            await expect(latestRewardsDistribution.nextReportFrame).toHaveText(
               expectedFrame,
             );
           });
@@ -176,12 +215,9 @@ test.describe(
           const expectedDaysText =
             expectedDays === 0
               ? 'Today'
-              : `in ${expectedDays} ${expectedDays === 1 ? 'day' : 'days'}`;
+              : `In ~${expectedDays} ${expectedDays === 1 ? 'day' : 'days'}`;
 
-          await expect(
-            latestRewardsDistribution.nextRewardsInfo.getByText('Expected'),
-          ).toBeVisible();
-          await expect(latestRewardsDistribution.expectedDays).toContainText(
+          await expect(latestRewardsDistribution.expectedDays).toHaveText(
             expectedDaysText,
           );
         });

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-FOUNDRY_VERSION='v1.2.3'
+FOUNDRY_VERSION='v1.10.1'
 
 # Create temporary directory
 TMP_DIR=$(mktemp -d)

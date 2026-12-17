@@ -4,6 +4,7 @@ import { generatePrivateKey, mnemonicToAccount } from 'viem/accounts';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { ROLES } from 'tests/shared/consts/roles';
 import { RPC_WAIT_TIMEOUT } from 'tests/shared/consts/timeouts';
+import { PROVIDER_POLLING_INTERVAL } from 'config/groups/web3';
 import { test } from '../../test.fixture';
 import { qase } from 'playwright-qase-reporter/playwright';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
@@ -77,6 +78,12 @@ test.describe(
           await forkActionService.proposeReward(invitedNoId, operatorAddress);
         });
 
+        await test.step('Wait for the app block number cache to expire', async () => {
+          await widgetService.page.waitForTimeout(
+            PROVIDER_POLLING_INTERVAL + 1000,
+          );
+        });
+
         await test.step('Switch back to the operator wallet', async () => {
           await walletPage.importKey(operatorKey);
           await expect(header.switchOperatorButton).toBeVisible({
@@ -92,7 +99,10 @@ test.describe(
 
         await test.step('Inbox requests lists the new invite', async () => {
           await navBlock.navItem('Settings').click();
-          await navBlock.switcherTab('Inbox requests').click();
+          await widgetService.page
+            .getByTestId('incomingRequestsBanner')
+            .getByTestId('incomingRequestsBannerButton')
+            .click();
           await expect(
             inboxRequestsPage.getRequestLocator(invitedNoId, ROLES.REWARDS),
           ).toBeVisible({ timeout: RPC_WAIT_TIMEOUT });

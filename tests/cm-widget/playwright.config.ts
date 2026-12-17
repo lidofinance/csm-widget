@@ -30,7 +30,7 @@ const config: PlaywrightTestConfig = {
   reporter: getReportConfig('CM'),
   use: {
     storageState,
-    headless: false,
+    headless: true,
     actionTimeout: 15000,
     screenshot: { fullPage: true, mode: 'only-on-failure' },
     baseURL: widgetFullConfig.standConfig.standUrl,

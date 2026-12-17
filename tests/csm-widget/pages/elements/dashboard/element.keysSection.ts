@@ -4,25 +4,20 @@ import { BasePage } from '../../../../shared/pages/base.page';
 export class KeysSection extends BasePage {
   page: Page;
 
-  // Section Header
   section: Locator;
+  tooltipIcon: Locator;
   sectionHeaderLink: Locator;
-
-  keysDepositableCount: Locator;
-  keysDepositableCountValue: Locator;
+  keysActiveCount: Locator;
+  keysLiveCount: Locator;
 
   constructor(page: Page) {
     super(page);
     this.page = page;
 
-    // Section Header
     this.section = this.page.getByTestId('dashboardKeysSection');
+    this.tooltipIcon = this.section.getByRole('img', { name: 'More info' });
     this.sectionHeaderLink = this.section.getByTestId('sectionHeaderLink');
-
-    this.keysDepositableCount = this.section.getByTestId(
-      'keysDepositableCount',
-    );
-    this.keysDepositableCountValue =
-      this.keysDepositableCount.getByTestId('itemCount');
+    this.keysActiveCount = this.section.getByTestId('keysActiveCount');
+    this.keysLiveCount = this.section.getByTestId('keysLiveCount');
   }
 }

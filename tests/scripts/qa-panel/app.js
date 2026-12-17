@@ -39,7 +39,7 @@ const store = {
   },
 };
 
-const VIEWS = ['setup', 'operator', 'commands', 'presets'];
+const VIEWS = ['setup', 'operator', 'commands', 'presets', 'wallet'];
 // a fork's snapshots and operators exist on that network only
 const chain = store.get('qa.chain', 'hoodi');
 const chainKey = (key) => `${key}.${chain}`;
@@ -427,6 +427,7 @@ const loadPresets = async () => {
     state.presets = await api('/api/presets');
     renderPresets();
     renderKnownAddresses();
+    renderWalletOptions();
   } catch (error) {
     $('presets').innerHTML = `<div class="empty">${esc(error.message)}</div>`;
   }
@@ -543,6 +544,111 @@ $('presetsDelete').addEventListener('click', async () => {
     toast(error.message, true);
   }
   loadPresets();
+});
+
+/* ---------- walletconnect wallet ---------- */
+
+const renderWalletOptions = () => {
+  const presets = (state.presets?.presets ?? []).filter(
+    (p) => p.module === state.module,
+  );
+  // the change handler keeps the pick; the first preset until then
+  const selected = store.get('qa.wcWallet', null);
+  $('wcWallet').innerHTML = `
+    ${presets
+      .map(
+        (p) =>
+          `<option value="${esc(p.name)}">${esc(p.name)} · ${short(p.address, 4)}${p.noId === undefined ? '' : ` · #${p.noId}`}</option>`,
+      )
+      .join('')}
+    <option value="">custom mnemonic…</option>`;
+  if ([...$('wcWallet').options].some((o) => o.value === selected))
+    $('wcWallet').value = selected;
+  $('wcPhrase').hidden = $('wcWallet').value !== '';
+};
+
+const renderWallet = (wc) => {
+  state.wc = wc;
+  setBadge(
+    'navWallet',
+    wc.pending.length ? `${wc.pending.length}` : wc.connected ? 'on' : null,
+    wc.pending.length ? 'err' : 'ok',
+  );
+  $('wcDisconnect').hidden = !wc.connected;
+  $('wcStatus').innerHTML = wc.connected
+    ? `<span class="dot"></span><span><b>${esc(wc.label)}</b> · <span class="mono">${esc(wc.address)}</span> · chain ${esc(wc.chainId)}${wc.peer ? ` · ${esc(wc.peer.name)} <span class="c">${esc(wc.peer.url)}</span>` : ''}</span>`
+    : '<span class="dot idle"></span><span>not connected</span>';
+  $('wcPending').innerHTML = wc.pending.length
+    ? wc.pending
+        .map(
+          (r) => `<div class="wc-req">
+        <div class="wc-req-h"><b class="mono">${esc(r.method)}</b><span class="c">${esc(r.chainId)} · ${ago(r.at)}</span><span class="grow"></span>
+          <button class="btn sm primary" data-wc-approve="${r.id}">approve</button>
+          <button class="btn sm danger" data-wc-reject="${r.id}">reject</button></div>
+        <pre class="wc-summary">${esc(r.summary)}</pre></div>`,
+        )
+        .join('')
+    : '<div class="empty">no requests</div>';
+  $('wcEvents').innerHTML =
+    wc.events
+      .map(
+        (e) =>
+          `<div class="${e.error ? 'wc-err' : ''}"><span class="c">${new Date(e.at).toLocaleTimeString()}</span> ${esc(e.text)}</div>`,
+      )
+      .join('') || '<div class="c"># nothing yet</div>';
+};
+
+const pollWallet = async () => {
+  try {
+    renderWallet(await api('/api/wc'));
+  } catch {}
+};
+
+$('wcWallet').addEventListener('change', () => {
+  store.set('qa.wcWallet', $('wcWallet').value);
+  $('wcPhrase').hidden = $('wcWallet').value !== '';
+});
+$('wcForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = event.submitter;
+  button.disabled = true;
+  try {
+    const preset = $('wcWallet').value;
+    renderWallet(
+      await api('/api/wc/connect', {
+        uri: $('wcUri').value,
+        module: state.module,
+        preset: preset || undefined,
+        secretPhrase: preset ? undefined : $('wcPhrase').value,
+      }),
+    );
+    $('wcUri').value = '';
+    toast('wallet connected');
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+$('wcPending').addEventListener('click', async (event) => {
+  const el = event.target.closest('button');
+  const id = el?.dataset.wcApprove ?? el?.dataset.wcReject;
+  if (!id) return;
+  for (const b of $('wcPending').querySelectorAll('button')) b.disabled = true;
+  try {
+    renderWallet(
+      await api('/api/wc/respond', {
+        id,
+        approve: el.dataset.wcApprove !== undefined,
+      }),
+    );
+  } catch (error) {
+    toast(error.message, true);
+    pollWallet();
+  }
+});
+$('wcDisconnect').addEventListener('click', async () => {
+  renderWallet(await api('/api/wc/disconnect', {}));
 });
 
 /* ---------- snapshots ---------- */
@@ -1010,7 +1116,10 @@ const setModule = (module) => {
   setBadge('navOperator', null);
   renderCommands();
   renderKnownAddresses();
-  if (state.presets) renderPresets();
+  if (state.presets) {
+    renderPresets();
+    renderWalletOptions();
+  }
 };
 
 document.addEventListener('click', (event) => {
@@ -1065,6 +1174,8 @@ $('resetCl').addEventListener('click', async () => {
   renderSnapshot();
   await Promise.all([pollState(), loadHistory(), loadPresets()]);
   setInterval(pollState, 5000);
+  pollWallet();
+  setInterval(pollWallet, 1500);
   const lastId = store.get(chainKey('qa.noId'), null);
   if (lastId !== null) {
     $('noId').value = lastId;

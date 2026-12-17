@@ -25,7 +25,7 @@ test.describe(
     test(
       qase(566, 'Should open operator parameters'),
       async ({ widgetService }) => {
-        const { header, parametersModal } = widgetService;
+        const { dashboardPage, parametersModal } = widgetService;
 
         await test.step('Open parameters modal and send tracking event', async () => {
           await Promise.all([
@@ -33,7 +33,7 @@ test.describe(
               'e_n',
               'csm_widget_click_operator_type_button',
             ),
-            header.operatorTypeCurve.click(),
+            dashboardPage.operatorTypeTag.click(),
           ]);
         });
 

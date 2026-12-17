@@ -20,12 +20,6 @@ type FooterLinkCase = {
 
 const FOOTER_LINKS: FooterLinkCase[] = [
   {
-    name: 'Lido logo',
-    link: (footer) => footer.lidoHomeLink,
-    event: 'csm_widget_lido_home_link',
-    url: 'lido.fi',
-  },
-  {
     name: 'Terms of Use',
     link: (footer) => footer.termsOfUseLink,
     event: 'csm_widget_footer_terms_of_use_link',

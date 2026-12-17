@@ -39,7 +39,7 @@ test.describe(
     });
 
     test.afterEach(async ({ widgetService }) => {
-      await widgetService.page.unrouteAll();
+      await widgetService.page.unrouteAll({ behavior: 'ignoreErrors' });
     });
 
     test('Should not resolve an offchain ENS name', async ({

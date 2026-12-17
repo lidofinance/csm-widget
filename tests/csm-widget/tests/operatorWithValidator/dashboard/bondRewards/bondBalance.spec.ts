@@ -1,4 +1,3 @@
-/* eslint-disable no-irregular-whitespace */
 import { expect } from '@playwright/test';
 import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
@@ -20,110 +19,64 @@ test.describe(
     });
 
     test(
-      qase(135, 'Should correctly expand and display the balance'),
+      qase(135, 'Should correctly display the balance'),
       async ({ widgetService, csmSDK }) => {
         const bondBalance = widgetService.dashboardPage.bondRewards.bondBalance;
 
         const nodeOperatorId = await widgetService.extractNodeOperatorId();
 
         const bondSummary = await csmSDK.getBondSummary(nodeOperatorId);
+        const rewards = await csmSDK.getRewards(nodeOperatorId);
 
-        await test.step('Check "Bond balance" section', async () => {
-          await expect(bondBalance.requiredBondBalance).toBeHidden();
-
-          await bondBalance.expandedButton.click();
-          await expect(bondBalance.requiredBondBalance).toBeVisible();
-          await expect(bondBalance.expandedButton).toHaveAttribute(
-            'aria-expanded',
-            'true',
+        await test.step('Verify card title and link', async () => {
+          await expect(bondBalance.block).toContainText('Your balance, stETH');
+          await expect(bondBalance.sectionHeaderLink).toHaveText(
+            'Bond & Rewards',
           );
+          await expect(bondBalance.sectionHeaderLink).toHaveAttribute(
+            'href',
+            '/bond',
+          );
+        });
+
+        await test.step('Verify "Your balance" stETH value', async () => {
+          await expect(bondBalance.commonBalance).toHaveText(
+            String(Number(bondSummary.current.toCut(4))),
+          );
+          await expect(bondBalance.usdPrice).toHaveText(USD_AMOUNT_REGEX);
         });
 
         await test.step('Verify "Required bond" stETH value', async () => {
-          const rewardsBalance =
-            await bondBalance.requiredBondBalance_Text.textContent();
-          expect(rewardsBalance).toEqual(`${bondSummary.required} stETH`);
-
-          const rewardsUSDBalance =
-            await bondBalance.requiredBondBalance_SubText.textContent();
-          expect(rewardsUSDBalance).toMatch(USD_AMOUNT_REGEX);
+          await expect(bondBalance.requiredBondBalance).toHaveText(
+            `${bondSummary.required} stETH`,
+          );
         });
 
         await test.step('Verify "Excess bond" stETH value', async () => {
-          const excessBondBalance =
-            await bondBalance.excessBondBalance_Text.textContent();
-          expect(excessBondBalance).toEqual(
-            `${bondSummary.excess.toCut(4)} stETH`,
+          await expect(bondBalance.excessBondBalance).toHaveText(
+            `${Number(bondSummary.excess.toCut(4))} stETH`,
           );
-
-          const excessBondUSDBalance =
-            await bondBalance.excessBondBalance_SubText.textContent();
-          expect(excessBondUSDBalance).toMatch(USD_AMOUNT_REGEX);
         });
 
-        await test.step('Verify total claimable amount', async () => {
-          const commonBalance =
-            await bondBalance.commonBalance_Text.textContent();
-          expect(commonBalance).toEqual(
-            `${bondSummary.current.toCut(4)} stETH`,
+        await test.step('Verify "Rewards" stETH value', async () => {
+          await expect(bondBalance.rewardsBalance).toHaveText(
+            `${Number(rewards.available.toCut(4))} stETH`,
           );
-
-          const commonUSDBalance =
-            await bondBalance.commonBalance_SubText.textContent();
-          expect(commonUSDBalance).toMatch(USD_AMOUNT_REGEX);
         });
       },
     );
 
     test(
-      qase(141, 'Tooltip verification for "Required bond" field'),
+      qase(141, 'Tooltip verification for "Your balance" field'),
       async ({ widgetService }) => {
         const bondBalance = widgetService.dashboardPage.bondRewards.bondBalance;
 
-        await bondBalance.expand();
-
-        await test.step('Check tooltip for "Required bond"', async () => {
-          const tooltip = await widgetService.dashboardPage.hoverElement(
-            bondBalance.requiredBondBalance_TitleIcon,
-          );
-
-          expect(tooltip).toContain(
-            'The amount of bond required for all submitted keys of the Node Operator',
-          );
-        });
-
-        await test.step('Check to hidden tooltip after unhover', async () => {
-          await widgetService.dashboardPage.closeTooltip();
-          const tooltip =
-            await widgetService.dashboardPage.bondRewards.getHoveredContent();
-          await expect(tooltip).toBeHidden();
-        });
-      },
-    );
-
-    test(
-      qase(142, 'Tooltip verification for "Excess bond" field'),
-      async ({ widgetService }) => {
-        const bondBalance = widgetService.dashboardPage.bondRewards.bondBalance;
-
-        await bondBalance.expand();
-
-        await test.step('Check tooltip for "Excess bond"', async () => {
-          const tooltip = await widgetService.dashboardPage.hoverElement(
-            bondBalance.excessBondBalance_TitleIcon,
-          );
-
-          expect(tooltip).toContain(
-            'The bond amount available to claim without having to exit validators. Increases daily',
-          );
-        });
-
-        await test.step('Check to hidden tooltip after unhover', async () => {
-          await widgetService.dashboardPage.closeTooltip();
-          const tooltip =
-            await widgetService.dashboardPage.bondRewards.getHoveredContent();
-          await expect(tooltip).toBeHidden();
-        });
+        const tooltip = await widgetService.dashboardPage.openTooltip(
+          bondBalance.tooltipIcon,
+        );
+        await expect(tooltip).toHaveText(
+          'Total bond currently held for the Node Operator',
+        );
       },
     );
   },

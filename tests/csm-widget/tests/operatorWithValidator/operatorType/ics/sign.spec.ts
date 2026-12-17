@@ -16,6 +16,9 @@ test.describe(
   async () => {
     test.beforeAll(async ({ widgetService }) => {
       await widgetService.setFeatureFlag('icsApplyForm', true);
+      await widgetService.page.evaluate(() => {
+        sessionStorage.clear();
+      });
     });
 
     test.afterAll(async ({ widgetService }) => {

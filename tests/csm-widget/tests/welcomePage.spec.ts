@@ -19,10 +19,7 @@ test.describe(
     });
 
     test(
-      qase(
-        57,
-        'Should open connect modal after click to "I am a Node Operator"',
-      ),
+      qase(57, 'Should open connect modal after click to "Connect wallet"'),
       async ({ page, widgetConfig }) => {
         const homePage = new WelcomePage(page);
 
@@ -41,9 +38,9 @@ test.describe(
         await Promise.all([
           matomoEventService.waitForEvent(
             'e_n',
-            'csm_widget_connect_wallet_as_no',
+            'csm_widget_connect_wallet_to_become_no',
           ),
-          homePage.welcomeSection.iAmANodeOperatorBtn.click(),
+          homePage.welcomeSection.connectWalletBtn.click(),
         ]);
 
         await homePage.connectWalletModal.modal.waitFor({ state: 'visible' });
@@ -51,10 +48,7 @@ test.describe(
     );
 
     test(
-      qase(
-        58,
-        'Should open connect modal after click to "Become a Node Operator"',
-      ),
+      qase(58, 'Should open connect modal after click to "Join CSM"'),
       async ({ page }) => {
         const homePage = new WelcomePage(page);
         await homePage.goto();
@@ -62,9 +56,18 @@ test.describe(
         await Promise.all([
           matomoEventService.waitForEvent(
             'e_n',
+            'csm_widget_validate_join_csm',
+          ),
+          homePage.welcomeSection.joinCsmLink.click(),
+        ]);
+        await expect(page).toHaveURL(/\/csm$/);
+
+        await Promise.all([
+          matomoEventService.waitForEvent(
+            'e_n',
             'csm_widget_connect_wallet_to_become_no',
           ),
-          homePage.welcomeSection.becomeANodeOperatorBtn.click(),
+          homePage.welcomeSection.createNodeOperatorBtn.click(),
         ]);
 
         await homePage.connectWalletModal.modal.waitFor({ state: 'visible' });

@@ -7,9 +7,7 @@ import { LatestRewardsDistributionBlock } from './bondReward/element.latestRewar
 export class BondRewards extends BasePage {
   page: Page;
 
-  // Section Header
   section: Locator;
-  sectionHeaderLink: Locator;
 
   availableToClaim: AvailableToClaimBlock;
   bondBalance: BondBalanceBlock;
@@ -19,14 +17,12 @@ export class BondRewards extends BasePage {
     super(page);
     this.page = page;
 
-    // Section Header
-    this.section = this.page.getByTestId('bondRewardsSection');
-    this.sectionHeaderLink = this.section.getByTestId('sectionHeaderLink');
+    this.section = this.page.getByTestId('dashboardPage');
 
     this.availableToClaim = new AvailableToClaimBlock(this.section);
     this.bondBalance = new BondBalanceBlock(this.section);
     this.latestRewardsDistribution = new LatestRewardsDistributionBlock(
-      this.section,
+      this.availableToClaim.block,
     );
   }
 }

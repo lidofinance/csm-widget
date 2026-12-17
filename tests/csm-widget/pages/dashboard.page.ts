@@ -11,6 +11,7 @@ export class DashboardPage extends BasePage {
 
   whyModal: Locator;
   operatorName: Locator;
+  operatorTypeTag: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -20,6 +21,7 @@ export class DashboardPage extends BasePage {
 
     this.whyModal = this.page.getByTestId('whyModal');
     this.operatorName = this.page.getByTestId('operatorName');
+    this.operatorTypeTag = this.page.getByTestId('operatorTypeTag');
   }
 
   async open() {
