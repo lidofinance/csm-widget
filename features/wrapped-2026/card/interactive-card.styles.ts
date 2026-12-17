@@ -4,7 +4,6 @@ import {
   EASE,
   deal,
   idleLight,
-  levitate,
   reducedMotion,
   settle,
   sweep,
@@ -17,13 +16,14 @@ const SOFT_EASE = 'cubic-bezier(.2, .72, .24, 1)';
 export const CARD_W = 380;
 export const CARD_H = 475;
 export const REVEAL_MS = 600;
+const DEAL_MS = 970;
 
 export type EntranceKind = 'deal' | 'reveal';
 
-export const Target = styled.div<{ $closeup?: boolean }>`
+export const Target = styled.div<{ $expanded?: boolean }>`
   --rx: 0deg;
+  --card-rest-angle: ${({ $expanded }) => ($expanded ? '0deg' : '-3deg')};
   --ry: 0deg;
-  --card-rest-angle: ${({ $closeup }) => ($closeup ? '0deg' : '-3deg')};
   --mx: 50%;
   --my: 51%;
   --foil-angle: 121deg;
@@ -39,7 +39,7 @@ export const Target = styled.div<{ $closeup?: boolean }>`
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  perspective: 1000px;
+  perspective: calc(680px * var(--scale, 1));
   touch-action: none;
   user-select: none;
 
@@ -55,10 +55,12 @@ export const Entrance = styled.div<{ $entrance?: EntranceKind }>`
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  // hit-testing the tilted card would move its edge away from the pointer
+  pointer-events: none;
   ${({ $entrance }) =>
     $entrance === 'deal' &&
     css`
-      animation: ${deal} 970ms ${SOFT_EASE} both;
+      animation: ${deal} ${DEAL_MS}ms ${SOFT_EASE} both;
     `}
   ${({ $entrance }) =>
     $entrance === 'reveal' &&
@@ -71,7 +73,7 @@ export const Entrance = styled.div<{ $entrance?: EntranceKind }>`
     `}
 `;
 
-export const Sweep = styled.div`
+export const Sweep = styled.div<{ $entrance: EntranceKind }>`
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -82,32 +84,29 @@ export const Sweep = styled.div`
     transparent 62%
   );
   mix-blend-mode: screen;
-  animation: ${sweep} 900ms ${EASE} ${REVEAL_MS}ms both;
+  animation: ${sweep} 900ms ${EASE}
+    ${({ $entrance }) => ($entrance === 'deal' ? DEAL_MS : REVEAL_MS)}ms both;
 
   ${reducedMotion(css`
     display: none;
   `)}
 `;
 
-export const Turn = styled.div<{ $idle: boolean }>`
+export const Turn = styled.div`
   position: relative;
   width: 100%;
   height: 100%;
-  transform: rotateX(var(--rx)) rotateY(var(--ry))
-    rotateZ(var(--card-rest-angle));
+  transform: rotateZ(var(--card-rest-angle)) rotateX(var(--rx))
+    rotateY(var(--ry));
   transition: transform 700ms ${RETURN_EASE};
 
   [data-tracking='true'] > * > & {
     transition-duration: ${TRACK_MS}ms;
   }
 
-  ${({ $idle }) =>
-    $idle &&
-    css`
-      [data-tracking='false'] > * > & {
-        animation: ${levitate} 6.8s ease-in-out 1s infinite;
-      }
-    `}
+  [data-zooming='true'] & {
+    transition: none;
+  }
 
   ${reducedMotion(css`
     transform: rotateZ(var(--card-rest-angle));
@@ -133,6 +132,7 @@ export const HitArea = styled.button`
   padding: 0;
   border: 0;
   border-radius: 7% / 5.6%;
+  transform: rotate(var(--card-rest-angle));
   background: transparent;
   cursor: pointer;
   touch-action: none;
@@ -145,6 +145,7 @@ export const HitArea = styled.button`
 const layer = css`
   position: absolute;
   inset: 7px;
+  border-radius: 22.6px;
   pointer-events: none;
   transition:
     opacity 580ms ${SOFT_EASE},
@@ -283,6 +284,7 @@ export const Edge = styled.div`
   ${layer}
   inset: 0;
   padding: 5px;
+  border-radius: 27px;
   background:
     radial-gradient(
       ellipse at var(--mx) var(--my),
@@ -376,7 +378,7 @@ export const HomeSlot = styled.div<{ $hidden: boolean; $width?: string }>`
           width: 404.4px;
 
           ${NAV_MOBILE_MEDIA} {
-            width: 289.9px;
+            width: min(289.9px, calc(var(--story-h, 722px) * 0.41));
             max-width: 100%;
           }
         `}

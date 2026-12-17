@@ -41,6 +41,11 @@ const ZOOM_TIMING: KeyframeAnimationOptions = {
   fill: 'forwards',
 };
 
+const resetTilt = (target: HTMLElement) => {
+  target.dataset.tracking = 'false';
+  FOIL_PROPS.forEach((prop) => target.style.removeProperty(prop));
+};
+
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const limitTilt = (angle: number) =>
   Math.max(-TOUCH_TILT_LIMIT, Math.min(TOUCH_TILT_LIMIT, angle));
@@ -55,7 +60,6 @@ type Press = {
 
 type TiltCardProps = {
   operator: OperatorStats;
-  closeup?: boolean;
   label: string;
   expanded?: boolean;
   onActivate: () => void;
@@ -70,7 +74,6 @@ type TiltCardProps = {
 
 const TiltCard: FC<TiltCardProps> = ({
   operator,
-  closeup,
   label,
   expanded,
   onActivate,
@@ -83,15 +86,13 @@ const TiltCard: FC<TiltCardProps> = ({
   onEntranceEnd,
 }) => {
   const reduced = usePrefersReducedMotion();
-  const isReveal = entrance === 'reveal';
-  const scaleRef = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
   const point = useRef({ x: 0, y: 0 });
   const bounds = useRef<DOMRect | null>(null);
   const press = useRef<Press | null>(null);
   const suppressClick = useRef(false);
 
-  useScaleVar(targetRef, scaleRef, '--scale', CARD_W);
+  useScaleVar(targetRef, targetRef, '--scale', CARD_W);
 
   const clear = useCallback(() => {
     cancelAnimationFrame(frame.current);
@@ -99,8 +100,7 @@ const TiltCard: FC<TiltCardProps> = ({
     bounds.current = null;
     const target = targetRef.current;
     if (!target) return;
-    target.dataset.tracking = 'false';
-    FOIL_PROPS.forEach((prop) => target.style.removeProperty(prop));
+    resetTilt(target);
   }, [targetRef]);
 
   useEffect(() => clear, [clear]);
@@ -184,7 +184,7 @@ const TiltCard: FC<TiltCardProps> = ({
   return (
     <Target
       ref={targetRef}
-      $closeup={closeup}
+      $expanded={expanded}
       data-interactive
       data-tracking="false"
       onPointerMove={track}
@@ -196,8 +196,8 @@ const TiltCard: FC<TiltCardProps> = ({
           if (event.target === event.currentTarget) onEntranceEnd?.();
         }}
       >
-        <Turn ref={turnRef} $idle={!closeup && !locked}>
-          <Scale ref={scaleRef}>
+        <Turn ref={turnRef}>
+          <Scale>
             <CollectibleCard operator={operator} />
             <Optics aria-hidden>
               <Foil />
@@ -205,7 +205,7 @@ const TiltCard: FC<TiltCardProps> = ({
               <Grating />
               <Glare />
               <Edge />
-              {isReveal && <Sweep />}
+              {entrance && <Sweep $entrance={entrance} />}
             </Optics>
           </Scale>
         </Turn>
@@ -268,18 +268,23 @@ export const CardStage: FC<CardStageProps> = ({
     return `translate(${dx}px, ${dy}px) scale(${rect.width / layout.width})`;
   };
 
-  const zoom = (from: DOMRect, to: DOMRect, pose: string, done: () => void) => {
+  const zoom = (
+    from: DOMRect,
+    to: DOMRect,
+    fromPose: string,
+    toPose: string,
+    done: () => void,
+  ) => {
     const turn = closeupTurn.current;
     const current = mount.current;
     if (!turn || !current) return done();
     const layout = current.getBoundingClientRect();
-    const toPose = getComputedStyle(turn).transform;
     const motion = current.animate(
       [{ transform: offset(from, layout) }, { transform: offset(to, layout) }],
       ZOOM_TIMING,
     );
     const poseMotion = turn.animate(
-      [{ transform: pose }, { transform: toPose }],
+      [{ transform: fromPose }, { transform: toPose }],
       ZOOM_TIMING,
     );
     animations.current = [motion, poseMotion];
@@ -291,6 +296,7 @@ export const CardStage: FC<CardStageProps> = ({
     if (!target || !homeTurn.current || phase !== 'closed') return;
     fromRect.current = target.getBoundingClientRect();
     fromPose.current = getComputedStyle(homeTurn.current).transform;
+    resetTilt(target);
     setPhase('opening');
   };
 
@@ -305,10 +311,17 @@ export const CardStage: FC<CardStageProps> = ({
       setPhase('open');
       return;
     }
-    zoom(from, current.getBoundingClientRect(), fromPose.current, () => {
-      stopAnimations();
-      setPhase('open');
-    });
+    const turn = closeupTurn.current;
+    zoom(
+      from,
+      current.getBoundingClientRect(),
+      fromPose.current,
+      turn ? getComputedStyle(turn).transform : 'none',
+      () => {
+        stopAnimations();
+        setPhase('open');
+      },
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
@@ -324,13 +337,17 @@ export const CardStage: FC<CardStageProps> = ({
     const home = homeTarget.current;
     const current = mount.current;
     const turn = closeupTurn.current;
-    if (!home || !current || !turn) return;
+    const homeRest = homeTurn.current;
+    if (!home || !current || !turn || !homeRest) return;
     const from = current.getBoundingClientRect();
     const pose = getComputedStyle(turn).transform;
+    if (closeupTarget.current) resetTilt(closeupTarget.current);
+    homeRest.getAnimations().forEach((animation) => animation.finish());
+    const restPose = getComputedStyle(homeRest).transform;
     stopAnimations();
     setPhase('closing');
     if (reduced) return finishClose();
-    zoom(from, home.getBoundingClientRect(), pose, finishClose);
+    zoom(from, home.getBoundingClientRect(), pose, restPose, finishClose);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, reduced, finishClose]);
 
@@ -358,6 +375,7 @@ export const CardStage: FC<CardStageProps> = ({
         ref={dialog}
         data-interactive
         data-closing={phase === 'closing'}
+        data-zooming={phase === 'opening' || phase === 'closing'}
         aria-label="Collectible closeup"
         onClick={(event) => {
           if (event.target === dialog.current) dismiss();
@@ -371,7 +389,6 @@ export const CardStage: FC<CardStageProps> = ({
           {isOpen && (
             <TiltCard
               operator={operator}
-              closeup
               expanded
               label="Return to the story"
               onActivate={dismiss}

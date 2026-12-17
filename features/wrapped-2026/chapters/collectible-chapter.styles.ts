@@ -9,8 +9,7 @@ export const CardSlot = styled.div`
   justify-content: center;
 
   ${NAV_MOBILE_MEDIA} {
-    width: 336px;
-    max-width: 100%;
-    height: 410px;
+    width: 100%;
+    height: 100%;
   }
 `;

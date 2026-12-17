@@ -89,10 +89,6 @@ export const sweep = keyframes`
   25% { opacity: 1; }
   100% { opacity: 0; transform: translateX(120%); }
 `;
-export const levitate = keyframes`
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -4px; }
-`;
 export const idleLight = keyframes`
   0%, 100% { background-position: 38% 43%, 56% 55%; }
   50% { background-position: 65% 59%, 36% 47%; }

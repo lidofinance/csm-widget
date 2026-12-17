@@ -4,27 +4,19 @@ import { NAV_MOBILE_MEDIA } from 'styles/constants';
 import { RING_MONTHS, RING_REFLECTION } from '../assets';
 
 const Outer = styled.div`
+  --ring: 440px;
   position: relative;
-  width: 440px;
-  height: 440px;
+  width: var(--ring);
+  height: var(--ring);
 
   ${NAV_MOBILE_MEDIA} {
-    width: 336px;
-    height: 336px;
+    --ring: clamp(120px, calc(var(--story-h) * 0.6176 - 110px), 336px);
   }
 `;
 
 const Inner = styled.div`
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 440px;
-  height: 440px;
-  transform-origin: top left;
-
-  ${NAV_MOBILE_MEDIA} {
-    transform: scale(0.7636);
-  }
+  inset: 0;
 
   img {
     position: absolute;
@@ -34,6 +26,8 @@ const Inner = styled.div`
 
 const BEST_FILTER =
   'drop-shadow(0 0 14px rgba(158, 255, 214, 0.7)) hue-rotate(-40deg) saturate(1.4) brightness(1.1)';
+
+const u = (n: number) => `calc(var(--ring) * ${n / 440})`;
 
 type CalendarRingProps = {
   monthly: (number | null)[];
@@ -46,7 +40,7 @@ export const CalendarRing: FC<CalendarRingProps> = ({ monthly, best }) => (
       <img
         src={RING_REFLECTION}
         alt=""
-        style={{ left: 63, top: 347, width: 314, height: 44 }}
+        style={{ left: u(63), top: u(347), width: u(314), height: u(44) }}
       />
       {RING_MONTHS.map(({ src, flip, x, y, w, h }, i) => (
         <img
@@ -54,10 +48,10 @@ export const CalendarRing: FC<CalendarRingProps> = ({ monthly, best }) => (
           src={src}
           alt=""
           style={{
-            left: x,
-            top: y,
-            width: w,
-            height: h,
+            left: u(x),
+            top: u(y),
+            width: u(w),
+            height: u(h),
             opacity: monthly[i] === null ? 0.35 : 1,
             transform: flip ? 'scaleY(-1)' : undefined,
             filter: best === i + 1 ? BEST_FILTER : undefined,

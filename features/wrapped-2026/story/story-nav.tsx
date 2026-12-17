@@ -14,7 +14,7 @@ const Nav = styled.div`
     position: absolute;
     left: 27px;
     right: 27px;
-    bottom: 25px;
+    bottom: clamp(14px, calc(var(--story-h) * 0.035), 25px);
   }
 `;
 

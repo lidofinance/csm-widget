@@ -31,8 +31,9 @@ const Outline = styled.img`
   margin-bottom: -8px;
 
   ${NAV_MOBILE_MEDIA} {
-    width: 203px;
-    height: 66px;
+    width: auto;
+    height: min(66px, calc(var(--story-h) * 0.09));
+    aspect-ratio: 203 / 66;
     margin-bottom: 6px;
   }
 `;
