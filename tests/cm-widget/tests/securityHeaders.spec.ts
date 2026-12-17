@@ -27,6 +27,7 @@ const PAGE_CACHE_CONTROL_VALUE =
   'public, max-age=15, s-maxage=30, stale-if-error=86400, stale-while-revalidate=60';
 
 // testnet and preview serve the policy in report-only mode (CSP_REPORT_ONLY)
+// preview is one shared deployment for all modules, reporting to the CSM host
 const STAND_HEADERS: Record<string, { cspHeader: string; csp: string }> = {
   prod: {
     cspHeader: 'content-security-policy',
@@ -42,7 +43,7 @@ const STAND_HEADERS: Record<string, { cspHeader: string; csp: string }> = {
   },
   preview: {
     cspHeader: 'content-security-policy-report-only',
-    csp: "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://fonts.reown.com; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://*.branch-preview.org; connect-src 'self' https: wss:; frame-src 'self' https://*.walletconnect.org https://*.walletconnect.com; child-src 'self' https://*.walletconnect.org https://*.walletconnect.com; worker-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'self'; script-src-attr 'none'; base-uri 'none'; form-action 'self'; frame-ancestors *; report-uri https://cm.testnet.fi/api/csp-report",
+    csp: "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://fonts.reown.com; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://*.branch-preview.org; connect-src 'self' https: wss:; frame-src 'self' https://*.walletconnect.org https://*.walletconnect.com; child-src 'self' https://*.walletconnect.org https://*.walletconnect.com; worker-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'self'; script-src-attr 'none'; base-uri 'none'; form-action 'self'; frame-ancestors *; report-uri https://csm.testnet.fi/api/csp-report",
   },
 };
 
