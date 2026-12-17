@@ -1,7 +1,7 @@
 import { ToastError } from '@lidofinance/lido-ui';
-import DownloadIcon from 'assets/icons/download-2.svg?react';
-import LinkIcon from 'assets/icons/link.svg?react';
-import ReplayIcon from 'assets/icons/rotate.svg?react';
+import DownloadIcon from 'assets/wrapped-2026/icons/download.svg?react';
+import LinkIcon from 'assets/wrapped-2026/icons/link.svg?react';
+import ReplayIcon from 'assets/wrapped-2026/icons/refresh.svg?react';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { useCopyToClipboard } from 'shared/hooks';
@@ -27,15 +27,17 @@ import type { ChapterProps } from './types';
 
 export const CollectibleChapter: FC<ChapterProps> = ({
   operator,
-  module,
-  id,
+  shareToken,
 }) => {
   const { replay } = useStoryActions();
   const exportRef = useRef<HTMLDivElement>(null);
   const cardFile = useRef<File>();
   const [isExporting, setExporting] = useState(false);
-  const shareUrl = buildShareUrl(window.location.origin, module, id);
-  const copyLink = useCopyToClipboard(shareUrl);
+  const shareUrl = shareToken
+    ? buildShareUrl(window.location.origin, shareToken)
+    : undefined;
+  const copyLink = useCopyToClipboard(shareUrl ?? '');
+  const fileName = buildCardFileName(operator.identity);
 
   // navigator.share needs the tap's user activation, so the file must exist before the tap
   useEffect(() => {
@@ -45,15 +47,13 @@ export const CollectibleChapter: FC<ChapterProps> = ({
       void renderCardImage(exportRef.current)
         .then((blob) => {
           if (cancelled) return;
-          cardFile.current = new File([blob], buildCardFileName(module, id), {
-            type: 'image/png',
-          });
+          cardFile.current = new File([blob], fileName, { type: 'image/png' });
         })
         .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, [operator, module, id]);
+  }, [operator, fileName]);
 
   const onDownload = useCallback(async () => {
     if (!exportRef.current) return;
@@ -61,7 +61,7 @@ export const CollectibleChapter: FC<ChapterProps> = ({
     setExporting(true);
     try {
       downloadBlob(
-        buildCardFileName(module, id),
+        fileName,
         cardFile.current ?? (await renderCardImage(exportRef.current)),
       );
     } catch (error) {
@@ -70,7 +70,7 @@ export const CollectibleChapter: FC<ChapterProps> = ({
     } finally {
       setExporting(false);
     }
-  }, [module, id]);
+  }, [fileName]);
 
   const onShare = useCallback(async () => {
     const text = buildTweetText(operator);
@@ -86,7 +86,11 @@ export const CollectibleChapter: FC<ChapterProps> = ({
     if (!file || !canShareFiles(file)) return openIntent();
     trackMatomoEvent(MATOMO_CLICK_EVENTS_TYPES.wrapped2026ShareNative);
     try {
-      await navigator.share({ files: [file], text, url: shareUrl });
+      await navigator.share({
+        files: [file],
+        text,
+        ...(shareUrl && { url: shareUrl }),
+      });
     } catch (error) {
       if ((error as Error).name !== 'AbortError') openIntent();
     }
@@ -118,13 +122,15 @@ export const CollectibleChapter: FC<ChapterProps> = ({
           >
             <DownloadIcon />
           </CircleButton>
-          <CircleButton
-            type="button"
-            onClick={onCopyLink}
-            aria-label={COPY.share.copyLink}
-          >
-            <LinkIcon />
-          </CircleButton>
+          {shareUrl && (
+            <CircleButton
+              type="button"
+              onClick={onCopyLink}
+              aria-label={COPY.share.copyLink}
+            >
+              <LinkIcon />
+            </CircleButton>
+          )}
           <CircleButton type="button" onClick={replay} aria-label="Replay">
             <ReplayIcon />
           </CircleButton>

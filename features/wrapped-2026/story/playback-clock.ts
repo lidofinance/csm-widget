@@ -8,6 +8,7 @@ export class PlaybackClock {
   private duration: number | null = null;
   private onComplete: (() => void) | undefined;
   private paused = false;
+  private completed = false;
   private tickedAt: number | null = null;
   private frameId = 0;
   private listeners = new Set<Listener>();
@@ -24,6 +25,7 @@ export class PlaybackClock {
     this.duration = duration;
     this.onComplete = onComplete;
     this.elapsed = 0;
+    this.completed = false;
     this.tickedAt = null;
     this.emit();
     this.update();
@@ -54,14 +56,27 @@ export class PlaybackClock {
     this.tickedAt = now;
   }
 
+  // A pause can push elapsed past the limit between frames, so completion is
+  // settled on resume as well as on tick.
+  private finish() {
+    this.tickedAt = null;
+    if (this.completed) return;
+    this.completed = true;
+    if (this.duration !== null) this.onComplete?.();
+  }
+
   private update() {
     cancelAnimationFrame(this.frameId);
-    if (this.paused || this.elapsed >= this.limit) {
+    if (this.paused) {
       if (this.tickedAt !== null) {
         this.record(performance.now());
         this.emit();
       }
       this.tickedAt = null;
+      return;
+    }
+    if (this.elapsed >= this.limit) {
+      this.finish();
       return;
     }
     this.tickedAt = performance.now();
@@ -72,8 +87,7 @@ export class PlaybackClock {
     this.record(now);
     this.emit();
     if (this.elapsed >= this.limit) {
-      this.tickedAt = null;
-      if (this.duration !== null) this.onComplete?.();
+      this.finish();
       return;
     }
     this.frameId = requestAnimationFrame(this.tick);

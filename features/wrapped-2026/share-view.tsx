@@ -1,6 +1,5 @@
 import { Button } from '@lidofinance/lido-ui';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
-import { MODULE_METADATA } from 'consts/module';
 import { PATH } from 'consts/urls';
 import { FC } from 'react';
 import { Stack } from 'shared/components';
@@ -10,7 +9,7 @@ import styled, { css } from 'styled-components';
 import { CardStage } from './card/interactive-card';
 import { REVEAL_MS } from './card/interactive-card.styles';
 import { COPY } from './copy';
-import type { OperatorStats, WrappedModule } from './data/types';
+import type { OperatorStats } from './data/types';
 import { EASE, reducedMotion, rise } from './story/motion';
 
 const afterLanding = (delayMs = 0) => css`
@@ -19,12 +18,6 @@ const afterLanding = (delayMs = 0) => css`
   ${reducedMotion(css`
     animation: none;
   `)}
-`;
-
-const OperatorLabel = styled.p`
-  text-align: center;
-  font-weight: 700;
-  ${afterLanding()}
 `;
 
 const Cta = styled.div`
@@ -38,23 +31,13 @@ const CardBox = styled.div`
 `;
 
 type Props = {
-  module: WrappedModule;
-  id: string;
   operator: OperatorStats;
   hasOwnStory: boolean;
 };
 
-export const WrappedShareView: FC<Props> = ({
-  module,
-  id,
-  operator,
-  hasOwnStory,
-}) => (
+export const WrappedShareView: FC<Props> = ({ operator, hasOwnStory }) => (
   <Layout dummy="semi" pageName="wrapped-2026-share">
     <Stack direction="column" center gap="lg">
-      <OperatorLabel>
-        {COPY.share.operator(id, MODULE_METADATA[module].variantName)}
-      </OperatorLabel>
       <CardBox>
         <CardStage
           operator={operator}

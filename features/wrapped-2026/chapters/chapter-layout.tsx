@@ -105,11 +105,7 @@ const enter = (keyframes: Keyframes, ms: number, delay = 0) => css`
   animation: ${keyframes} ${ms}ms ${EASE} ${delay}ms both;
 `;
 
-const entrance = (
-  variant: LayoutVariant,
-  art: ArtEffect | undefined,
-  staggerSecond: boolean,
-) => {
+const entrance = (art: ArtEffect | undefined, staggerSecond: boolean) => {
   const artEntrance = art
     ? ART_ENTRANCE[art]
     : { keyframes: artIn, ms: 800, delay: 0 };
@@ -159,7 +155,7 @@ const Row = styled.div<{
   display: flex;
   gap: ${({ $variant }) => ($variant === 'centered' ? 0 : 40)}px;
 
-  ${({ $variant, $art, $staggerSecond }) => entrance($variant, $art, $staggerSecond)}
+  ${({ $art, $staggerSecond }) => entrance($art, $staggerSecond)}
 
   ${NAV_MOBILE_MEDIA} {
     box-sizing: border-box;

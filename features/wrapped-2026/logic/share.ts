@@ -2,6 +2,7 @@ import { PATH } from 'consts/urls';
 import { COPY, IDENTITY_COPY } from '../copy';
 import {
   WRAPPED_MODULES,
+  type Identity,
   type OperatorStats,
   type WrappedModule,
 } from '../data/types';
@@ -12,14 +13,13 @@ export const toModuleSlug = (module: WrappedModule) => module.toLowerCase();
 export const parseModuleSlug = (slug: unknown): WrappedModule | null =>
   WRAPPED_MODULES.find((module) => toModuleSlug(module) === slug) ?? null;
 
-export const buildShareUrl = (
-  origin: string,
-  module: WrappedModule,
-  id: string,
-) => `${origin}${PATH.WRAPPED_2026_SHARE}/${toModuleSlug(module)}/${id}`;
+export const buildShareUrl = (origin: string, token: string) =>
+  `${origin}${process.env.BASE_PATH ?? ''}${PATH.WRAPPED_2026_SHARE}/${token}`;
 
-export const buildTweetUrl = (text: string, url: string) =>
-  `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+export const buildTweetUrl = (text: string, url?: string) => {
+  const urlParam = url ? `&url=${encodeURIComponent(url)}` : '';
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}${urlParam}`;
+};
 
 export const shareStats = (operator: OperatorStats): string[] =>
   [
@@ -41,5 +41,5 @@ export const topShareStats = (operator: OperatorStats): string[] =>
 export const buildTweetText = (operator: OperatorStats): string =>
   `${COPY.tweet.prefix}: ${IDENTITY_COPY[operator.identity].title}. ${topShareStats(operator).join(', ')}`;
 
-export const buildCardFileName = (module: WrappedModule, id: string) =>
-  `csm-wrapped-2026-${toModuleSlug(module)}-${id}.png`;
+export const buildCardFileName = (identity: Identity) =>
+  `csm-wrapped-2026-${identity.toLowerCase().replaceAll('_', '-')}.png`;

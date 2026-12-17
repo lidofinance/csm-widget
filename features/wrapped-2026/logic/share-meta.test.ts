@@ -6,7 +6,8 @@ import { buildShareMeta, OG_IMAGE_VERSION, OG_IMAGES } from './share-meta';
 
 const op = findScenario('full-ics').data.operator as OperatorStats;
 const HOST = 'https://csm.lido.fi';
-const TARGET = { host: HOST, module: 'CSM', id: '5', ogBase: null } as const;
+const TOKEN = 'AbC_-123AbC_-123';
+const TARGET = { host: HOST, token: TOKEN, ogBase: null } as const;
 
 describe('buildShareMeta', () => {
   it('names the identity and lists up to 3 card stats', () => {
@@ -23,12 +24,11 @@ describe('buildShareMeta', () => {
     const fallback = buildShareMeta(op, TARGET);
     const meta = buildShareMeta(op, {
       host: HOST,
-      module: 'CSM_02',
-      id: '7',
+      token: TOKEN,
       ogBase: 'https://og.example',
     });
     expect(meta.image).toBe(
-      `https://og.example/csm_02/7.png?v=${OG_IMAGE_VERSION}`,
+      `https://og.example/${TOKEN}.png?v=${OG_IMAGE_VERSION}`,
     );
     expect(meta.title).toBe(fallback.title);
     expect(meta.description).toBe(fallback.description);

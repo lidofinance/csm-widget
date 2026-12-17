@@ -40,12 +40,12 @@ export const TYPE_COPY: Record<
 > = {
   ICS: {
     title: 'You’re in rare company.',
-    operatorsLabel: 'operators received ICS',
+    operatorsLabel: 'operators received ICS this year',
     rateLabel: 'applicants made the cut',
   },
   IDVTC: {
     title: 'You’re in rare company.',
-    operatorsLabel: 'operators received IDVTC',
+    operatorsLabel: 'operators received IDVTC this year',
     rateLabel: 'applicants made the cut',
   },
 };
@@ -103,7 +103,6 @@ export const COPY = {
   share: {
     cta: 'Open CSM',
     ownCta: 'See your Wrapped', // not in Figma: confirm with design
-    operator: (id: string, variant: string) => `Operator #${id} · ${variant}`,
     copyLink: 'Copy link',
   },
   tweet: {

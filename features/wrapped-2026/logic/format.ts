@@ -34,7 +34,8 @@ export const formatEth = (wei: string): string => {
   return `${intFormat.format(units / 10000n)}.${fraction}`;
 };
 
-export const formatBp = (bp: number): string => `${(bp / 100).toFixed(2)}%`;
+export const formatBp = (bp: number): string =>
+  `${(bp / 100).toFixed(bp % 100 === 0 ? 0 : 2)}%`;
 
 export const formatRate = (pct: number): string => `${Math.round(pct)}%`;
 

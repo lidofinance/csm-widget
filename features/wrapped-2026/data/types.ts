@@ -56,4 +56,5 @@ export type WrappedFile = {
 export type WrappedApiResponse = {
   network: WrappedNetwork;
   operator: OperatorStats | null;
+  shareToken: string | null;
 };

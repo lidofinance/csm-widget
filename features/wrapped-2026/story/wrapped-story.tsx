@@ -17,7 +17,7 @@ import { trackMatomoEvent } from 'utils';
 import { STAT_CHAPTERS } from '../chapters';
 import { CoverChapter } from '../chapters/cover-chapter';
 import { NoDataChapter } from '../chapters/no-data-chapter';
-import type { WrappedApiResponse, WrappedModule } from '../data/types';
+import type { WrappedApiResponse } from '../data/types';
 import { buildChapters } from '../logic/chapters';
 import {
   canJump,
@@ -35,8 +35,6 @@ import { ScaledStoryFrame } from './scaled-story-frame';
 import { VisuallyHidden } from './styles';
 
 export type WrappedStoryProps = {
-  module: WrappedModule;
-  id: string;
   data: WrappedApiResponse | undefined;
   isLoading: boolean;
   onRetry?: () => void;
@@ -63,8 +61,6 @@ const isEditable = (target: EventTarget | null) =>
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
 export const WrappedStory: FC<WrappedStoryProps> = ({
-  module,
-  id,
   data,
   isLoading,
   onRetry,
@@ -95,7 +91,7 @@ export const WrappedStory: FC<WrappedStoryProps> = ({
   const rewindTimerRef = useRef<number>();
 
   const next = useCallback(() => {
-    if (rewindingRef.current) return;
+    if (rewindingRef.current || index >= chapters.length - 1) return;
     trackMatomoEvent(
       index === 0
         ? MATOMO_CLICK_EVENTS_TYPES.wrapped2026Start
@@ -256,8 +252,7 @@ export const WrappedStory: FC<WrappedStoryProps> = ({
       <Chapter
         network={data.network}
         operator={data.operator}
-        module={module}
-        id={id}
+        shareToken={data.shareToken}
       />
     );
   };

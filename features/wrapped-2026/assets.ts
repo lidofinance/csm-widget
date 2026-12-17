@@ -22,6 +22,7 @@ import month03 from 'assets/wrapped-2026/ring/month-03.svg';
 import month04 from 'assets/wrapped-2026/ring/month-04.svg';
 import month05 from 'assets/wrapped-2026/ring/month-05.svg';
 import month06 from 'assets/wrapped-2026/ring/month-06.svg';
+import month07 from 'assets/wrapped-2026/ring/month-07.svg';
 import month08 from 'assets/wrapped-2026/ring/month-08.svg';
 import month09 from 'assets/wrapped-2026/ring/month-09.svg';
 import month10 from 'assets/wrapped-2026/ring/month-10.svg';
@@ -110,7 +111,6 @@ export const IDENTITY_ART: Record<Identity, StaticImageData> = {
 
 export type RingMonth = {
   src: string;
-  flip?: boolean;
   x: number;
   y: number;
   w: number;
@@ -124,7 +124,7 @@ export const RING_MONTHS: RingMonth[] = [
   { src: month04, x: 314.98, y: 178.8, w: 62.681, h: 72.34 },
   { src: month05, x: 291.48, y: 235.06, w: 79, h: 83.3 },
   { src: month06, x: 248.65, y: 272.64, w: 78.28, h: 84.55 },
-  { src: month01, x: 185.09, y: 294.83, w: 69.82, h: 67.33, flip: true },
+  { src: month07, x: 184.5, y: 292.68, w: 71, h: 70.92 },
   { src: month08, x: 113.07, y: 272.64, w: 78.28, h: 84.55 },
   { src: month09, x: 69.52, y: 235.06, w: 79, h: 83.3 },
   { src: month10, x: 62.34, y: 178.8, w: 62.681, h: 72.34 },

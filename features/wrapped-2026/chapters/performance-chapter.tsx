@@ -15,7 +15,7 @@ export const PerformanceChapter: FC<ChapterProps> = ({ operator }) => {
 
   return (
     <ChapterLayout
-      artNode={<CalendarRing monthly={monthlyPerformanceBp} best={bestMonth} />}
+      artNode={<CalendarRing />}
       artEffect="ring"
       nav={<StoryNav />}
     >

@@ -100,8 +100,6 @@ const WrappedTestPage: FC = () => {
     story: (
       <WrappedStory
         key={`${scenario.key}-${chapter}-${state}`}
-        module={scenario.module}
-        id={scenario.id}
         data={state ? undefined : scenario.data}
         isLoading={state === 'loading'}
         onRetry={() => undefined}
@@ -133,8 +131,6 @@ const WrappedTestPage: FC = () => {
   if (view === 'share' && operator)
     return (
       <WrappedShareView
-        module={scenario.module}
-        id={scenario.id}
         operator={operator}
         hasOwnStory={getFirstParam(query.own) === '1'}
       />

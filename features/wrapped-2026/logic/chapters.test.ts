@@ -5,6 +5,7 @@ import { buildChapters, topBucket } from './chapters';
 const full = findScenario('full-ics').data;
 const withOp = (patch: Partial<OperatorStats>): WrappedApiResponse => ({
   network: full.network,
+  shareToken: full.shareToken,
   operator: { ...(full.operator as OperatorStats), ...patch },
 });
 
@@ -48,10 +49,13 @@ describe('buildChapters', () => {
   });
 
   it('absent operator gets cover + no-data', () => {
-    expect(buildChapters({ network: full.network, operator: null })).toEqual([
-      'cover',
-      'no-data',
-    ]);
+    expect(
+      buildChapters({
+        network: full.network,
+        operator: null,
+        shareToken: null,
+      }),
+    ).toEqual(['cover', 'no-data']);
   });
 
   it('hides eth for zero rewards but keeps it for dust', () => {
@@ -113,9 +117,9 @@ describe('buildChapters', () => {
       ...full.network,
       ICS: { operators: null, acceptanceRatePct: null },
     };
-    expect(
-      buildChapters({ network, operator: findScenario('idvtc').data.operator }),
-    ).toContain('type');
+    expect(buildChapters({ ...findScenario('idvtc').data, network })).toContain(
+      'type',
+    );
   });
 
   it('minimal operator still gets cover, identity and collectible', () => {

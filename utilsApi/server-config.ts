@@ -17,6 +17,7 @@ export const readServerConfig = (
   rateLimit: Number(env.RATE_LIMIT) || 100,
   rateLimitTimeFrame: Number(env.RATE_LIMIT_TIME_FRAME) || 60,
   validationAPI: env.VALIDATION_SERVICE_BASE_PATH,
+  wrappedShareSecret: env.WRAPPED_SHARE_SECRET,
   devnetAddresses: loadDevnetAddresses(env.DEVNET_ADDRESSES_FILE_PATH),
 });
 

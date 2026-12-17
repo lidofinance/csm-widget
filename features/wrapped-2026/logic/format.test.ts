@@ -36,9 +36,10 @@ describe('number formats', () => {
     );
     expect(formatCount(1234, ['key', 'keys'])).toBe('1,234 keys');
   });
-  it('formatBp shows 2 decimals', () => {
+  it('formatBp shows 2 decimals, none when whole', () => {
     expect(formatBp(9755)).toBe('97.55%');
-    expect(formatBp(10000)).toBe('100.00%');
+    expect(formatBp(10000)).toBe('100%');
+    expect(formatBp(9750)).toBe('97.50%');
   });
   it('formatRate rounds to an integer percent', () => {
     expect(formatRate(40)).toBe('40%');
