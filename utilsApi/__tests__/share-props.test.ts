@@ -21,13 +21,13 @@ const file: WrappedFile = {
   operators: { CSM: { '5': op }, CSM_02: { '7': op } },
 };
 
-const SECRET = 'test-secret';
+const SIGNING_KEY = 'test-secret';
 const HOST = 'https://csm.lido.fi';
-const token = buildShareToken(SECRET, 'CSM_02', '7');
+const token = buildShareToken(SIGNING_KEY, 'CSM_02', '7');
 
 describe('share page props', () => {
   it('builds props with meta and no operator id', () => {
-    const props = buildShareProps(file, SECRET, { token }, HOST);
+    const props = buildShareProps(file, SIGNING_KEY, { token }, HOST);
     expect(props).toEqual({
       operator: op,
       meta: buildShareMeta(op, {
@@ -40,12 +40,12 @@ describe('share page props', () => {
   });
 
   it.each([
-    [{ token: 'A'.repeat(16) }, SECRET],
-    [{ token: 'short' }, SECRET],
+    [{ token: 'A'.repeat(16) }, SIGNING_KEY],
+    [{ token: 'short' }, SIGNING_KEY],
     [{ token }, undefined],
     [{ token }, 'other-secret'],
-    [{ token: 'toString' }, SECRET],
-    [{}, SECRET],
+    [{ token: 'toString' }, SIGNING_KEY],
+    [{}, SIGNING_KEY],
   ])('returns null for %o with secret %s', (params, secret) => {
     expect(buildShareProps(file, secret, params, HOST)).toBeNull();
   });

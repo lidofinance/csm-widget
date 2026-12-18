@@ -19,11 +19,11 @@ const FILE: WrappedFile = {
   operators: { CSM: { '5': OP }, CSM_02: {} },
 };
 
-const SECRET = 'test-secret';
+const SIGNING_KEY = 'test-secret';
 
 const run = async (
   query: Record<string, unknown>,
-  secret: string | null = SECRET,
+  secret: string | null = SIGNING_KEY,
 ) => {
   const res = { status: vi.fn(() => res), json: vi.fn() };
   await createWrappedHandler(FILE, () => secret ?? undefined)(
@@ -40,7 +40,7 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: OP,
-      shareToken: buildShareToken(SECRET, 'CSM', '5'),
+      shareToken: buildShareToken(SIGNING_KEY, 'CSM', '5'),
     });
   });
 
@@ -49,7 +49,7 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: OP,
-      shareToken: buildShareToken(SECRET, 'CSM', '5'),
+      shareToken: buildShareToken(SIGNING_KEY, 'CSM', '5'),
     });
   });
 
