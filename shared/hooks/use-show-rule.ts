@@ -5,6 +5,7 @@ import {
 } from '@lidofinance/lido-csm-sdk';
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { useFeatureFlags } from 'config/feature-flags';
+import { isWrapped2026Visible } from 'consts/wrapped';
 import {
   useDappStatus,
   useHasProtocolRole,
@@ -31,6 +32,7 @@ import {
 } from 'shared/hooks';
 import { Address, isAddressEqual } from 'viem';
 import { isSurveysAvailable } from './is-surveys-available';
+import { showRulesPass } from './show-rules-pass';
 
 export type ShowRule =
   | 'IS_MAINNET'
@@ -63,7 +65,8 @@ export type ShowRule =
   | 'IS_CSM_FAMILY'
   | 'IS_CM'
   | 'CAN_TOGGLE_TOP_UP'
-  | 'IS_IDVTC';
+  | 'IS_IDVTC'
+  | 'IS_WRAPPED_2026_VISIBLE';
 
 export type ShowFlags = Record<ShowRule, boolean>;
 
@@ -186,6 +189,7 @@ export const useShowFlags = (): ShowFlags => {
       ['IS_CM']: module === MODULE_NAME.CM,
       ['CAN_TOGGLE_TOP_UP']: module === MODULE_NAME.CM && !!topUpSupported,
       ['IS_IDVTC']: isNodeOperator && operatorType === OPERATOR_TYPE.CSM_IDVTC,
+      ['IS_WRAPPED_2026_VISIBLE']: isWrapped2026Visible(),
     }),
     [
       chainId,
@@ -244,13 +248,7 @@ export const useFilterShowRules = <T extends ShowRuleProps>(items: T[]) => {
     () =>
       items
         .filter(({ modules }) => !modules || modules.includes(module))
-        .filter(
-          ({ showRules }) =>
-            !showRules?.length ||
-            showRules.some((rule) =>
-              Array.isArray(rule) ? rule.every(check) : check(rule),
-            ),
-        ),
+        .filter(({ showRules }) => showRulesPass(showRules, check)),
     [check, items, module],
   );
 };

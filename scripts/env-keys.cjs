@@ -36,6 +36,7 @@ module.exports = [
 
   { key: 'VALIDATION_FILE_PATH', optional: true },
   { key: 'DEVNET_ADDRESSES_FILE_PATH', optional: true },
+  { key: 'WRAPPED_SHARE_SECRET', secret: true, optional: true },
 
   { key: 'RUN_STARTUP_CHECKS', optional: true },
   { key: 'SHUTDOWN_DRAIN_MS', optional: true },

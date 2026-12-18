@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="81" height="84" viewBox="0 0 81 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Prismatic glint &#194;&#183; halo" cx="40.5" cy="42" rx="40.5" ry="42" fill="url(#paint0_radial_0_37)"/>
+<defs>
+<radialGradient id="paint0_radial_0_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40.5 41.16) scale(39.69 41.16)">
+<stop stop-color="#48ABCA" stop-opacity="0.65"/>
+<stop offset="0.34" stop-color="#48ABCA" stop-opacity="0.429"/>
+<stop offset="0.68" stop-color="#48ABCA" stop-opacity="0.1495"/>
+<stop offset="1" stop-color="#48ABCA" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

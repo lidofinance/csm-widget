@@ -1,4 +1,4 @@
-import { CSM_FAMILY_MODULES } from 'consts';
+import { CSM_FAMILY_MODULES, MATOMO_CLICK_EVENTS_TYPES } from 'consts';
 import { PATH } from 'consts/urls';
 import { ReactNode } from 'react';
 
@@ -7,6 +7,7 @@ import { Eth as EthIcon, Plus as PlusIcon } from '@lidofinance/lido-ui';
 import DashboardIcon from 'assets/icons/dashboard.svg?react';
 import DvtIcon from 'assets/icons/file-2.svg?react';
 import FileIcon from 'assets/icons/file.svg?react';
+import GiftIcon from 'assets/icons/gift.svg?react';
 import GearIcon from 'assets/icons/gear.svg?react';
 import HomeIcon from 'assets/icons/home.svg?react';
 import KeyIcon from 'assets/icons/key.svg?react';
@@ -31,6 +32,7 @@ export type Route = ShowRuleProps & {
   subPaths?: PATH[];
   suffix?: ReactNode;
   colored?: boolean;
+  matomoEvent?: MATOMO_CLICK_EVENTS_TYPES;
 };
 
 const routes: Route[] = [
@@ -150,6 +152,15 @@ const routes: Route[] = [
     ],
     showRules: ['CAN_CLAIM_ICS', 'CAN_CLAIM_IDVTC', 'ICS_APPLY_ENABLED'],
     suffix: <CounterClaimType />,
+  },
+  {
+    name: 'Wrapped',
+    path: PATH.WRAPPED_2026,
+    icon: <GiftIcon />,
+    showRules: [['IS_NODE_OPERATOR', 'IS_MAINNET', 'IS_WRAPPED_2026_VISIBLE']],
+    modules: CSM_FAMILY_MODULES,
+    colored: true,
+    matomoEvent: MATOMO_CLICK_EVENTS_TYPES.wrapped2026NavClick,
   },
   {
     name: 'My operators',

@@ -2,13 +2,6 @@ import { OPERATOR_TYPE } from '@lidofinance/lido-csm-sdk';
 import { CURVE_VARIANTS } from 'shared/node-operator/curve-badge/styles';
 import styled, { css } from 'styled-components';
 
-export const SlideHeading = styled.h2`
-  font-size: 30px;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.4;
-`;
-
 export const SummaryStatValue = styled.span<{ $same?: boolean }>`
   font-size: 52px;
   font-weight: 700;
