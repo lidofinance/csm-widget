@@ -31,7 +31,6 @@ const selectModules = (data: ProtocolOverview) => ({
 });
 const selectQueues = (data: ProtocolOverview) => data.queues;
 const selectClients = (data: ProtocolOverview) => data.clients;
-const selectGeo = (data: ProtocolOverview) => data.geo;
 const selectInfra = (data: ProtocolOverview) => data.infra;
 
 /** The page-level state of the one query every section reads */
@@ -43,5 +42,4 @@ export const useOverviewStake = () => useProtocolOverview(selectStake);
 export const useOverviewModules = () => useProtocolOverview(selectModules);
 export const useOverviewQueues = () => useProtocolOverview(selectQueues);
 export const useOverviewClients = () => useProtocolOverview(selectClients);
-export const useOverviewGeo = () => useProtocolOverview(selectGeo);
 export const useOverviewInfra = () => useProtocolOverview(selectInfra);

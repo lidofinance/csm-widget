@@ -38,7 +38,6 @@ export type ProtocolKpi = {
   } | null;
   activeOperators: number;
   gini: number | null;
-  countries: number | null;
 };
 
 export type GeneralStats = {

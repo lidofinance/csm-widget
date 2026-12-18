@@ -1,0 +1,55 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lido-app-ui-space-32);
+  margin: 0;
+}
+
+/* Figma: 726 × 478 inside a 936 px card; scales down with the card */
+.map {
+  display: block;
+  width: 100%;
+  max-width: 726px;
+  height: auto;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lido-app-ui-space-8) var(--lido-app-ui-space-24);
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bucket {
+  display: flex;
+  align-items: center;
+  gap: var(--lido-app-ui-space-6);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0085ff;
+}
+
+/*
+ * Figma: 132 × 80, centred vertically, 5 px past the right edge (the card
+ * clips), never closer than 117 px to the left edge so the title stays clear
+ */
+.mini {
+  position: absolute;
+  top: 50%;
+  left: max(117px, 100% - 127px);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
