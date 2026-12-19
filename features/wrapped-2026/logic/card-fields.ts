@@ -1,12 +1,12 @@
 import { COPY } from '../copy';
-import type { OperatorStats } from '../data/types';
+import type { ShareCard } from '../data/types';
 import { formatBp, formatCount, formatEth, formatInt } from './format';
 
 type CardMetric = { label: string; value: string };
 
 export type CardFields = { summary: string[]; metrics: CardMetric[] };
 
-export const cardFields = (operator: OperatorStats): CardFields => ({
+export const cardFields = (operator: ShareCard): CardFields => ({
   summary: [
     operator.activeDays > 0 &&
       formatCount(operator.activeDays, COPY.card.daysValidated),

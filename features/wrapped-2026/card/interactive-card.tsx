@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
-import type { OperatorStats } from '../data/types';
+import type { ShareCard } from '../data/types';
 import { usePrefersReducedMotion } from '../story/motion';
 import { useScaleVar } from '../story/use-scale-var';
 import { CollectibleCard } from './collectible-card';
@@ -59,7 +59,7 @@ type Press = {
 };
 
 type TiltCardProps = {
-  operator: OperatorStats;
+  operator: ShareCard;
   label: string;
   expanded?: boolean;
   onActivate: () => void;
@@ -230,7 +230,7 @@ const TiltCard: FC<TiltCardProps> = ({
 };
 
 type CardStageProps = {
-  operator: OperatorStats;
+  operator: ShareCard;
   entrance?: EntranceKind;
   slotWidth?: string;
 };

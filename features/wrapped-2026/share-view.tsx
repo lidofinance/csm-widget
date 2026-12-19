@@ -10,7 +10,7 @@ import { REVEAL_MS } from './card/interactive-card.styles';
 import { ChapterLayout } from './chapters/chapter-layout';
 import { CardSlot } from './chapters/collectible-chapter.styles';
 import { COPY } from './copy';
-import type { OperatorStats } from './data/types';
+import type { ShareCard } from './data/types';
 import { EASE, reducedMotion, rise } from './story/motion';
 import { ScaledStoryFrame } from './story/scaled-story-frame';
 import { MetricLabel, StoryTitle, pillButton } from './story/styles';
@@ -47,18 +47,18 @@ const CtaLink = styled(LocalLink)`
 `;
 
 type Props = {
-  operator: OperatorStats;
+  card: ShareCard;
   hasOwnStory: boolean;
 };
 
-export const WrappedShareView: FC<Props> = ({ operator, hasOwnStory }) => (
+export const WrappedShareView: FC<Props> = ({ card, hasOwnStory }) => (
   <Layout dummy="semi" pageName="wrapped-2026-share" hideAlerts>
     <ScaledStoryFrame data-entering>
       <ChapterLayout
         variant="tall"
         artNode={
           <CardSlot>
-            <CardStage operator={operator} entrance="reveal" />
+            <CardStage operator={card} entrance="reveal" />
           </CardSlot>
         }
         nav={

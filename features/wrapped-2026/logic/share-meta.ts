@@ -1,6 +1,6 @@
 import type { PageMeta } from 'types';
 import { IDENTITY_COPY } from '../copy';
-import type { Identity, OperatorStats } from '../data/types';
+import type { Identity, ShareCard } from '../data/types';
 import { topShareStats } from './share';
 
 export const OG_IMAGES: Record<Identity, string> = {
@@ -23,7 +23,7 @@ type ShareMetaTarget = {
 };
 
 const ogImageUrl = (
-  operator: OperatorStats,
+  operator: ShareCard,
   { host, token, ogBase }: ShareMetaTarget,
 ): string =>
   ogBase
@@ -31,7 +31,7 @@ const ogImageUrl = (
     : `${host}${process.env.BASE_PATH ?? ''}/${OG_IMAGES[operator.identity]}`;
 
 export const buildShareMeta = (
-  operator: OperatorStats,
+  operator: ShareCard,
   target: ShareMetaTarget,
 ): PageMeta => ({
   title: `${IDENTITY_COPY[operator.identity].title} · CSM Wrapped 2026`,

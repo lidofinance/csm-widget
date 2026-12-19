@@ -30,6 +30,17 @@ export type OperatorStats = {
   identity: Identity;
 };
 
+export type ShareCard = Pick<
+  OperatorStats,
+  | 'identity'
+  | 'operatorType'
+  | 'activeDays'
+  | 'rewardsWei'
+  | 'avgPerformanceBp'
+  | 'blocksProposed'
+  | 'keysUploaded'
+>;
+
 export type TypeNetworkStats = {
   operators: number | null;
   acceptanceRatePct: number | null;

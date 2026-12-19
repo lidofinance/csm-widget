@@ -131,7 +131,7 @@ const WrappedTestPage: FC = () => {
   if (view === 'share' && operator)
     return (
       <WrappedShareView
-        operator={operator}
+        card={operator}
         hasOwnStory={getFirstParam(query.own) === '1'}
       />
     );

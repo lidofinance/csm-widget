@@ -1,7 +1,7 @@
 import { FC, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import styled from 'styled-components';
-import type { OperatorStats } from '../data/types';
+import type { ShareCard } from '../data/types';
 import { CollectibleCard } from './collectible-card';
 
 const Offscreen = styled.div`
@@ -12,7 +12,7 @@ const Offscreen = styled.div`
 `;
 
 type CardExportProps = {
-  operator: OperatorStats;
+  operator: ShareCard;
   exportRef: RefObject<HTMLDivElement>;
 };
 

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import styled from 'styled-components';
 import { COPY } from '../copy';
-import type { OperatorStats } from '../data/types';
+import type { ShareCard } from '../data/types';
 import { StoryTitle, gradientText, storyBackground } from '../story/styles';
 import { CollectibleCard } from './collectible-card';
 
@@ -32,7 +32,7 @@ const Title = styled(StoryTitle)`
 `;
 
 export const OgImage: FC<{
-  operator: OperatorStats;
+  operator: ShareCard;
   variant?: 'stats' | 'tagline';
 }> = ({ operator, variant = 'stats' }) => (
   <Root data-testid="wrappedOgImage">

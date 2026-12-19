@@ -152,10 +152,15 @@ The card shows the identity art and title, an ICS / IDVTC badge if any, plus onl
 
 **Download** saves the card as `csm-wrapped-2026-<identity>.png` (no operator id).
 
-The share link `/wrapped-2026/share/<token>` is a public, server-rendered page with the operator's card and per-operator meta: title `<Identity> · CSM Wrapped 2026` and the top 3 stats as description. It carries no operator id: `<token>` is `base64url(HMAC-SHA256(WRAPPED_SHARE_SECRET, "<MODULE>:<id>"))` cut to 16 chars, resolved server-side through a map built from the stats file. `/api/wrapped` returns it as `shareToken` (null for unknown operators or when the secret is unset, in which case the copy-link button is hidden and X/native share go out without a link). Unknown, malformed or secret-less requests get 404; the old `/share/<module>/<id>` route is gone.
+The share link `/wrapped-2026/share/<token>` is a public, server-rendered page with the card and per-card meta: title `<Identity> · CSM Wrapped 2026` and the top 3 stats as description. `<token>` is an 8-char hash of exactly the card fields: identity, operator type, days validated, ETH earned (truncated to 4 decimals; below 0.0001 ETH kept as "<0.0001"), average performance, blocks proposed, keys uploaded. There is no secret, operator id or module in it. The server only checks that a card with that hash exists in stats.json and never resolves the link to an operator.
 
-`WRAPPED_SHARE_SECRET` is a server-only env var with no fallback; changing it invalidates all issued links.
+- Identical cards share a link
+- Unknown or malformed tokens get 404; the old `/share/<module>/<id>` route is gone
+- Regenerating stats.json breaks the links of operators whose card changed
+- `/api/wrapped` returns the token as `shareToken` (null for unknown operators; the copy-link button is then hidden and X/native share go out without a link)
+
+The stats themselves can still be matched against public data, so the link is unbound from the operator id but not anonymous.
 
 ### OG images
 
-`WRAPPED_2026_OG_BASE` in `consts/wrapped.ts` is `null` for now, so previews use the per-identity fallback. When per-operator images return, the renderer must name them `{token}.png`; get tokens from a local `/api/wrapped?module=&id=` with the same `WRAPPED_SHARE_SECRET` in `.env.local`. Render input stays `/test/wrapped-2026?view=og&module=&id=`. Bump `OG_IMAGE_VERSION` when images change (X caches by URL).
+`WRAPPED_2026_OG_BASE` in `consts/wrapped.ts` is `null` for now, so previews use the per-identity fallback. When per-operator images return, the renderer must name them `{token}.png`; get tokens from a local `/api/wrapped?module=&id=` (no secret needed). Operators with identical cards share a token, so one image per distinct token is enough. Render input stays `/test/wrapped-2026?view=og&module=&id=`. Bump `OG_IMAGE_VERSION` when images change (X caches by URL).

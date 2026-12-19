@@ -4,7 +4,6 @@ import { cardArtUrls } from 'features/wrapped-2026/story/preload-art';
 import type { GetServerSideProps } from 'next';
 import type { FC } from 'react';
 import { useShowRule } from 'shared/hooks';
-import { getServerConfig } from 'utilsApi/server-config';
 import {
   buildShareProps,
   type ShareParams,
@@ -12,12 +11,12 @@ import {
 } from 'utilsApi/wrapped-2026/share-props';
 import { wrappedStats } from 'utilsApi/wrapped-2026/stats-file';
 
-const Page: FC<SharePageProps> = ({ operator }) => {
+const Page: FC<SharePageProps> = ({ card }) => {
   const check = useShowRule();
   const hasOwnStory =
     check('IS_NODE_OPERATOR') && check('IS_MAINNET') && check('IS_CSM_FAMILY');
 
-  return <WrappedShareView operator={operator} hasOwnStory={hasOwnStory} />;
+  return <WrappedShareView card={card} hasOwnStory={hasOwnStory} />;
 };
 
 export default Page;
@@ -27,14 +26,9 @@ export const getServerSideProps: GetServerSideProps<
   ShareParams
 > = async ({ params }) => {
   if (isModuleCM) return { notFound: true };
-  const props = buildShareProps(
-    wrappedStats,
-    getServerConfig().wrappedShareSecret,
-    params ?? {},
-    moduleMeta.host,
-  );
+  const props = buildShareProps(wrappedStats, params ?? {}, moduleMeta.host);
   if (!props) return { notFound: true };
-  const { identity, operatorType } = props.operator;
+  const { identity, operatorType } = props.card;
   return {
     props: { ...props, preloadImages: cardArtUrls(identity, operatorType) },
   };

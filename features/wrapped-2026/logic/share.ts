@@ -3,7 +3,7 @@ import { COPY, IDENTITY_COPY } from '../copy';
 import {
   WRAPPED_MODULES,
   type Identity,
-  type OperatorStats,
+  type ShareCard,
   type WrappedModule,
 } from '../data/types';
 import { formatBp, formatCount, formatEth } from './format';
@@ -21,7 +21,7 @@ export const buildTweetUrl = (text: string, url?: string) => {
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}${urlParam}`;
 };
 
-export const shareStats = (operator: OperatorStats): string[] =>
+export const shareStats = (operator: ShareCard): string[] =>
   [
     operator.activeDays > 0 &&
       formatCount(operator.activeDays, COPY.card.daysValidated),
@@ -35,10 +35,10 @@ export const shareStats = (operator: OperatorStats): string[] =>
       formatCount(operator.keysUploaded, COPY.tweet.keysUploaded),
   ].filter((s): s is string => !!s);
 
-export const topShareStats = (operator: OperatorStats): string[] =>
+export const topShareStats = (operator: ShareCard): string[] =>
   shareStats(operator).slice(0, 3);
 
-export const buildTweetText = (operator: OperatorStats): string =>
+export const buildTweetText = (operator: ShareCard): string =>
   `${COPY.tweet.prefix}: ${IDENTITY_COPY[operator.identity].title}. ${topShareStats(operator).join(', ')}`;
 
 export const buildCardFileName = (identity: Identity) =>

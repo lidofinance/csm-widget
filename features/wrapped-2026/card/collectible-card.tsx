@@ -2,7 +2,7 @@ import { CSSProperties, forwardRef } from 'react';
 import styled, { css } from 'styled-components';
 import { CARD_DROP, CARD_LAYERS, IDENTITY_ART } from '../assets';
 import { COPY, IDENTITY_COPY } from '../copy';
-import type { OperatorStats } from '../data/types';
+import type { ShareCard } from '../data/types';
 import { cardFields } from '../logic/card-fields';
 import { CARD_THEMES, CARD_TITLE_SIZES } from './card-themes';
 
@@ -170,7 +170,7 @@ const place = ([left, top, width, height]: Box): CSSProperties => ({
 });
 
 type CollectibleCardProps = {
-  operator: OperatorStats;
+  operator: ShareCard;
   variant?: 'stats' | 'tagline';
   className?: string;
 };
