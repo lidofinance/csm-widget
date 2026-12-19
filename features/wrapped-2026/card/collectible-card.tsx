@@ -97,7 +97,7 @@ const Metrics = styled.div`
   top: 380.77px;
   height: 68px;
   display: flex;
-  padding: 11.9px 10.8px 0;
+  padding-top: 10.8px;
 `;
 
 const TaglineBox = styled.div`
@@ -123,19 +123,16 @@ const Cell = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-left: 9.7px;
 
-  & + & {
-    padding-left: 9px;
-
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: -2px;
-      width: 1px;
-      height: 39px;
-      background: rgba(189, 203, 255, 0.31);
-    }
+  & + &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2.16px;
+    width: 1px;
+    height: 39px;
+    background: rgba(189, 203, 255, 0.31);
   }
 `;
 

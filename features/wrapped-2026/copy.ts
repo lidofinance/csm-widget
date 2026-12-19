@@ -101,8 +101,11 @@ export const COPY = {
     keysManaged: 'Keys managed',
   },
   share: {
-    cta: 'Open CSM',
-    ownCta: 'See your Wrapped', // not in Figma: confirm with design
+    title: "One operator's 2026, wrapped.",
+    text: 'Every CSM operator has a 2026 story. Connect your wallet to see yours',
+    ownText: 'Your 2026 story is ready',
+    cta: 'Try it yourself',
+    ownCta: 'See your Wrapped',
     copyLink: 'Copy link',
   },
   tweet: {

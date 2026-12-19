@@ -171,7 +171,7 @@ const roundButton = css`
   }
 `;
 
-export const PillButton = styled.button`
+export const pillButton = css`
   ${roundButton}
   gap: 8px;
   height: 48px;
@@ -199,6 +199,10 @@ export const PillButton = styled.button`
     width: auto;
     height: 46px;
   }
+`;
+
+export const PillButton = styled.button`
+  ${pillButton}
 `;
 
 export const CircleButton = styled.button`
