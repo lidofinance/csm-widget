@@ -3,7 +3,6 @@ import { plural } from 'utils/plural';
 import { CHAPTER_ART } from '../assets';
 import { COPY } from '../copy';
 import { formatInt } from '../logic/format';
-import { StoryNav } from '../story/story-nav';
 import { StoryTitle } from '../story/styles';
 import { ChapterLayout } from './chapter-layout';
 import { MetricPair } from './metric';
@@ -14,7 +13,7 @@ export const JourneyChapter: FC<ChapterProps> = ({ operator }) => {
   const queueDays = operator.queueDays ?? 0;
 
   return (
-    <ChapterLayout art={CHAPTER_ART.journey} staggerSecond nav={<StoryNav />}>
+    <ChapterLayout art={CHAPTER_ART.journey} staggerSecond>
       <StoryTitle>{COPY.journey.title}</StoryTitle>
       <MetricPair
         metrics={[

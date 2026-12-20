@@ -1,7 +1,6 @@
 import { createHash } from 'crypto';
 import {
   WRAPPED_MODULES,
-  type OperatorStats,
   type ShareCard,
   type WrappedFile,
 } from 'features/wrapped-2026/data/types';
@@ -16,7 +15,7 @@ const normalizeRewards = (rewardsWei: string): string => {
   return ((wei / WEI_PER_UNIT) * WEI_PER_UNIT).toString();
 };
 
-export const toShareCard = (source: OperatorStats | ShareCard): ShareCard => ({
+export const toShareCard = (source: ShareCard): ShareCard => ({
   identity: source.identity,
   operatorType: source.operatorType,
   activeDays: source.activeDays,
@@ -26,8 +25,7 @@ export const toShareCard = (source: OperatorStats | ShareCard): ShareCard => ({
   keysUploaded: source.keysUploaded,
 });
 
-export const buildShareToken = (source: OperatorStats | ShareCard): string => {
-  const card = toShareCard(source);
+const hashCard = (card: ShareCard): string => {
   // label and field order are the link format: changing them breaks issued links
   const input = `wrapped-2026-card:${JSON.stringify([
     card.identity,
@@ -44,12 +42,15 @@ export const buildShareToken = (source: OperatorStats | ShareCard): string => {
     .slice(0, TOKEN_LENGTH);
 };
 
+export const buildShareToken = (source: ShareCard): string =>
+  hashCard(toShareCard(source));
+
 export const buildCardMap = (file: WrappedFile): Map<string, ShareCard> => {
   const map = new Map<string, ShareCard>();
   for (const moduleName of WRAPPED_MODULES)
     for (const operator of Object.values(file.operators[moduleName])) {
       const card = toShareCard(operator);
-      const token = buildShareToken(card);
+      const token = hashCard(card);
       const existing = map.get(token);
       if (existing && JSON.stringify(existing) !== JSON.stringify(card))
         throw new Error('Wrapped share token collision');

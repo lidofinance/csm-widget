@@ -97,7 +97,7 @@ export const idleLight = keyframes`
 export const PlaybackClockContext = createContext<PlaybackClock | null>(null);
 
 // Passed to count-up callbacks when motion is reduced or no clock is mounted.
-export const FINISHED_MS = 1e9;
+const FINISHED_MS = 1e9;
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 

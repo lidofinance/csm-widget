@@ -1,7 +1,6 @@
 import { FC } from 'react';
 import { COPY } from '../copy';
 import { formatBp, monthName } from '../logic/format';
-import { StoryNav } from '../story/story-nav';
 import { StoryTitle } from '../story/styles';
 import { CalendarRing } from './calendar-ring';
 import { ChapterLayout } from './chapter-layout';
@@ -14,11 +13,7 @@ export const PerformanceChapter: FC<ChapterProps> = ({ operator }) => {
     bestMonth !== null ? monthlyPerformanceBp[bestMonth - 1] : null;
 
   return (
-    <ChapterLayout
-      artNode={<CalendarRing />}
-      artEffect="ring"
-      nav={<StoryNav />}
-    >
+    <ChapterLayout artNode={<CalendarRing />} artEffect="ring">
       <StoryTitle>{COPY.performance.title}</StoryTitle>
       <MetricPair
         stacked

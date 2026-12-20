@@ -2,7 +2,6 @@ import { FC } from 'react';
 import { TYPE_ART } from '../assets';
 import { TYPE_COPY } from '../copy';
 import { formatInt, formatRate } from '../logic/format';
-import { StoryNav } from '../story/story-nav';
 import { StoryTitle } from '../story/styles';
 import { ChapterLayout } from './chapter-layout';
 import { MetricPair } from './metric';
@@ -14,7 +13,7 @@ export const TypeChapter: FC<ChapterProps> = ({ network, operator }) => {
   const { operators, acceptanceRatePct } = network[type];
 
   return (
-    <ChapterLayout art={TYPE_ART[type]} artEffect="emblem" nav={<StoryNav />}>
+    <ChapterLayout art={TYPE_ART[type]} artEffect="emblem">
       <StoryTitle>{TYPE_COPY[type].title}</StoryTitle>
       <MetricPair
         metrics={[

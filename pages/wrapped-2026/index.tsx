@@ -4,12 +4,8 @@ import { Gate, GateLoaded, Navigate } from 'shared/navigate';
 
 const Page = () => (
   <GateLoaded>
-    <Gate rule="IS_CSM_FAMILY" fallback={<Navigate path={PATH.HOME} />}>
-      <Gate rule="IS_MAINNET" fallback={<Navigate path={PATH.HOME} />}>
-        <Gate rule="IS_NODE_OPERATOR" fallback={<Navigate path={PATH.HOME} />}>
-          <Wrapped2026Page />
-        </Gate>
-      </Gate>
+    <Gate rule="HAS_WRAPPED_2026" fallback={<Navigate path={PATH.HOME} />}>
+      <Wrapped2026Page />
     </Gate>
   </GateLoaded>
 );

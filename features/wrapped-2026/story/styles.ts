@@ -43,7 +43,7 @@ export const storyBackground = css`
 `;
 
 export const STORY_W = 1000;
-export const STORY_H = 750;
+const STORY_H = 750;
 const STORY_MIN_W = 640;
 // header 82 + main margin 8 + empty heading margin 32
 const STORY_TOP_CHROME = 122;

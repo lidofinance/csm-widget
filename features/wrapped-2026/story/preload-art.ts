@@ -33,9 +33,7 @@ export const cardArtUrls = (
   return urls;
 };
 
-export const storyArtUrls = (
-  data: WrappedApiResponse | undefined,
-): string[] => {
+const storyArtUrls = (data: WrappedApiResponse | undefined): string[] => {
   const urls = [CHAPTER_ART.cover.src, COVER_SPARKLE, YEAR_OUTLINE];
   const operator = data?.operator;
 

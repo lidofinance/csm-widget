@@ -16,6 +16,7 @@ import {
   ringIn,
   rise,
 } from '../story/motion';
+import { StoryNav } from '../story/story-nav';
 import { MetricLabel, MetricValue, StoryTitle } from '../story/styles';
 
 export type LayoutVariant = 'default' | 'centered' | 'tall';
@@ -174,7 +175,7 @@ type ChapterLayoutProps = {
   art?: StaticImageData;
   artNode?: ReactNode;
   children: ReactNode;
-  nav: ReactNode;
+  nav?: ReactNode;
   variant?: LayoutVariant;
   artEffect?: ArtEffect;
   staggerSecond?: boolean;
@@ -184,7 +185,7 @@ export const ChapterLayout: FC<ChapterLayoutProps> = ({
   art,
   artNode,
   children,
-  nav,
+  nav = <StoryNav />,
   variant = 'default',
   artEffect,
   staggerSecond = false,

@@ -6,15 +6,13 @@ import type { FC } from 'react';
 import { useShowRule } from 'shared/hooks';
 import {
   buildShareProps,
-  type ShareParams,
   type SharePageProps,
 } from 'utilsApi/wrapped-2026/share-props';
 import { wrappedStats } from 'utilsApi/wrapped-2026/stats-file';
 
 const Page: FC<SharePageProps> = ({ card }) => {
   const check = useShowRule();
-  const hasOwnStory =
-    check('IS_NODE_OPERATOR') && check('IS_MAINNET') && check('IS_CSM_FAMILY');
+  const hasOwnStory = check('HAS_WRAPPED_2026');
 
   return <WrappedShareView card={card} hasOwnStory={hasOwnStory} />;
 };
@@ -23,10 +21,10 @@ export default Page;
 
 export const getServerSideProps: GetServerSideProps<
   SharePageProps & { preloadImages: string[] },
-  ShareParams
+  { token: string }
 > = async ({ params }) => {
   if (isModuleCM) return { notFound: true };
-  const props = buildShareProps(wrappedStats, params ?? {}, moduleMeta.host);
+  const props = buildShareProps(wrappedStats, params?.token, moduleMeta.host);
   if (!props) return { notFound: true };
   const { identity, operatorType } = props.card;
   return {

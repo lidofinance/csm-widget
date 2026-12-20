@@ -4,8 +4,6 @@ import { buildShareMeta } from 'features/wrapped-2026/logic/share-meta';
 import type { PageMeta } from 'types';
 import { resolveShareCard } from './share-token';
 
-export type ShareParams = { token: string };
-
 export type SharePageProps = {
   card: ShareCard;
   meta: PageMeta;
@@ -13,16 +11,16 @@ export type SharePageProps = {
 
 export const buildShareProps = (
   file: WrappedFile,
-  params: Partial<ShareParams>,
+  token: unknown,
   host: string,
 ): SharePageProps | null => {
-  const card = resolveShareCard(file, params.token);
-  if (!card || !params.token) return null;
+  const card = resolveShareCard(file, token);
+  if (!card || typeof token !== 'string') return null;
   return {
     card,
     meta: buildShareMeta(card, {
       host,
-      token: params.token,
+      token,
       ogBase: WRAPPED_2026_OG_BASE,
     }),
   };

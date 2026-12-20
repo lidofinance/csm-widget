@@ -21,7 +21,7 @@ export const buildTweetUrl = (text: string, url?: string) => {
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}${urlParam}`;
 };
 
-export const shareStats = (operator: ShareCard): string[] =>
+const shareStats = (operator: ShareCard): string[] =>
   [
     operator.activeDays > 0 &&
       formatCount(operator.activeDays, COPY.card.daysValidated),

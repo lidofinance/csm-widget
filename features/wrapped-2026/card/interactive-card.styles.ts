@@ -14,7 +14,7 @@ const RETURN_EASE = 'cubic-bezier(.19, 1, .22, 1)';
 const SOFT_EASE = 'cubic-bezier(.2, .72, .24, 1)';
 
 export const CARD_W = 380;
-export const CARD_H = 475;
+const CARD_H = 475;
 export const REVEAL_MS = 600;
 const DEAL_MS = 970;
 
@@ -367,19 +367,12 @@ export const CloseupMount = styled.div`
   }
 `;
 
-export const HomeSlot = styled.div<{ $hidden: boolean; $width?: string }>`
+export const HomeSlot = styled.div<{ $hidden: boolean }>`
   visibility: ${({ $hidden }) => ($hidden ? 'hidden' : 'visible')};
-  ${({ $width }) =>
-    $width
-      ? css`
-          width: ${$width};
-        `
-      : css`
-          width: 404.4px;
+  width: 404.4px;
 
-          ${NAV_MOBILE_MEDIA} {
-            width: min(289.9px, calc(var(--story-h, 722px) * 0.41));
-            max-width: 100%;
-          }
-        `}
+  ${NAV_MOBILE_MEDIA} {
+    width: min(289.9px, calc(var(--story-h, 722px) * 0.41));
+    max-width: 100%;
+  }
 `;

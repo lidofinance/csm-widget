@@ -92,7 +92,7 @@ const TiltCard: FC<TiltCardProps> = ({
   const press = useRef<Press | null>(null);
   const suppressClick = useRef(false);
 
-  useScaleVar(targetRef, targetRef, '--scale', CARD_W);
+  useScaleVar(targetRef, '--scale', CARD_W);
 
   const clear = useCallback(() => {
     cancelAnimationFrame(frame.current);
@@ -232,7 +232,6 @@ const TiltCard: FC<TiltCardProps> = ({
 type CardStageProps = {
   operator: ShareCard;
   entrance?: EntranceKind;
-  slotWidth?: string;
 };
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
@@ -240,7 +239,6 @@ type Phase = 'closed' | 'opening' | 'open' | 'closing';
 export const CardStage: FC<CardStageProps> = ({
   operator,
   entrance = 'deal',
-  slotWidth,
 }) => {
   const reduced = usePrefersReducedMotion();
   const [entered, setEntered] = useState(entrance !== 'reveal');
@@ -357,7 +355,7 @@ export const CardStage: FC<CardStageProps> = ({
 
   return (
     <>
-      <HomeSlot $hidden={isOpen} $width={slotWidth}>
+      <HomeSlot $hidden={isOpen}>
         <TiltCard
           operator={operator}
           label="Take a closer look at the collectible"

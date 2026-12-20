@@ -4,7 +4,6 @@ import { NAV_MOBILE_MEDIA } from 'styles/constants';
 import { CHAPTER_ART } from '../assets';
 import { COPY } from '../copy';
 import { topBucket } from '../logic/chapters';
-import { StoryNav } from '../story/story-nav';
 import { StoryTitle } from '../story/styles';
 import { ChapterLayout } from './chapter-layout';
 import type { ChapterProps } from './types';
@@ -33,7 +32,7 @@ export const TopChapter: FC<ChapterProps> = ({ operator }) => {
   if (bucket === null) return null;
 
   return (
-    <ChapterLayout art={CHAPTER_ART.top} artEffect="crystal" nav={<StoryNav />}>
+    <ChapterLayout art={CHAPTER_ART.top} artEffect="crystal">
       <StoryTitle $size={56}>
         {COPY.top.titleLead} <Accent>{COPY.top.title(bucket)}</Accent>
       </StoryTitle>

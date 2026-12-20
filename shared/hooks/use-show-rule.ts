@@ -66,7 +66,8 @@ export type ShowRule =
   | 'IS_CM'
   | 'CAN_TOGGLE_TOP_UP'
   | 'IS_IDVTC'
-  | 'IS_WRAPPED_2026_VISIBLE';
+  | 'IS_WRAPPED_2026_VISIBLE'
+  | 'HAS_WRAPPED_2026';
 
 export type ShowFlags = Record<ShowRule, boolean>;
 
@@ -190,6 +191,8 @@ export const useShowFlags = (): ShowFlags => {
       ['CAN_TOGGLE_TOP_UP']: module === MODULE_NAME.CM && !!topUpSupported,
       ['IS_IDVTC']: isNodeOperator && operatorType === OPERATOR_TYPE.CSM_IDVTC,
       ['IS_WRAPPED_2026_VISIBLE']: isWrapped2026Visible(),
+      ['HAS_WRAPPED_2026']:
+        isNodeOperator && chainId === CHAINS.Mainnet && isCsmFamily,
     }),
     [
       chainId,

@@ -8,7 +8,7 @@ export const ScaledStoryFrame = forwardRef<
 >((props, ref) => {
   const viewportRef = useRef<HTMLDivElement>(null);
 
-  useScaleVar(viewportRef, viewportRef, '--story-scale', STORY_W);
+  useScaleVar(viewportRef, '--story-scale', STORY_W);
 
   return (
     <StoryViewport ref={viewportRef}>

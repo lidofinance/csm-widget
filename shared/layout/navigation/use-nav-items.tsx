@@ -157,7 +157,7 @@ const routes: Route[] = [
     name: 'Wrapped',
     path: PATH.WRAPPED_2026,
     icon: <GiftIcon />,
-    showRules: [['IS_NODE_OPERATOR', 'IS_MAINNET', 'IS_WRAPPED_2026_VISIBLE']],
+    showRules: [['HAS_WRAPPED_2026', 'IS_WRAPPED_2026_VISIBLE']],
     modules: CSM_FAMILY_MODULES,
     colored: true,
     matomoEvent: MATOMO_CLICK_EVENTS_TYPES.wrapped2026NavClick,

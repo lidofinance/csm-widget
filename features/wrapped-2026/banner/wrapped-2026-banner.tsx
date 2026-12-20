@@ -5,7 +5,7 @@ import { FC } from 'react';
 import { useShowRule } from 'shared/hooks';
 import { LocalLink } from 'shared/navigate';
 import styled from 'styled-components';
-import { BANNER_LOGO, YEAR_OUTLINE } from '../assets';
+import { BANNER_LOGO, YEAR_OUTLINE } from './banner-assets';
 import { COPY } from '../copy';
 import type { WrappedModule } from '../data/types';
 import { useWrappedStats } from '../data/use-wrapped-stats';
@@ -108,11 +108,7 @@ export const Wrapped2026Banner: FC = () => {
   const check = useShowRule();
   const { module } = useModule();
   const nodeOperatorId = useNodeOperatorId();
-  const visible =
-    check('IS_NODE_OPERATOR') &&
-    check('IS_MAINNET') &&
-    check('IS_CSM_FAMILY') &&
-    check('IS_WRAPPED_2026_VISIBLE');
+  const visible = check('HAS_WRAPPED_2026') && check('IS_WRAPPED_2026_VISIBLE');
   const { data } = useWrappedStats(
     visible ? (module as WrappedModule) : undefined,
     nodeOperatorId?.toString(),

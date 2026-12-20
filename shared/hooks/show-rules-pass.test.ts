@@ -4,6 +4,7 @@ describe('showRulesPass', () => {
   const flags = {
     IS_NODE_OPERATOR: false,
     IS_MAINNET: true,
+    HAS_WRAPPED_2026: false,
     IS_WRAPPED_2026_VISIBLE: true,
   };
   const check = (rule: string) => flags[rule as keyof typeof flags] ?? false;
@@ -12,12 +13,9 @@ describe('showRulesPass', () => {
     expect(showRulesPass(['IS_NODE_OPERATOR', 'IS_MAINNET'], check)).toBe(true);
   });
 
-  it('nested list is AND (wrapped nav item needs all three)', () => {
+  it('nested list is AND (wrapped nav item needs both)', () => {
     expect(
-      showRulesPass(
-        [['IS_NODE_OPERATOR', 'IS_MAINNET', 'IS_WRAPPED_2026_VISIBLE']],
-        check,
-      ),
+      showRulesPass([['HAS_WRAPPED_2026', 'IS_WRAPPED_2026_VISIBLE']], check),
     ).toBe(false);
   });
 

@@ -18,7 +18,7 @@ const token = buildShareToken(op);
 
 describe('share page props', () => {
   it('builds props with the card and meta only', () => {
-    const props = buildShareProps(file, { token }, HOST);
+    const props = buildShareProps(file, token, HOST);
     expect(props).toEqual({
       card: toShareCard(op),
       meta: buildShareMeta(toShareCard(op), {
@@ -39,12 +39,10 @@ describe('share page props', () => {
     ]);
   });
 
-  it.each([
-    [{ token: 'AAAAAAAA' }],
-    [{ token: 'short' }],
-    [{ token: 'toString' }],
-    [{}],
-  ])('returns null for %o', (params) => {
-    expect(buildShareProps(file, params, HOST)).toBeNull();
-  });
+  it.each([['AAAAAAAA'], ['short'], ['toString'], [undefined]])(
+    'returns null for %o',
+    (value) => {
+      expect(buildShareProps(file, value, HOST)).toBeNull();
+    },
+  );
 });

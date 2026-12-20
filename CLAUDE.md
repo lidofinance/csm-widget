@@ -149,7 +149,7 @@ Form conventions live in `features/CLAUDE.md`; e2e test conventions live in `tes
 - Module: `IS_CSM`, `IS_CM`
 - Wallet: `IS_CONNECTED_WALLET`, `IS_MAINNET`
 - Operator: `IS_NODE_OPERATOR`, `NOT_NODE_OPERATOR`, `HAS_MANAGER_ROLE`, `HAS_REWARDS_ROLE`, `HAS_OWNER_ROLE`
-- Features: `HAS_LOCKED_BOND`, `CAN_CREATE`, `CAN_CLAIM_ICS`
+- Features: `HAS_LOCKED_BOND`, `CAN_CREATE`, `CAN_CLAIM_ICS`, `HAS_WRAPPED_2026`
 
 Used in navigation items (`use-nav-items.tsx`), page guards, and conditional UI.
 

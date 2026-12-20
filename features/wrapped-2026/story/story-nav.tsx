@@ -25,18 +25,11 @@ const BackButton = styled(CircleButton)`
 `;
 
 type StoryNavProps = {
-  nextLabel?: string;
   showBack?: boolean;
-  onNext?: () => void;
   children?: ReactNode;
 };
 
-export const StoryNav: FC<StoryNavProps> = ({
-  nextLabel = COPY.next,
-  showBack = true,
-  onNext,
-  children,
-}) => {
+export const StoryNav: FC<StoryNavProps> = ({ showBack = true, children }) => {
   const { next, back } = useStoryActions();
 
   return (
@@ -47,8 +40,8 @@ export const StoryNav: FC<StoryNavProps> = ({
         </BackButton>
       )}
       {children ?? (
-        <PillButton type="button" onClick={onNext ?? next}>
-          {nextLabel}
+        <PillButton type="button" onClick={next}>
+          {COPY.next}
           <ArrowRight />
         </PillButton>
       )}

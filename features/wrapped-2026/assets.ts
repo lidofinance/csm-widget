@@ -31,8 +31,6 @@ import month12 from 'assets/wrapped-2026/ring/month-12.svg';
 import ringReflection from 'assets/wrapped-2026/ring/reflection.svg';
 import cardDrop from 'assets/wrapped-2026/card/drop.svg';
 import coverSparkle from 'assets/wrapped-2026/chapters/cover-sparkle.svg';
-import yearOutline from 'assets/wrapped-2026/year-2026-outline.svg';
-import bannerLogoImg from 'assets/wrapped-2026/banner-logo.webp';
 import cardBlockRomanticFoil from 'assets/wrapped-2026/card/block-romantic/foil.svg';
 import cardBlockRomanticRefraction from 'assets/wrapped-2026/card/block-romantic/refraction.svg';
 import cardBlockRomanticOrbitBack from 'assets/wrapped-2026/card/block-romantic/orbit-back.svg';
@@ -220,5 +218,4 @@ export const CARD_LAYERS: Record<Identity, CardLayers> = {
 
 export const CARD_DROP: string = cardDrop;
 export const COVER_SPARKLE: string = coverSparkle;
-export const YEAR_OUTLINE: string = yearOutline;
-export const BANNER_LOGO: StaticImageData = bannerLogoImg;
+export { YEAR_OUTLINE } from './banner/banner-assets';

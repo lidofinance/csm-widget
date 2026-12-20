@@ -2,14 +2,13 @@ import { FC } from 'react';
 import { CHAPTER_ART } from '../assets';
 import { COPY } from '../copy';
 import { formatEth, formatMultiplier } from '../logic/format';
-import { StoryNav } from '../story/story-nav';
 import { StoryTitle } from '../story/styles';
 import { ChapterLayout } from './chapter-layout';
 import { Metric } from './metric';
 import type { ChapterProps } from './types';
 
 export const EthChapter: FC<ChapterProps> = ({ operator }) => (
-  <ChapterLayout art={CHAPTER_ART.eth} artEffect="crystal" nav={<StoryNav />}>
+  <ChapterLayout art={CHAPTER_ART.eth} artEffect="crystal">
     <StoryTitle>{COPY.eth.title}</StoryTitle>
     <Metric
       size={100}
