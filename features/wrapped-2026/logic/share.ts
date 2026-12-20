@@ -16,10 +16,8 @@ export const parseModuleSlug = (slug: unknown): WrappedModule | null =>
 export const buildShareUrl = (origin: string, token: string) =>
   `${origin}${process.env.BASE_PATH ?? ''}${PATH.WRAPPED_2026_SHARE}/${token}`;
 
-export const buildTweetUrl = (text: string, url?: string) => {
-  const urlParam = url ? `&url=${encodeURIComponent(url)}` : '';
-  return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}${urlParam}`;
-};
+export const buildTweetUrl = (text: string, url: string) =>
+  `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 
 const shareStats = (operator: ShareCard): string[] =>
   [

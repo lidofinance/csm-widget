@@ -3,7 +3,7 @@ import DownloadIcon from 'assets/wrapped-2026/icons/download.svg?react';
 import LinkIcon from 'assets/wrapped-2026/icons/link.svg?react';
 import ReplayIcon from 'assets/wrapped-2026/icons/refresh.svg?react';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useCopyToClipboard } from 'shared/hooks';
 import { trackMatomoEvent } from 'utils';
 import { downloadBlob } from 'utils/download-blob';
@@ -18,6 +18,7 @@ import {
   buildTweetText,
   buildTweetUrl,
 } from '../logic/share';
+import { buildShareToken } from '../logic/share-token';
 import { useStoryActions } from '../story/story-actions';
 import { StoryNav } from '../story/story-nav';
 import { CircleButton, PillButton, StoryTitle } from '../story/styles';
@@ -25,18 +26,16 @@ import { ChapterLayout } from './chapter-layout';
 import { CardSlot } from './collectible-chapter.styles';
 import type { ChapterProps } from './types';
 
-export const CollectibleChapter: FC<ChapterProps> = ({
-  operator,
-  shareToken,
-}) => {
+export const CollectibleChapter: FC<ChapterProps> = ({ operator }) => {
   const { replay } = useStoryActions();
   const exportRef = useRef<HTMLDivElement>(null);
   const cardFile = useRef<File>();
   const [isExporting, setExporting] = useState(false);
-  const shareUrl = shareToken
-    ? buildShareUrl(window.location.origin, shareToken)
-    : undefined;
-  const copyLink = useCopyToClipboard(shareUrl ?? '');
+  const shareUrl = useMemo(
+    () => buildShareUrl(window.location.origin, buildShareToken(operator)),
+    [operator],
+  );
+  const copyLink = useCopyToClipboard(shareUrl);
   const fileName = buildCardFileName(operator.identity);
 
   // navigator.share needs the tap's user activation, so the file must exist before the tap
@@ -89,7 +88,7 @@ export const CollectibleChapter: FC<ChapterProps> = ({
       await navigator.share({
         files: [file],
         text,
-        ...(shareUrl && { url: shareUrl }),
+        url: shareUrl,
       });
     } catch (error) {
       if ((error as Error).name !== 'AbortError') openIntent();
@@ -122,15 +121,13 @@ export const CollectibleChapter: FC<ChapterProps> = ({
           >
             <DownloadIcon />
           </CircleButton>
-          {shareUrl && (
-            <CircleButton
-              type="button"
-              onClick={onCopyLink}
-              aria-label={COPY.share.copyLink}
-            >
-              <LinkIcon />
-            </CircleButton>
-          )}
+          <CircleButton
+            type="button"
+            onClick={onCopyLink}
+            aria-label={COPY.share.copyLink}
+          >
+            <LinkIcon />
+          </CircleButton>
           <CircleButton type="button" onClick={replay} aria-label="Replay">
             <ReplayIcon />
           </CircleButton>

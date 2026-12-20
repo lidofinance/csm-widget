@@ -6,7 +6,10 @@ import { buildShareMeta } from 'features/wrapped-2026/logic/share-meta';
 import { WRAPPED_2026_OG_BASE } from 'consts/wrapped';
 import { findScenario } from 'mock/wrapped-2026/scenarios';
 import { buildShareProps } from '../wrapped-2026/share-props';
-import { buildShareToken, toShareCard } from '../wrapped-2026/share-token';
+import {
+  buildShareToken,
+  toShareCard,
+} from 'features/wrapped-2026/logic/share-token';
 
 const op = findScenario('full-ics').data.operator as OperatorStats;
 const file = {

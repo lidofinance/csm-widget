@@ -3,7 +3,6 @@ import type {
   OperatorStats,
   WrappedFile,
 } from 'features/wrapped-2026/data/types';
-import { buildShareToken } from '../wrapped-2026/share-token';
 import { createWrappedHandler } from '../wrapped-2026/wrapped-handler';
 
 const OP = {
@@ -43,7 +42,6 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: OP,
-      shareToken: buildShareToken(OP),
     });
   });
 
@@ -52,7 +50,6 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: OP,
-      shareToken: buildShareToken(OP),
     });
   });
 
@@ -62,7 +59,6 @@ describe('GET /api/wrapped handler', () => {
     expect(res.json).toHaveBeenCalledWith({
       network: FILE.network,
       operator: null,
-      shareToken: null,
     });
   });
 

@@ -5,12 +5,8 @@ import type {
 } from 'features/wrapped-2026/data/types';
 import { cardFields } from 'features/wrapped-2026/logic/card-fields';
 import { topShareStats } from 'features/wrapped-2026/logic/share';
-import {
-  buildCardMap,
-  buildShareToken,
-  resolveShareCard,
-  toShareCard,
-} from '../wrapped-2026/share-token';
+import { buildShareToken } from 'features/wrapped-2026/logic/share-token';
+import { buildCardMap, resolveShareCard } from '../wrapped-2026/share-token';
 import { wrappedStats } from '../wrapped-2026/stats-file';
 
 const CARD: ShareCard = {
@@ -39,47 +35,6 @@ const fileOf = (...operators: OperatorStats[]): WrappedFile =>
       CSM_02: {},
     },
   }) as unknown as WrappedFile;
-
-describe('share token', () => {
-  const token = buildShareToken(CARD);
-
-  it('is deterministic, 8 url-safe chars', () => {
-    expect(token).toMatch(/^[A-Za-z0-9_-]{8}$/);
-    expect(buildShareToken({ ...CARD })).toBe(token);
-  });
-
-  it('matches the golden value', () => {
-    expect(token).toBe('4u8resHa');
-  });
-
-  it('ignores non-card fields and sub-unit wei remainder', () => {
-    expect(buildShareToken(operator({ strikes: 5, queueDays: 99 }))).toBe(
-      token,
-    );
-  });
-
-  it.each<Partial<ShareCard>>([
-    { identity: 'SLOT_SPOTTER' },
-    { operatorType: null },
-    { activeDays: 322 },
-    { rewardsWei: '1234600000000000000' },
-    { avgPerformanceBp: null },
-    { blocksProposed: 13 },
-    { keysUploaded: 481 },
-  ])('differs when %o changes', (patch) => {
-    expect(buildShareToken({ ...CARD, ...patch })).not.toBe(token);
-  });
-
-  it('toShareCard is idempotent and normalizes rewards', () => {
-    const once = toShareCard(operator());
-    expect(once.rewardsWei).toBe('1234500000000000000');
-    expect(toShareCard(once)).toEqual(once);
-    expect(toShareCard({ ...CARD, rewardsWei: '0' }).rewardsWei).toBe('0');
-    const dust = toShareCard({ ...CARD, rewardsWei: '5000000000000' });
-    expect(dust.rewardsWei).toBe('1');
-    expect(toShareCard(dust)).toEqual(dust);
-  });
-});
 
 describe('resolveShareCard', () => {
   const file = fileOf(operator(), operator({ rewardsWei: '5000000000000' }));

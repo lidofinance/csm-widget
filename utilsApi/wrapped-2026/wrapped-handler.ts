@@ -5,7 +5,6 @@ import {
   type WrappedFile,
   type WrappedModule,
 } from 'features/wrapped-2026/data/types';
-import { buildShareToken } from './share-token';
 import { findOperator, wrappedStats } from './stats-file';
 
 const ID_REGEX = /^\d{1,9}$/;
@@ -25,12 +24,10 @@ export const createWrappedHandler =
 
     const normalizedId = String(Number(id));
     const operator = findOperator(file, module, normalizedId);
-    const shareToken = operator ? buildShareToken(operator) : null;
 
     const body: WrappedApiResponse = {
       network: file.network,
       operator,
-      shareToken,
     };
     res.status(200).json(body);
   };

@@ -248,13 +248,7 @@ export const WrappedStory: FC<WrappedStoryProps> = ({
       );
     if (chapterId === 'no-data' || !data?.operator) return <NoDataChapter />;
     const Chapter = STAT_CHAPTERS[chapterId];
-    return (
-      <Chapter
-        network={data.network}
-        operator={data.operator}
-        shareToken={data.shareToken}
-      />
-    );
+    return <Chapter network={data.network} operator={data.operator} />;
   };
 
   return (

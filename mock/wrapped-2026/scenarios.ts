@@ -104,7 +104,6 @@ const scenario = (
   data: {
     network,
     operator,
-    shareToken: operator ? 'mock-share-token' : null,
   },
 });
 

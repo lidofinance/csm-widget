@@ -157,10 +157,10 @@ The share link `/wrapped-2026/share/<token>` is a public, server-rendered page w
 - Identical cards share a link
 - Unknown or malformed tokens get 404; the old `/share/<module>/<id>` route is gone
 - Regenerating stats.json breaks the links of operators whose card changed
-- `/api/wrapped` returns the token as `shareToken` (null for unknown operators; the copy-link button is then hidden and X/native share go out without a link)
+- The client derives the token from the operator stats (`buildShareToken`); `/api/wrapped` does not return it
 
 The stats themselves can still be matched against public data, so the link is unbound from the operator id but not anonymous.
 
 ### OG images
 
-`WRAPPED_2026_OG_BASE` in `consts/wrapped.ts` is `null` for now, so previews use the per-identity fallback. When per-operator images return, the renderer must name them `{token}.png`; get tokens from a local `/api/wrapped?module=&id=` (no secret needed). Operators with identical cards share a token, so one image per distinct token is enough. Render input stays `/test/wrapped-2026?view=og&module=&id=`. Bump `OG_IMAGE_VERSION` when images change (X caches by URL).
+Previews use `{WRAPPED_2026_OG_BASE}/{token}.png` when `WRAPPED_2026_OG_BASE` in `consts/wrapped.ts` is set, and the per-identity images in `public/wrapped-2026/og` when it is `null`. The renderer must name per-card images `{token}.png`; compute tokens with `buildShareToken` from the operator stats (`/api/wrapped?module=&id=` or stats.json; no secret needed). Operators with identical cards share a token, so one image per distinct token is enough. Render input stays `/test/wrapped-2026?view=og&module=&id=`. Bump `OG_IMAGE_VERSION` when images change (X caches by URL).

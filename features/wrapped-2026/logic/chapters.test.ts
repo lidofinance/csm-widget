@@ -5,7 +5,6 @@ import { buildChapters, topBucket } from './chapters';
 const full = findScenario('full-ics').data;
 const withOp = (patch: Partial<OperatorStats>): WrappedApiResponse => ({
   network: full.network,
-  shareToken: full.shareToken,
   operator: { ...(full.operator as OperatorStats), ...patch },
 });
 
@@ -53,7 +52,6 @@ describe('buildChapters', () => {
       buildChapters({
         network: full.network,
         operator: null,
-        shareToken: null,
       }),
     ).toEqual(['cover', 'no-data']);
   });

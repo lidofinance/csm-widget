@@ -86,10 +86,6 @@ describe('share helpers', () => {
     });
   });
 
-  it('buildTweetUrl omits url when absent', () => {
-    expect(buildTweetUrl('a b')).toBe('https://x.com/intent/tweet?text=a%20b');
-  });
-
   it('buildCardFileName is the kebab-case identity, no operator id', () => {
     expect(buildCardFileName('PROOF_OF_COOL')).toBe(
       'csm-wrapped-2026-proof-of-cool.png',
