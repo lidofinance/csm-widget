@@ -101,6 +101,46 @@ describe.each(['eth_call', 'eth_estimateGas'])('%s validation', (method) => {
   });
 });
 
+describe('Safe detection call', () => {
+  const getThreshold = '0xe75235b8';
+
+  it('passes getThreshold() to a non-allowlisted address', () => {
+    const { run, inc } = setup('eth_call');
+    expect(() =>
+      run([{ to: zeroAddress, data: getThreshold }, 'latest']),
+    ).not.toThrow();
+    expect(() =>
+      run([{ to: zeroAddress, data: getThreshold.toUpperCase() }]),
+    ).not.toThrow();
+    expect(inc).not.toHaveBeenCalled();
+  });
+
+  it('rejects getThreshold() with extra calldata', () => {
+    const { run } = setup('eth_call');
+    expect(() =>
+      run([{ to: zeroAddress, data: `${getThreshold}${'00'.repeat(32)}` }]),
+    ).toThrow(InvalidRequestError);
+  });
+
+  it('rejects getThreshold() with a state override', () => {
+    const { run } = setup('eth_call');
+    expect(() =>
+      run([
+        { to: zeroAddress, data: getThreshold },
+        'latest',
+        { [ALLOWED.toLowerCase()]: { stateDiff: {} } },
+      ]),
+    ).toThrow(InvalidRequestError);
+  });
+
+  it('rejects getThreshold() for eth_estimateGas', () => {
+    const { run } = setup('eth_estimateGas');
+    expect(() => run([{ to: zeroAddress, data: getThreshold }])).toThrow(
+      InvalidRequestError,
+    );
+  });
+});
+
 describe('eth_call state override validation', () => {
   const slot = '0x' + '01'.repeat(32);
 
