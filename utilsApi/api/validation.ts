@@ -76,6 +76,19 @@ const isErc6492DeploylessCall = (data: unknown) =>
   typeof data === 'string' &&
   data.toLowerCase().startsWith(ERC6492_VALIDATOR_BYTECODE);
 
+// Safe getThreshold(): csm-sdk probes the connected wallet with it to detect a Safe
+const SAFE_GET_THRESHOLD_CALLDATA = '0xe75235b8';
+
+const isSafeDetectionCall = (
+  method: string,
+  data: unknown,
+  stateOverride: unknown,
+) =>
+  method === 'eth_call' &&
+  stateOverride == null &&
+  typeof data === 'string' &&
+  data.toLowerCase() === SAFE_GET_THRESHOLD_CALLDATA;
+
 export const ethCallValidationFactory = (
   allowedAddress: Record<number, string[]>,
   method = 'eth_call',
@@ -110,7 +123,10 @@ export const ethCallValidationFactory = (
     }
 
     if (typeof to === 'string') {
-      if (!allowedCallAddressMap[chainId]?.has(to.toLowerCase())) {
+      if (
+        !allowedCallAddressMap[chainId]?.has(to.toLowerCase()) &&
+        !isSafeDetectionCall(method, data, stateOverride)
+      ) {
         rpcRequestBlocked.inc({ reason: `address not allowed for ${method}` });
         throw new InvalidRequestError(
           `Address ${to} is not allowed for ${method}`,
