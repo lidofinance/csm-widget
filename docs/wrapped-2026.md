@@ -127,17 +127,17 @@ Proposals are random, so a big operator naturally gets more blocks. To measure _
 3. **p** = P(X ≥ actual blocks) for X ~ Poisson(μ): the chance of doing at least this well by pure chance
 4. p ≤ 0.2 means the operator did better than ~80% of equally sized outcomes, i.e. "the blocks kept finding you". The ≥ 3 blocks floor avoids flagging a 1-validator operator that got 1–2 blocks
 
-### 2026 distribution (snapshot 2026-12-08)
+### 2026 distribution (snapshot 2026-12-21)
 
-| Identity        | CSM (559) | CSM_02 (31) |
+| Identity        | CSM (562) | CSM_02 (34) |
 | --------------- | --------- | ----------- |
-| Slot Spotter    | 168       | —           |
-| Epoch Optimist  | 107       | —           |
-| Key Multiplier  | 101       | 14          |
-| Block Whisperer | 68        | 1           |
-| Proof of Cool   | 40        | —           |
-| Block Romantic  | 38        | 1           |
-| Key Personality | 37        | 15          |
+| Slot Spotter    | 166       | —           |
+| Epoch Optimist  | 110       | —           |
+| Key Multiplier  | 102       | 15          |
+| Block Whisperer | 73        | 1           |
+| Proof of Cool   | 42        | —           |
+| Key Personality | 36        | 17          |
+| Block Romantic  | 33        | 1           |
 
 CSM_02 is new, so most of its operators land on the key-based identities.
 
