@@ -137,6 +137,12 @@ export const WRAPPED_SCENARIOS: WrappedScenario[] = [
     'CSM_02',
   ),
   scenario('no-blocks', 'No blocks', withIdentity('KEY_MULTIPLIER')),
+  scenario('perfect-performance', 'Perfect performance (100%)', {
+    ...FULL,
+    avgPerformanceBp: 10000,
+    monthlyPerformanceBp: Array.from({ length: 12 }, () => 10000),
+    bestMonth: 11,
+  }),
   scenario('dust', 'Dust rewards, no outperformance', {
     ...FULL,
     rewardsWei: '1',

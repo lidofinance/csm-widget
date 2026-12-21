@@ -257,7 +257,7 @@ export const MetricValue = styled.div<{ $size?: number }>`
   font-weight: 800;
   font-size: ${({ $size = 100 }) => $size}px;
   line-height: 1;
-  letter-spacing: -5.6px;
+  letter-spacing: -0.04em;
   ${gradientText}
 
   ${NAV_MOBILE_MEDIA} {
