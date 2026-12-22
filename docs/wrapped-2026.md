@@ -152,11 +152,11 @@ The card shows the identity art and title, an ICS / IDVTC badge if any, plus onl
 
 **Download** saves the card as `csm-wrapped-2026-<identity>.png` (no operator id).
 
-The share link `/wrapped-2026/share/<token>` is a public, server-rendered page with the card and per-card meta: title `<Identity> · CSM Wrapped 2026` and the top 3 stats as description. `<token>` is an 8-char hash of exactly the card fields: identity, operator type, days validated, ETH earned (truncated to 4 decimals; below 0.0001 ETH kept as "<0.0001"), average performance, blocks proposed, keys uploaded. There is no secret, operator id or module in it. The server only checks that a card with that hash exists in stats.json and never resolves the link to an operator.
+The share link `/wrapped-2026/share/<token>` is a public, server-rendered page with the card and per-card meta: title `<Identity> · CSM Wrapped 2026` and the top 3 stats as description. `<token>` is an 8-char hash of exactly the card fields: identity, operator type, days validated, ETH earned (truncated to 4 decimals; below 0.0001 ETH kept as "<0.0001"), average performance, blocks proposed, keys uploaded. There is no secret, operator id or module in it. The server only checks that a card with that hash exists in stats.json and never resolves the link to an operator. Tokens from earlier stats versions still resolve via archived card snapshots in `utilsApi/wrapped-2026/archive/` (`{ generatedAt, cards }`, listed in `ARCHIVE` in `utilsApi/wrapped-2026/share-token.ts`); the current stats win on a collision. Before replacing stats.json, add the outgoing file's snapshot to the archive.
 
 - Identical cards share a link
 - Unknown or malformed tokens get 404; the old `/share/<module>/<id>` route is gone
-- Regenerating stats.json breaks the links of operators whose card changed
+- Regenerating stats.json keeps old links working only if the outgoing file was archived first
 - The client derives the token from the operator stats (`buildShareToken`); `/api/wrapped` does not return it
 
 The stats themselves can still be matched against public data, so the link is unbound from the operator id but not anonymous.
