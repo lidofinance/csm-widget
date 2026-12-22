@@ -131,7 +131,7 @@ Note: "SM" = Staking Module (module-agnostic terminology for code shared between
 ### Development Notes
 
 - Next.js 15 pages router, SWC (no Babel), webpack. Dev entry is `yarn dev` (`node server.mjs`), not `next dev`
-- SPA shell: every page is static; `_app` renders the app only after mount and `router.isReady` (or on error pages), so `router.query` is filled on first render. No `getServerSideProps`, no `getInitialProps` on `_app` (kills static optimization). `pages/test/*` use `getTestProps` (`getStaticProps`, build-info gate)
+- SPA shell: every page is static except `pages/wrapped-2026/share/[token].tsx` (`getServerSideProps`, per-card OG meta); `_app` renders the app only after mount and `router.isReady` (or on error pages), so `router.query` is filled on first render. No other `getServerSideProps`, no `getInitialProps` on `_app` (kills static optimization). `pages/test/*` use `getTestProps` (`getStaticProps`, build-info gate)
 - SVG: `import Icon from 'x.svg?react'` for a component, `import url from 'x.svg'` for a URL string
 - Docker: DHI base images passed as build ARGs; the runner stage has no shell (no `RUN`, `sh`, `wget`, yarn). Local build without DHI access: README "Docker image"
 - Unit tests: vitest (`yarn test:unit`, globals, no setup file), `*.test.ts(x)` / `*.spec.ts(x)` next to the code; `tests/` is Playwright only
@@ -149,7 +149,7 @@ Form conventions live in `features/CLAUDE.md`; e2e test conventions live in `tes
 - Module: `IS_CSM`, `IS_CM`
 - Wallet: `IS_CONNECTED_WALLET`, `IS_MAINNET`
 - Operator: `IS_NODE_OPERATOR`, `NOT_NODE_OPERATOR`, `HAS_MANAGER_ROLE`, `HAS_REWARDS_ROLE`, `HAS_OWNER_ROLE`
-- Features: `HAS_LOCKED_BOND`, `CAN_CREATE`, `CAN_CLAIM_ICS`
+- Features: `HAS_LOCKED_BOND`, `CAN_CREATE`, `CAN_CLAIM_ICS`, `HAS_WRAPPED_2026`
 
 Used in navigation items (`use-nav-items.tsx`), page guards, and conditional UI.
 

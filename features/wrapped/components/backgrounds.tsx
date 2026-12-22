@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import bgOutro from 'assets/wrapped/outro.svg';
 import { FC } from 'react';
 
-export type SlideVariant = 'outro' | 'wrap';
+export type SlideVariant = 'outro';
 
 const SlideImage = styled.img`
   position: absolute;

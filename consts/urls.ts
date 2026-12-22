@@ -69,7 +69,8 @@ export const PATH = {
 
   MY_OPERATORS: '/operators',
 
-  WRAPPED_SHARE: '/wrapped-2025/share',
+  WRAPPED_2026: '/wrapped-2026',
+  WRAPPED_2026_SHARE: '/wrapped-2026/share',
 
   QA_CONFIG: '/qa-config',
 } as const;

@@ -31,21 +31,3 @@ export const SlideWrapper = styled.div<{ $same?: boolean }>`
       `}
   }
 `;
-
-export const SlideContent = styled.div<{
-  $position?: 'center' | 'end' | 'start';
-}>`
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: ${({ $position = 'center' }) => $position};
-  text-align: center;
-  gap: 46px;
-
-  ${({ theme }) => theme.mediaQueries.md} {
-    gap: 30px;
-  }
-`;

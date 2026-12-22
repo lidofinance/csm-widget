@@ -8,3 +8,6 @@ export const CACHE_MIGALABS_RATE_HEADERS =
 export const CACHE_CL_HEADERS =
   'public, max-age=30, stale-if-error=1200, stale-while-revalidate=30';
 export const CACHE_NO_STORE_HEADERS = 'no-store, must-revalidate';
+
+export const CACHE_WRAPPED_HEADERS =
+  'public, max-age=3600, stale-if-error=86400, stale-while-revalidate=600';
