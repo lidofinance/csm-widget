@@ -59,10 +59,10 @@ Slides 2–10 autoplay (4–6 s each); Cover and Collectible wait for the user. 
 ### How each number is calculated
 
 **Days active** (`activeDays`)
-The union of all the operator's deposited validators' beacon-chain active spans (activation → exit), clipped to 2026 and to the snapshot, in days (225 epochs = 1 day, rounded). Overlapping validators don't add up: 10 validators active all year is still 365 days, not 3650.
+The union of all the operator's deposited validators' beacon-chain active spans (activation → exit) over the 365 days before the snapshot, in days (225 epochs = 1 day, rounded). Overlapping validators don't add up: 10 validators active the whole window is still 365 days, not 3650.
 
 **Keys uploaded** (`keysUploaded`)
-The number of `SigningKeyAdded` events in 2026 (by block timestamp). Gross count: keys removed later still count. The card labels it "Keys managed".
+The number of `SigningKeyAdded` events in 2026 (by block timestamp). Gross count: keys removed later still count. The card labels it "Keys added".
 
 **Blocks proposed / missed**
 Summed over the year frames from the oracle logs: `proposed = included proposals`, `missed = assigned − included`. Only "proposed" is shown, and "missed" feeds the identity.

@@ -11,7 +11,7 @@ describe('cardFields', () => {
       metrics: [
         { label: 'Avg. performance', value: '97.55%' },
         { label: 'Blocks proposed', value: '2' },
-        { label: 'Keys managed', value: '3' },
+        { label: 'Keys added', value: '3' },
       ],
     });
   });
@@ -19,7 +19,7 @@ describe('cardFields', () => {
   it('keys-only operator hides every zero or absent field', () => {
     expect(cardFields(op('keys-only'))).toEqual({
       summary: [],
-      metrics: [{ label: 'Keys managed', value: '2' }],
+      metrics: [{ label: 'Keys added', value: '2' }],
     });
   });
 

@@ -24,7 +24,7 @@ export const cardFields = (operator: ShareCard): CardFields => ({
         value: formatInt(operator.blocksProposed),
       },
       operator.keysUploaded > 0 && {
-        label: COPY.card.keysManaged,
+        label: COPY.card.keysAdded,
         value: formatInt(operator.keysUploaded),
       },
     ] as (CardMetric | false)[]
