@@ -192,7 +192,9 @@ export const useShowFlags = (): ShowFlags => {
       ['IS_IDVTC']: isNodeOperator && operatorType === OPERATOR_TYPE.CSM_IDVTC,
       ['IS_WRAPPED_2026_VISIBLE']: isWrapped2026Visible(),
       ['HAS_WRAPPED_2026']:
-        isNodeOperator && chainId === CHAINS.Mainnet && isCsmFamily,
+        isNodeOperator &&
+        chainId === CHAINS.Mainnet &&
+        module === MODULE_NAME.CSM,
     }),
     [
       chainId,
