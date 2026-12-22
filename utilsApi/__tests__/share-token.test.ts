@@ -19,6 +19,28 @@ const CARD: ShareCard = {
   keysUploaded: 480,
 };
 
+// real cards from archived stats: 2026-12-21 (not in 2026-12-08) and 2026-12-08 only
+const PREV_TOKEN = '-1WCcyLm';
+const PREV_CARD: ShareCard = {
+  identity: 'EPOCH_OPTIMIST',
+  operatorType: 'ICS',
+  activeDays: 355,
+  rewardsWei: '1322900000000000000',
+  avgPerformanceBp: 9887,
+  blocksProposed: 56,
+  keysUploaded: 0,
+};
+const FIRST_TOKEN = '--RchzGg';
+const FIRST_CARD: ShareCard = {
+  identity: 'SLOT_SPOTTER',
+  operatorType: 'ICS',
+  activeDays: 342,
+  rewardsWei: '870000000000000000',
+  avgPerformanceBp: 9965,
+  blocksProposed: 33,
+  keysUploaded: 0,
+};
+
 const operator = (patch: Partial<OperatorStats> = {}) =>
   ({
     ...CARD,
@@ -65,6 +87,19 @@ describe('resolveShareCard', () => {
   it('rejects a forged card that is not in the file', () => {
     const forged = buildShareToken({ ...CARD, activeDays: 999 });
     expect(resolveShareCard(file, forged)).toBeNull();
+  });
+
+  it('rejects a forged card that is not in the archive either', () => {
+    const forged = buildShareToken({ ...PREV_CARD, activeDays: 1 });
+    expect(resolveShareCard(file, forged)).toBeNull();
+  });
+
+  it('resolves a token from the previous stats via the archive', () => {
+    expect(resolveShareCard(file, PREV_TOKEN)).toEqual(PREV_CARD);
+  });
+
+  it('resolves a token only present in the first stats via the archive', () => {
+    expect(resolveShareCard(file, FIRST_TOKEN)).toEqual(FIRST_CARD);
   });
 
   it('dedupes identical cards', () => {

@@ -1,0 +1,5063 @@
+{
+  "generatedAt": "2026-12-08T21:23:35.000Z",
+  "cards": [
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9965,
+      "blocksProposed": 33,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "732100000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 21,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "15900000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 2,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 20,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 88,
+      "rewardsWei": "6300000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 1,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 329,
+      "rewardsWei": "1155600000000000000",
+      "avgPerformanceBp": 9980,
+      "blocksProposed": 49,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 4,
+      "rewardsWei": "10000000000000000",
+      "avgPerformanceBp": 9926,
+      "blocksProposed": 0,
+      "keysUploaded": 110
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 132,
+      "rewardsWei": "9900000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1240900000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 67,
+      "keysUploaded": 34
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "1015300000000000000",
+      "avgPerformanceBp": 9966,
+      "blocksProposed": 56,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 303,
+      "rewardsWei": "26800000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 91,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 6516,
+      "blocksProposed": 1,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "1000000000000000",
+      "avgPerformanceBp": 9818,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 166,
+      "rewardsWei": "719200000000000000",
+      "avgPerformanceBp": 9986,
+      "blocksProposed": 44,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 173,
+      "rewardsWei": "24000000000000000",
+      "avgPerformanceBp": 9616,
+      "blocksProposed": 5,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 87,
+      "rewardsWei": "968100000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 53,
+      "keysUploaded": 347
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "857500000000000000",
+      "avgPerformanceBp": 9955,
+      "blocksProposed": 30,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "924000000000000000",
+      "avgPerformanceBp": 9881,
+      "blocksProposed": 44,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1050700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 50,
+      "keysUploaded": 34
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 326,
+      "rewardsWei": "515900000000000000",
+      "avgPerformanceBp": 9949,
+      "blocksProposed": 12,
+      "keysUploaded": 12
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 46,
+      "rewardsWei": "2900000000000000",
+      "avgPerformanceBp": 9965,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 330,
+      "rewardsWei": "233400000000000000",
+      "avgPerformanceBp": 9809,
+      "blocksProposed": 10,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 30,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 16,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "1100000000000000",
+      "avgPerformanceBp": 9983,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9961,
+      "blocksProposed": 28,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "410600000000000000",
+      "avgPerformanceBp": 9986,
+      "blocksProposed": 25,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 188,
+      "rewardsWei": "136800000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "28765100000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 1837,
+      "keysUploaded": 1189
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 287,
+      "rewardsWei": "2359300000000000000",
+      "avgPerformanceBp": 9961,
+      "blocksProposed": 150,
+      "keysUploaded": 29
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 271,
+      "rewardsWei": "320700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 12,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2220900000000000000",
+      "avgPerformanceBp": 9941,
+      "blocksProposed": 142,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "217500000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 9,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "50100000000000000",
+      "avgPerformanceBp": 9924,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9973,
+      "blocksProposed": 32,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 61,
+      "rewardsWei": "2400000000000000",
+      "avgPerformanceBp": 6094,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 248,
+      "rewardsWei": "156500000000000000",
+      "avgPerformanceBp": 8639,
+      "blocksProposed": 4,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 308,
+      "rewardsWei": "149700000000000000",
+      "avgPerformanceBp": 9929,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "55651400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 3496,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1140400000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 49,
+      "keysUploaded": 48
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 124,
+      "rewardsWei": "86700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 5,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "63400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 136,
+      "rewardsWei": "10200000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 264,
+      "rewardsWei": "32100000000000000",
+      "avgPerformanceBp": 9942,
+      "blocksProposed": 1,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 143,
+      "rewardsWei": "881700000000000000",
+      "avgPerformanceBp": 9913,
+      "blocksProposed": 53,
+      "keysUploaded": 100
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9473,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "839200000000000000",
+      "avgPerformanceBp": 9979,
+      "blocksProposed": 32,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "596200000000000000",
+      "avgPerformanceBp": 9930,
+      "blocksProposed": 24,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9989,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9955,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "326200000000000000",
+      "avgPerformanceBp": 9939,
+      "blocksProposed": 13,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 22,
+      "rewardsWei": "43700000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 1,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "1808500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 118,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 145,
+      "rewardsWei": "189200000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 11,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "77300000000000000",
+      "avgPerformanceBp": 9427,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 283,
+      "rewardsWei": "27600000000000000",
+      "avgPerformanceBp": 8818,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "30100000000000000",
+      "avgPerformanceBp": 9892,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "64400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 7,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 248,
+      "rewardsWei": "16400000000000000",
+      "avgPerformanceBp": 9779,
+      "blocksProposed": 2,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "300000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 95,
+      "rewardsWei": "7800000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 4,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "793200000000000000",
+      "avgPerformanceBp": 9968,
+      "blocksProposed": 50,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 292,
+      "rewardsWei": "879500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 42,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1561200000000000000",
+      "avgPerformanceBp": 9903,
+      "blocksProposed": 70,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "392100000000000000",
+      "avgPerformanceBp": 9979,
+      "blocksProposed": 16,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 53,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9975,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 212,
+      "rewardsWei": "19800000000000000",
+      "avgPerformanceBp": 9837,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "356800000000000000",
+      "avgPerformanceBp": 9871,
+      "blocksProposed": 30,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "69900000000000000",
+      "avgPerformanceBp": 9913,
+      "blocksProposed": 3,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1301000000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 55,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "492000000000000000",
+      "avgPerformanceBp": 9907,
+      "blocksProposed": 20,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "793200000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 67,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 169,
+      "rewardsWei": "497500000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 17,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 132,
+      "rewardsWei": "55700000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 5,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 333,
+      "rewardsWei": "722700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 31,
+      "keysUploaded": 20
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 12,
+      "rewardsWei": "2100000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1155600000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 50,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "116800000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 6,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 196,
+      "rewardsWei": "41200000000000000",
+      "avgPerformanceBp": 9973,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "6300000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "254100000000000000",
+      "avgPerformanceBp": 9923,
+      "blocksProposed": 8,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "419900000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9897,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "5549700000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 360,
+      "keysUploaded": 76
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 37,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "36630600000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 2298,
+      "keysUploaded": 622
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "63600000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 206,
+      "rewardsWei": "835100000000000000",
+      "avgPerformanceBp": 9540,
+      "blocksProposed": 41,
+      "keysUploaded": 30
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "13600000000000000",
+      "avgPerformanceBp": 9807,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 30,
+      "rewardsWei": "1300000000000000",
+      "avgPerformanceBp": 9258,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "169700000000000000",
+      "avgPerformanceBp": 9863,
+      "blocksProposed": 8,
+      "keysUploaded": 15
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 130,
+      "rewardsWei": "9700000000000000",
+      "avgPerformanceBp": 9935,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 103,
+      "rewardsWei": "46900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 227,
+      "rewardsWei": "1153400000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 46,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 326,
+      "rewardsWei": "2108700000000000000",
+      "avgPerformanceBp": 9806,
+      "blocksProposed": 145,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 19,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2855500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 180,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1053200000000000000",
+      "avgPerformanceBp": 9971,
+      "blocksProposed": 39,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 52,
+      "rewardsWei": "74700000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 73,
+      "rewardsWei": "123000000000000000",
+      "avgPerformanceBp": 9514,
+      "blocksProposed": 7,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "4090500000000000000",
+      "avgPerformanceBp": 9927,
+      "blocksProposed": 211,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "310600000000000000",
+      "avgPerformanceBp": 9919,
+      "blocksProposed": 16,
+      "keysUploaded": 14
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 151,
+      "rewardsWei": "21600000000000000",
+      "avgPerformanceBp": 7039,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "26100000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "360700000000000000",
+      "avgPerformanceBp": 9980,
+      "blocksProposed": 21,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "26000000000000000",
+      "avgPerformanceBp": 9482,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1013200000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 50,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "36900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 2,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "125000000000000000",
+      "avgPerformanceBp": 9892,
+      "blocksProposed": 5,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "8042900000000000000",
+      "avgPerformanceBp": 9945,
+      "blocksProposed": 485,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "10400000000000000",
+      "avgPerformanceBp": 8790,
+      "blocksProposed": 1,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9972,
+      "blocksProposed": 5,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "32500000000000000",
+      "avgPerformanceBp": 8160,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 131,
+      "rewardsWei": "18300000000000000",
+      "avgPerformanceBp": 6836,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "5528800000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 316,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "500000000000000",
+      "avgPerformanceBp": 9909,
+      "blocksProposed": 0,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 268,
+      "rewardsWei": "26500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9961,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 16,
+      "rewardsWei": "100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "561000000000000000",
+      "avgPerformanceBp": 9927,
+      "blocksProposed": 32,
+      "keysUploaded": 30
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 69,
+      "rewardsWei": "22500000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 2,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "788900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 18,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "52594300000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 3231,
+      "keysUploaded": 2363
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": "ICS",
+      "activeDays": 143,
+      "rewardsWei": "16000000000000000",
+      "avgPerformanceBp": 9974,
+      "blocksProposed": 2,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1090400000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 38,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 38,
+      "rewardsWei": "42500000000000000",
+      "avgPerformanceBp": 9593,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "190300000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 9,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 74,
+      "rewardsWei": "26100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 43,
+      "rewardsWei": "29700000000000000",
+      "avgPerformanceBp": 9554,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 275,
+      "rewardsWei": "631000000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 34,
+      "keysUploaded": 31
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "38900000000000000",
+      "avgPerformanceBp": 9896,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 3,
+      "rewardsWei": "8200000000000000",
+      "avgPerformanceBp": 9976,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 145,
+      "rewardsWei": "295900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 15,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 295,
+      "rewardsWei": "45300000000000000",
+      "avgPerformanceBp": 9494,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9977,
+      "blocksProposed": 30,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "IDVTC",
+      "activeDays": 99,
+      "rewardsWei": "276700000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 18,
+      "keysUploaded": 40
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 17,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9979,
+      "blocksProposed": 35,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 292,
+      "rewardsWei": "42800000000000000",
+      "avgPerformanceBp": 9618,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1377700000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 58,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 325,
+      "rewardsWei": "865200000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9474,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 115,
+      "rewardsWei": "438600000000000000",
+      "avgPerformanceBp": 9989,
+      "blocksProposed": 17,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 222,
+      "rewardsWei": "118900000000000000",
+      "avgPerformanceBp": 9446,
+      "blocksProposed": 11,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 207,
+      "rewardsWei": "56600000000000000",
+      "avgPerformanceBp": 9968,
+      "blocksProposed": 6,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 69,
+      "rewardsWei": "32700000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 1,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 104,
+      "rewardsWei": "11800000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9982,
+      "blocksProposed": 40,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "21265300000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 1326,
+      "keysUploaded": 465
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "761900000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 30,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 31,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "526000000000000000",
+      "avgPerformanceBp": 9946,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 34,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9977,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "91300000000000000",
+      "avgPerformanceBp": 9837,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9974,
+      "blocksProposed": 7,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "2600000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 3,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "40900000000000000",
+      "avgPerformanceBp": 9570,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "920200000000000000",
+      "avgPerformanceBp": 9984,
+      "blocksProposed": 34,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "814400000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 24,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9858,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 190,
+      "rewardsWei": "52000000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 4,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9897,
+      "blocksProposed": 16,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 132,
+      "rewardsWei": "11600000000000000",
+      "avgPerformanceBp": 9560,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 202,
+      "rewardsWei": "36100000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 202,
+      "rewardsWei": "42200000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 7,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "561200000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "5220000000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 282,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "708300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 27,
+      "keysUploaded": 9
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 181,
+      "rewardsWei": "248400000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 12,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9476,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9375,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "5010800000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 325,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "1634000000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 97,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "444200000000000000",
+      "avgPerformanceBp": 9988,
+      "blocksProposed": 14,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "172100000000000000",
+      "avgPerformanceBp": 9944,
+      "blocksProposed": 6,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "50400000000000000",
+      "avgPerformanceBp": 9885,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "565400000000000000",
+      "avgPerformanceBp": 9788,
+      "blocksProposed": 18,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "15900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "271800000000000000",
+      "avgPerformanceBp": 9966,
+      "blocksProposed": 10,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "121700000000000000",
+      "avgPerformanceBp": 9894,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "6536600000000000000",
+      "avgPerformanceBp": 9974,
+      "blocksProposed": 419,
+      "keysUploaded": 54
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 113,
+      "rewardsWei": "116500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 6,
+      "keysUploaded": 14
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "3684300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 226,
+      "keysUploaded": 140
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 9,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 112,
+      "rewardsWei": "9400000000000000",
+      "avgPerformanceBp": 9897,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 186,
+      "rewardsWei": "118700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 10,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 301,
+      "rewardsWei": "3646900000000000000",
+      "avgPerformanceBp": 9952,
+      "blocksProposed": 259,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "1100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 23,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 27,
+      "rewardsWei": "3600000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "IDVTC",
+      "activeDays": 92,
+      "rewardsWei": "469300000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 28,
+      "keysUploaded": 77
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2092100000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 143,
+      "keysUploaded": 143
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1001500000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 39,
+      "keysUploaded": 14
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 249,
+      "rewardsWei": "37100000000000000",
+      "avgPerformanceBp": 9868,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "1000000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 171,
+      "rewardsWei": "1493600000000000000",
+      "avgPerformanceBp": 9692,
+      "blocksProposed": 95,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 128,
+      "rewardsWei": "2578700000000000000",
+      "avgPerformanceBp": 9991,
+      "blocksProposed": 160,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "8555800000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 487,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 140,
+      "rewardsWei": "221300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 19,
+      "keysUploaded": 21
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1123800000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 49,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "909600000000000000",
+      "avgPerformanceBp": 9983,
+      "blocksProposed": 34,
+      "keysUploaded": 12
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 3,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "198500000000000000",
+      "avgPerformanceBp": 9819,
+      "blocksProposed": 9,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 319,
+      "rewardsWei": "7841300000000000000",
+      "avgPerformanceBp": 9894,
+      "blocksProposed": 538,
+      "keysUploaded": 373
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 16,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "147600000000000000",
+      "avgPerformanceBp": 9890,
+      "blocksProposed": 6,
+      "keysUploaded": 8
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 20,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "6214800000000000000",
+      "avgPerformanceBp": 9939,
+      "blocksProposed": 378,
+      "keysUploaded": 30
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "875200000000000000",
+      "avgPerformanceBp": 9864,
+      "blocksProposed": 36,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "806600000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 69,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2005600000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 125,
+      "keysUploaded": 125
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 136,
+      "rewardsWei": "42900000000000000",
+      "avgPerformanceBp": 9984,
+      "blocksProposed": 2,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 132,
+      "rewardsWei": "9900000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1378800000000000000",
+      "avgPerformanceBp": 9975,
+      "blocksProposed": 64,
+      "keysUploaded": 31
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 296,
+      "rewardsWei": "56700000000000000",
+      "avgPerformanceBp": 9306,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "507600000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9964,
+      "blocksProposed": 5,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9961,
+      "blocksProposed": 23,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 16,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 7867,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 22,
+      "rewardsWei": "2600000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 0,
+      "keysUploaded": 15
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 75,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "1800000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "815600000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "3135600000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 189,
+      "keysUploaded": 156
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 4518,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2084700000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 120,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "761400000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 49,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2127200000000000000",
+      "avgPerformanceBp": 9984,
+      "blocksProposed": 100,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 111,
+      "rewardsWei": "87700000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 8,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "3109500000000000000",
+      "avgPerformanceBp": 9979,
+      "blocksProposed": 183,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9966,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "703100000000000000",
+      "avgPerformanceBp": 9909,
+      "blocksProposed": 23,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "793200000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 52,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 212,
+      "rewardsWei": "389000000000000000",
+      "avgPerformanceBp": 9973,
+      "blocksProposed": 17,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 2,
+      "rewardsWei": "5600000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "761400000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 46,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 85,
+      "rewardsWei": "2400000000000000",
+      "avgPerformanceBp": 5196,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2220900000000000000",
+      "avgPerformanceBp": 9942,
+      "blocksProposed": 134,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9986,
+      "blocksProposed": 32,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "128300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 10,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "635600000000000000",
+      "avgPerformanceBp": 9855,
+      "blocksProposed": 27,
+      "keysUploaded": 12
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 105,
+      "rewardsWei": "210000000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 16,
+      "keysUploaded": 23
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "IDVTC",
+      "activeDays": 342,
+      "rewardsWei": "365900000000000000",
+      "avgPerformanceBp": 9795,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 16,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 9126,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "165700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 6,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 39,
+      "rewardsWei": "8500000000000000",
+      "avgPerformanceBp": 9606,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "3869400000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 214,
+      "keysUploaded": 40
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "553100000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 17,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 329,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9946,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "7945400000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 455,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 81,
+      "rewardsWei": "29600000000000000",
+      "avgPerformanceBp": 9848,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "634500000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 35,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 9471,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 96,
+      "rewardsWei": "7800000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "15591100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 966,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 188,
+      "rewardsWei": "199600000000000000",
+      "avgPerformanceBp": 9831,
+      "blocksProposed": 9,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9896,
+      "blocksProposed": 17,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1182400000000000000",
+      "avgPerformanceBp": 9878,
+      "blocksProposed": 51,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 139,
+      "rewardsWei": "42100000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 6,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 22,
+      "rewardsWei": "1200000000000000",
+      "avgPerformanceBp": 9358,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 73,
+      "rewardsWei": "15700000000000000",
+      "avgPerformanceBp": 9911,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 190,
+      "rewardsWei": "33900000000000000",
+      "avgPerformanceBp": 9735,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 14,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 143,
+      "rewardsWei": "31400000000000000",
+      "avgPerformanceBp": 9972,
+      "blocksProposed": 2,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "546300000000000000",
+      "avgPerformanceBp": 9860,
+      "blocksProposed": 25,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "354300000000000000",
+      "avgPerformanceBp": 9959,
+      "blocksProposed": 28,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 159,
+      "rewardsWei": "86900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "163500000000000000",
+      "avgPerformanceBp": 9991,
+      "blocksProposed": 2,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1219000000000000000",
+      "avgPerformanceBp": 9890,
+      "blocksProposed": 51,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "175000000000000000",
+      "avgPerformanceBp": 9975,
+      "blocksProposed": 10,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 49,
+      "rewardsWei": "5400000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 0,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 108,
+      "rewardsWei": "33700000000000000",
+      "avgPerformanceBp": 9988,
+      "blocksProposed": 2,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1721400000000000000",
+      "avgPerformanceBp": 9978,
+      "blocksProposed": 104,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 248,
+      "rewardsWei": "52900000000000000",
+      "avgPerformanceBp": 9807,
+      "blocksProposed": 2,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 43,
+      "rewardsWei": "29700000000000000",
+      "avgPerformanceBp": 9554,
+      "blocksProposed": 5,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "9962600000000000000",
+      "avgPerformanceBp": 9961,
+      "blocksProposed": 615,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "337000000000000000",
+      "avgPerformanceBp": 9947,
+      "blocksProposed": 25,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "380600000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 13,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 145,
+      "rewardsWei": "287200000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 11,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 28,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "333200000000000000",
+      "avgPerformanceBp": 9984,
+      "blocksProposed": 12,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 43,
+      "rewardsWei": "29700000000000000",
+      "avgPerformanceBp": 9552,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9973,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 5,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "465400000000000000",
+      "avgPerformanceBp": 9973,
+      "blocksProposed": 20,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 139,
+      "rewardsWei": "79700000000000000",
+      "avgPerformanceBp": 9969,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 124,
+      "rewardsWei": "4609900000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 252,
+      "keysUploaded": 500
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "10715400000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 677,
+      "keysUploaded": 443
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "49400000000000000",
+      "avgPerformanceBp": 9767,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1103400000000000000",
+      "avgPerformanceBp": 9730,
+      "blocksProposed": 56,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 95,
+      "rewardsWei": "130400000000000000",
+      "avgPerformanceBp": 9933,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 190,
+      "rewardsWei": "89900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 4,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 22,
+      "rewardsWei": "700000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 0,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 311,
+      "rewardsWei": "621500000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 30,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "326200000000000000",
+      "avgPerformanceBp": 9981,
+      "blocksProposed": 7,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "594200000000000000",
+      "avgPerformanceBp": 9835,
+      "blocksProposed": 18,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "3771200000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 244,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9942,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "319100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 19,
+      "keysUploaded": 20
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 51,
+      "rewardsWei": "70700000000000000",
+      "avgPerformanceBp": 9948,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 103,
+      "rewardsWei": "94100000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "5093700000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 287,
+      "keysUploaded": 148
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "IDVTC",
+      "activeDays": 19,
+      "rewardsWei": "7300000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 20
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "113200000000000000",
+      "avgPerformanceBp": 9921,
+      "blocksProposed": 5,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 26,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "26700000000000000",
+      "avgPerformanceBp": 9501,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "163100000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 11,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 10,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "628600000000000000",
+      "avgPerformanceBp": 9748,
+      "blocksProposed": 19,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 1,
+      "rewardsWei": "100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 50,
+      "rewardsWei": "72100000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1263200000000000000",
+      "avgPerformanceBp": 9919,
+      "blocksProposed": 62,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "601900000000000000",
+      "avgPerformanceBp": 9981,
+      "blocksProposed": 21,
+      "keysUploaded": 9
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 22,
+      "rewardsWei": "2400000000000000",
+      "avgPerformanceBp": 9363,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "543700000000000000",
+      "avgPerformanceBp": 9981,
+      "blocksProposed": 19,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "489400000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 20,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9966,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "1000000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 22,
+      "rewardsWei": "300000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 0,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "1379500000000000000",
+      "avgPerformanceBp": 9934,
+      "blocksProposed": 73,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "175400000000000000",
+      "avgPerformanceBp": 9919,
+      "blocksProposed": 8,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 73,
+      "rewardsWei": "5600000000000000",
+      "avgPerformanceBp": 9844,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "474500000000000000",
+      "avgPerformanceBp": 9978,
+      "blocksProposed": 20,
+      "keysUploaded": 14
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "444100000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 33,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "572000000000000000",
+      "avgPerformanceBp": 9839,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 143,
+      "rewardsWei": "537900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 33,
+      "keysUploaded": 51
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1677000000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 100,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 104,
+      "rewardsWei": "207500000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 7,
+      "keysUploaded": 23
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "142900000000000000",
+      "avgPerformanceBp": 9861,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "661900000000000000",
+      "avgPerformanceBp": 9901,
+      "blocksProposed": 27,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 55,
+      "rewardsWei": "101700000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 4,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9989,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9986,
+      "blocksProposed": 25,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 244,
+      "rewardsWei": "518200000000000000",
+      "avgPerformanceBp": 9991,
+      "blocksProposed": 15,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1119900000000000000",
+      "avgPerformanceBp": 9977,
+      "blocksProposed": 42,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 44,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 8960,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 303,
+      "rewardsWei": "547200000000000000",
+      "avgPerformanceBp": 9832,
+      "blocksProposed": 26,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "791300000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 26,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 295,
+      "rewardsWei": "45300000000000000",
+      "avgPerformanceBp": 9494,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "190700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 9,
+      "keysUploaded": 12
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 21,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2436200000000000000",
+      "avgPerformanceBp": 9971,
+      "blocksProposed": 120,
+      "keysUploaded": 51
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 65,
+      "rewardsWei": "13800000000000000",
+      "avgPerformanceBp": 7166,
+      "blocksProposed": 5,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 18,
+      "rewardsWei": "400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "22300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "153100000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 5,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 188,
+      "rewardsWei": "63600000000000000",
+      "avgPerformanceBp": 9975,
+      "blocksProposed": 8,
+      "keysUploaded": 8
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 74,
+      "rewardsWei": "196000000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 9,
+      "keysUploaded": 77
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "983500000000000000",
+      "avgPerformanceBp": 9989,
+      "blocksProposed": 67,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 64,
+      "rewardsWei": "17400000000000000",
+      "avgPerformanceBp": 9928,
+      "blocksProposed": 1,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 286,
+      "rewardsWei": "27900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 111,
+      "rewardsWei": "10900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 69,
+      "rewardsWei": "8700000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 0,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "300600000000000000",
+      "avgPerformanceBp": 9991,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 271,
+      "rewardsWei": "202800000000000000",
+      "avgPerformanceBp": 9902,
+      "blocksProposed": 9,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "21458700000000000000",
+      "avgPerformanceBp": 9964,
+      "blocksProposed": 1289,
+      "keysUploaded": 864
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "173400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 8,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "647300000000000000",
+      "avgPerformanceBp": 9947,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "634500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 37,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "793200000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 46,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 99,
+      "rewardsWei": "12400000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 2,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "467600000000000000",
+      "avgPerformanceBp": 9869,
+      "blocksProposed": 12,
+      "keysUploaded": 24
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 155,
+      "rewardsWei": "186900000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "174000000000000000",
+      "avgPerformanceBp": 9924,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2685500000000000000",
+      "avgPerformanceBp": 9828,
+      "blocksProposed": 144,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 241,
+      "rewardsWei": "22685500000000000000",
+      "avgPerformanceBp": 9981,
+      "blocksProposed": 1424,
+      "keysUploaded": 1230
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 206,
+      "rewardsWei": "43300000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 1,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "815300000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 28,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "400000000000000",
+      "avgPerformanceBp": 9960,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "18500000000000000",
+      "avgPerformanceBp": 9740,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "575500000000000000",
+      "avgPerformanceBp": 9866,
+      "blocksProposed": 19,
+      "keysUploaded": 19
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "264200000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 13,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 23,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "5750200000000000000",
+      "avgPerformanceBp": 9965,
+      "blocksProposed": 331,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1312800000000000000",
+      "avgPerformanceBp": 9953,
+      "blocksProposed": 66,
+      "keysUploaded": 39
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": "IDVTC",
+      "activeDays": 16,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "74300000000000000",
+      "avgPerformanceBp": 9406,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 211,
+      "rewardsWei": "55500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 124,
+      "rewardsWei": "393400000000000000",
+      "avgPerformanceBp": 9952,
+      "blocksProposed": 22,
+      "keysUploaded": 32
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1285400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 58,
+      "keysUploaded": 45
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "3526800000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 206,
+      "keysUploaded": 39
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "808200000000000000",
+      "avgPerformanceBp": 9877,
+      "blocksProposed": 33,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "631200000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "807300000000000000",
+      "avgPerformanceBp": 9908,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "4000000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 7
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "288800000000000000",
+      "avgPerformanceBp": 9502,
+      "blocksProposed": 14,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": "ICS",
+      "activeDays": 72,
+      "rewardsWei": "8600000000000000",
+      "avgPerformanceBp": 9985,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "804800000000000000",
+      "avgPerformanceBp": 9582,
+      "blocksProposed": 32,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 9507,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 44,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 145,
+      "rewardsWei": "55100000000000000",
+      "avgPerformanceBp": 9950,
+      "blocksProposed": 5,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 37,
+      "rewardsWei": "15200000000000000",
+      "avgPerformanceBp": 9701,
+      "blocksProposed": 0,
+      "keysUploaded": 118
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "793200000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 39,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 44,
+      "rewardsWei": "1",
+      "avgPerformanceBp": 6605,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 31,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "761400000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 54,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 114,
+      "rewardsWei": "608800000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 40,
+      "keysUploaded": 160
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2900600000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 144,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 7,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "126900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 12,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "754600000000000000",
+      "avgPerformanceBp": 9936,
+      "blocksProposed": 26,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "3270400000000000000",
+      "avgPerformanceBp": 9779,
+      "blocksProposed": 194,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 313,
+      "rewardsWei": "1741000000000000000",
+      "avgPerformanceBp": 9876,
+      "blocksProposed": 93,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 23,
+      "rewardsWei": "3200000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 190,
+      "rewardsWei": "164700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 11,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2220900000000000000",
+      "avgPerformanceBp": 9942,
+      "blocksProposed": 135,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 13,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 90,
+      "rewardsWei": "14100000000000000",
+      "avgPerformanceBp": 7780,
+      "blocksProposed": 1,
+      "keysUploaded": 15
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 24,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 329,
+      "rewardsWei": "1077900000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 38,
+      "keysUploaded": 20
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1703400000000000000",
+      "avgPerformanceBp": 9974,
+      "blocksProposed": 77,
+      "keysUploaded": 27
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "158700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 8,
+      "keysUploaded": 20
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 43,
+      "rewardsWei": "29700000000000000",
+      "avgPerformanceBp": 9540,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 112,
+      "rewardsWei": "12700000000000000",
+      "avgPerformanceBp": 9910,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1288900000000000000",
+      "avgPerformanceBp": 9873,
+      "blocksProposed": 45,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 136,
+      "rewardsWei": "22100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9897,
+      "blocksProposed": 27,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 143,
+      "rewardsWei": "32500000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 2,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "11104900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 663,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "231900000000000000",
+      "avgPerformanceBp": 9621,
+      "blocksProposed": 15,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 44,
+      "rewardsWei": "4200000000000000",
+      "avgPerformanceBp": 9646,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 129,
+      "rewardsWei": "193900000000000000",
+      "avgPerformanceBp": 9971,
+      "blocksProposed": 12,
+      "keysUploaded": 15
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 35,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "137800000000000000",
+      "avgPerformanceBp": 9988,
+      "blocksProposed": 5,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 95,
+      "rewardsWei": "7700000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "223800000000000000",
+      "avgPerformanceBp": 9930,
+      "blocksProposed": 13,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 299,
+      "rewardsWei": "22000000000000000",
+      "avgPerformanceBp": 9122,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 34,
+      "rewardsWei": "1800000000000000",
+      "avgPerformanceBp": 9972,
+      "blocksProposed": 0,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2670200000000000000",
+      "avgPerformanceBp": 9974,
+      "blocksProposed": 160,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "317200000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 14,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "600000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "5764400000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 304,
+      "keysUploaded": 77
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9653,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "579100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 19,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "392400000000000000",
+      "avgPerformanceBp": 9888,
+      "blocksProposed": 13,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "212200000000000000",
+      "avgPerformanceBp": 9961,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 4,
+      "rewardsWei": "168200000000000000",
+      "avgPerformanceBp": 9960,
+      "blocksProposed": 15,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1228000000000000000",
+      "avgPerformanceBp": 9993,
+      "blocksProposed": 57,
+      "keysUploaded": 26
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 200,
+      "rewardsWei": "15900000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 95,
+      "rewardsWei": "7700000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 170,
+      "rewardsWei": "62800000000000000",
+      "avgPerformanceBp": 9969,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "1229200000000000000",
+      "avgPerformanceBp": 9972,
+      "blocksProposed": 60,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9968,
+      "blocksProposed": 25,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 45,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "557500000000000000",
+      "avgPerformanceBp": 9548,
+      "blocksProposed": 26,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "761400000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 40,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 143,
+      "rewardsWei": "230400000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 10,
+      "keysUploaded": 16
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 92,
+      "rewardsWei": "7500000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "35200000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "300900000000000000",
+      "avgPerformanceBp": 9772,
+      "blocksProposed": 8,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "15200000000000000",
+      "avgPerformanceBp": 9986,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "112700000000000000",
+      "avgPerformanceBp": 9980,
+      "blocksProposed": 5,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 196,
+      "rewardsWei": "672200000000000000",
+      "avgPerformanceBp": 9701,
+      "blocksProposed": 24,
+      "keysUploaded": 39
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "3172800000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 190,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 49,
+      "rewardsWei": "41300000000000000",
+      "avgPerformanceBp": 9886,
+      "blocksProposed": 5,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "49600000000000000",
+      "avgPerformanceBp": 9882,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "30700000000000000",
+      "avgPerformanceBp": 9954,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9479,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "243600000000000000",
+      "avgPerformanceBp": 9901,
+      "blocksProposed": 12,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "2700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "10700000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "99800000000000000",
+      "avgPerformanceBp": 9796,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9969,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 41,
+      "rewardsWei": "61200000000000000",
+      "avgPerformanceBp": 9987,
+      "blocksProposed": 5,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9470,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 98,
+      "rewardsWei": "7100000000000000",
+      "avgPerformanceBp": 9918,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "101000000000000000",
+      "avgPerformanceBp": 9831,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "816500000000000000",
+      "avgPerformanceBp": 9904,
+      "blocksProposed": 27,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "95100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2244200000000000000",
+      "avgPerformanceBp": 9967,
+      "blocksProposed": 117,
+      "keysUploaded": 72
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "145200000000000000",
+      "avgPerformanceBp": 9944,
+      "blocksProposed": 8,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 19,
+      "rewardsWei": "2200000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 13
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "399200000000000000",
+      "avgPerformanceBp": 9981,
+      "blocksProposed": 22,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 22,
+      "rewardsWei": "1100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 50,
+      "rewardsWei": "2300000000000000",
+      "avgPerformanceBp": 9203,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 44,
+      "rewardsWei": "2400000000000000",
+      "avgPerformanceBp": 9539,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "2169100000000000000",
+      "avgPerformanceBp": 9963,
+      "blocksProposed": 94,
+      "keysUploaded": 40
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "50400000000000000",
+      "avgPerformanceBp": 9468,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 132,
+      "rewardsWei": "9900000000000000",
+      "avgPerformanceBp": 9995,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "5238000000000000000",
+      "avgPerformanceBp": 9990,
+      "blocksProposed": 302,
+      "keysUploaded": 3
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "48700000000000000",
+      "avgPerformanceBp": 9841,
+      "blocksProposed": 3,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "289800000000000000",
+      "avgPerformanceBp": 9980,
+      "blocksProposed": 27,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "634500000000000000",
+      "avgPerformanceBp": 9996,
+      "blocksProposed": 26,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 136,
+      "rewardsWei": "1237200000000000000",
+      "avgPerformanceBp": 9927,
+      "blocksProposed": 88,
+      "keysUploaded": 118
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "304700000000000000",
+      "avgPerformanceBp": 9930,
+      "blocksProposed": 11,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "104900000000000000",
+      "avgPerformanceBp": 9907,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 0,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 5
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 14,
+      "rewardsWei": "0",
+      "avgPerformanceBp": null,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 96,
+      "rewardsWei": "7000000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "380700000000000000",
+      "avgPerformanceBp": 9966,
+      "blocksProposed": 18,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": "ICS",
+      "activeDays": 43,
+      "rewardsWei": "4600000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 21,
+      "rewardsWei": "700000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 0,
+      "keysUploaded": 2
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 0,
+      "rewardsWei": "2200000000000000",
+      "avgPerformanceBp": 9997,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 55,
+      "rewardsWei": "38600000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 8
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "108700000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "312600000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 6,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 200,
+      "rewardsWei": "492900000000000000",
+      "avgPerformanceBp": 9972,
+      "blocksProposed": 28,
+      "keysUploaded": 26
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "10169400000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 601,
+      "keysUploaded": 460
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 321,
+      "rewardsWei": "641700000000000000",
+      "avgPerformanceBp": 9998,
+      "blocksProposed": 17,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 4,
+      "rewardsWei": "1400000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "271800000000000000",
+      "avgPerformanceBp": 9859,
+      "blocksProposed": 10,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 9992,
+      "blocksProposed": 27,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "711900000000000000",
+      "avgPerformanceBp": 9539,
+      "blocksProposed": 22,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 76,
+      "rewardsWei": "59500000000000000",
+      "avgPerformanceBp": 8549,
+      "blocksProposed": 10,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "54300000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 259,
+      "rewardsWei": "88300000000000000",
+      "avgPerformanceBp": 9952,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 299,
+      "rewardsWei": "28600000000000000",
+      "avgPerformanceBp": 9143,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_WHISPERER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "7290400000000000000",
+      "avgPerformanceBp": 9989,
+      "blocksProposed": 451,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 165,
+      "rewardsWei": "214900000000000000",
+      "avgPerformanceBp": 9969,
+      "blocksProposed": 13,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 16,
+      "rewardsWei": "0",
+      "avgPerformanceBp": 0,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "870000000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 28,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "726100000000000000",
+      "avgPerformanceBp": 9968,
+      "blocksProposed": 48,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "316900000000000000",
+      "avgPerformanceBp": 9976,
+      "blocksProposed": 8,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 17,
+      "rewardsWei": "1600000000000000",
+      "avgPerformanceBp": 9929,
+      "blocksProposed": 0,
+      "keysUploaded": 10
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "349000000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 18,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": "ICS",
+      "activeDays": 165,
+      "rewardsWei": "22100000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 1,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "652500000000000000",
+      "avgPerformanceBp": 9957,
+      "blocksProposed": 19,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 32,
+      "rewardsWei": "1600000000000000",
+      "avgPerformanceBp": 9986,
+      "blocksProposed": 1,
+      "keysUploaded": 14
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "598100000000000000",
+      "avgPerformanceBp": 9952,
+      "blocksProposed": 23,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 302,
+      "rewardsWei": "4736600000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 281,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "606800000000000000",
+      "avgPerformanceBp": 9974,
+      "blocksProposed": 15,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "272900000000000000",
+      "avgPerformanceBp": 9925,
+      "blocksProposed": 4,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 342,
+      "rewardsWei": "8541900000000000000",
+      "avgPerformanceBp": 9982,
+      "blocksProposed": 489,
+      "keysUploaded": 460
+    },
+    {
+      "identity": "PROOF_OF_COOL",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": "ICS",
+      "activeDays": 18,
+      "rewardsWei": "8800000000000000",
+      "avgPerformanceBp": 10000,
+      "blocksProposed": 0,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 145,
+      "rewardsWei": "207800000000000000",
+      "avgPerformanceBp": 9984,
+      "blocksProposed": 8,
+      "keysUploaded": 11
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "2633400000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 154,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": null,
+      "activeDays": 145,
+      "rewardsWei": "66200000000000000",
+      "avgPerformanceBp": 9994,
+      "blocksProposed": 6,
+      "keysUploaded": 6
+    },
+    {
+      "identity": "KEY_PERSONALITY",
+      "operatorType": null,
+      "activeDays": 74,
+      "rewardsWei": "5200000000000000",
+      "avgPerformanceBp": 9999,
+      "blocksProposed": 0,
+      "keysUploaded": 1
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": "ICS",
+      "activeDays": 308,
+      "rewardsWei": "94700000000000000",
+      "avgPerformanceBp": 9939,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 136,
+      "rewardsWei": "40800000000000000",
+      "avgPerformanceBp": 9936,
+      "blocksProposed": 1,
+      "keysUploaded": 4
+    },
+    {
+      "identity": "KEY_MULTIPLIER",
+      "operatorType": "ICS",
+      "activeDays": 136,
+      "rewardsWei": "762000000000000000",
+      "avgPerformanceBp": 9973,
+      "blocksProposed": 28,
+      "keysUploaded": 66
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "29300000000000000",
+      "avgPerformanceBp": 9944,
+      "blocksProposed": 3,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 202,
+      "rewardsWei": "42200000000000000",
+      "avgPerformanceBp": 9962,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "BLOCK_ROMANTIC",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "31700000000000000",
+      "avgPerformanceBp": 9924,
+      "blocksProposed": 1,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "EPOCH_OPTIMIST",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "376200000000000000",
+      "avgPerformanceBp": 9875,
+      "blocksProposed": 25,
+      "keysUploaded": 0
+    },
+    {
+      "identity": "SLOT_SPOTTER",
+      "operatorType": null,
+      "activeDays": 342,
+      "rewardsWei": "24700000000000000",
+      "avgPerformanceBp": 9474,
+      "blocksProposed": 2,
+      "keysUploaded": 0
+    }
+  ]
+}

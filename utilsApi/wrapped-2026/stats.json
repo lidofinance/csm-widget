@@ -85,7 +85,7 @@
       "start": "2026-11-09T13:36:23.000Z"
     }
   ],
-  "generatedAt": "2026-12-21T14:59:35.000Z",
+  "generatedAt": "2026-12-22T14:40:23.000Z",
   "network": {
     "ICS": {
       "acceptanceRatePct": 24,
@@ -99,7 +99,7 @@
   "operators": {
     "CSM": {
       "0": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -128,7 +128,7 @@
         "strikes": 0
       },
       "1": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9966,
         "bestMonth": 6,
         "blocksMissed": 1,
@@ -157,7 +157,7 @@
         "strikes": 1
       },
       "2": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9934,
         "bestMonth": 11,
         "blocksMissed": 4,
@@ -186,7 +186,7 @@
         "strikes": 3
       },
       "3": {
-        "activeDays": 0,
+        "activeDays": 4,
         "avgPerformanceBp": 9997,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -215,7 +215,7 @@
         "strikes": 0
       },
       "4": {
-        "activeDays": 311,
+        "activeDays": 321,
         "avgPerformanceBp": 9998,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -244,7 +244,7 @@
         "strikes": 0
       },
       "5": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9962,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -273,7 +273,7 @@
         "strikes": 0
       },
       "6": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9962,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -302,7 +302,7 @@
         "strikes": 0
       },
       "7": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9943,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -331,7 +331,7 @@
         "strikes": 0
       },
       "8": {
-        "activeDays": 0,
+        "activeDays": 5,
         "avgPerformanceBp": 9983,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -360,7 +360,7 @@
         "strikes": 0
       },
       "9": {
-        "activeDays": 51,
+        "activeDays": 60,
         "avgPerformanceBp": 9948,
         "bestMonth": 3,
         "blocksMissed": 1,
@@ -389,7 +389,7 @@
         "strikes": 1
       },
       "10": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9984,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -418,7 +418,7 @@
         "strikes": 0
       },
       "11": {
-        "activeDays": 49,
+        "activeDays": 58,
         "avgPerformanceBp": 9886,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -447,7 +447,7 @@
         "strikes": 4
       },
       "12": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9983,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -476,7 +476,7 @@
         "strikes": 0
       },
       "13": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9962,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -505,7 +505,7 @@
         "strikes": 0
       },
       "14": {
-        "activeDays": 0,
+        "activeDays": 4,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -534,7 +534,7 @@
         "strikes": 0
       },
       "15": {
-        "activeDays": 295,
+        "activeDays": 305,
         "avgPerformanceBp": 9494,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -563,7 +563,7 @@
         "strikes": 1
       },
       "16": {
-        "activeDays": 295,
+        "activeDays": 305,
         "avgPerformanceBp": 9494,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -592,7 +592,7 @@
         "strikes": 1
       },
       "17": {
-        "activeDays": 209,
+        "activeDays": 219,
         "avgPerformanceBp": 9746,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -621,7 +621,7 @@
         "strikes": 16
       },
       "18": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -650,7 +650,7 @@
         "strikes": 0
       },
       "19": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9868,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -679,7 +679,7 @@
         "strikes": 0
       },
       "20": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9962,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -708,7 +708,7 @@
         "strikes": 0
       },
       "21": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -737,7 +737,7 @@
         "strikes": 0
       },
       "22": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9791,
         "bestMonth": 10,
         "blocksMissed": 3,
@@ -766,7 +766,7 @@
         "strikes": 100
       },
       "23": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9978,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -795,7 +795,7 @@
         "strikes": 0
       },
       "24": {
-        "activeDays": 0,
+        "activeDays": 9,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -824,7 +824,7 @@
         "strikes": 0
       },
       "25": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9956,
         "bestMonth": 5,
         "blocksMissed": 1,
@@ -853,7 +853,7 @@
         "strikes": 0
       },
       "26": {
-        "activeDays": 68,
+        "activeDays": 69,
         "avgPerformanceBp": 9918,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -882,7 +882,7 @@
         "strikes": 0
       },
       "27": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9943,
         "bestMonth": 8,
         "blocksMissed": 1,
@@ -911,7 +911,7 @@
         "strikes": 0
       },
       "28": {
-        "activeDays": 52,
+        "activeDays": 61,
         "avgPerformanceBp": 9995,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -940,7 +940,7 @@
         "strikes": 0
       },
       "29": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9946,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -969,7 +969,7 @@
         "strikes": 0
       },
       "30": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9974,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -998,7 +998,7 @@
         "strikes": 0
       },
       "31": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9945,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -1027,7 +1027,7 @@
         "strikes": 0
       },
       "32": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9946,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -1056,7 +1056,7 @@
         "strikes": 0
       },
       "34": {
-        "activeDays": 73,
+        "activeDays": 82,
         "avgPerformanceBp": 9514,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -1085,7 +1085,7 @@
         "strikes": 12
       },
       "35": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9994,
         "bestMonth": 12,
         "blocksMissed": 3,
@@ -1114,7 +1114,7 @@
         "strikes": 3
       },
       "37": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1143,7 +1143,7 @@
         "strikes": 0
       },
       "38": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9835,
         "bestMonth": 12,
         "blocksMissed": 2,
@@ -1172,7 +1172,7 @@
         "strikes": 6
       },
       "39": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9987,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1201,7 +1201,7 @@
         "strikes": 0
       },
       "40": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1230,7 +1230,7 @@
         "strikes": 0
       },
       "42": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9930,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -1259,7 +1259,7 @@
         "strikes": 0
       },
       "43": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9987,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -1288,7 +1288,7 @@
         "strikes": 0
       },
       "44": {
-        "activeDays": 0,
+        "activeDays": 4,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -1317,7 +1317,7 @@
         "strikes": 0
       },
       "46": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9964,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -1346,7 +1346,7 @@
         "strikes": 0
       },
       "47": {
-        "activeDays": 0,
+        "activeDays": 6,
         "avgPerformanceBp": 0,
         "bestMonth": null,
         "blocksMissed": 1,
@@ -1375,7 +1375,7 @@
         "strikes": 5
       },
       "48": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9961,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -1404,7 +1404,7 @@
         "strikes": 0
       },
       "49": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1433,7 +1433,7 @@
         "strikes": 0
       },
       "50": {
-        "activeDays": 349,
+        "activeDays": 358,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1462,7 +1462,7 @@
         "strikes": 0
       },
       "51": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1491,7 +1491,7 @@
         "strikes": 0
       },
       "52": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9811,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1549,7 +1549,7 @@
         "strikes": 0
       },
       "54": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -1607,7 +1607,7 @@
         "strikes": 0
       },
       "56": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9843,
         "bestMonth": 10,
         "blocksMissed": 2,
@@ -1636,7 +1636,7 @@
         "strikes": 13
       },
       "58": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9983,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -1665,7 +1665,7 @@
         "strikes": 0
       },
       "59": {
-        "activeDays": 43,
+        "activeDays": 52,
         "avgPerformanceBp": 9554,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -1694,7 +1694,7 @@
         "strikes": 12
       },
       "61": {
-        "activeDays": 18,
+        "activeDays": 27,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -1723,7 +1723,7 @@
         "strikes": 0
       },
       "62": {
-        "activeDays": 103,
+        "activeDays": 112,
         "avgPerformanceBp": 9996,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -1752,7 +1752,7 @@
         "strikes": 0
       },
       "65": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -1781,7 +1781,7 @@
         "strikes": 0
       },
       "66": {
-        "activeDays": 261,
+        "activeDays": 262,
         "avgPerformanceBp": 8786,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -1810,7 +1810,7 @@
         "strikes": 12
       },
       "67": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9940,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -1839,7 +1839,7 @@
         "strikes": 0
       },
       "68": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9986,
         "bestMonth": 10,
         "blocksMissed": 3,
@@ -1868,7 +1868,7 @@
         "strikes": 2
       },
       "69": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9982,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -1897,7 +1897,7 @@
         "strikes": 0
       },
       "70": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9987,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -1926,7 +1926,7 @@
         "strikes": 0
       },
       "71": {
-        "activeDays": 351,
+        "activeDays": 360,
         "avgPerformanceBp": 9995,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -1955,7 +1955,7 @@
         "strikes": 0
       },
       "72": {
-        "activeDays": 22,
+        "activeDays": 32,
         "avgPerformanceBp": 9358,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -1984,13 +1984,13 @@
         "strikes": 1
       },
       "73": {
-        "activeDays": 0,
+        "activeDays": 1,
         "avgPerformanceBp": 9565,
         "bestMonth": null,
         "blocksMissed": 0,
         "blocksProposed": 0,
         "identity": "KEY_MULTIPLIER",
-        "keysUploaded": 7,
+        "keysUploaded": 10,
         "monthlyPerformanceBp": [
           null,
           null,
@@ -2013,7 +2013,7 @@
         "strikes": 1
       },
       "74": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9636,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2042,7 +2042,7 @@
         "strikes": 10
       },
       "77": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2071,7 +2071,7 @@
         "strikes": 0
       },
       "79": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9912,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2100,7 +2100,7 @@
         "strikes": 16
       },
       "80": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2129,7 +2129,7 @@
         "strikes": 0
       },
       "81": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2158,7 +2158,7 @@
         "strikes": 0
       },
       "82": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2187,7 +2187,7 @@
         "strikes": 0
       },
       "83": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9978,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2216,7 +2216,7 @@
         "strikes": 0
       },
       "84": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9914,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2245,7 +2245,7 @@
         "strikes": 10
       },
       "85": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9602,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2274,7 +2274,7 @@
         "strikes": 3
       },
       "87": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2303,7 +2303,7 @@
         "strikes": 0
       },
       "88": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9966,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2332,7 +2332,7 @@
         "strikes": 0
       },
       "89": {
-        "activeDays": 349,
+        "activeDays": 358,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2361,7 +2361,7 @@
         "strikes": 0
       },
       "90": {
-        "activeDays": 321,
+        "activeDays": 331,
         "avgPerformanceBp": 9998,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2390,7 +2390,7 @@
         "strikes": 0
       },
       "91": {
-        "activeDays": 257,
+        "activeDays": 267,
         "avgPerformanceBp": 9983,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -2419,7 +2419,7 @@
         "strikes": 0
       },
       "92": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9898,
         "bestMonth": 10,
         "blocksMissed": 1,
@@ -2448,7 +2448,7 @@
         "strikes": 4
       },
       "93": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2477,7 +2477,7 @@
         "strikes": 0
       },
       "94": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9865,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2506,7 +2506,7 @@
         "strikes": 24
       },
       "95": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9758,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -2535,7 +2535,7 @@
         "strikes": 4
       },
       "96": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9854,
         "bestMonth": 6,
         "blocksMissed": 1,
@@ -2564,7 +2564,7 @@
         "strikes": 13
       },
       "97": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -2593,7 +2593,7 @@
         "strikes": 0
       },
       "98": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9980,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -2622,7 +2622,7 @@
         "strikes": 1
       },
       "99": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9910,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -2651,7 +2651,7 @@
         "strikes": 18
       },
       "100": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -2680,7 +2680,7 @@
         "strikes": 0
       },
       "102": {
-        "activeDays": 2,
+        "activeDays": 11,
         "avgPerformanceBp": 9997,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -2709,7 +2709,7 @@
         "strikes": 0
       },
       "103": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2738,7 +2738,7 @@
         "strikes": 0
       },
       "104": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9929,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -2767,7 +2767,7 @@
         "strikes": 4
       },
       "105": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2796,7 +2796,7 @@
         "strikes": 0
       },
       "106": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9849,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2825,7 +2825,7 @@
         "strikes": 4
       },
       "107": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -2854,7 +2854,7 @@
         "strikes": 0
       },
       "108": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9966,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2883,7 +2883,7 @@
         "strikes": 0
       },
       "109": {
-        "activeDays": 296,
+        "activeDays": 297,
         "avgPerformanceBp": 8494,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -2912,7 +2912,7 @@
         "strikes": 4
       },
       "110": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -2941,7 +2941,7 @@
         "strikes": 0
       },
       "111": {
-        "activeDays": 0,
+        "activeDays": 9,
         "avgPerformanceBp": 9818,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -2970,7 +2970,7 @@
         "strikes": 0
       },
       "112": {
-        "activeDays": 132,
+        "activeDays": 141,
         "avgPerformanceBp": 9560,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -2999,7 +2999,7 @@
         "strikes": 2
       },
       "114": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9454,
         "bestMonth": 5,
         "blocksMissed": 5,
@@ -3028,7 +3028,7 @@
         "strikes": 7
       },
       "115": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9987,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -3057,7 +3057,7 @@
         "strikes": 0
       },
       "116": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9540,
         "bestMonth": 12,
         "blocksMissed": 2,
@@ -3086,7 +3086,7 @@
         "strikes": 22
       },
       "118": {
-        "activeDays": 259,
+        "activeDays": 268,
         "avgPerformanceBp": 9952,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -3115,7 +3115,7 @@
         "strikes": 0
       },
       "120": {
-        "activeDays": 103,
+        "activeDays": 112,
         "avgPerformanceBp": 10000,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -3144,7 +3144,7 @@
         "strikes": 0
       },
       "123": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9967,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -3173,7 +3173,7 @@
         "strikes": 0
       },
       "124": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9978,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -3202,7 +3202,7 @@
         "strikes": 0
       },
       "125": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -3231,7 +3231,7 @@
         "strikes": 0
       },
       "127": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9968,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -3260,7 +3260,7 @@
         "strikes": 0
       },
       "128": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -3289,7 +3289,7 @@
         "strikes": 0
       },
       "129": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -3318,7 +3318,7 @@
         "strikes": 0
       },
       "130": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -3347,7 +3347,7 @@
         "strikes": 0
       },
       "132": {
-        "activeDays": 351,
+        "activeDays": 360,
         "avgPerformanceBp": 9994,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -3376,7 +3376,7 @@
         "strikes": 0
       },
       "133": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9971,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -3405,7 +3405,7 @@
         "strikes": 0
       },
       "134": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9854,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -3434,7 +3434,7 @@
         "strikes": 1
       },
       "136": {
-        "activeDays": 308,
+        "activeDays": 317,
         "avgPerformanceBp": 9929,
         "bestMonth": 4,
         "blocksMissed": 1,
@@ -3463,7 +3463,7 @@
         "strikes": 1
       },
       "141": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -3492,7 +3492,7 @@
         "strikes": 0
       },
       "143": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9985,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -3521,7 +3521,7 @@
         "strikes": 0
       },
       "144": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9983,
         "bestMonth": 6,
         "blocksMissed": 3,
@@ -3550,7 +3550,7 @@
         "strikes": 3
       },
       "145": {
-        "activeDays": 75,
+        "activeDays": 84,
         "avgPerformanceBp": 0,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -3579,7 +3579,7 @@
         "strikes": 4
       },
       "147": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9951,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -3608,7 +3608,7 @@
         "strikes": 1
       },
       "148": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9932,
         "bestMonth": 12,
         "blocksMissed": 4,
@@ -3637,7 +3637,7 @@
         "strikes": 4
       },
       "150": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9945,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -3666,7 +3666,7 @@
         "strikes": 1
       },
       "151": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9905,
         "bestMonth": 11,
         "blocksMissed": 3,
@@ -3695,7 +3695,7 @@
         "strikes": 45
       },
       "152": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9947,
         "bestMonth": 10,
         "blocksMissed": 2,
@@ -3724,7 +3724,7 @@
         "strikes": 3
       },
       "153": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9977,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -3753,7 +3753,7 @@
         "strikes": 0
       },
       "154": {
-        "activeDays": 206,
+        "activeDays": 216,
         "avgPerformanceBp": 9540,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -3782,7 +3782,7 @@
         "strikes": 36
       },
       "159": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -3811,7 +3811,7 @@
         "strikes": 1
       },
       "161": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9930,
         "bestMonth": 7,
         "blocksMissed": 1,
@@ -3840,7 +3840,7 @@
         "strikes": 1
       },
       "162": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9873,
         "bestMonth": 11,
         "blocksMissed": 9,
@@ -3869,7 +3869,7 @@
         "strikes": 9
       },
       "163": {
-        "activeDays": 44,
+        "activeDays": 53,
         "avgPerformanceBp": 8960,
         "bestMonth": 3,
         "blocksMissed": 2,
@@ -3898,7 +3898,7 @@
         "strikes": 24
       },
       "165": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9958,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -3927,7 +3927,7 @@
         "strikes": 0
       },
       "166": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9997,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -3985,7 +3985,7 @@
         "strikes": 0
       },
       "168": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9994,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -4014,7 +4014,7 @@
         "strikes": 0
       },
       "169": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9900,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -4043,7 +4043,7 @@
         "strikes": 0
       },
       "170": {
-        "activeDays": 39,
+        "activeDays": 48,
         "avgPerformanceBp": 9606,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -4072,7 +4072,7 @@
         "strikes": 2
       },
       "171": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 5,
         "blocksMissed": 6,
@@ -4101,7 +4101,7 @@
         "strikes": 6
       },
       "172": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9993,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -4130,7 +4130,7 @@
         "strikes": 0
       },
       "173": {
-        "activeDays": 22,
+        "activeDays": 31,
         "avgPerformanceBp": 9363,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -4159,7 +4159,7 @@
         "strikes": 1
       },
       "174": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -4188,7 +4188,7 @@
         "strikes": 0
       },
       "175": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -4217,7 +4217,7 @@
         "strikes": 0
       },
       "177": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9482,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -4246,7 +4246,7 @@
         "strikes": 1
       },
       "180": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9892,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -4275,7 +4275,7 @@
         "strikes": 0
       },
       "181": {
-        "activeDays": 188,
+        "activeDays": 197,
         "avgPerformanceBp": 9996,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -4304,7 +4304,7 @@
         "strikes": 0
       },
       "182": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9929,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -4333,7 +4333,7 @@
         "strikes": 0
       },
       "183": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9977,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -4362,7 +4362,7 @@
         "strikes": 0
       },
       "184": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9916,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -4391,7 +4391,7 @@
         "strikes": 0
       },
       "185": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9877,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -4420,7 +4420,7 @@
         "strikes": 16
       },
       "188": {
-        "activeDays": 155,
+        "activeDays": 165,
         "avgPerformanceBp": 9994,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -4449,7 +4449,7 @@
         "strikes": 0
       },
       "189": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9931,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -4478,7 +4478,7 @@
         "strikes": 6
       },
       "191": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9984,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -4507,7 +4507,7 @@
         "strikes": 0
       },
       "192": {
-        "activeDays": 271,
+        "activeDays": 280,
         "avgPerformanceBp": 9998,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -4536,7 +4536,7 @@
         "strikes": 0
       },
       "194": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9892,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -4565,7 +4565,7 @@
         "strikes": 0
       },
       "195": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9960,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -4594,7 +4594,7 @@
         "strikes": 0
       },
       "196": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -4623,7 +4623,7 @@
         "strikes": 0
       },
       "197": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9887,
         "bestMonth": 5,
         "blocksMissed": 1,
@@ -4652,7 +4652,7 @@
         "strikes": 0
       },
       "198": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -4681,7 +4681,7 @@
         "strikes": 0
       },
       "199": {
-        "activeDays": 50,
+        "activeDays": 59,
         "avgPerformanceBp": 9998,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -4710,7 +4710,7 @@
         "strikes": 0
       },
       "200": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9966,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -4739,7 +4739,7 @@
         "strikes": 0
       },
       "201": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9711,
         "bestMonth": 10,
         "blocksMissed": 3,
@@ -4768,7 +4768,7 @@
         "strikes": 32
       },
       "202": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9973,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -4797,7 +4797,7 @@
         "strikes": 0
       },
       "203": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9720,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -4826,7 +4826,7 @@
         "strikes": 2
       },
       "205": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9964,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -4855,7 +4855,7 @@
         "strikes": 1
       },
       "206": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -4884,7 +4884,7 @@
         "strikes": 0
       },
       "207": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9977,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -4913,7 +4913,7 @@
         "strikes": 0
       },
       "209": {
-        "activeDays": 170,
+        "activeDays": 179,
         "avgPerformanceBp": 9969,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -4942,7 +4942,7 @@
         "strikes": 0
       },
       "210": {
-        "activeDays": 325,
+        "activeDays": 334,
         "avgPerformanceBp": 9993,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -4971,7 +4971,7 @@
         "strikes": 0
       },
       "211": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9982,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -5000,7 +5000,7 @@
         "strikes": 0
       },
       "212": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9965,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -5029,7 +5029,7 @@
         "strikes": 0
       },
       "213": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9870,
         "bestMonth": 5,
         "blocksMissed": 5,
@@ -5058,7 +5058,7 @@
         "strikes": 5
       },
       "215": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9958,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -5087,7 +5087,7 @@
         "strikes": 3
       },
       "216": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9958,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -5116,7 +5116,7 @@
         "strikes": 0
       },
       "217": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9982,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -5145,7 +5145,7 @@
         "strikes": 1
       },
       "219": {
-        "activeDays": 165,
+        "activeDays": 174,
         "avgPerformanceBp": 9969,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -5174,7 +5174,7 @@
         "strikes": 0
       },
       "220": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9888,
         "bestMonth": 7,
         "blocksMissed": 1,
@@ -5203,7 +5203,7 @@
         "strikes": 1
       },
       "221": {
-        "activeDays": 183,
+        "activeDays": 194,
         "avgPerformanceBp": 9700,
         "bestMonth": 3,
         "blocksMissed": 4,
@@ -5232,7 +5232,7 @@
         "strikes": 93
       },
       "222": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9848,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -5261,7 +5261,7 @@
         "strikes": 12
       },
       "225": {
-        "activeDays": 188,
+        "activeDays": 197,
         "avgPerformanceBp": 9831,
         "bestMonth": 4,
         "blocksMissed": 1,
@@ -5290,7 +5290,7 @@
         "strikes": 7
       },
       "226": {
-        "activeDays": 301,
+        "activeDays": 311,
         "avgPerformanceBp": 9952,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -5319,7 +5319,7 @@
         "strikes": 135
       },
       "227": {
-        "activeDays": 44,
+        "activeDays": 53,
         "avgPerformanceBp": 9646,
         "bestMonth": 3,
         "blocksMissed": 1,
@@ -5348,7 +5348,7 @@
         "strikes": 1
       },
       "229": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9969,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -5377,7 +5377,7 @@
         "strikes": 0
       },
       "231": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9614,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -5406,7 +5406,7 @@
         "strikes": 16
       },
       "232": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9980,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -5435,7 +5435,7 @@
         "strikes": 0
       },
       "233": {
-        "activeDays": 41,
+        "activeDays": 50,
         "avgPerformanceBp": 9987,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -5464,7 +5464,7 @@
         "strikes": 0
       },
       "234": {
-        "activeDays": 0,
+        "activeDays": 8,
         "avgPerformanceBp": 9996,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -5493,7 +5493,7 @@
         "strikes": 0
       },
       "237": {
-        "activeDays": 115,
+        "activeDays": 125,
         "avgPerformanceBp": 9989,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -5522,7 +5522,7 @@
         "strikes": 0
       },
       "239": {
-        "activeDays": 0,
+        "activeDays": 8,
         "avgPerformanceBp": 9986,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -5551,7 +5551,7 @@
         "strikes": 0
       },
       "240": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9965,
         "bestMonth": 12,
         "blocksMissed": 2,
@@ -5580,7 +5580,7 @@
         "strikes": 29
       },
       "241": {
-        "activeDays": 283,
+        "activeDays": 294,
         "avgPerformanceBp": 9911,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -5609,7 +5609,7 @@
         "strikes": 5
       },
       "242": {
-        "activeDays": 202,
+        "activeDays": 211,
         "avgPerformanceBp": 9963,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -5638,7 +5638,7 @@
         "strikes": 0
       },
       "243": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9966,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -5667,7 +5667,7 @@
         "strikes": 0
       },
       "245": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9860,
         "bestMonth": 1,
         "blocksMissed": 2,
@@ -5696,7 +5696,7 @@
         "strikes": 2
       },
       "247": {
-        "activeDays": 16,
+        "activeDays": 25,
         "avgPerformanceBp": 0,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -5725,7 +5725,7 @@
         "strikes": 2
       },
       "248": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9973,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -5754,7 +5754,7 @@
         "strikes": 0
       },
       "249": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9990,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -5783,7 +5783,7 @@
         "strikes": 0
       },
       "250": {
-        "activeDays": 139,
+        "activeDays": 148,
         "avgPerformanceBp": 9969,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -5812,7 +5812,7 @@
         "strikes": 0
       },
       "251": {
-        "activeDays": 43,
+        "activeDays": 52,
         "avgPerformanceBp": 9540,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -5841,7 +5841,7 @@
         "strikes": 12
       },
       "252": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9969,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -5870,7 +5870,7 @@
         "strikes": 0
       },
       "253": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9956,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -5899,7 +5899,7 @@
         "strikes": 0
       },
       "255": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9938,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -5928,7 +5928,7 @@
         "strikes": 47
       },
       "256": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9930,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -5957,7 +5957,7 @@
         "strikes": 1
       },
       "257": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9751,
         "bestMonth": 8,
         "blocksMissed": 3,
@@ -5986,7 +5986,7 @@
         "strikes": 26
       },
       "258": {
-        "activeDays": 227,
+        "activeDays": 236,
         "avgPerformanceBp": 9987,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -6015,7 +6015,7 @@
         "strikes": 0
       },
       "259": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9432,
         "bestMonth": 9,
         "blocksMissed": 1,
@@ -6044,7 +6044,7 @@
         "strikes": 27
       },
       "260": {
-        "activeDays": 326,
+        "activeDays": 335,
         "avgPerformanceBp": 9806,
         "bestMonth": 10,
         "blocksMissed": 4,
@@ -6073,7 +6073,7 @@
         "strikes": 144
       },
       "261": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9861,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -6102,7 +6102,7 @@
         "strikes": 1
       },
       "262": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9950,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -6131,7 +6131,7 @@
         "strikes": 0
       },
       "263": {
-        "activeDays": 329,
+        "activeDays": 339,
         "avgPerformanceBp": 9947,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -6160,7 +6160,7 @@
         "strikes": 0
       },
       "264": {
-        "activeDays": 0,
+        "activeDays": 5,
         "avgPerformanceBp": 0,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -6189,7 +6189,7 @@
         "strikes": 1
       },
       "265": {
-        "activeDays": 299,
+        "activeDays": 308,
         "avgPerformanceBp": 9143,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -6218,7 +6218,7 @@
         "strikes": 5
       },
       "266": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -6247,7 +6247,7 @@
         "strikes": 0
       },
       "267": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9924,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -6305,7 +6305,7 @@
         "strikes": 0
       },
       "269": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9780,
         "bestMonth": 1,
         "blocksMissed": 3,
@@ -6334,7 +6334,7 @@
         "strikes": 12
       },
       "270": {
-        "activeDays": 261,
+        "activeDays": 262,
         "avgPerformanceBp": 9824,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -6363,7 +6363,7 @@
         "strikes": 2
       },
       "271": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9985,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -6392,7 +6392,7 @@
         "strikes": 0
       },
       "272": {
-        "activeDays": 202,
+        "activeDays": 211,
         "avgPerformanceBp": 9962,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -6421,7 +6421,7 @@
         "strikes": 0
       },
       "273": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 12,
         "blocksMissed": 7,
@@ -6450,7 +6450,7 @@
         "strikes": 7
       },
       "274": {
-        "activeDays": 202,
+        "activeDays": 211,
         "avgPerformanceBp": 9962,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -6479,7 +6479,7 @@
         "strikes": 0
       },
       "275": {
-        "activeDays": 202,
+        "activeDays": 211,
         "avgPerformanceBp": 9963,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -6508,7 +6508,7 @@
         "strikes": 0
       },
       "276": {
-        "activeDays": 196,
+        "activeDays": 205,
         "avgPerformanceBp": 9973,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -6537,7 +6537,7 @@
         "strikes": 0
       },
       "277": {
-        "activeDays": 202,
+        "activeDays": 211,
         "avgPerformanceBp": 9963,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -6566,7 +6566,7 @@
         "strikes": 0
       },
       "282": {
-        "activeDays": 302,
+        "activeDays": 311,
         "avgPerformanceBp": 9999,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -6595,7 +6595,7 @@
         "strikes": 1
       },
       "284": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9866,
         "bestMonth": 1,
         "blocksMissed": 2,
@@ -6624,7 +6624,7 @@
         "strikes": 3
       },
       "286": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9550,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -6653,7 +6653,7 @@
         "strikes": 32
       },
       "287": {
-        "activeDays": 0,
+        "activeDays": 9,
         "avgPerformanceBp": 0,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -6682,7 +6682,7 @@
         "strikes": 1
       },
       "288": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9842,
         "bestMonth": 3,
         "blocksMissed": 1,
@@ -6711,7 +6711,7 @@
         "strikes": 27
       },
       "289": {
-        "activeDays": 44,
+        "activeDays": 53,
         "avgPerformanceBp": 0,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -6740,7 +6740,7 @@
         "strikes": 3
       },
       "290": {
-        "activeDays": 43,
+        "activeDays": 52,
         "avgPerformanceBp": 9552,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -6769,7 +6769,7 @@
         "strikes": 12
       },
       "291": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9841,
         "bestMonth": 12,
         "blocksMissed": 4,
@@ -6798,7 +6798,7 @@
         "strikes": 82
       },
       "292": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9914,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -6827,7 +6827,7 @@
         "strikes": 16
       },
       "293": {
-        "activeDays": 38,
+        "activeDays": 48,
         "avgPerformanceBp": 9593,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -6856,7 +6856,7 @@
         "strikes": 10
       },
       "294": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -6885,7 +6885,7 @@
         "strikes": 0
       },
       "295": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9991,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -6914,7 +6914,7 @@
         "strikes": 0
       },
       "297": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9910,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -6943,7 +6943,7 @@
         "strikes": 16
       },
       "298": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9911,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -6972,7 +6972,7 @@
         "strikes": 1
       },
       "299": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9824,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -7001,7 +7001,7 @@
         "strikes": 3
       },
       "300": {
-        "activeDays": 44,
+        "activeDays": 53,
         "avgPerformanceBp": 9539,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -7030,7 +7030,7 @@
         "strikes": 1
       },
       "301": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9979,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -7059,7 +7059,7 @@
         "strikes": 0
       },
       "302": {
-        "activeDays": 73,
+        "activeDays": 82,
         "avgPerformanceBp": 9911,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -7088,7 +7088,7 @@
         "strikes": 0
       },
       "303": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9905,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -7117,7 +7117,7 @@
         "strikes": 6
       },
       "304": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9993,
         "bestMonth": 8,
         "blocksMissed": 4,
@@ -7146,7 +7146,7 @@
         "strikes": 4
       },
       "305": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9870,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7175,7 +7175,7 @@
         "strikes": 24
       },
       "307": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9926,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7204,7 +7204,7 @@
         "strikes": 32
       },
       "308": {
-        "activeDays": 43,
+        "activeDays": 52,
         "avgPerformanceBp": 9554,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -7233,7 +7233,7 @@
         "strikes": 12
       },
       "309": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7262,7 +7262,7 @@
         "strikes": 0
       },
       "310": {
-        "activeDays": 308,
+        "activeDays": 317,
         "avgPerformanceBp": 9939,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -7291,7 +7291,7 @@
         "strikes": 2
       },
       "311": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7320,7 +7320,7 @@
         "strikes": 0
       },
       "312": {
-        "activeDays": 222,
+        "activeDays": 231,
         "avgPerformanceBp": 9446,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -7349,7 +7349,7 @@
         "strikes": 12
       },
       "313": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9993,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -7378,7 +7378,7 @@
         "strikes": 0
       },
       "315": {
-        "activeDays": 131,
+        "activeDays": 140,
         "avgPerformanceBp": 6836,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -7407,7 +7407,7 @@
         "strikes": 8
       },
       "316": {
-        "activeDays": 0,
+        "activeDays": 3,
         "avgPerformanceBp": 9507,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -7436,7 +7436,7 @@
         "strikes": 2
       },
       "317": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7465,7 +7465,7 @@
         "strikes": 0
       },
       "318": {
-        "activeDays": 292,
+        "activeDays": 301,
         "avgPerformanceBp": 9618,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -7494,7 +7494,7 @@
         "strikes": 1
       },
       "319": {
-        "activeDays": 23,
+        "activeDays": 32,
         "avgPerformanceBp": 9990,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -7523,7 +7523,7 @@
         "strikes": 0
       },
       "320": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9909,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7552,7 +7552,7 @@
         "strikes": 5
       },
       "321": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -7581,7 +7581,7 @@
         "strikes": 0
       },
       "322": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9781,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -7610,7 +7610,7 @@
         "strikes": 1
       },
       "323": {
-        "activeDays": 296,
+        "activeDays": 305,
         "avgPerformanceBp": 9306,
         "bestMonth": 6,
         "blocksMissed": 1,
@@ -7639,7 +7639,7 @@
         "strikes": 4
       },
       "324": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -7668,7 +7668,7 @@
         "strikes": 0
       },
       "325": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9552,
         "bestMonth": 6,
         "blocksMissed": 1,
@@ -7697,7 +7697,7 @@
         "strikes": 64
       },
       "326": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9872,
         "bestMonth": 5,
         "blocksMissed": 4,
@@ -7726,7 +7726,7 @@
         "strikes": 4
       },
       "327": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9810,
         "bestMonth": 9,
         "blocksMissed": 3,
@@ -7755,7 +7755,7 @@
         "strikes": 21
       },
       "328": {
-        "activeDays": 0,
+        "activeDays": 9,
         "avgPerformanceBp": 9740,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -7784,7 +7784,7 @@
         "strikes": 0
       },
       "329": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -7813,7 +7813,7 @@
         "strikes": 0
       },
       "330": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -7842,7 +7842,7 @@
         "strikes": 0
       },
       "331": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -7871,7 +7871,7 @@
         "strikes": 1
       },
       "332": {
-        "activeDays": 95,
+        "activeDays": 104,
         "avgPerformanceBp": 9933,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -7900,7 +7900,7 @@
         "strikes": 0
       },
       "333": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 5,
         "blocksMissed": 1,
@@ -7929,7 +7929,7 @@
         "strikes": 1
       },
       "334": {
-        "activeDays": 249,
+        "activeDays": 258,
         "avgPerformanceBp": 9868,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -7958,7 +7958,7 @@
         "strikes": 1
       },
       "336": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9978,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -7987,7 +7987,7 @@
         "strikes": 1
       },
       "337": {
-        "activeDays": 173,
+        "activeDays": 183,
         "avgPerformanceBp": 9616,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -8016,7 +8016,7 @@
         "strikes": 2
       },
       "338": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9894,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -8045,7 +8045,7 @@
         "strikes": 1
       },
       "339": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9946,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8074,7 +8074,7 @@
         "strikes": 0
       },
       "340": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9935,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8103,7 +8103,7 @@
         "strikes": 0
       },
       "341": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9964,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -8132,7 +8132,7 @@
         "strikes": 0
       },
       "342": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8161,7 +8161,7 @@
         "strikes": 0
       },
       "344": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9976,
         "bestMonth": 8,
         "blocksMissed": 2,
@@ -8190,7 +8190,7 @@
         "strikes": 7
       },
       "345": {
-        "activeDays": 76,
+        "activeDays": 86,
         "avgPerformanceBp": 8549,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -8219,7 +8219,7 @@
         "strikes": 72
       },
       "346": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8248,7 +8248,7 @@
         "strikes": 0
       },
       "347": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9870,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -8277,7 +8277,7 @@
         "strikes": 0
       },
       "348": {
-        "activeDays": 3,
+        "activeDays": 13,
         "avgPerformanceBp": 9976,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -8306,7 +8306,7 @@
         "strikes": 0
       },
       "349": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9955,
         "bestMonth": 5,
         "blocksMissed": 1,
@@ -8335,7 +8335,7 @@
         "strikes": 1
       },
       "351": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9890,
         "bestMonth": 3,
         "blocksMissed": 1,
@@ -8364,7 +8364,7 @@
         "strikes": 1
       },
       "352": {
-        "activeDays": 329,
+        "activeDays": 338,
         "avgPerformanceBp": 9980,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8393,7 +8393,7 @@
         "strikes": 0
       },
       "353": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9993,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -8422,7 +8422,7 @@
         "strikes": 0
       },
       "354": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9855,
         "bestMonth": 4,
         "blocksMissed": 2,
@@ -8451,7 +8451,7 @@
         "strikes": 12
       },
       "355": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8480,7 +8480,7 @@
         "strikes": 0
       },
       "356": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9971,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -8509,7 +8509,7 @@
         "strikes": 0
       },
       "357": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9975,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -8538,7 +8538,7 @@
         "strikes": 0
       },
       "358": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8567,7 +8567,7 @@
         "strikes": 0
       },
       "359": {
-        "activeDays": 159,
+        "activeDays": 168,
         "avgPerformanceBp": 10000,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -8596,7 +8596,7 @@
         "strikes": 0
       },
       "360": {
-        "activeDays": 44,
+        "activeDays": 53,
         "avgPerformanceBp": 6605,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -8625,7 +8625,7 @@
         "strikes": 2
       },
       "361": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9980,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -8654,7 +8654,7 @@
         "strikes": 1
       },
       "362": {
-        "activeDays": 212,
+        "activeDays": 222,
         "avgPerformanceBp": 9837,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -8683,7 +8683,7 @@
         "strikes": 1
       },
       "364": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8712,7 +8712,7 @@
         "strikes": 0
       },
       "366": {
-        "activeDays": 0,
+        "activeDays": 9,
         "avgPerformanceBp": 9471,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -8741,7 +8741,7 @@
         "strikes": 1
       },
       "367": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9762,
         "bestMonth": 10,
         "blocksMissed": 20,
@@ -8770,7 +8770,7 @@
         "strikes": 30
       },
       "369": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9902,
         "bestMonth": 8,
         "blocksMissed": 2,
@@ -8799,7 +8799,7 @@
         "strikes": 2
       },
       "370": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9521,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -8828,7 +8828,7 @@
         "strikes": 2
       },
       "371": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9941,
         "bestMonth": 12,
         "blocksMissed": 2,
@@ -8857,7 +8857,7 @@
         "strikes": 1
       },
       "375": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9994,
         "bestMonth": 9,
         "blocksMissed": 1,
@@ -8886,7 +8886,7 @@
         "strikes": 1
       },
       "376": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -8915,7 +8915,7 @@
         "strikes": 0
       },
       "378": {
-        "activeDays": 4,
+        "activeDays": 14,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -8944,7 +8944,7 @@
         "strikes": 0
       },
       "379": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 7538,
         "bestMonth": 8,
         "blocksMissed": 1,
@@ -8973,7 +8973,7 @@
         "strikes": 6
       },
       "380": {
-        "activeDays": 0,
+        "activeDays": 9,
         "avgPerformanceBp": 4518,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -9002,7 +9002,7 @@
         "strikes": 1
       },
       "381": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9922,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -9031,7 +9031,7 @@
         "strikes": 2
       },
       "383": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9060,7 +9060,7 @@
         "strikes": 0
       },
       "384": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9974,
         "bestMonth": 8,
         "blocksMissed": 1,
@@ -9089,7 +9089,7 @@
         "strikes": 1
       },
       "386": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -9118,7 +9118,7 @@
         "strikes": 0
       },
       "390": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 8776,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -9147,7 +9147,7 @@
         "strikes": 3
       },
       "391": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9176,7 +9176,7 @@
         "strikes": 0
       },
       "393": {
-        "activeDays": 16,
+        "activeDays": 25,
         "avgPerformanceBp": 7867,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -9205,7 +9205,7 @@
         "strikes": 1
       },
       "394": {
-        "activeDays": 85,
+        "activeDays": 94,
         "avgPerformanceBp": 5196,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -9234,7 +9234,7 @@
         "strikes": 3
       },
       "395": {
-        "activeDays": 61,
+        "activeDays": 70,
         "avgPerformanceBp": 6094,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -9263,7 +9263,7 @@
         "strikes": 2
       },
       "396": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9963,
         "bestMonth": 6,
         "blocksMissed": 1,
@@ -9292,7 +9292,7 @@
         "strikes": 1
       },
       "397": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9321,7 +9321,7 @@
         "strikes": 0
       },
       "398": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9971,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9350,7 +9350,7 @@
         "strikes": 0
       },
       "399": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9379,7 +9379,7 @@
         "strikes": 0
       },
       "400": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9408,7 +9408,7 @@
         "strikes": 0
       },
       "401": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -9437,7 +9437,7 @@
         "strikes": 0
       },
       "402": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9961,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -9466,7 +9466,7 @@
         "strikes": 0
       },
       "403": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9495,7 +9495,7 @@
         "strikes": 0
       },
       "404": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -9524,7 +9524,7 @@
         "strikes": 0
       },
       "405": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -9553,7 +9553,7 @@
         "strikes": 0
       },
       "406": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9582,7 +9582,7 @@
         "strikes": 0
       },
       "407": {
-        "activeDays": 16,
+        "activeDays": 25,
         "avgPerformanceBp": 9126,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -9611,7 +9611,7 @@
         "strikes": 1
       },
       "408": {
-        "activeDays": 299,
+        "activeDays": 308,
         "avgPerformanceBp": 9122,
         "bestMonth": 5,
         "blocksMissed": 1,
@@ -9640,7 +9640,7 @@
         "strikes": 4
       },
       "409": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9891,
         "bestMonth": 10,
         "blocksMissed": 1,
@@ -9669,7 +9669,7 @@
         "strikes": 1
       },
       "411": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9993,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -9698,7 +9698,7 @@
         "strikes": 0
       },
       "412": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9727,7 +9727,7 @@
         "strikes": 0
       },
       "413": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9756,7 +9756,7 @@
         "strikes": 0
       },
       "414": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9785,7 +9785,7 @@
         "strikes": 0
       },
       "415": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9814,7 +9814,7 @@
         "strikes": 0
       },
       "416": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9969,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9843,7 +9843,7 @@
         "strikes": 0
       },
       "417": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9968,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -9872,7 +9872,7 @@
         "strikes": 0
       },
       "418": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9987,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -9901,7 +9901,7 @@
         "strikes": 0
       },
       "419": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9679,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -9930,7 +9930,7 @@
         "strikes": 1
       },
       "421": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -9959,7 +9959,7 @@
         "strikes": 0
       },
       "422": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9984,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -9988,7 +9988,7 @@
         "strikes": 0
       },
       "423": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -10017,7 +10017,7 @@
         "strikes": 0
       },
       "424": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9994,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10046,7 +10046,7 @@
         "strikes": 0
       },
       "426": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -10075,7 +10075,7 @@
         "strikes": 0
       },
       "427": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9993,
         "bestMonth": 10,
         "blocksMissed": 2,
@@ -10104,7 +10104,7 @@
         "strikes": 2
       },
       "428": {
-        "activeDays": 190,
+        "activeDays": 199,
         "avgPerformanceBp": 9735,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -10133,7 +10133,7 @@
         "strikes": 1
       },
       "430": {
-        "activeDays": 268,
+        "activeDays": 277,
         "avgPerformanceBp": 10000,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -10162,7 +10162,7 @@
         "strikes": 0
       },
       "431": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10191,7 +10191,7 @@
         "strikes": 0
       },
       "432": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9994,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -10220,7 +10220,7 @@
         "strikes": 0
       },
       "433": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -10249,7 +10249,7 @@
         "strikes": 0
       },
       "434": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9897,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -10278,7 +10278,7 @@
         "strikes": 1
       },
       "435": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -10307,7 +10307,7 @@
         "strikes": 0
       },
       "436": {
-        "activeDays": 287,
+        "activeDays": 296,
         "avgPerformanceBp": 9961,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -10336,7 +10336,7 @@
         "strikes": 0
       },
       "437": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -10365,7 +10365,7 @@
         "strikes": 0
       },
       "438": {
-        "activeDays": 27,
+        "activeDays": 36,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -10394,7 +10394,7 @@
         "strikes": 0
       },
       "439": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -10423,7 +10423,7 @@
         "strikes": 0
       },
       "440": {
-        "activeDays": 329,
+        "activeDays": 338,
         "avgPerformanceBp": 9993,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10452,7 +10452,7 @@
         "strikes": 0
       },
       "442": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -10481,7 +10481,7 @@
         "strikes": 0
       },
       "443": {
-        "activeDays": 16,
+        "activeDays": 25,
         "avgPerformanceBp": 0,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -10510,7 +10510,7 @@
         "strikes": 2
       },
       "445": {
-        "activeDays": 12,
+        "activeDays": 21,
         "avgPerformanceBp": 9998,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -10539,7 +10539,7 @@
         "strikes": 0
       },
       "446": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9904,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -10568,7 +10568,7 @@
         "strikes": 1
       },
       "447": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10597,7 +10597,7 @@
         "strikes": 0
       },
       "448": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9902,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -10626,7 +10626,7 @@
         "strikes": 4
       },
       "449": {
-        "activeDays": 81,
+        "activeDays": 91,
         "avgPerformanceBp": 9848,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -10655,7 +10655,7 @@
         "strikes": 2
       },
       "450": {
-        "activeDays": 353,
+        "activeDays": 362,
         "avgPerformanceBp": 9971,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -10684,7 +10684,7 @@
         "strikes": 0
       },
       "451": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9889,
         "bestMonth": 9,
         "blocksMissed": 1,
@@ -10713,7 +10713,7 @@
         "strikes": 20
       },
       "452": {
-        "activeDays": 128,
+        "activeDays": 138,
         "avgPerformanceBp": 9991,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -10742,7 +10742,7 @@
         "strikes": 0
       },
       "453": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10771,7 +10771,7 @@
         "strikes": 0
       },
       "455": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9974,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -10800,7 +10800,7 @@
         "strikes": 0
       },
       "456": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10829,7 +10829,7 @@
         "strikes": 0
       },
       "457": {
-        "activeDays": 345,
+        "activeDays": 354,
         "avgPerformanceBp": 9989,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -10858,7 +10858,7 @@
         "strikes": 0
       },
       "458": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9985,
         "bestMonth": 12,
         "blocksMissed": 7,
@@ -10887,7 +10887,7 @@
         "strikes": 7
       },
       "459": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9965,
         "bestMonth": 1,
         "blocksMissed": 0,
@@ -10916,7 +10916,7 @@
         "strikes": 0
       },
       "460": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -10945,7 +10945,7 @@
         "strikes": 0
       },
       "461": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9922,
         "bestMonth": 8,
         "blocksMissed": 1,
@@ -10974,7 +10974,7 @@
         "strikes": 3
       },
       "462": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9977,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11003,7 +11003,7 @@
         "strikes": 0
       },
       "463": {
-        "activeDays": 73,
+        "activeDays": 82,
         "avgPerformanceBp": 9844,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -11032,7 +11032,7 @@
         "strikes": 1
       },
       "464": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9976,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11061,7 +11061,7 @@
         "strikes": 6
       },
       "465": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9450,
         "bestMonth": 8,
         "blocksMissed": 2,
@@ -11090,7 +11090,7 @@
         "strikes": 10
       },
       "466": {
-        "activeDays": 4,
+        "activeDays": 13,
         "avgPerformanceBp": 9960,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -11119,7 +11119,7 @@
         "strikes": 1
       },
       "467": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9998,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11148,7 +11148,7 @@
         "strikes": 0
       },
       "468": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9986,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -11177,7 +11177,7 @@
         "strikes": 0
       },
       "469": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9981,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -11206,7 +11206,7 @@
         "strikes": 0
       },
       "470": {
-        "activeDays": 112,
+        "activeDays": 121,
         "avgPerformanceBp": 9897,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -11235,7 +11235,7 @@
         "strikes": 1
       },
       "471": {
-        "activeDays": 112,
+        "activeDays": 121,
         "avgPerformanceBp": 9910,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -11264,7 +11264,7 @@
         "strikes": 0
       },
       "472": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11293,7 +11293,7 @@
         "strikes": 0
       },
       "473": {
-        "activeDays": 286,
+        "activeDays": 295,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -11322,7 +11322,7 @@
         "strikes": 0
       },
       "474": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11351,7 +11351,7 @@
         "strikes": 0
       },
       "475": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9981,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11380,7 +11380,7 @@
         "strikes": 1
       },
       "476": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9514,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -11409,7 +11409,7 @@
         "strikes": 3
       },
       "477": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9422,
         "bestMonth": 8,
         "blocksMissed": 1,
@@ -11438,7 +11438,7 @@
         "strikes": 3
       },
       "478": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9519,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11467,7 +11467,7 @@
         "strikes": 3
       },
       "479": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9513,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -11496,7 +11496,7 @@
         "strikes": 3
       },
       "480": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9510,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11525,7 +11525,7 @@
         "strikes": 3
       },
       "481": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9516,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -11554,7 +11554,7 @@
         "strikes": 3
       },
       "482": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9513,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -11583,7 +11583,7 @@
         "strikes": 3
       },
       "484": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9514,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -11612,7 +11612,7 @@
         "strikes": 3
       },
       "485": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9899,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11641,7 +11641,7 @@
         "strikes": 2
       },
       "486": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9974,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11670,7 +11670,7 @@
         "strikes": 0
       },
       "487": {
-        "activeDays": 166,
+        "activeDays": 175,
         "avgPerformanceBp": 9986,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -11699,7 +11699,7 @@
         "strikes": 0
       },
       "489": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9921,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -11728,7 +11728,7 @@
         "strikes": 1
       },
       "490": {
-        "activeDays": 104,
+        "activeDays": 113,
         "avgPerformanceBp": 10000,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -11757,7 +11757,7 @@
         "strikes": 0
       },
       "491": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9972,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11786,7 +11786,7 @@
         "strikes": 0
       },
       "492": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9988,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -11815,7 +11815,7 @@
         "strikes": 0
       },
       "493": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9995,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -11844,7 +11844,7 @@
         "strikes": 0
       },
       "494": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9981,
         "bestMonth": 1,
         "blocksMissed": 1,
@@ -11873,7 +11873,7 @@
         "strikes": 1
       },
       "495": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11902,7 +11902,7 @@
         "strikes": 0
       },
       "496": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9982,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -11931,7 +11931,7 @@
         "strikes": 0
       },
       "497": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -11960,7 +11960,7 @@
         "strikes": 0
       },
       "498": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9975,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -11989,7 +11989,7 @@
         "strikes": 0
       },
       "499": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9970,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -12018,7 +12018,7 @@
         "strikes": 0
       },
       "500": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9990,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -12047,7 +12047,7 @@
         "strikes": 1
       },
       "501": {
-        "activeDays": 169,
+        "activeDays": 178,
         "avgPerformanceBp": 9997,
         "bestMonth": 6,
         "blocksMissed": 0,
@@ -12076,7 +12076,7 @@
         "strikes": 0
       },
       "502": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12105,7 +12105,7 @@
         "strikes": 0
       },
       "503": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12134,7 +12134,7 @@
         "strikes": 0
       },
       "504": {
-        "activeDays": 325,
+        "activeDays": 336,
         "avgPerformanceBp": 9879,
         "bestMonth": 8,
         "blocksMissed": 4,
@@ -12163,7 +12163,7 @@
         "strikes": 52
       },
       "505": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -12192,7 +12192,7 @@
         "strikes": 1
       },
       "506": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12221,7 +12221,7 @@
         "strikes": 0
       },
       "507": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12250,7 +12250,7 @@
         "strikes": 0
       },
       "508": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12279,7 +12279,7 @@
         "strikes": 0
       },
       "509": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9983,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -12308,7 +12308,7 @@
         "strikes": 0
       },
       "510": {
-        "activeDays": 9,
+        "activeDays": 18,
         "avgPerformanceBp": 0,
         "bestMonth": null,
         "blocksMissed": 1,
@@ -12337,7 +12337,7 @@
         "strikes": 6
       },
       "511": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9996,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -12366,7 +12366,7 @@
         "strikes": 0
       },
       "512": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9968,
         "bestMonth": 12,
         "blocksMissed": 41,
@@ -12395,7 +12395,7 @@
         "strikes": 73
       },
       "513": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12424,7 +12424,7 @@
         "strikes": 0
       },
       "514": {
-        "activeDays": 355,
+        "activeDays": 365,
         "avgPerformanceBp": 9992,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -12453,7 +12453,7 @@
         "strikes": 0
       },
       "515": {
-        "activeDays": 355,
+        "activeDays": 358,
         "avgPerformanceBp": 9957,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -12482,7 +12482,7 @@
         "strikes": 0
       },
       "516": {
-        "activeDays": 151,
+        "activeDays": 153,
         "avgPerformanceBp": 7039,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -12511,7 +12511,7 @@
         "strikes": 4
       },
       "517": {
-        "activeDays": 152,
+        "activeDays": 153,
         "avgPerformanceBp": 9849,
         "bestMonth": 10,
         "blocksMissed": 2,
@@ -12569,7 +12569,7 @@
         "strikes": 0
       },
       "519": {
-        "activeDays": 343,
+        "activeDays": 344,
         "avgPerformanceBp": 9828,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -12598,7 +12598,7 @@
         "strikes": 1
       },
       "520": {
-        "activeDays": 346,
+        "activeDays": 347,
         "avgPerformanceBp": 9998,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -12627,7 +12627,7 @@
         "strikes": 0
       },
       "521": {
-        "activeDays": 339,
+        "activeDays": 340,
         "avgPerformanceBp": 9945,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -12656,7 +12656,7 @@
         "strikes": 0
       },
       "522": {
-        "activeDays": 316,
+        "activeDays": 317,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12714,7 +12714,7 @@
         "strikes": 1
       },
       "524": {
-        "activeDays": 331,
+        "activeDays": 332,
         "avgPerformanceBp": 9905,
         "bestMonth": 9,
         "blocksMissed": 6,
@@ -12772,7 +12772,7 @@
         "strikes": 0
       },
       "526": {
-        "activeDays": 277,
+        "activeDays": 278,
         "avgPerformanceBp": 9919,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -12801,7 +12801,7 @@
         "strikes": 0
       },
       "527": {
-        "activeDays": 261,
+        "activeDays": 262,
         "avgPerformanceBp": 9801,
         "bestMonth": 3,
         "blocksMissed": 0,
@@ -12830,7 +12830,7 @@
         "strikes": 2
       },
       "528": {
-        "activeDays": 316,
+        "activeDays": 317,
         "avgPerformanceBp": 9839,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -12859,7 +12859,7 @@
         "strikes": 32
       },
       "529": {
-        "activeDays": 254,
+        "activeDays": 255,
         "avgPerformanceBp": 9983,
         "bestMonth": 12,
         "blocksMissed": 2,
@@ -12888,7 +12888,7 @@
         "strikes": 2
       },
       "530": {
-        "activeDays": 224,
+        "activeDays": 225,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -12946,7 +12946,7 @@
         "strikes": 0
       },
       "532": {
-        "activeDays": 212,
+        "activeDays": 213,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13004,7 +13004,7 @@
         "strikes": 0
       },
       "534": {
-        "activeDays": 287,
+        "activeDays": 288,
         "avgPerformanceBp": 9987,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -13033,7 +13033,7 @@
         "strikes": 0
       },
       "535": {
-        "activeDays": 219,
+        "activeDays": 220,
         "avgPerformanceBp": 9973,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -13091,7 +13091,7 @@
         "strikes": 0
       },
       "537": {
-        "activeDays": 219,
+        "activeDays": 220,
         "avgPerformanceBp": 9966,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -13178,7 +13178,7 @@
         "strikes": 0
       },
       "540": {
-        "activeDays": 201,
+        "activeDays": 202,
         "avgPerformanceBp": 9973,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -13207,7 +13207,7 @@
         "strikes": 0
       },
       "541": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13265,7 +13265,7 @@
         "strikes": 0
       },
       "543": {
-        "activeDays": 225,
+        "activeDays": 226,
         "avgPerformanceBp": 9975,
         "bestMonth": 4,
         "blocksMissed": 0,
@@ -13294,7 +13294,7 @@
         "strikes": 0
       },
       "544": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9936,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13323,7 +13323,7 @@
         "strikes": 0
       },
       "545": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9996,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -13352,7 +13352,7 @@
         "strikes": 0
       },
       "546": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9973,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -13381,7 +13381,7 @@
         "strikes": 0
       },
       "547": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9995,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -13410,7 +13410,7 @@
         "strikes": 0
       },
       "548": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13439,7 +13439,7 @@
         "strikes": 0
       },
       "549": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13468,7 +13468,7 @@
         "strikes": 0
       },
       "550": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13497,7 +13497,7 @@
         "strikes": 0
       },
       "551": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -13526,7 +13526,7 @@
         "strikes": 0
       },
       "552": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13555,7 +13555,7 @@
         "strikes": 0
       },
       "553": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9953,
         "bestMonth": 5,
         "blocksMissed": 0,
@@ -13584,7 +13584,7 @@
         "strikes": 0
       },
       "554": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9990,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13613,7 +13613,7 @@
         "strikes": 0
       },
       "555": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 10000,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -13642,7 +13642,7 @@
         "strikes": 0
       },
       "556": {
-        "activeDays": 213,
+        "activeDays": 214,
         "avgPerformanceBp": 9975,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -13787,7 +13787,7 @@
         "strikes": 0
       },
       "561": {
-        "activeDays": 203,
+        "activeDays": 204,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13816,7 +13816,7 @@
         "strikes": 0
       },
       "562": {
-        "activeDays": 203,
+        "activeDays": 204,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13845,7 +13845,7 @@
         "strikes": 0
       },
       "563": {
-        "activeDays": 203,
+        "activeDays": 204,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13874,7 +13874,7 @@
         "strikes": 0
       },
       "564": {
-        "activeDays": 158,
+        "activeDays": 159,
         "avgPerformanceBp": 9959,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13903,7 +13903,7 @@
         "strikes": 0
       },
       "565": {
-        "activeDays": 158,
+        "activeDays": 159,
         "avgPerformanceBp": 9994,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -13961,7 +13961,7 @@
         "strikes": 1
       },
       "567": {
-        "activeDays": 158,
+        "activeDays": 159,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -13990,7 +13990,7 @@
         "strikes": 0
       },
       "568": {
-        "activeDays": 158,
+        "activeDays": 159,
         "avgPerformanceBp": 9985,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14019,7 +14019,7 @@
         "strikes": 0
       },
       "569": {
-        "activeDays": 158,
+        "activeDays": 159,
         "avgPerformanceBp": 10000,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14048,7 +14048,7 @@
         "strikes": 0
       },
       "570": {
-        "activeDays": 156,
+        "activeDays": 157,
         "avgPerformanceBp": 9997,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -14077,7 +14077,7 @@
         "strikes": 0
       },
       "571": {
-        "activeDays": 158,
+        "activeDays": 159,
         "avgPerformanceBp": 9994,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14106,7 +14106,7 @@
         "strikes": 0
       },
       "572": {
-        "activeDays": 156,
+        "activeDays": 157,
         "avgPerformanceBp": 9920,
         "bestMonth": 10,
         "blocksMissed": 5,
@@ -14135,7 +14135,7 @@
         "strikes": 5
       },
       "573": {
-        "activeDays": 156,
+        "activeDays": 157,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -14222,7 +14222,7 @@
         "strikes": 2
       },
       "576": {
-        "activeDays": 156,
+        "activeDays": 157,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -14251,7 +14251,7 @@
         "strikes": 0
       },
       "577": {
-        "activeDays": 156,
+        "activeDays": 157,
         "avgPerformanceBp": 9975,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14280,7 +14280,7 @@
         "strikes": 0
       },
       "578": {
-        "activeDays": 156,
+        "activeDays": 157,
         "avgPerformanceBp": 9970,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -14309,7 +14309,7 @@
         "strikes": 0
       },
       "579": {
-        "activeDays": 152,
+        "activeDays": 153,
         "avgPerformanceBp": 10000,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14338,7 +14338,7 @@
         "strikes": 0
       },
       "580": {
-        "activeDays": 149,
+        "activeDays": 150,
         "avgPerformanceBp": 9996,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -14367,7 +14367,7 @@
         "strikes": 0
       },
       "581": {
-        "activeDays": 149,
+        "activeDays": 150,
         "avgPerformanceBp": 9935,
         "bestMonth": 8,
         "blocksMissed": 1,
@@ -14396,7 +14396,7 @@
         "strikes": 1
       },
       "582": {
-        "activeDays": 149,
+        "activeDays": 150,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -14425,7 +14425,7 @@
         "strikes": 0
       },
       "583": {
-        "activeDays": 149,
+        "activeDays": 150,
         "avgPerformanceBp": 9963,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -14454,7 +14454,7 @@
         "strikes": 0
       },
       "584": {
-        "activeDays": 149,
+        "activeDays": 150,
         "avgPerformanceBp": 9982,
         "bestMonth": 7,
         "blocksMissed": 0,
@@ -14483,7 +14483,7 @@
         "strikes": 0
       },
       "585": {
-        "activeDays": 148,
+        "activeDays": 149,
         "avgPerformanceBp": 9946,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -14541,7 +14541,7 @@
         "strikes": 0
       },
       "587": {
-        "activeDays": 145,
+        "activeDays": 146,
         "avgPerformanceBp": 9959,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14570,7 +14570,7 @@
         "strikes": 0
       },
       "588": {
-        "activeDays": 145,
+        "activeDays": 146,
         "avgPerformanceBp": 9957,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14599,7 +14599,7 @@
         "strikes": 0
       },
       "589": {
-        "activeDays": 145,
+        "activeDays": 146,
         "avgPerformanceBp": 9964,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14715,7 +14715,7 @@
         "strikes": 0
       },
       "593": {
-        "activeDays": 144,
+        "activeDays": 145,
         "avgPerformanceBp": 9986,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14739,12 +14739,12 @@
         "operatorType": "ICS",
         "outperformanceX": 1.3,
         "performancePercentile": 37.09,
-        "queueDays": 1,
+        "queueDays": 2,
         "rewardsWei": "129907513588119270",
         "strikes": 0
       },
       "594": {
-        "activeDays": 143,
+        "activeDays": 144,
         "avgPerformanceBp": 9948,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -14773,7 +14773,7 @@
         "strikes": 0
       },
       "595": {
-        "activeDays": 141,
+        "activeDays": 142,
         "avgPerformanceBp": 9975,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -14802,7 +14802,7 @@
         "strikes": 0
       },
       "596": {
-        "activeDays": 137,
+        "activeDays": 138,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 2,
@@ -14831,7 +14831,7 @@
         "strikes": 2
       },
       "597": {
-        "activeDays": 137,
+        "activeDays": 138,
         "avgPerformanceBp": 9961,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -14860,7 +14860,7 @@
         "strikes": 0
       },
       "598": {
-        "activeDays": 137,
+        "activeDays": 138,
         "avgPerformanceBp": 10000,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -14889,7 +14889,7 @@
         "strikes": 0
       },
       "599": {
-        "activeDays": 126,
+        "activeDays": 127,
         "avgPerformanceBp": 9984,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -14918,7 +14918,7 @@
         "strikes": 0
       },
       "600": {
-        "activeDays": 125,
+        "activeDays": 126,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -14947,7 +14947,7 @@
         "strikes": 0
       },
       "601": {
-        "activeDays": 124,
+        "activeDays": 125,
         "avgPerformanceBp": 9992,
         "bestMonth": 8,
         "blocksMissed": 0,
@@ -14976,7 +14976,7 @@
         "strikes": 0
       },
       "602": {
-        "activeDays": 103,
+        "activeDays": 104,
         "avgPerformanceBp": 8775,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -15005,7 +15005,7 @@
         "strikes": 11
       },
       "603": {
-        "activeDays": 121,
+        "activeDays": 122,
         "avgPerformanceBp": 9988,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -15034,7 +15034,7 @@
         "strikes": 0
       },
       "604": {
-        "activeDays": 111,
+        "activeDays": 112,
         "avgPerformanceBp": 9997,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15063,7 +15063,7 @@
         "strikes": 0
       },
       "605": {
-        "activeDays": 111,
+        "activeDays": 112,
         "avgPerformanceBp": 9940,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -15092,7 +15092,7 @@
         "strikes": 0
       },
       "606": {
-        "activeDays": 111,
+        "activeDays": 112,
         "avgPerformanceBp": 9938,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15150,7 +15150,7 @@
         "strikes": 5
       },
       "608": {
-        "activeDays": 109,
+        "activeDays": 110,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15179,7 +15179,7 @@
         "strikes": 0
       },
       "609": {
-        "activeDays": 104,
+        "activeDays": 105,
         "avgPerformanceBp": 9994,
         "bestMonth": 12,
         "blocksMissed": 1,
@@ -15208,7 +15208,7 @@
         "strikes": 1
       },
       "610": {
-        "activeDays": 104,
+        "activeDays": 105,
         "avgPerformanceBp": 5449,
         "bestMonth": 11,
         "blocksMissed": 1,
@@ -15237,7 +15237,7 @@
         "strikes": 10
       },
       "611": {
-        "activeDays": 101,
+        "activeDays": 102,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15266,13 +15266,13 @@
         "strikes": 0
       },
       "612": {
-        "activeDays": 87,
+        "activeDays": 88,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
         "blocksProposed": 0,
-        "identity": "KEY_PERSONALITY",
-        "keysUploaded": 1,
+        "identity": "KEY_MULTIPLIER",
+        "keysUploaded": 4,
         "monthlyPerformanceBp": [
           null,
           null,
@@ -15290,12 +15290,12 @@
         "operatorType": null,
         "outperformanceX": 1.4,
         "performancePercentile": null,
-        "queueDays": 7,
+        "queueDays": 8,
         "rewardsWei": "7940952203346739",
         "strikes": 0
       },
       "613": {
-        "activeDays": 87,
+        "activeDays": 88,
         "avgPerformanceBp": 10000,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15324,7 +15324,7 @@
         "strikes": 0
       },
       "614": {
-        "activeDays": 87,
+        "activeDays": 88,
         "avgPerformanceBp": 9976,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -15353,7 +15353,7 @@
         "strikes": 0
       },
       "615": {
-        "activeDays": 85,
+        "activeDays": 86,
         "avgPerformanceBp": 9989,
         "bestMonth": 9,
         "blocksMissed": 0,
@@ -15411,7 +15411,7 @@
         "strikes": 0
       },
       "617": {
-        "activeDays": 81,
+        "activeDays": 82,
         "avgPerformanceBp": 9995,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15440,7 +15440,7 @@
         "strikes": 0
       },
       "618": {
-        "activeDays": 81,
+        "activeDays": 82,
         "avgPerformanceBp": 9996,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15469,7 +15469,7 @@
         "strikes": 0
       },
       "619": {
-        "activeDays": 81,
+        "activeDays": 82,
         "avgPerformanceBp": 9994,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15498,7 +15498,7 @@
         "strikes": 0
       },
       "620": {
-        "activeDays": 78,
+        "activeDays": 79,
         "avgPerformanceBp": 7997,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15527,7 +15527,7 @@
         "strikes": 10
       },
       "621": {
-        "activeDays": 77,
+        "activeDays": 78,
         "avgPerformanceBp": 9954,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15556,7 +15556,7 @@
         "strikes": 0
       },
       "622": {
-        "activeDays": 62,
+        "activeDays": 63,
         "avgPerformanceBp": 9997,
         "bestMonth": 10,
         "blocksMissed": 0,
@@ -15585,7 +15585,7 @@
         "strikes": 0
       },
       "623": {
-        "activeDays": 58,
+        "activeDays": 59,
         "avgPerformanceBp": 9642,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15614,7 +15614,7 @@
         "strikes": 1
       },
       "624": {
-        "activeDays": 56,
+        "activeDays": 57,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15643,7 +15643,7 @@
         "strikes": 0
       },
       "625": {
-        "activeDays": 50,
+        "activeDays": 51,
         "avgPerformanceBp": 9977,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15672,7 +15672,7 @@
         "strikes": 2
       },
       "626": {
-        "activeDays": 47,
+        "activeDays": 48,
         "avgPerformanceBp": 9990,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15701,7 +15701,7 @@
         "strikes": 0
       },
       "627": {
-        "activeDays": 45,
+        "activeDays": 46,
         "avgPerformanceBp": 9962,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15730,7 +15730,7 @@
         "strikes": 0
       },
       "628": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15759,7 +15759,7 @@
         "strikes": 0
       },
       "629": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15788,7 +15788,7 @@
         "strikes": 0
       },
       "630": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9938,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15817,7 +15817,7 @@
         "strikes": 0
       },
       "631": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15846,7 +15846,7 @@
         "strikes": 0
       },
       "632": {
-        "activeDays": 32,
+        "activeDays": 33,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15875,7 +15875,7 @@
         "strikes": 0
       },
       "633": {
-        "activeDays": 32,
+        "activeDays": 33,
         "avgPerformanceBp": 9999,
         "bestMonth": 12,
         "blocksMissed": 0,
@@ -15904,7 +15904,7 @@
         "strikes": 0
       },
       "634": {
-        "activeDays": 30,
+        "activeDays": 31,
         "avgPerformanceBp": 9094,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15933,7 +15933,7 @@
         "strikes": 3
       },
       "635": {
-        "activeDays": 30,
+        "activeDays": 31,
         "avgPerformanceBp": 9614,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -15991,7 +15991,7 @@
         "strikes": 0
       },
       "637": {
-        "activeDays": 28,
+        "activeDays": 29,
         "avgPerformanceBp": 9997,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -16020,7 +16020,7 @@
         "strikes": 0
       },
       "638": {
-        "activeDays": 28,
+        "activeDays": 29,
         "avgPerformanceBp": 9994,
         "bestMonth": 11,
         "blocksMissed": 0,
@@ -16049,7 +16049,7 @@
         "strikes": 0
       },
       "639": {
-        "activeDays": 27,
+        "activeDays": 28,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16078,7 +16078,7 @@
         "strikes": 0
       },
       "640": {
-        "activeDays": 26,
+        "activeDays": 27,
         "avgPerformanceBp": 9998,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16107,7 +16107,7 @@
         "strikes": 0
       },
       "641": {
-        "activeDays": 26,
+        "activeDays": 27,
         "avgPerformanceBp": 9998,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16136,7 +16136,7 @@
         "strikes": 0
       },
       "642": {
-        "activeDays": 23,
+        "activeDays": 24,
         "avgPerformanceBp": 9892,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16165,7 +16165,7 @@
         "strikes": 0
       },
       "643": {
-        "activeDays": 20,
+        "activeDays": 21,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16194,7 +16194,7 @@
         "strikes": 0
       },
       "644": {
-        "activeDays": 4,
+        "activeDays": 5,
         "avgPerformanceBp": 9712,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16223,7 +16223,7 @@
         "strikes": 0
       },
       "645": {
-        "activeDays": 4,
+        "activeDays": 5,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16252,7 +16252,7 @@
         "strikes": 0
       },
       "646": {
-        "activeDays": 4,
+        "activeDays": 5,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16281,7 +16281,7 @@
         "strikes": 0
       },
       "647": {
-        "activeDays": 1,
+        "activeDays": 2,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16310,7 +16310,7 @@
         "strikes": 0
       },
       "648": {
-        "activeDays": 1,
+        "activeDays": 2,
         "avgPerformanceBp": 9960,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16339,7 +16339,7 @@
         "strikes": 0
       },
       "649": {
-        "activeDays": 0,
+        "activeDays": 1,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16392,14 +16392,14 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 1,
+        "queueDays": 2,
         "rewardsWei": "0",
         "strikes": 0
       }
     },
     "CSM_02": {
       "0": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9997,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16423,12 +16423,12 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 55,
+        "queueDays": 56,
         "rewardsWei": "43725197163383201",
         "strikes": 0
       },
       "1": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9987,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16452,12 +16452,12 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 29,
+        "queueDays": 30,
         "rewardsWei": "383764758427936",
         "strikes": 0
       },
       "2": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9999,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16481,12 +16481,12 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 53,
+        "queueDays": 54,
         "rewardsWei": "2685932790960909",
         "strikes": 0
       },
       "3": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9997,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16515,7 +16515,7 @@
         "strikes": 0
       },
       "4": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16544,7 +16544,7 @@
         "strikes": 0
       },
       "5": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9998,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16573,7 +16573,7 @@
         "strikes": 0
       },
       "6": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9998,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16602,7 +16602,7 @@
         "strikes": 0
       },
       "7": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9990,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16631,7 +16631,7 @@
         "strikes": 0
       },
       "8": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16655,12 +16655,12 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 58,
+        "queueDays": 59,
         "rewardsWei": "378802645618985",
         "strikes": 0
       },
       "9": {
-        "activeDays": 34,
+        "activeDays": 35,
         "avgPerformanceBp": 9992,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16689,7 +16689,7 @@
         "strikes": 0
       },
       "10": {
-        "activeDays": 18,
+        "activeDays": 19,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16718,7 +16718,7 @@
         "strikes": 0
       },
       "11": {
-        "activeDays": 18,
+        "activeDays": 19,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16747,7 +16747,7 @@
         "strikes": 0
       },
       "12": {
-        "activeDays": 16,
+        "activeDays": 17,
         "avgPerformanceBp": 10000,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16776,7 +16776,7 @@
         "strikes": 0
       },
       "13": {
-        "activeDays": 13,
+        "activeDays": 14,
         "avgPerformanceBp": null,
         "bestMonth": null,
         "blocksMissed": 0,
@@ -16800,7 +16800,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 59,
+        "queueDays": 60,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -16829,7 +16829,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 59,
+        "queueDays": 60,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -16858,7 +16858,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 59,
+        "queueDays": 60,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -16887,7 +16887,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 59,
+        "queueDays": 60,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -16916,7 +16916,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 59,
+        "queueDays": 60,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -16945,7 +16945,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 59,
+        "queueDays": 60,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -16974,7 +16974,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 55,
+        "queueDays": 56,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17003,7 +17003,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 55,
+        "queueDays": 56,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17032,7 +17032,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 52,
+        "queueDays": 53,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17061,7 +17061,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 48,
+        "queueDays": 49,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17090,7 +17090,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 46,
+        "queueDays": 47,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17119,7 +17119,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 44,
+        "queueDays": 45,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17148,7 +17148,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 41,
+        "queueDays": 42,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17177,7 +17177,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 40,
+        "queueDays": 41,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17206,7 +17206,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 35,
+        "queueDays": 36,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17235,7 +17235,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 34,
+        "queueDays": 35,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17264,7 +17264,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 21,
+        "queueDays": 22,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17293,7 +17293,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 15,
+        "queueDays": 16,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17322,7 +17322,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 10,
+        "queueDays": 11,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17351,7 +17351,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 9,
+        "queueDays": 10,
         "rewardsWei": "0",
         "strikes": 0
       },
@@ -17380,7 +17380,7 @@
         "operatorType": null,
         "outperformanceX": null,
         "performancePercentile": null,
-        "queueDays": 0,
+        "queueDays": 1,
         "rewardsWei": "0",
         "strikes": 0
       }

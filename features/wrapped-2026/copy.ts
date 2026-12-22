@@ -98,7 +98,7 @@ export const COPY = {
     ethEarned: (eth: string) => `${eth} ETH earned`,
     avgPerformance: 'Avg. performance',
     blocksProposed: 'Blocks proposed',
-    keysManaged: 'Keys managed',
+    keysAdded: 'Keys added',
   },
   share: {
     title: "One operator's 2026, wrapped.",
