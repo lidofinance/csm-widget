@@ -37,7 +37,7 @@ export const topShareStats = (operator: ShareCard): string[] =>
   shareStats(operator).slice(0, 3);
 
 export const buildTweetText = (operator: ShareCard): string =>
-  `${COPY.tweet.prefix}: ${IDENTITY_COPY[operator.identity].title}. ${topShareStats(operator).join(', ')}`;
+  `${COPY.tweet.prefix}: ${IDENTITY_COPY[operator.identity].title}. ${topShareStats(operator).join(', ')} ${COPY.tweet.hashtag}`;
 
 export const buildCardFileName = (identity: Identity) =>
   `csm-wrapped-2026-${identity.toLowerCase().replaceAll('_', '-')}.png`;

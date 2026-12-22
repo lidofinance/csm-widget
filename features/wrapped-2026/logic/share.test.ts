@@ -42,7 +42,7 @@ describe('share helpers', () => {
 
   it('buildTweetText names the identity and up to 3 stats', () => {
     expect(buildTweetText(op)).toBe(
-      'My 2026 @LidoFinance CSM Wrapped: Proof of Cool. 259 days validated, 0.0141 ETH earned, 97.55% avg. performance',
+      'My 2026 @LidoFinance CSM Wrapped: Proof of Cool. 259 days validated, 0.0141 ETH earned, 97.55% avg. performance #csm_wrapped_2026',
     );
   });
 
@@ -56,7 +56,9 @@ describe('share helpers', () => {
         blocksProposed: 0,
         keysUploaded: 1,
       }),
-    ).toBe('My 2026 @LidoFinance CSM Wrapped: Proof of Cool. 1 key uploaded');
+    ).toBe(
+      'My 2026 @LidoFinance CSM Wrapped: Proof of Cool. 1 key uploaded #csm_wrapped_2026',
+    );
     expect(
       buildTweetText({
         ...op,
@@ -66,7 +68,7 @@ describe('share helpers', () => {
         blocksProposed: 1,
       }),
     ).toBe(
-      'My 2026 @LidoFinance CSM Wrapped: Proof of Cool. 1 day validated, 1 block proposed, 3 keys uploaded',
+      'My 2026 @LidoFinance CSM Wrapped: Proof of Cool. 1 day validated, 1 block proposed, 3 keys uploaded #csm_wrapped_2026',
     );
   });
 

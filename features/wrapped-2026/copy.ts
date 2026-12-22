@@ -110,6 +110,7 @@ export const COPY = {
   },
   tweet: {
     prefix: 'My 2026 @LidoFinance CSM Wrapped',
+    hashtag: '#csm_wrapped_2026',
     ethEarned: 'ETH earned',
     avgPerformance: 'avg. performance',
     blocksProposed: ['block proposed', 'blocks proposed'],
