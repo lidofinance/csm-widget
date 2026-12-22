@@ -14,7 +14,7 @@ export const OG_IMAGES: Record<Identity, string> = {
 };
 
 // bump when an image changes: X caches the card per URL
-export const OG_IMAGE_VERSION = 1;
+export const OG_IMAGE_VERSION = 2;
 
 type ShareMetaTarget = {
   host: string;
