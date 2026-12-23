@@ -120,6 +120,9 @@ export class LidoSDKClient extends LidoSDKCm {
           `evm_revert returned false for snapshot ${snapshotId}: chain state was NOT restored`,
         );
       }
+
+      // cached contract reads and the rewards tree belong to the reverted state
+      this.core.invalidateCache();
     });
   }
 

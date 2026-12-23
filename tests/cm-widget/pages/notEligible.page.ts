@@ -2,32 +2,31 @@ import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../shared/pages/base.page';
 
 export class NotEligiblePage extends BasePage {
-  notEligibleSection: Locator;
+  mainContent: Locator;
+  getStartedWithCsmBtn: Locator;
+
+  curatedV2Card: Locator;
+  curatedV2LearnMoreLink: Locator;
+  createCmOperatorBtn: Locator;
+
+  walletModal: Locator;
   disconnectBtn: Locator;
-  notEligibleDetailedLink: Locator;
-
-  tryCsmSection: Locator;
-  joinCsmBtn: Locator;
-
-  navigateCMv1Section: Locator;
-  navigateToCMv1Btn: Locator;
 
   constructor(page: Page) {
     super(page);
 
-    this.notEligibleSection = page.getByTestId('notEligibleSection');
-    this.disconnectBtn = this.notEligibleSection.getByTestId('disconnectBtn');
-    this.notEligibleDetailedLink = this.notEligibleSection.getByRole('link', {
-      name: 'the link',
+    this.mainContent = page.getByRole('main');
+    this.getStartedWithCsmBtn = this.mainContent.getByTestId('heroJoinCsmBtn');
+
+    this.curatedV2Card = page.getByTestId('moduleCard-curated-v2');
+    this.curatedV2LearnMoreLink = this.curatedV2Card.getByRole('link', {
+      name: 'Learn More',
+    });
+    this.createCmOperatorBtn = this.curatedV2Card.getByRole('link', {
+      name: 'Create new NO',
     });
 
-    this.tryCsmSection = page.getByTestId('tryCsmSection');
-    this.joinCsmBtn = this.tryCsmSection.getByRole('button', {
-      name: 'Join CSM',
-    });
-
-    this.navigateCMv1Section = page.getByTestId('navigateCMv1Section');
-    this.navigateToCMv1Btn =
-      this.navigateCMv1Section.getByTestId('navigateToCMv1Btn');
+    this.walletModal = page.getByTestId('walletModal');
+    this.disconnectBtn = this.walletModal.getByTestId('disconnectBtn');
   }
 }

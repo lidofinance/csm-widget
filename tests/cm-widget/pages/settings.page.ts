@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../shared/pages/base.page';
 import {
   RewardsAddressPage,
@@ -21,6 +21,10 @@ export class SettingsPage extends BasePage {
   splitsPage: SplitsPage;
   modalRoot: RolesModal;
   txModal: TxModal;
+  metadataLink: Locator;
+  rewardsAddressLink: Locator;
+  managerAddressLink: Locator;
+  incomingRequestsViewButton: Locator;
 
   constructor(page: Page, walletPage: WalletPage) {
     super(page);
@@ -32,5 +36,19 @@ export class SettingsPage extends BasePage {
     this.splitsPage = new SplitsPage(this.page, walletPage);
     this.modalRoot = new RolesModal(this.page);
     this.txModal = new TxModal(this.page);
+    this.metadataLink = this.page
+      .getByTestId('settingsMetadataSection')
+      .getByTestId('metadataRow')
+      .getByRole('link');
+    const rolesSection = this.page.getByTestId('settingsRolesSection');
+    this.rewardsAddressLink = rolesSection
+      .getByTestId('rewardsAddressRow')
+      .getByRole('link', { name: 'Rewards Address' });
+    this.managerAddressLink = rolesSection
+      .getByTestId('managerAddressRow')
+      .getByRole('link', { name: 'Manager Address' });
+    this.incomingRequestsViewButton = this.page
+      .getByTestId('incomingRequestsBanner')
+      .getByTestId('incomingRequestsBannerButton');
   }
 }

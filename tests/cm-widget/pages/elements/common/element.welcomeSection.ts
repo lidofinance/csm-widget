@@ -3,23 +3,22 @@ import { Locator, Page } from '@playwright/test';
 export class WelcomeSection {
   page: Page;
   welcomeSection: Locator;
-  navigateCMv1Section: Locator;
-  connectWallet: Locator;
-  navigateToCMv1Btn: Locator;
-  detailedLink: Locator;
+  mainContent: Locator;
+  connectWalletBtn: Locator;
+  curatedV2Card: Locator;
+  curatedV2LearnMoreLink: Locator;
   loader: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.welcomeSection = this.page.getByTestId('welcomeSection');
-    this.connectWallet = this.welcomeSection.getByTestId('connectWallet');
-    this.detailedLink = this.welcomeSection.getByRole('link', {
-      name: 'the link',
-    });
+    this.mainContent = this.page.getByRole('main');
+    this.connectWalletBtn = this.mainContent.getByTestId('heroConnectBtn');
 
-    this.navigateCMv1Section = this.page.getByTestId('navigateCMv1Section');
-    this.navigateToCMv1Btn =
-      this.navigateCMv1Section.getByTestId('navigateToCMv1Btn');
+    this.curatedV2Card = this.page.getByTestId('moduleCard-curated-v2');
+    this.curatedV2LearnMoreLink = this.curatedV2Card.getByRole('link', {
+      name: 'Learn More',
+    });
     this.loader = this.welcomeSection.getByTestId('loader');
   }
 }

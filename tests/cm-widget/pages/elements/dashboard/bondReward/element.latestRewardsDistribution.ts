@@ -1,47 +1,29 @@
 import { Locator } from '@playwright/test';
-import { BaseExpandedBlock } from './element.baseSection';
-import { LOW_TIMEOUT } from 'tests/shared/consts/timeouts';
-import { waitForCallback } from 'tests/shared/helpers/tests';
 
-export class LatestRewardsDistributionBlock extends BaseExpandedBlock {
-  rowHeader: Locator;
-
-  // Last rewards information
-  lastRewardsInfo: Locator;
-
-  // Next rewards information
-  nextRewardsInfo: Locator;
+export class LatestRewardsDistributionBlock {
+  block: Locator;
+  value: Locator;
+  infoIcon: Locator;
+  usdPrice: Locator;
   reportFrame: Locator;
+  txLink: Locator;
+  whyLink: Locator;
+
+  nextRewardsInfo: Locator;
   expectedDays: Locator;
+  nextReportFrame: Locator;
 
-  constructor(section: Locator) {
-    super(section, 'lastRewardsBlock');
+  constructor(card: Locator) {
+    this.block = card.getByTestId('lastRewardsBlock');
+    this.value = this.block.getByTestId('rowHeader');
+    this.infoIcon = this.block.getByTestId('iconTooltip');
+    this.usdPrice = this.block.getByTestId('usdPrice');
+    this.reportFrame = this.block.getByTestId('reportFrame');
+    this.txLink = this.block.getByTestId('distributionTxLink');
+    this.whyLink = this.block.getByTestId('whyLink');
 
-    this.rowHeader = this.expandedBlock.getByTestId('rowHeader');
-
-    // Last rewards information
-    this.lastRewardsInfo = this.expandedBlock.getByTestId('lastRewardsInfo');
-
-    // Next rewards information
-    this.nextRewardsInfo = this.expandedBlock.getByTestId('nextRewardsInfo');
-    this.reportFrame = this.nextRewardsInfo.getByTestId('reportFrame');
+    this.nextRewardsInfo = card.getByTestId('nextRewardsInfo');
     this.expectedDays = this.nextRewardsInfo.getByTestId('expectedDays');
-  }
-
-  async waitForExpanded(): Promise<void> {
-    await this.nextRewardsInfo.waitFor({
-      state: 'visible',
-      timeout: LOW_TIMEOUT,
-    });
-
-    // sometimes block didnt expand, but all children elements have a boundingBox
-    await waitForCallback(
-      async (locator: Locator) => {
-        const boundingBox = await locator.boundingBox();
-        return boundingBox?.height && boundingBox?.height > 88;
-      },
-      this.expandedBlock,
-      LOW_TIMEOUT,
-    );
+    this.nextReportFrame = this.nextRewardsInfo.getByTestId('nextReportFrame');
   }
 }

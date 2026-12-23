@@ -12,7 +12,6 @@ export class DashboardPage extends BasePage {
   whyModal: Locator;
   operatorName: Locator;
   operatorGroupLink: Locator;
-  editMetadataLink: Locator;
   claimerFlag: Locator;
 
   constructor(page: Page) {
@@ -24,7 +23,6 @@ export class DashboardPage extends BasePage {
     this.whyModal = this.page.getByTestId('whyModal');
     this.operatorName = this.page.getByTestId('operatorName');
     this.operatorGroupLink = this.page.getByTestId('operatorGroupLink');
-    this.editMetadataLink = this.page.getByTestId('editMetadataLink');
     this.claimerFlag = this.page.getByTestId('claimerFlag');
   }
 

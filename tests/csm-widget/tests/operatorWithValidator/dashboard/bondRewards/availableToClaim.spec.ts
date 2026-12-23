@@ -3,6 +3,11 @@ import { test } from '../../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { qase } from 'playwright-qase-reporter/playwright';
 import { USD_AMOUNT_REGEX } from 'tests/shared/consts/regexp.const';
+import {
+  getAvailableToClaim,
+  getTotalShare,
+  toUiAmount,
+} from 'tests/shared/helpers/bond';
 import { PRESETS } from 'tests/csm-widget/config/walletSetup';
 
 test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
@@ -39,13 +44,23 @@ test.describe(
         const availableToClaim =
           widgetService.dashboardPage.bondRewards.availableToClaim;
 
-        const nodeOperatorId = await widgetService.extractNodeOperatorId();
+        const nodeOperatorId = BigInt(
+          await widgetService.extractNodeOperatorId(),
+        );
 
-        const bondSummary = await csmSDK.getBondSummary(nodeOperatorId);
-        const rewards = await csmSDK.getRewards(nodeOperatorId);
-        const totalClaimable = (
-          Number(bondSummary.excess) + Number(rewards.available)
-        ).toString();
+        const expected =
+          await test.step('Calculate claimable amount from contracts', async () => {
+            const [bond, rewards, feeSplits] = await Promise.all([
+              csmSDK.operator.getBondBalance(nodeOperatorId),
+              csmSDK.rewards.getRewards(nodeOperatorId),
+              csmSDK.operator.getFeeSplits(nodeOperatorId),
+            ]);
+            return getAvailableToClaim(
+              bond,
+              rewards.available,
+              getTotalShare(feeSplits),
+            );
+          });
 
         await test.step('Verify card title and link', async () => {
           await expect(availableToClaim.block).toContainText(
@@ -60,7 +75,7 @@ test.describe(
 
         await test.step('Verify total claimable amount', async () => {
           await expect(availableToClaim.commonBalance).toHaveText(
-            String(Number(totalClaimable.toCut(4))),
+            toUiAmount(expected),
           );
           await expect(availableToClaim.usdPrice).toHaveText(USD_AMOUNT_REGEX);
         });

@@ -30,19 +30,53 @@ test.describe(
         await test.step('Check section title is visible', async () => {
           await expect(
             keysSection.section,
-            'Stake & Keys section should be visible',
+            'Stake section should be visible',
           ).toBeVisible();
           await expect(
             keysSection.section,
-            'Section should contain "Stake & Keys" title',
-          ).toContainText('Stake & Keys');
+            'Section should contain "Stake" title',
+          ).toContainText('Stake');
         });
 
         await test.step('Check navigation link is present', async () => {
           await expect(
             keysSection.sectionHeaderLink,
             'Section header link should be visible',
-          ).toBeVisible();
+          ).toHaveText('Keys');
+          await expect(keysSection.sectionHeaderLink).toHaveAttribute(
+            'href',
+            '/keys',
+          );
+        });
+      },
+    );
+
+    test(
+      qase(147, 'Should display keys chip in Stake card header'),
+      async ({ widgetService }) => {
+        const { keysSection } = widgetService.dashboardPage;
+
+        await test.step('Check keys chip is visible', async () => {
+          await expect(
+            keysSection.keysChip,
+            'Keys chip should be visible',
+          ).toHaveText(/Enough keys|Add \d+ more keys?/);
+        });
+      },
+    );
+
+    test(
+      qase(148, 'Should display key status counters in Stake card'),
+      async ({ widgetService }) => {
+        const { keysSection } = widgetService.dashboardPage;
+
+        await test.step('Check "Pending activation" counter', async () => {
+          await expect(keysSection.section).toContainText(
+            'Pending activation:',
+          );
+          await expect(keysSection.keysPendingActivationCount).toHaveText(
+            /^\d+$/,
+          );
         });
       },
     );
@@ -52,38 +86,27 @@ test.describe(
       async ({ widgetService }) => {
         const { keysSection } = widgetService.dashboardPage;
 
-        await test.step('Check "Active" column is visible with label', async () => {
-          await expect(
-            keysSection.stakeColumnActive,
-            '"Active" column should be visible',
-          ).toBeVisible();
-          await expect(
-            keysSection.stakeColumnActive,
-            '"Active" column should contain label',
-          ).toContainText('Active');
-        });
+        const columns = [
+          { locator: keysSection.stakeColumnActive, label: 'Active, ETH' },
+          {
+            locator: keysSection.stakeColumnDepositable,
+            label: 'Depositable, ETH',
+          },
+          { locator: keysSection.stakeColumnTsa, label: 'TSA, ETH' },
+        ];
 
-        await test.step('Check "Depositable" column is visible with label', async () => {
-          await expect(
-            keysSection.stakeColumnDepositable,
-            '"Depositable" column should be visible',
-          ).toBeVisible();
-          await expect(
-            keysSection.stakeColumnDepositable,
-            '"Depositable" column should contain label',
-          ).toContainText('Depositable');
-        });
-
-        await test.step('Check "Potential additional capacity" column is visible with label', async () => {
-          await expect(
-            keysSection.stakeColumnPotential,
-            '"Potential additional capacity" column should be visible',
-          ).toBeVisible();
-          await expect(
-            keysSection.stakeColumnPotential,
-            '"Potential additional capacity" column should contain label',
-          ).toContainText('Potential additional capacity');
-        });
+        for (const { locator, label } of columns) {
+          await test.step(`Check "${label}" column is visible with label`, async () => {
+            await expect(
+              locator,
+              `"${label}" column should be visible`,
+            ).toBeVisible();
+            await expect(
+              locator,
+              `"${label}" column should contain label`,
+            ).toContainText(label);
+          });
+        }
       },
     );
 
@@ -95,30 +118,28 @@ test.describe(
         const columns = [
           {
             tooltipIcon: keysSection.stakeColumnActiveTooltip,
-            label: 'Active',
+            label: 'Active, ETH',
             tooltip:
               'The amount of ETH currently staked by the Lido protocol with this Node Operator',
           },
           {
             tooltipIcon: keysSection.stakeColumnDepositableTooltip,
-            label: 'Depositable',
+            label: 'Depositable, ETH',
             tooltip:
               'Available capacity ready to receive stake from the Lido protocol',
           },
           {
-            tooltipIcon: keysSection.stakeColumnPotentialTooltip,
-            label: 'Potential additional capacity',
-            tooltip:
-              'The additional stake the Lido protocol could allocate to this Node Operator based on its current weight, assuming enough validator keys are available',
+            tooltipIcon: keysSection.stakeColumnTsaTooltip,
+            label: 'TSA, ETH',
+            tooltip: 'Target Stake Allocation',
           },
         ];
 
         for (const { tooltipIcon, label, tooltip } of columns) {
           await test.step(`Check tooltip for "${label}" column`, async () => {
-            const tooltipText =
-              await widgetService.dashboardPage.hoverElement(tooltipIcon);
-            expect.soft(tooltipText).toContain(tooltip);
-            await widgetService.dashboardPage.closeTooltip();
+            const tooltipContent =
+              await widgetService.dashboardPage.openTooltip(tooltipIcon);
+            await expect.soft(tooltipContent).toHaveText(tooltip);
           });
         }
       },
@@ -162,7 +183,7 @@ test.describe(
           await expect(
             widgetService.page,
             'Should navigate to keys page',
-          ).toHaveURL(/\/keys/);
+          ).toHaveURL(/\/keys$/);
         });
       },
     );

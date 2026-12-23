@@ -29,13 +29,13 @@
 #
 # fork.env holds the ports; `export COMPOSE_ENV_FILES=fork.env` drops the flag.
 # The fork URL and the test wallet come from .env.local.
-
+  
 # Fixed, so the containers are named the same from any checkout of the repo —
 # a second worktree talks to the same forks instead of starting its own.
 name: csm-widget-forks
 
 x-anvil: &anvil
-  image: ghcr.io/foundry-rs/foundry:${FOUNDRY_TAG:-v1.10.1}
+  image: ghcr.io/foundry-rs/foundry:${FOUNDRY_TAG:-v1.11.0}
   restart: unless-stopped
   env_file:
     - path: .env.local

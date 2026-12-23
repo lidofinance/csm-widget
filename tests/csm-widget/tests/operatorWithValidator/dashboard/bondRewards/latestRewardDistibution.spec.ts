@@ -172,7 +172,7 @@ test.describe(
           await expect(tooltip).toContainText(
             `Keys over threshold: ${validatorsOverThresholdCount}/${validatorsCount}`,
           );
-        } else {
+        } else if (validatorsCount === 0) {
           await expect(tooltip).toContainText(
             'You had no active keys during the latest rewards frame',
           );
@@ -191,11 +191,6 @@ test.describe(
           widgetService.dashboardPage.bondRewards.latestRewardsDistribution;
 
         const { lastReport, nextReport } = await csmSDK.frame.getInfo();
-        const timestamps = await csmSDK.rewards.getLastReportTimestamps();
-        test.skip(
-          !timestamps || isDayInPast(nextReport),
-          'No report yet or oracle report is delayed',
-        );
 
         await test.step('Verify "Next distribution" info', async () => {
           await expect(latestRewardsDistribution.nextRewardsInfo).toContainText(
@@ -212,10 +207,12 @@ test.describe(
 
         await test.step('Verify expected days for reward', async () => {
           const expectedDays = countCalendarDaysLeft(nextReport);
-          const expectedDaysText =
-            expectedDays === 0
-              ? 'Today'
-              : `In ~${expectedDays} ${expectedDays === 1 ? 'day' : 'days'}`;
+          let expectedDaysText = `In ~${expectedDays} ${expectedDays === 1 ? 'day' : 'days'}`;
+          if (isDayInPast(nextReport)) {
+            expectedDaysText = 'Distribution is delayed';
+          } else if (expectedDays <= 0) {
+            expectedDaysText = 'Today';
+          }
 
           await expect(latestRewardsDistribution.expectedDays).toHaveText(
             expectedDaysText,

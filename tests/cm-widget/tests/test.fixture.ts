@@ -45,10 +45,20 @@ export const test = base.extend<
     widgetConfig: IConfig;
     keysGeneratorService: KeysGeneratorService;
     qaseTags: void;
+    freshSdkCache: void;
   },
   WorkerFixtures
 >({
   qaseTags: [reportTagsToQase, { auto: true }],
+  // The SDK is worker-scoped: drop its cache so reads see chain changes made
+  // by fork actions or UI transactions since the previous test
+  freshSdkCache: [
+    async ({ cmSDK }, use) => {
+      cmSDK.core.invalidateCache();
+      await use();
+    },
+    { auto: true },
+  ],
 
   // fixture-options
   useFork: [

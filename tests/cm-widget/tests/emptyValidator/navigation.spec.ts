@@ -21,12 +21,19 @@ test.describe(
     });
 
     test(
-      qase(189, 'Should display only Create Operator nav item in sidebar'),
+      qase(
+        189,
+        'Should display only Validate with Lido and Create Operator nav items in sidebar',
+      ),
       async ({ widgetService }) => {
         const allNavItems = nav.navBlockMain.getByTestId('navItem');
 
-        await test.step('Only one nav item is visible', async () => {
-          await expect(allNavItems).toHaveCount(1);
+        await test.step('Only two nav items are visible', async () => {
+          await expect(allNavItems).toHaveCount(2);
+        });
+
+        await test.step('"Validate with Lido" nav item is visible', async () => {
+          await expect(nav.navItem('Validate with Lido')).toBeVisible();
         });
 
         await test.step('"Create Operator" nav item is visible', async () => {

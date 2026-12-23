@@ -4,6 +4,9 @@ import { mnemonicToAccount } from 'viem/accounts';
 import { test } from '../../test.fixture';
 import { EPIC, suite } from 'tests/csm-widget/consts/qase.const';
 import { qase } from 'playwright-qase-reporter/playwright';
+import { PRESETS } from 'tests/csm-widget/config/walletSetup';
+
+test.use({ secretPhrase: PRESETS.FULL_OPERATOR.secretPhrase });
 
 test.describe(
   ...suite({
@@ -11,6 +14,20 @@ test.describe(
     story: 'View my operators',
   }),
   async () => {
+    let snapshotId: string;
+
+    // the summary card is rendered only for 2+ CSM-family operators
+    test.beforeAll(async ({ csmSDK, forkActionService, secretPhrase }) => {
+      snapshotId = await csmSDK.evmSnapshot();
+      await forkActionService.createPermissionlessOperator(
+        mnemonicToAccount(secretPhrase).address,
+      );
+    });
+
+    test.afterAll(async ({ csmSDK }) => {
+      if (snapshotId) await csmSDK.evmRevert(snapshotId);
+    });
+
     test.beforeEach(async ({ widgetService }) => {
       await widgetService.myOperatorsPage.open();
     });

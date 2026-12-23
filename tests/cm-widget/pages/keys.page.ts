@@ -12,6 +12,9 @@ export class KeysPage extends BasePage {
   createNodeOperatorForm: CreateNodeOperatorForm;
   headerTitle: Locator;
   headerSubTitle: Locator;
+  keysStatsCard: Locator;
+  submitKeyLink: Locator;
+  deleteKeyLink: Locator;
 
   // Tabs
   removePage: RemovePage;
@@ -27,6 +30,13 @@ export class KeysPage extends BasePage {
     this.createNodeOperatorForm = new CreateNodeOperatorForm(this.page);
     this.headerTitle = this.page.getByText('Create a Node Operator');
     this.headerSubTitle = this.page.getByText('Upload your first key(s)');
+    this.keysStatsCard = this.page.getByTestId('keysStatsCard');
+    this.submitKeyLink = this.keysStatsCard.getByRole('link', {
+      name: 'Submit new key',
+    });
+    this.deleteKeyLink = this.keysStatsCard.getByRole('link', {
+      name: 'Delete key',
+    });
   }
 
   async goto() {

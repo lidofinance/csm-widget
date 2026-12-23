@@ -16,6 +16,7 @@ Guidance for writing Playwright e2e tests (`tests/csm-widget`, `tests/cm-widget`
 - Each test must cover the UI comprehensively — don't write a test that makes only one assertion
 - Always use `test.step` to structure assertions
 - Always use fixtures
+- Strict layout: `describe` → `test` → `test.step` → PageObject/service calls. Never extract a helper at describe scope that wraps several `test.step`s and is called from tests — write the steps inline in every test, even if two tests repeat the same steps
 
 ## Test name style
 
@@ -63,6 +64,8 @@ test.afterAll(async ({ cmSDK }) => {
 ```
 
 Use `beforeAll`/`afterAll` (one snapshot per describe), not `beforeEach`/`afterEach`.
+
+The SDK fixture is worker-scoped and caches contract reads and the rewards tree. Its cache is dropped automatically after `evmRevert` and before every test (`freshSdkCache` auto-fixture), so don't call `core.invalidateCache()` in specs. Only a read inside `beforeAll` that follows a fork action in the same `beforeAll` can still see stale data.
 
 ## Claim option constants
 

@@ -19,17 +19,15 @@ export class OperatorCard extends BasePage {
   stakeColumnDepositable: Locator;
   stakeColumnDepositableTooltip: Locator;
   stakeColumnDepositableKeys: Locator;
-  stakeColumnPotential: Locator;
-  stakeColumnPotentialTooltip: Locator;
+  stakeColumnTsa: Locator;
+  stakeColumnTsaTooltip: Locator;
 
   // Footer
   keyLimit: Locator;
 
   // Actions
-  uploadKeysLink: Locator;
-  switchAndUploadButton: Locator;
-  switchOperatorButton: Locator;
-  differentWalletMessage: Locator;
+  goToDashboardButton: Locator;
+  switchToOperatorButton: Locator;
 
   constructor(page: Page, root: Locator) {
     super(page);
@@ -54,17 +52,12 @@ export class OperatorCard extends BasePage {
     this.stakeColumnDepositableKeys = this.root.getByTestId(
       'stakeColumnDepositableKeys',
     );
-    this.stakeColumnPotential = this.root.getByTestId('stakeColumnPotential');
-    this.stakeColumnPotentialTooltip =
-      this.stakeColumnPotential.getByTestId('iconTooltip');
+    this.stakeColumnTsa = this.root.getByTestId('stakeColumnTsa');
+    this.stakeColumnTsaTooltip = this.stakeColumnTsa.getByTestId('iconTooltip');
 
     this.keyLimit = this.root.getByTestId('operatorKeyLimit');
 
-    this.uploadKeysLink = this.root.getByTestId('uploadKeysLink');
-    this.switchAndUploadButton = this.root.getByTestId('switchAndUploadButton');
-    this.switchOperatorButton = this.root.getByTestId('switchOperatorButton');
-    this.differentWalletMessage = this.root.getByTestId(
-      'differentWalletMessage',
-    );
+    this.goToDashboardButton = this.root.getByTestId('goToDashboardBtn');
+    this.switchToOperatorButton = this.root.getByTestId('switchToOperatorBtn');
   }
 }
