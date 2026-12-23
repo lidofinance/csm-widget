@@ -91,7 +91,6 @@ describe('overviewFromSuperapp', () => {
       tvl: null,
       performance: null,
       gini: null,
-      countries: null,
     });
     expect(result.general).toMatchObject({
       bondCoverage: null,

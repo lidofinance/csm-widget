@@ -197,7 +197,6 @@ export const overviewFromSuperapp = (
       performance: null,
       activeOperators: rows.reduce((sum, row) => sum + row.operators, 0),
       gini: null,
-      countries: null,
     },
     general: {
       // Every bonded module, Sandbox included if it has bonds

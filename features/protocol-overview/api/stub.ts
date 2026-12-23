@@ -36,7 +36,6 @@ export const PROTOCOL_OVERVIEW_STUB = {
     },
     activeOperators: 720,
     gini: 0.9168,
-    countries: 43,
   },
   general: {
     bondCoverage: 283_996,

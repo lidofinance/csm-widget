@@ -22,6 +22,8 @@ export type StatCardProps = {
   footer?: ReactNode;
   /** A chart along the bottom edge, full card width */
   chart?: ReactNode;
+  /** A decorative picture behind the content, positioned by itself (the card clips it) */
+  illustration?: ReactNode;
   className?: string;
   dataTestId?: { root?: string; link?: string; value?: string };
 };
@@ -36,16 +38,18 @@ export const StatCard: FC<StatCardProps> = ({
   description,
   footer,
   chart,
+  illustration,
   className,
   dataTestId,
 }) => (
   <Card
     align="stretch"
     gap={24}
-    clip={chart != null}
+    clip={chart != null || illustration != null}
     className={cn(s.root, className)}
     dataTestId={{ root: dataTestId?.root }}
   >
+    {illustration}
     <Stack direction="column" gap={8}>
       <Stack direction="row" justify="between" align="start" gap={16}>
         <StatItem

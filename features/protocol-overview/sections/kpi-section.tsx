@@ -2,7 +2,14 @@ import { Grid } from '@lidofinance/lido-app-ui';
 import { StatCard } from 'features/dashboard/cards/stat-card';
 import { FC, ReactNode } from 'react';
 import styles from '../overview.module.css';
-import { DeltaTag, orNotAvailable, renderValue, TvlChart } from '../components';
+import {
+  DeltaTag,
+  MAP_COUNTRIES,
+  orNotAvailable,
+  renderValue,
+  TvlChart,
+  WorldMapMini,
+} from '../components';
 import { useOverviewKpi } from '../hooks/use-protocol-overview';
 import { tvlAsOfLabel } from '../utils/tvl-as-of';
 import { formatGini, formatInteger, formatShare } from 'utils/formatters';
@@ -50,12 +57,11 @@ export const KpiSection: FC = () => {
             data?.gini != null ? `GINI: ${formatGini(data.gini)}` : undefined
           }
         />
-        {/* TODO: mini world map — WorldMap from lido-app-ui */}
         <StatCard
           title="Countries"
-          value={value(({ countries }) =>
-            orNotAvailable(countries, formatInteger),
-          )}
+          // From the drawn map, like the map itself (no per-country data in the API)
+          value={formatInteger(MAP_COUNTRIES)}
+          illustration={<WorldMapMini />}
         />
       </Grid>
     </Grid>
