@@ -1,7 +1,7 @@
 import { Locator, Page, test } from '@playwright/test';
 import {
+  COMMON_ACTION_TIMEOUT,
   PAGE_WAIT_TIMEOUT,
-  RPC_WAIT_TIMEOUT,
 } from 'tests/shared/consts/timeouts';
 
 export class SelectOperatorModalElement {
@@ -30,10 +30,10 @@ export class SelectOperatorModalElement {
   async selectOperatorIfPrompted() {
     await test.step('Select a Node Operator if the widget asks', async () => {
       await this.settledState
-        .waitFor({ state: 'visible', timeout: RPC_WAIT_TIMEOUT })
+        .waitFor({ state: 'visible', timeout: COMMON_ACTION_TIMEOUT })
         .catch(() => undefined);
       await this.loader
-        .waitFor({ state: 'hidden', timeout: RPC_WAIT_TIMEOUT })
+        .waitFor({ state: 'hidden', timeout: COMMON_ACTION_TIMEOUT })
         .catch(() => undefined);
 
       if (!(await this.rows.first().isVisible())) {

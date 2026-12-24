@@ -110,9 +110,7 @@ test.describe(
           ).toHaveText('Cash out');
           await expect(
             claim.getClaimOptionDescription(CLAIM_OPTION.ALL_TO_RA),
-          ).toHaveText(
-            'Split Rewards and claim Excess Bond to Rewards Address',
-          );
+          ).toHaveText('Split rewards, send remaining to Rewards Address');
         });
 
         await test.step('"Excess Bond" option', async () => {

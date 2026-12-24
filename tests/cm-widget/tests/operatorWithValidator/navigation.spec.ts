@@ -12,57 +12,56 @@ const SIDEBAR_ITEMS = [
   { name: 'Dashboard', url: '/' },
   { name: 'Create Operator', url: '/create' },
   { name: 'Keys', url: '/keys' },
-  { name: 'Monitoring', url: '/monitoring' },
   { name: 'Bond & Rewards', url: '/bond' },
   { name: 'Settings', url: '/settings' },
+  { name: 'My Operators', url: '/operators' },
 ];
 
-const KEYS_TABS = [
-  { title: 'Submit', url: '/keys/submit' },
-  { title: 'Delete', url: '/keys/exit' },
-  { title: 'View keys', url: '/keys/view' },
-];
+const KEYS_ACTIONS = [
+  { title: 'Submit new key', link: 'submitKeyLink', url: '/keys/submit' },
+  { title: 'Delete key', link: 'deleteKeyLink', url: '/keys/delete' },
+] as const;
 
-const BOND_TABS = [
+const BOND_ACTIONS = [
   {
-    title: 'Add Bond',
-    url: '/bond/add',
-    event: 'cm_widget_view_add_bond_page',
-  },
-  {
-    title: 'Claim',
+    title: 'Claim Bond & Rewards',
+    link: 'claimBondButton',
     url: '/bond/claim',
     event: 'cm_widget_view_claim_bond_page',
   },
   {
-    title: 'Rewards history',
-    url: '/bond/rewards-history',
-    event: 'cm_widget_view_rewards_history_page',
+    title: 'Add bond',
+    link: 'addBondButton',
+    url: '/bond/add',
+    event: 'cm_widget_view_add_bond_page',
   },
-];
+] as const;
 
-const SETTINGS_TABS = [
+const SETTINGS_ROWS = [
   {
     title: 'Meta data',
+    link: 'metadataLink',
     url: '/settings/metadata',
     event: 'cm_widget_view_settings_metadata_page',
   },
   {
-    title: 'Roles',
-    url: '/settings/roles',
-    event: 'cm_widget_view_settings_roles_page',
+    title: 'Rewards Address',
+    link: 'rewardsAddressLink',
+    url: '/settings/rewards-address',
+    event: 'cm_widget_view_settings_rewards_address_page',
   },
   {
-    title: 'Inbox requests',
-    url: '/settings/inbox',
-    event: 'cm_widget_view_inbox_requests_page',
+    title: 'Manager Address',
+    link: 'managerAddressLink',
+    url: '/settings/manager-address',
+    event: 'cm_widget_view_settings_manager_address_page',
   },
-];
+] as const;
 
 const DELETE_KEYS_CARDS = [
-  { title: 'Remove', url: '/keys/remove' },
-  { title: 'Exit', url: '/keys/exit' },
-  { title: 'Eject', url: '/keys/eject' },
+  { title: 'Exit', url: '/keys/delete?mode=exit' },
+  { title: 'Eject', url: '/keys/delete?mode=eject' },
+  { title: 'Remove', url: '/keys/delete?mode=remove' },
 ];
 
 test.describe(
@@ -102,108 +101,73 @@ test.describe(
     );
 
     test(
-      qase(174, 'Should display Keys tabs and navigate correctly'),
+      qase(174, 'Should display Keys actions and navigate correctly'),
       async ({ widgetService }) => {
-        await navigation.navItem('Keys').click();
-        await widgetService.page.waitForURL(/\/keys/);
-
-        await test.step('All Keys tabs are visible', async () => {
-          for (const { title } of KEYS_TABS) {
+        const { keysPage, page } = widgetService;
+        for (const { title, link, url } of KEYS_ACTIONS) {
+          await test.step(`Navigate to "${title}"`, async () => {
+            await navigation.navItem('Keys').click();
             await expect(
-              navigation.switcherTab(title),
-              `"${title}" tab should be visible`,
+              keysPage[link],
+              `"${title}" should be visible`,
             ).toBeVisible();
-          }
-        });
-
-        for (const { title, url } of KEYS_TABS) {
-          await test.step(`Navigate to "${title}" tab`, async () => {
-            await navigation.switcherTab(title).click();
-            await expect(widgetService.page).toHaveURL(new RegExp(url));
+            await keysPage[link].click();
+            await expect(page).toHaveURL(new RegExp(url));
           });
         }
       },
     );
 
     test(
-      qase(175, 'Should display Bond & Rewards tabs and navigate correctly'),
+      qase(175, 'Should display Bond & Rewards actions and navigate correctly'),
       async ({ widgetService }) => {
-        await navigation.navItem('Bond & Rewards').click();
-        await widgetService.page.waitForURL(/\/bond/);
-
-        await test.step('All Bond & Rewards tabs are visible', async () => {
-          for (const { title } of BOND_TABS) {
+        const { bondRewardsPage, page } = widgetService;
+        for (const { title, link, url, event } of BOND_ACTIONS) {
+          await test.step(`Navigate to "${title}" and check Matomo event`, async () => {
+            await navigation.navItem('Bond & Rewards').click();
             await expect(
-              navigation.switcherTab(title),
-              `"${title}" tab should be visible`,
+              bondRewardsPage[link],
+              `"${title}" should be visible`,
             ).toBeVisible();
-          }
-        });
-
-        for (const { title, url, event } of BOND_TABS) {
-          await test.step(`Navigate to "${title}" tab and check Matomo event`, async () => {
             await Promise.all([
               matomoEventService.waitForEvent('e_n', event),
-              navigation.switcherTab(title).click(),
+              bondRewardsPage[link].click(),
             ]);
-            await expect(widgetService.page).toHaveURL(new RegExp(url));
+            await expect(page).toHaveURL(new RegExp(url));
           });
         }
       },
     );
 
     test(
-      qase(176, 'Should display Settings tabs and navigate correctly'),
+      qase(176, 'Should display Settings rows and navigate correctly'),
       async ({ widgetService }) => {
-        await navigation.navItem('Settings').click();
-        await widgetService.page.waitForURL(/\/settings/);
-
-        await test.step('All Settings tabs are visible', async () => {
-          for (const { title } of SETTINGS_TABS) {
+        const { settingsPage, page } = widgetService;
+        for (const { title, link, url, event } of SETTINGS_ROWS) {
+          await test.step(`Navigate to "${title}" and check Matomo event`, async () => {
+            await navigation.navItem('Settings').click();
             await expect(
-              navigation.switcherTab(title),
-              `"${title}" tab should be visible`,
+              settingsPage[link],
+              `"${title}" should be visible`,
             ).toBeVisible();
-          }
-        });
-
-        for (const { title, url, event } of SETTINGS_TABS) {
-          await test.step(`Navigate to "${title}" tab and check Matomo event`, async () => {
             await Promise.all([
               matomoEventService.waitForEvent('e_n', event),
-              navigation.switcherTab(title).click(),
+              settingsPage[link].click(),
             ]);
-            await expect(widgetService.page).toHaveURL(new RegExp(url));
+            await expect(page).toHaveURL(new RegExp(url));
           });
         }
-      },
-    );
-
-    test(
-      qase(
-        178,
-        'Should display edit metadata button on dashboard and navigate to metadata page',
-      ),
-      async ({ widgetService }) => {
-        const { editMetadataLink } = widgetService.dashboardPage;
-
-        await test.step('Edit metadata button is visible', async () => {
-          await expect(editMetadataLink).toBeVisible();
-        });
-
-        await test.step('Navigate to metadata page on click', async () => {
-          await editMetadataLink.click();
-          await expect(widgetService.page).toHaveURL(/\/settings\/metadata/);
-        });
       },
     );
 
     test(
       qase(179, 'Should display Delete keys cards and navigate correctly'),
       async ({ widgetService }) => {
-        await navigation.navItem('Keys').click();
-        await navigation.switcherTab('Delete').click();
-        await widgetService.page.waitForURL(/\/keys\/exit/);
+        await test.step('Open Delete keys page', async () => {
+          await navigation.navItem('Keys').click();
+          await widgetService.keysPage.deleteKeyLink.click();
+          await widgetService.page.waitForURL(/\/keys\/delete/);
+        });
 
         await test.step('All Delete keys cards are visible', async () => {
           for (const { title } of DELETE_KEYS_CARDS) {
@@ -217,7 +181,9 @@ test.describe(
         for (const { title, url } of DELETE_KEYS_CARDS) {
           await test.step(`Navigate to "${title}" on click`, async () => {
             await navigation.deleteKeysCard(title).click();
-            await expect(widgetService.page).toHaveURL(new RegExp(url));
+            await expect(widgetService.page).toHaveURL(
+              (u) => `${u.pathname}${u.search}` === url,
+            );
           });
         }
       },
@@ -226,7 +192,7 @@ test.describe(
     test(
       qase(
         177,
-        'Should display Operator Group link in dashboard subtitle and navigate to group page',
+        'Should display Operator Group link in dashboard header and navigate to My Operators page',
       ),
       async ({ widgetService }) => {
         const { operatorGroupLink } = widgetService.dashboardPage;
@@ -239,9 +205,9 @@ test.describe(
           await expect(operatorGroupLink).toContainText(/Operator Group #\d+/);
         });
 
-        await test.step('Navigate to group page on click', async () => {
+        await test.step('Navigate to My Operators page on click', async () => {
           await operatorGroupLink.click();
-          await expect(widgetService.page).toHaveURL(/\/group/);
+          await expect(widgetService.page).toHaveURL(/\/operators/);
         });
       },
     );
