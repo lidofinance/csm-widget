@@ -8,7 +8,12 @@ import {
 import { TOKENS } from '@lidofinance/lido-csm-sdk';
 import { MATOMO_CLICK_EVENTS_TYPES } from 'consts/matomo-click-events';
 import { PATH } from 'consts/urls';
-import { useFeeSplits, useModule, useNodeOperatorId } from 'modules/web3';
+import {
+  useFeeSplits,
+  useModule,
+  useNodeOperatorId,
+  useShowOwnerLinks,
+} from 'modules/web3';
 import { useModal } from 'providers/modal-provider';
 import { FC, ReactNode } from 'react';
 import { EtherscanTxLink } from 'shared/components/external-icon-link';
@@ -38,6 +43,8 @@ const SubRow: FC<{ children: ReactNode }> = ({ children }) => (
 const LatestDistribution: FC = () => {
   const { isCsmFamily } = useModule();
   const { openModal } = useModal(WhyModal);
+  // The modal renders outside the page, so it describes the active operator
+  const showOwnerLinks = useShowOwnerLinks();
   const { lastRewards, prevStart, frame, txHash, isPending, isFrameError } =
     useLatestDistribution();
 
@@ -72,12 +79,14 @@ const LatestDistribution: FC = () => {
     value = (
       <Stack direction="row" gap={8} align="center">
         0
-        <TextLink
-          onClick={() => openModal({})}
-          dataTestId={{ root: 'whyLink' }}
-        >
-          Why?
-        </TextLink>
+        {showOwnerLinks && (
+          <TextLink
+            onClick={() => openModal({})}
+            dataTestId={{ root: 'whyLink' }}
+          >
+            Why?
+          </TextLink>
+        )}
       </Stack>
     );
   } else {
@@ -164,6 +173,7 @@ export const ClaimCard: FC = () => {
   const nodeOperatorId = useNodeOperatorId();
   const { bond, rewards, isPending } = useBondStats();
   const { data: feeSplits } = useFeeSplits({ nodeOperatorId });
+  const showOwnerLinks = useShowOwnerLinks();
 
   const availableToClaim = calculateAvailableToClaim({
     bond,
@@ -175,12 +185,16 @@ export const ClaimCard: FC = () => {
     <StatCard
       title="Available to claim, stETH"
       info="The amount you can claim now, including rewards and excess bond"
-      link={{
-        label: 'Claim',
-        href: PATH.BOND_CLAIM,
-        onClick: () =>
-          trackMatomoEvent(MATOMO_CLICK_EVENTS_TYPES.dashboardClaimLink),
-      }}
+      link={
+        showOwnerLinks
+          ? {
+              label: 'Claim',
+              href: PATH.BOND_CLAIM,
+              onClick: () =>
+                trackMatomoEvent(MATOMO_CLICK_EVENTS_TYPES.dashboardClaimLink),
+            }
+          : undefined
+      }
       loading={isPending}
       value={
         <FormatToken

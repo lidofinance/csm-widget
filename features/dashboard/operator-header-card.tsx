@@ -14,6 +14,7 @@ import {
   useOperatorGroupId,
   useOperatorInfo,
   useOperatorMetadata,
+  useShowOwnerLinks,
   OperatorRef,
 } from 'modules/web3';
 import { CSSProperties, FC, ReactNode, useMemo } from 'react';
@@ -48,7 +49,7 @@ type HeaderProps = {
   operator: OperatorRef;
 };
 
-const OperatorHeader: FC<HeaderProps> = ({ operator }) => {
+export const OperatorHeader: FC<HeaderProps> = ({ operator }) => {
   const { nodeOperatorId, module } = operator;
   const ref = useMemo(
     () => ({ nodeOperatorId, module }),
@@ -57,7 +58,8 @@ const OperatorHeader: FC<HeaderProps> = ({ operator }) => {
 
   const { isCM } = useModule();
   const check = useShowRule();
-  const isOperator = check('IS_NODE_OPERATOR');
+  const showOwnerLinks = useShowOwnerLinks();
+  const isOperator = check('IS_NODE_OPERATOR') && showOwnerLinks;
   const { data: info } = useOperatorInfo({ nodeOperatorId });
   const { data: curve } = useOperatorCurveId(ref);
   const displayType = useDisplayOperatorType(curve);
