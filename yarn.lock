@@ -2334,18 +2334,18 @@
     ipfs-unixfs-importer "^15.4.0"
     multiformats "^13.4.0"
 
-"@lidofinance/lido-shared-ui@^1.1.3":
-  version "1.1.6"
-  resolved "https://registry.yarnpkg.com/@lidofinance/lido-shared-ui/-/lido-shared-ui-1.1.6.tgz#07ca5ca6a4758681b67817b813e1f68db2725fe8"
-  integrity sha512-H2ahrJn5QLzIp4IVPxc2dA4SqPBHOAkYA/zUaV272c2dQzKOj1oxTPUPwUs4WWREw1fXoTAy/LsKDSirR+K03w==
+"@lidofinance/lido-shared-ui@^1.1.7":
+  version "1.1.7"
+  resolved "https://registry.yarnpkg.com/@lidofinance/lido-shared-ui/-/lido-shared-ui-1.1.7.tgz#e0a91604f63726dd9d36e112c86893222a5ed52b"
+  integrity sha512-T4d89b0/nK275PHhrSSpA8yjXVLVv4FsUgKfesoAivhTb1wKkxBw6GH0qjZWmGgffJdT0o9fMArikDmKkw8oiw==
   dependencies:
     classnames "2.5.1"
     ua-parser-js "2.0.10"
 
-"@lidofinance/lido-ui@^3.18.0", "@lidofinance/lido-ui@^3.43.0":
-  version "3.45.2"
-  resolved "https://registry.yarnpkg.com/@lidofinance/lido-ui/-/lido-ui-3.45.2.tgz#2ebe2aef47eb5660cc729f6d97c6cf3bff8c60d9"
-  integrity sha512-BPxDR8eVgdDIL+4Sd9XfV4NMJfd/pFKNCm3wMUTHJSHGMWlkGvX6p9FTBXo+JswL2wMW7Ih5tKZweFN3wIyCkQ==
+"@lidofinance/lido-ui@^3.18.0", "@lidofinance/lido-ui@^3.45.3":
+  version "3.45.3"
+  resolved "https://registry.yarnpkg.com/@lidofinance/lido-ui/-/lido-ui-3.45.3.tgz#41043a7261e3706e1488605974552ed5246558df"
+  integrity sha512-ArdG0hDeL+Secc2UFinhZzmi2jrNpDpYkn2jtMcAL13wCU69NWxwW6WqwzWK+qNPzHK4eEVJZbbMAg1g2jBgaQ==
   dependencies:
     "@styled-system/should-forward-prop" "5.1.5"
     react-collapsed "4.2.0"
