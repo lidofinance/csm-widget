@@ -15,6 +15,7 @@ import {
   useStatusFilter,
 } from '../status-filter';
 import { KeysEmpty } from './keys-empty';
+import { KeysError } from './keys-error';
 import { KeysSkeleton } from './keys-skeleton';
 import { KeysTable } from './keys-table';
 import { sortFunctions } from './sort';
@@ -29,9 +30,12 @@ const PageReset: FC<{ status: StatusChipId | undefined }> = ({ status }) => {
 export const KeysTableCard: FC = () => {
   const nodeOperatorId = useNodeOperatorId();
   const { isCsmFamily } = useModule();
-  const { data: keys, isPending } = useOperatorKeysWithStatus({
-    nodeOperatorId,
-  });
+  const {
+    data: keys,
+    isPending,
+    isError,
+    refetch,
+  } = useOperatorKeysWithStatus({ nodeOperatorId });
 
   const chips = useMemo(
     () =>
@@ -46,6 +50,7 @@ export const KeysTableCard: FC = () => {
   );
 
   if (isPending) return <KeysSkeleton />;
+  if (isError && !keys) return <KeysError onRetry={() => void refetch()} />;
   if (!keys?.length) return <KeysEmpty />;
 
   return (
