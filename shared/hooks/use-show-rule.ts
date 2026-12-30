@@ -5,7 +5,6 @@ import {
 } from '@lidofinance/lido-csm-sdk';
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { useFeatureFlags } from 'config/feature-flags';
-import { isPqPause } from 'consts/module';
 import { isWrapped2026Visible } from 'consts/wrapped';
 import {
   useDappStatus,
@@ -32,6 +31,7 @@ import {
   useIcsApplyEnabled,
 } from 'shared/hooks';
 import { Address, isAddressEqual } from 'viem';
+import { usePqPause } from './use-pq-pause';
 import { isSurveysAvailable } from './is-surveys-available';
 import { showRulesPass } from './show-rules-pass';
 
@@ -147,6 +147,7 @@ export const useShowFlags = (): ShowFlags => {
   const featureFlags = useFeatureFlags();
   const { module, isCsmFamily } = useModule();
   const icsApplyEnabled = useIcsApplyEnabled();
+  const isPqPause = usePqPause();
   const { data: topUpSupported } = useIsTopUpAllocationSupported();
 
   const hasManagerRole =
@@ -225,6 +226,7 @@ export const useShowFlags = (): ShowFlags => {
       operatorType,
       isCsmFamily,
       icsApplyEnabled,
+      isPqPause,
       createOptions,
       topUpSupported,
     ],

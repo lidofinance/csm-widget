@@ -1,6 +1,6 @@
-import { isPqPause } from 'consts/module';
 import { useDappStatus, useNodeOperator } from 'modules/web3';
 import { FC } from 'react';
+import { usePqPause } from 'shared/hooks/use-pq-pause';
 import { useConnection } from 'wagmi';
 
 import { Banner } from '../banner';
@@ -37,6 +37,7 @@ export const PqPauseBanner: FC = () => {
   const { isConnecting } = useConnection();
   const { isAccountActive } = useDappStatus();
   const { nodeOperator, isPending } = useNodeOperator();
+  const isPqPause = usePqPause();
 
   // wait for the operator, so the wrong variant never flashes
   if (!isPqPause || isConnecting || (isAccountActive && isPending)) return null;
