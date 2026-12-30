@@ -1,3 +1,4 @@
+import { isPqPause } from 'consts/module';
 import { TryOtherNetwork } from 'features/welcome/try-other-network';
 import { useSmStatus } from 'modules/web3';
 import { FC } from 'react';
@@ -15,7 +16,9 @@ export const StarterPack: FC = () => {
     </StarterPackSection>
   );
 
-  if (status?.isPaused) {
+  if (isPqPause) {
+    content = <StarterPackSection />;
+  } else if (status?.isPaused) {
     content = <PausedBanner />;
   }
 

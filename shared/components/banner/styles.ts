@@ -25,7 +25,7 @@ export const BannerContent = styled.div<{ $center?: boolean }>`
     `}
 `;
 
-const VARIANTS = {
+export const BANNER_VARIANTS = {
   wary: css<InjectedProps>`
     background: ${({ theme }) =>
       theme.name === ThemeName.light
@@ -39,7 +39,8 @@ const VARIANTS = {
         : 'linear-gradient(106deg, #A8892A 2.02%, #8C6246 99.17%)'};
   `,
   sunset: css`
-    background: radial-gradient(
+    background:
+      radial-gradient(
         114.67% 199.49% at 51.78% 123.98%,
         #ef81f9 0%,
         rgba(249, 129, 183, 0) 100%
@@ -60,7 +61,7 @@ const VARIANTS = {
   `,
 };
 
-export type BannerVariant = keyof typeof VARIANTS;
+export type BannerVariant = keyof typeof BANNER_VARIANTS;
 
 export const BannerStyled = styled(Block)<{ $variant?: BannerVariant }>`
   display: flex;
@@ -68,5 +69,5 @@ export const BannerStyled = styled(Block)<{ $variant?: BannerVariant }>`
   gap: ${({ theme }) => theme.spaceMap.md}px;
   width: 100%;
 
-  ${({ $variant }) => ($variant ? VARIANTS[$variant] : '')}
+  ${({ $variant }) => ($variant ? BANNER_VARIANTS[$variant] : '')}
 `;

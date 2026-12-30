@@ -30,3 +30,6 @@ export const moduleMeta = MODULE_METADATA[config.module];
 
 export const isModuleCSM = config.module === MODULE_NAME.CSM;
 export const isModuleCM = config.module === MODULE_NAME.CM;
+
+/** The CSM widget offers no new operator registrations and no key uploads. */
+export const isPqPause = isModuleCSM;
