@@ -1,5 +1,6 @@
 import { TryOtherNetwork } from 'features/welcome/try-other-network';
 import { useSmStatus } from 'modules/web3';
+import { usePqPause } from 'shared/hooks';
 import { FC } from 'react';
 import { BannerOperatorCustomAddresses } from './banner-operator-custom-addresses';
 import { CreateOperatorButton } from './create-operator-button';
@@ -8,6 +9,7 @@ import { StarterPackSection } from './stacter-pack-section';
 
 export const StarterPack: FC = () => {
   const { data: status } = useSmStatus();
+  const isPqPause = usePqPause();
 
   let content = (
     <StarterPackSection>
@@ -15,7 +17,9 @@ export const StarterPack: FC = () => {
     </StarterPackSection>
   );
 
-  if (status?.isPaused) {
+  if (isPqPause) {
+    content = <StarterPackSection />;
+  } else if (status?.isPaused) {
     content = <PausedBanner />;
   }
 

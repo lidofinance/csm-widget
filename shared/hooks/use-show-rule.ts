@@ -31,6 +31,7 @@ import {
   useIcsApplyEnabled,
 } from 'shared/hooks';
 import { Address, isAddressEqual } from 'viem';
+import { usePqPause } from './use-pq-pause';
 import { isSurveysAvailable } from './is-surveys-available';
 import { showRulesPass } from './show-rules-pass';
 
@@ -146,6 +147,7 @@ export const useShowFlags = (): ShowFlags => {
   const featureFlags = useFeatureFlags();
   const { module, isCsmFamily } = useModule();
   const icsApplyEnabled = useIcsApplyEnabled();
+  const isPqPause = usePqPause();
   const { data: topUpSupported } = useIsTopUpAllocationSupported();
 
   const hasManagerRole =
@@ -181,7 +183,8 @@ export const useShowFlags = (): ShowFlags => {
         !!isTopUpEnablerRole && !!topUpSupported,
       ['CAN_CLAIM_ICS']: !!canClaimICS && isAccountActive,
       ['CAN_CLAIM_IDVTC']: !!canClaimIDVTC && isAccountActive,
-      ['ICS_APPLY_ENABLED']: icsApplyEnabled,
+      // while paused, only existing operators can apply for a type
+      ['ICS_APPLY_ENABLED']: icsApplyEnabled && !(isPqPause && !nodeOperator),
       ['HAS_APPLY_OPTIONS']: createOptions.some(({ kind }) => kind === 'apply'),
       ['IS_SURVEYS_ACTIVE']: isSurveysAvailable(module, featureFlags),
       ['IS_CSM']: module === MODULE_NAME.CSM,
@@ -223,6 +226,7 @@ export const useShowFlags = (): ShowFlags => {
       operatorType,
       isCsmFamily,
       icsApplyEnabled,
+      isPqPause,
       createOptions,
       topUpSupported,
     ],

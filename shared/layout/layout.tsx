@@ -1,7 +1,7 @@
 import { FC, PropsWithChildren, ReactNode, useEffect } from 'react';
 
 import { AlertContainer } from 'shared/alerts';
-import { LegalDisclaimer } from 'shared/components';
+import { LegalDisclaimer, PqPauseBanner } from 'shared/components';
 import { trackMatomoPageEvent } from 'utils';
 import { Footer } from './footer';
 import { DummyHeader, Header, SemiDummyHeader } from './header';
@@ -24,6 +24,7 @@ type Props = {
   mainPrefix?: ReactNode;
   alertsPrefix?: ReactNode;
   hideAlerts?: boolean;
+  hidePqPauseBanner?: boolean;
 };
 
 export const Layout: FC<PropsWithChildren<Props>> = ({
@@ -36,6 +37,7 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
   mainPrefix,
   alertsPrefix,
   hideAlerts,
+  hidePqPauseBanner,
 }) => {
   const titlesCount = [title, subtitle].filter(Boolean).length;
 
@@ -60,6 +62,7 @@ export const Layout: FC<PropsWithChildren<Props>> = ({
       )}
 
       <Main>
+        {!dummy && !hidePqPauseBanner && <PqPauseBanner />}
         {mainPrefix}
         <Heading $titlesCount={titlesCount}>
           {title && (

@@ -6,6 +6,7 @@ import {
   DISABLE_DEPOSIT_DATA_SIGNATURE_VALIDATION,
   DISABLE_DEPOSIT_DATA_VALIDATION,
   DISABLE_ICS_PROOF_VALIDATION,
+  EMULATE_MODULE_PAUSE,
   FeatureFlagsType,
   getFeatureFlagsDefault,
   ICS_APPLY_FORM,
@@ -23,6 +24,7 @@ const FLAG_LABELS: Record<keyof FeatureFlagsType, string> = {
   [DISABLE_ICS_PROOF_VALIDATION]: 'Disable ICS proof validation',
   [DISABLE_DEPOSIT_DATA_SIGNATURE_VALIDATION]:
     'Disable deposit data signature validation',
+  [EMULATE_MODULE_PAUSE]: 'Emulate module pause (UI only)',
 };
 
 const FLAGS = Object.keys(getFeatureFlagsDefault()) as Array<
