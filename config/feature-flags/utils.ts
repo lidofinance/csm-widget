@@ -8,6 +8,7 @@ import {
   DISABLE_DEPOSIT_DATA_VALIDATION,
   DISABLE_ICS_PROOF_VALIDATION,
   DISABLE_DEPOSIT_DATA_SIGNATURE_VALIDATION,
+  EMULATE_MODULE_PAUSE,
 } from './types';
 
 const { defaultChain } = getConfig();
@@ -21,5 +22,6 @@ export const getFeatureFlagsDefault = (): FeatureFlagsType => {
     [DISABLE_DEPOSIT_DATA_VALIDATION]: false,
     [DISABLE_ICS_PROOF_VALIDATION]: false,
     [DISABLE_DEPOSIT_DATA_SIGNATURE_VALIDATION]: false,
+    [EMULATE_MODULE_PAUSE]: false,
   };
 };
