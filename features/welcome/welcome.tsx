@@ -5,7 +5,7 @@ import { Stack, WelcomeSection } from 'shared/components';
 import { Connect } from 'shared/wallet';
 import styled from 'styled-components';
 import { LandingBlock } from './landing';
-import { isModuleCSM } from 'consts';
+import { isModuleCSM, isPqPause } from 'consts';
 
 export const Welcome: FC = () => {
   return (
@@ -21,16 +21,18 @@ export const Welcome: FC = () => {
             >
               I am a Node Operator
             </ConnectStyle>
-            <ConnectStyle
-              fullwidth
-              matomoEvent={
-                MATOMO_CLICK_EVENTS_TYPES.connectToBecomeNodeOperator
-              }
-              color="secondary"
-              data-testid="becomeANodeOperatorBtn"
-            >
-              Become a Node Operator
-            </ConnectStyle>
+            {!isPqPause && (
+              <ConnectStyle
+                fullwidth
+                matomoEvent={
+                  MATOMO_CLICK_EVENTS_TYPES.connectToBecomeNodeOperator
+                }
+                color="secondary"
+                data-testid="becomeANodeOperatorBtn"
+              >
+                Become a Node Operator
+              </ConnectStyle>
+            )}
           </Stack>
         ) : (
           <ConnectStyle

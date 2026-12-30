@@ -5,6 +5,7 @@ import {
 } from '@lidofinance/lido-csm-sdk';
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { useFeatureFlags } from 'config/feature-flags';
+import { isPqPause } from 'consts/module';
 import { isWrapped2026Visible } from 'consts/wrapped';
 import {
   useDappStatus,
@@ -181,7 +182,8 @@ export const useShowFlags = (): ShowFlags => {
         !!isTopUpEnablerRole && !!topUpSupported,
       ['CAN_CLAIM_ICS']: !!canClaimICS && isAccountActive,
       ['CAN_CLAIM_IDVTC']: !!canClaimIDVTC && isAccountActive,
-      ['ICS_APPLY_ENABLED']: icsApplyEnabled,
+      // while paused, only existing operators can apply for a type
+      ['ICS_APPLY_ENABLED']: icsApplyEnabled && !(isPqPause && !nodeOperator),
       ['HAS_APPLY_OPTIONS']: createOptions.some(({ kind }) => kind === 'apply'),
       ['IS_SURVEYS_ACTIVE']: isSurveysAvailable(module, featureFlags),
       ['IS_CSM']: module === MODULE_NAME.CSM,
